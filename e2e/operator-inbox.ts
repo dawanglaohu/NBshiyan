@@ -3,12 +3,15 @@ import { ChatSummaryPageDTOSchema } from '../src/lib/contracts/chat';
 
 export const INBOX_API = '/api/admin/chat/conversations';
 
-export function watchInbox(page: Page, matches: (url: URL) => boolean = () => true) {
-  return page.waitForResponse((response) => {
-    const url = new URL(response.url());
-    return response.request().method() === 'GET' && url.pathname === INBOX_API &&
+export async function watchInbox(page: Page, matches: (url: URL) => boolean = () => true) {
+  const request = await page.waitForEvent('requestfinished', (candidate) => {
+    const url = new URL(candidate.url());
+    return candidate.method() === 'GET' && url.pathname === INBOX_API &&
       url.searchParams.get('limit') === '25' && matches(url);
   });
+  const response = await request.response();
+  if (!response) throw new Error('Completed inbox request has no response');
+  return response;
 }
 
 export async function inboxDTO(response: Response) {
@@ -21,7 +24,9 @@ export async function openInbox(page: Page, mobile = false) {
   const link = page.getByTestId('admin-chat-link');
   await (mobile ? link.tap() : link.click());
   await page.waitForURL((url) => url.pathname === '/admin/chat');
-  await page.getByRole('heading', { name: 'Human conversations', exact: true }).waitFor({ state: 'visible' });
-  // The outgoing document can release response bodies during navigation.
+  // Read a completed poll after the initial snapshot has reached the DOM.
+  await page.locator('.operator-chat-list')
+    .or(page.getByText('No conversations match these filters.', { exact: true }))
+    .waitFor({ state: 'visible' });
   return inboxDTO(await watchInbox(page));
 }
