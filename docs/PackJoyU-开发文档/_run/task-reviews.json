@@ -866,15 +866,17 @@
     "verdict": "pass"
   },
   "M4-T13": {
-    "compiler": "dca50b4d1e98373ff7d58d42cec1ed1ad07e7837d20386f3fbfd077b9dc72469",
-    "contractHash": "9b5793ae6a0369df7d4150c9a1cd8db2607795c7a821121481dc5af11050abe8",
+    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+    "contractHash": "9d121be421a4ccd6cf114573e1b8b2566e988ebc201df624c79273f2e1513710",
     "evidence": [
-      "本项仅为文档契约差量复核，非代码实现验收：任务M4-T13《在隔离授权策略下原子匿名化过期咨询》；逐字段比较M3-T1-security-repair补丁before/after，本任务唯一变化严格为hash，完整context和effectivePaths逐值相等。",
-      "任务标题/模块/前置/input/output/accept/edges、definition能力与阶段、有效路径、wiring、共享章节与架构/视觉/skill指引均未改变；哈希变化来自上游M3-T1契约补齐必要支持路径的依赖传播，不引入或删除本任务验收条款。",
-      "补丁直接源差异仅_run/task-contracts.json中M3-T1追加11个必要支持路径：合法account实现模块、实际Auth.js route及旧凭证撤销调用路由、相关回归夹具和既有CI/standalone中的network验收；M3-T1三项原验收标准和边界不变。未运行或声明本任务业务代码/页面/素材通过，不执行--landed，不清除继承的needsReview。",
-      "可复算证据：contract-review/inspect-network-delta-only.py及network-delta-inspection.json（仓库外planning）；以当前补丁完整before/after和实际源JSON一致性校验为准，源再变更须重新核对。"
+      "19 模块任务拆分第 65 行和 13 边界第 92–95 行保留原验收 1、2 与 E-86 至 E-89。前置 M4-T7、M4-T11 提供固定保留作业和真实活动写入。M4-T9、M4-T4 提供浏览器轮询和隔离 SMTP 的既有用例。任务阶段 integration，接线 jobs/container，均未改变。",
+      "17 测试策略第 26、29、42 行要求专用 PostgreSQL 17、独立 schema 和零环境跳过，通知由隔离 SMTP 验证。ci.yml 增加专用回环 URL 与 require、运行清单、报告清单、逐文件计数和具名 TAP 检查。PR #582 修改 A3 分区，与这几处 PG17 配置的改动不相交。",
+      "M4-T13 专用 PostgreSQL 17.12 运行 7 个用例，实际 fileGate 记录 pass=7 fail=0 skip=0 todo=0 cancelled=0。无专用 URL 时负控会整组跳过并退出 0，设置 require 后用通用 DATABASE_URL 代替会退出 1。",
+      "受影响的 M7-T4、M7-T8、M7-T9、M7-T10 的任务正文、边界、声明路径、章节和契约上下文逐项相同，哈希变化来自依赖传递。",
+      "R1 已核：2c70a58fd4547eae5792cfc4063730d39fa8aced 相对于 d1d75c95 仅修改获准的两份集成测试。浏览器流程读取同一咨询的持久化 retainUntil 验证隐藏、恢复、分页补读及成功提交后同键重试。TLS SMTP 流程在 465 接受后、逐次 451、接收中断及清扫后回查相同列。",
+      "同一提交的 GitHub Actions 46362944670：job 141662004219 运行 Chromium 聊天套件 5/5 和 PG17 并发 7/7，后者零失败、跳过、todo 和取消。job 141662004473 的真实 TLS SMTP 套件 5/5，零跳过。四项检查通过。"
     ],
-    "reviewed": "2026-10-22T15:02:58.343129+00:00",
+    "reviewed": "2026-11-30T07:17:09.916150+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },

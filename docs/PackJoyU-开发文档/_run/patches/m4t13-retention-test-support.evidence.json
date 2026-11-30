@@ -1,0 +1,36 @@
+{
+  "scope": "task-contract",
+  "tasks": {
+    "M4-T13": {
+      "contractHash": "9d121be421a4ccd6cf114573e1b8b2566e988ebc201df624c79273f2e1513710",
+      "evidence": [
+        "19 模块任务拆分第 65 行和 13 边界第 92–95 行保留原验收 1、2 与 E-86 至 E-89。前置 M4-T7、M4-T11 提供固定保留作业和真实活动写入。M4-T9、M4-T4 提供浏览器轮询和隔离 SMTP 的既有用例。任务阶段 integration，接线 jobs/container，均未改变。",
+        "17 测试策略第 26、29、42 行要求专用 PostgreSQL 17、独立 schema 和零环境跳过，通知由隔离 SMTP 验证。ci.yml 增加专用回环 URL 与 require、运行清单、报告清单、逐文件计数和具名 TAP 检查。PR #582 修改 A3 分区，与这几处 PG17 配置的改动不相交。",
+        "M4-T13 专用 PostgreSQL 17.12 运行 7 个用例，实际 fileGate 记录 pass=7 fail=0 skip=0 todo=0 cancelled=0。无专用 URL 时负控会整组跳过并退出 0，设置 require 后用通用 DATABASE_URL 代替会退出 1。",
+        "验收 2 的既有真实浏览器和 TLS SMTP 用例仅授权新增持久化 retainUntil 的断言。当前实现相关测试命令 74/74 通过，首轮保留上述两处证据缺口为 R1，契约语义通过不代表代码验收通过。",
+        "受影响的 M7-T4、M7-T8、M7-T9、M7-T10 的任务正文、边界、声明路径、章节和契约上下文逐项相同，哈希变化来自依赖传递。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T10": {
+      "contractHash": "55368e7d4d6df01a43c62e16f68c0c0610db76a9cb75e12537dc316c971603cd",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M7-T4": {
+      "contractHash": "8ba97eaf7b94e4d4b5923b9a28f53fbb05cabebba6dbd5ee63299c3094edf9b1",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M7-T8": {
+      "contractHash": "e809a1aba52cbc28cb4d80d5a326cb24f906179823a9a253a9bf80d5f9e74a3f",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M7-T9": {
+      "contractHash": "fc2bac48d665064d140ce4678234f6bd840db27cc55f381aa179780bd6829dc2",
+      "evidence": [],
+      "verdict": "pending"
+    }
+  }
+}

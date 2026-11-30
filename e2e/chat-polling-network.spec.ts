@@ -39,6 +39,14 @@ function prisma(): PrismaClient {
   return db;
 }
 
+async function readRetainUntil(conversationId: string): Promise<string> {
+  const { retainUntil } = await prisma().chatConversation.findUniqueOrThrow({
+    where: { id: conversationId },
+    select: { retainUntil: true },
+  });
+  return retainUntil.toISOString();
+}
+
 test.afterAll(async () => {
   await db?.$disconnect();
 });
@@ -209,6 +217,7 @@ test.describe('M4-T9 chat polling, offline retry, and revocation stop', () => {
       else await route.continue();
     });
 
+    const retainUntilBeforePolling = await readRetainUntil(conversationId);
     await page.clock.runFor(2_500);
     expect(syncGetTimes).toHaveLength(0);
 
@@ -219,6 +228,7 @@ test.describe('M4-T9 chat polling, offline retry, and revocation stop', () => {
 
     await page.clock.runFor(32);
     await firstReadFailed;
+    expect(await readRetainUntil(conversationId)).toBe(retainUntilBeforePolling);
     // The failed read is in transport backoff when the tab becomes hidden.
     await page.evaluate(() => {
       (document as unknown as { __testVisibility: 'visible' | 'hidden' }).__testVisibility = 'hidden';
@@ -250,6 +260,7 @@ test.describe('M4-T9 chat polling, offline retry, and revocation stop', () => {
     expect(readAttempts).toEqual([2]);
     const hidden = await prisma().chatConversation.findUniqueOrThrow({ where: { id: conversationId } });
     expect(hidden.visitorReadSeq).toBe(1);
+    expect(hidden.retainUntil.toISOString()).toBe(retainUntilBeforePolling);
 
     // Restore visibility -> immediate catch-up from confirmed afterSeq=2
     await page.evaluate(() => {
@@ -265,6 +276,7 @@ test.describe('M4-T9 chat polling, offline retry, and revocation stop', () => {
       const restored = await prisma().chatConversation.findUniqueOrThrow({ where: { id: conversationId } });
       return restored.visitorReadSeq;
     }).toBeGreaterThanOrEqual(2);
+    expect(await readRetainUntil(conversationId)).toBe(retainUntilBeforePolling);
     await page.unroute(readUrl);
 
     // Test single in-flight while slow poll hangs + bounded 1/2/4/8/16/30s failure backoff
@@ -384,6 +396,7 @@ test.describe('M4-T9 chat polling, offline retry, and revocation stop', () => {
       }),
     ]);
 
+    const retainUntilBeforePagedPoll = await readRetainUntil(conversationId);
     const pagedAfterSeqs: string[] = [];
     let markPage1Fetched!: () => void;
     const page1Fetched = new Promise<void>((resolve) => {
@@ -423,6 +436,7 @@ test.describe('M4-T9 chat polling, offline retry, and revocation stop', () => {
     releasePage1Response();
     await page.clock.runFor(10_000);
     expect(pagedAfterSeqs).toEqual(['3']);
+    expect(await readRetainUntil(conversationId)).toBe(retainUntilBeforePagedPoll);
 
     await page.unroute(`**/api/chat/conversations/${conversationId}?*`);
     const page2CaughtUp = page.waitForResponse(
@@ -438,6 +452,7 @@ test.describe('M4-T9 chat polling, offline retry, and revocation stop', () => {
     await page.clock.runFor(50);
     await page2CaughtUp;
     await expect(page.getByTestId('chat-message-item')).toHaveCount(55);
+    expect(await readRetainUntil(conversationId)).toBe(retainUntilBeforePagedPoll);
   });
 
   test('out-of-order and cross-page inserts keep each ID once, never regress seq, keep scroll/focus on New messages, and report read only for visible contiguous seq', async ({
@@ -776,7 +791,7 @@ test.describe('M4-T9 chat polling, offline retry, and revocation stop', () => {
 
     // Let real server commit the first conversation, then drop the HTTP response before client sees it
     const createPayloads: string[] = [];
-    let savedFirstMessageId: string | undefined;
+    let savedFirstReceipt: ReturnType<typeof ConversationReceivedDTOSchema.parse> | undefined;
     let dropCreateResponse = true;
     await page.route('**/api/chat/conversations', async (route) => {
       if (route.request().method() !== 'POST') {
@@ -788,7 +803,7 @@ test.describe('M4-T9 chat polling, offline retry, and revocation stop', () => {
         if (createPayloads.length === 1) {
           const saved = await route.fetch();
           expect([200, 201]).toContain(saved.status());
-          savedFirstMessageId = ConversationReceivedDTOSchema.parse(await saved.json()).message.id;
+          savedFirstReceipt = ConversationReceivedDTOSchema.parse(await saved.json());
           await page.context().setOffline(true);
         }
         await route.abort('failed');
@@ -811,6 +826,7 @@ test.describe('M4-T9 chat polling, offline retry, and revocation stop', () => {
 
     // Retry via dedicated chat-retry button -> exact same payload returns original receipt
     await expect(emailInput).not.toBeEditable();
+    const retainUntilAfterCreate = await readRetainUntil(savedFirstReceipt!.conversationId);
     dropCreateResponse = false;
     await page.context().setOffline(false);
     const retryBtn = page.getByTestId('chat-retry');
@@ -822,7 +838,8 @@ test.describe('M4-T9 chat polling, offline retry, and revocation stop', () => {
     await expect(receipt).toHaveAttribute('data-seq', '1');
     const convId = (await receipt.getAttribute('data-conversation-id'))!;
     const msg1Id = (await receipt.getAttribute('data-message-id'))!;
-    expect(msg1Id).toBe(savedFirstMessageId);
+    expect(msg1Id).toBe(savedFirstReceipt!.message.id);
+    expect(await readRetainUntil(convId)).toBe(retainUntilAfterCreate);
     expect(new Set(createPayloads).size).toBe(1);
     await page.unroute('**/api/chat/conversations');
 
@@ -855,11 +872,13 @@ test.describe('M4-T9 chat polling, offline retry, and revocation stop', () => {
     await expect(errBox).toContainText(/Pending confirmation/);
     await expect(msgInput).not.toBeEditable();
 
+    const retainUntilAfterAppend = await readRetainUntil(convId);
     dropAppendResponse = false;
     await page.getByTestId('chat-retry').click();
     await expect(receipt).toHaveAttribute('data-seq', '2');
     const msg2Id = (await receipt.getAttribute('data-message-id'))!;
     expect(new Set(appendPayloads).size).toBe(1);
+    expect(await readRetainUntil(convId)).toBe(retainUntilAfterAppend);
     await page.unroute(`**/api/chat/conversations/${convId}/messages`);
 
     // Verify via real SALES GET & DB outbox that each message & notification exists strictly once
@@ -917,6 +936,7 @@ test.describe('M4-T9 chat polling, offline retry, and revocation stop', () => {
     await expect(msgInput).toHaveValue(midOfflineMsg);
     await expect(page.getByTestId('chat-retry')).toBeVisible();
 
+    const retainUntilAfterMidFlightCommit = await readRetainUntil(convId);
     simulateMidFlightDrop = false;
     await page.context().setOffline(false);
     await page.getByTestId('chat-retry').click();
@@ -924,6 +944,7 @@ test.describe('M4-T9 chat polling, offline retry, and revocation stop', () => {
     const msg3Id = (await receipt.getAttribute('data-message-id'))!;
     expect(midPayloads.length).toBeGreaterThanOrEqual(2);
     expect(new Set(midPayloads).size).toBe(1);
+    expect(await readRetainUntil(convId)).toBe(retainUntilAfterMidFlightCommit);
     await page.unroute(`**/api/chat/conversations/${convId}/messages`);
 
     const dbNotificationsAfterMid = await prisma().chatNotification.findMany({

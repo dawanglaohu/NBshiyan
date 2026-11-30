@@ -2328,7 +2328,10 @@
         "src/lib/server/chat/retention-policy.ts",
         "src/lib/server/jobs/registry.ts",
         "src/lib/server/composition.ts",
-        "tests/chat-retention-concurrency.db.test.ts"
+        "tests/chat-retention-concurrency.db.test.ts",
+        ".github/workflows/ci.yml",
+        "e2e/chat-polling-network.spec.ts",
+        "tests/chat-notification-smtp.integration.test.ts"
       ],
       "outputPaths": [
         "src/lib/server/chat/retention-service.ts",

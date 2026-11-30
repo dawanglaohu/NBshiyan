@@ -61,6 +61,13 @@ async function seed(attempts = 0) {
   await client.chatMessage.create({ data: { id: msg, conversationId: conversation, seq: 1, sender: 'VISITOR', clientMessageId: randomUUID(), payloadHash: 'b'.repeat(64), bodyText: 'fixture body never sent', createdAt: now } });
   return client.chatNotification.create({ data: { id: randomUUID(), conversationId: conversation, messageId: msg, attempts, stableMessageId: `${msg}@smtp.example.test`, availableAt: now, createdAt: now, updatedAt: now } });
 }
+async function readRetainUntil(conversationId: string): Promise<string> {
+  const { retainUntil } = await db!.chatConversation.findUniqueOrThrow({
+    where: { id: conversationId },
+    select: { retainUntil: true },
+  });
+  return retainUntil.toISOString();
+}
 function config(port: '465' | '587') {
   const cfg = notificationMailConfig({ ...process.env, SMTP_PORT: port, NEXT_PUBLIC_SITE_URL: 'https://example.test' });
   assert.ok(cfg);
@@ -191,6 +198,7 @@ describe('M4-T4 isolated TLS SMTP and durable writes', { skip: !required && 'pri
   test('AC2c: implicit TLS accepts at about 19s and the current lease commits SENT', async () => {
     await assertUntrustedCertificate('465');
     const row = await seed(); await arm('delay');
+    const retainUntil = await readRetainUntil(row.conversationId);
     const before = await stats();
     const result = await run(() => new Date(), { port: '465' });
     const saved = await db!.chatNotification.findUniqueOrThrow({ where: { id: row.id } });
@@ -200,11 +208,13 @@ describe('M4-T4 isolated TLS SMTP and durable writes', { skip: !required && 'pri
     assert.equal(saved.leaseOwner, null); assert.equal(saved.lastErrorCode, null);
     const after = await stats(); assert.equal(after.received - before.received, 1);
     assert.ok(after.chatEvidence.acceptedIds.includes(`<${row.stableMessageId}>`));
+    assert.equal(await readRetainUntil(row.conversationId), retainUntil);
   });
 
   test('AC2d: busy DATA over 20s destroys the STARTTLS socket and writes UNKNOWN without sweep', async () => {
     await assertUntrustedCertificate('587');
     const row = await seed(); await arm('slow'); const before = await stats();
+    const retainUntil = await readRetainUntil(row.conversationId);
     const result = await run(() => new Date(), { port: '587' });
     const saved = await db!.chatNotification.findUniqueOrThrow({ where: { id: row.id } });
     assert.equal(result.called, 1);
@@ -219,22 +229,26 @@ describe('M4-T4 isolated TLS SMTP and durable writes', { skip: !required && 'pri
     assert.equal(after.chatEvidence.dataCloses - before.chatEvidence.dataCloses, 1);
     assert.equal(after.received, before.received);
     assert.deepEqual(await db!.chatNotification.findUniqueOrThrow({ where: { id: row.id } }), saved);
+    assert.equal(await readRetainUntil(row.conversationId), retainUntil);
     await db!.chatNotification.delete({ where: { id: row.id } });
   });
 
   test('PM-P2: abrupt close after DATA on the last attempt preserves cap UNKNOWN and due value', async () => {
     const row = await seed(3); await arm('reset'); const before = await stats();
+    const retainUntil = await readRetainUntil(row.conversationId);
     assert.equal((await run(() => new Date(), { port: '465' })).called, 1);
     const saved = await db!.chatNotification.findUniqueOrThrow({ where: { id: row.id } });
     assert.equal(saved.status, 'UNKNOWN'); assert.equal(saved.attempts, 4); assert.equal(saved.lastErrorCode, 'CHAT_SMTP_UNKNOWN');
     assert.equal(saved.availableAt.getTime(), row.availableAt.getTime());
     assert.equal((await stats()).chatEvidence.dataEnds - before.chatEvidence.dataEnds, 1);
     assert.equal((await run(() => new Date(Date.now() + 24 * 3600_000), { port: '465' })).called, 0);
+    assert.equal(await readRetainUntil(row.conversationId), retainUntil);
   });
 
   test('AC4/AC16: continuous 451 and fourth pre-adapter failure leave 4/4 and 4/3 with safe codes', async () => {
     for (const fourthSuppressed of [false, true]) {
       const row = await seed(); await arm(fourthSuppressed ? 'rcpt-3' : 'rcpt-4'); const before = await stats();
+      const retainUntil = await readRetainUntil(row.conversationId);
       let now = Date.now(), count = 0;
       for (let n = 1; n <= 4; n++) {
         const previous = await db!.chatNotification.findUniqueOrThrow({ where: { id: row.id } });
@@ -244,6 +258,7 @@ describe('M4-T4 isolated TLS SMTP and durable writes', { skip: !required && 'pri
         assert.equal(rowAfter.attempts, n); assert.equal(rowAfter.status, n === 4 ? 'FAILED' : 'QUEUED');
         if (n === 4) assert.equal(rowAfter.availableAt.getTime(), previous.availableAt.getTime());
         assert.match(rowAfter.lastErrorCode ?? '', /^CHAT_(SMTP_TEMPORARY|PRE_SEND_FAULT)$/);
+        assert.equal(await readRetainUntil(row.conversationId), retainUntil, `SMTP attempt ${n} changed retainUntil`);
         now = rowAfter.availableAt.getTime();
       }
       const after = await stats(), wanted = fourthSuppressed ? 3 : 4;
@@ -255,6 +270,7 @@ describe('M4-T4 isolated TLS SMTP and durable writes', { skip: !required && 'pri
 
   test('AC5: accepted fourth delivery killed before writeback sweeps to capped UNKNOWN', async () => {
     const row = await seed(3);
+    const retainUntil = await readRetainUntil(row.conversationId);
     const before = await stats();
     const url = namespaceDatabase(); url.searchParams.set('schema', schema!);
     const child = spawn(process.execPath, ['--import', 'tsx', fileURLToPath(import.meta.url)], {
@@ -271,12 +287,14 @@ describe('M4-T4 isolated TLS SMTP and durable writes', { skip: !required && 'pri
     const after = await stats();
     assert.equal(after.received - before.received, 1);
     assert.ok(after.chatEvidence.acceptedIds.includes(`<${row.stableMessageId}>`));
+    assert.equal(await readRetainUntil(row.conversationId), retainUntil);
     const sweepClock = () => interrupted.lockedUntil!;
     const repo = createNotificationRepo({ db: db!, clock: sweepClock, env: {} });
     assert.equal(await repo.recoverExpiredLease(sweepClock()), 1);
     const expired = await db!.chatNotification.findUniqueOrThrow({ where: { id: row.id } });
     assert.equal(expired.status, 'UNKNOWN'); assert.equal(expired.availableAt.getTime(), row.availableAt.getTime());
     assert.equal(expired.sentAt, null); assert.equal(expired.attempts, 4);
+    assert.equal(await readRetainUntil(row.conversationId), retainUntil);
     assert.equal((await run(() => new Date(Date.now() + 86_400_000), { port: '465' })).called, 0);
   });
 });
