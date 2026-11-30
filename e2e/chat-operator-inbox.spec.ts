@@ -1,18 +1,19 @@
 import { execFileSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { PrismaClient, type Role } from '@prisma/client';
-import { test as base, expect, type BrowserContext, type Locator, type Page, type Response } from '@playwright/test';
+import { test as base, expect, type BrowserContext, type Locator, type Page } from '@playwright/test';
 import { authenticator } from 'otplib';
 import {
-  AdminChatSyncDTOSchema, ChatSummaryPageDTOSchema,
-  MessageReceivedDTOSchema, ReadDTOSchema,
+  AdminChatSyncDTOSchema,
+  MessageReceivedDTOSchema,
 } from '../src/lib/contracts/chat';
 import { IdSchema } from '../src/lib/contracts/common';
 import { BASE } from '../scripts/base-url';
 import { E2E_EDGE_AUTH_SECRET } from '../scripts/e2e-edge-auth';
 import { RUN_AUTH_TOTP } from './run-auth';
+import { readResponseJson } from './fixtures';
+import { INBOX_API, inboxDTO, openInbox, watchInbox } from './operator-inbox';
 
-const INBOX_API = '/api/admin/chat/conversations';
 const VISITOR_API = '/api/chat/conversations';
 const PASSWORD = 'm4t6-e2e-Passw0rd!';
 const TALL_MESSAGE = Array(84).fill('More detail about the sample cartons.').join('\n');
@@ -117,28 +118,6 @@ async function loginFromFooter(page: Page, user: Awaited<ReturnType<typeof seedO
   await enterCredentials(page, user);
 }
 
-function watchInbox(page: Page, matches: (url: URL) => boolean = () => true) {
-  return page.waitForResponse((response) => {
-    const url = new URL(response.url());
-    return response.request().method() === 'GET' && url.pathname === INBOX_API &&
-      url.searchParams.get('limit') === '25' && matches(url);
-  });
-}
-
-async function inboxDTO(response: Response) {
-  expect(response.status()).toBe(200);
-  return ChatSummaryPageDTOSchema.parse(await response.json());
-}
-
-async function openInbox(page: Page, mobile = false) {
-  if (mobile) await page.locator('.adm-menu').tap();
-  const response = watchInbox(page);
-  const link = page.getByTestId('admin-chat-link');
-  await (mobile ? link.tap() : link.click());
-  await expect(page).toHaveURL(/\/admin\/chat$/);
-  return inboxDTO(await response);
-}
-
 function readPOST(page: Page, id: string) {
   return page.waitForResponse((response) =>
     new URL(response.url()).pathname === INBOX_API + '/' + id + '/read' &&
@@ -228,7 +207,7 @@ test('M4-T6 footer login, persisted inbox paging, unseen sequence and revocation
   const readFirst = readPOST(operator, id);
   await operator.getByTestId('chat-thread-link-' + id).click();
   await expect(operator).toHaveURL('/admin/chat/' + id);
-  const thread = AdminChatSyncDTOSchema.parse(await (await synced).json());
+  const thread = AdminChatSyncDTOSchema.parse(await readResponseJson(await synced, operator.context()));
   expect(thread.messages[0].bodyText).toBe(body);
   await expect(operator.getByText(body, { exact: true })).toBeVisible();
   await expect(operator.locator('[data-chat-seq="1"] strong')).toHaveText('Visitor');
@@ -252,10 +231,10 @@ test('M4-T6 footer login, persisted inbox paging, unseen sequence and revocation
   });
   const denied = operator.waitForResponse((response) => {
     const { pathname } = new URL(response.url());
-    return response.status() === 403 && (pathname === INBOX_API || pathname === INBOX_API + '/' + id);
+    return response.request().method() === 'GET' && response.status() === 403 && (pathname === INBOX_API || pathname === INBOX_API + '/' + id);
   });
   await db.user.update({ where: { id: user.id }, data: { role: 'EDITOR' } });
-  expect(await (await denied).json()).toMatchObject({ error: 'forbidden' });
+  expect(await readResponseJson(await denied, operator.context())).toMatchObject({ error: 'forbidden' });
   await expect(operator.getByText(body, { exact: true })).toHaveCount(0);
   await expect(operator.getByTestId('admin-chat-link')).toHaveCount(0);
   const afterDenial = chatRequests.length;
@@ -287,6 +266,15 @@ test('M4-T6 mobile drawer and sticky header cannot acknowledge occluded bodies',
   const user = await seedOperator('SALES');
   await loginFromFooter(operator, user);
   await openInbox(operator, true);
+  for (const label of ['Status', 'Read state']) {
+    const filter = operator.getByLabel(label, { exact: true });
+    await expect(filter).toHaveCSS('border-top', '2px solid rgb(0, 0, 0)');
+    await expect(filter).toHaveCSS('border-radius', '0px');
+    await expect(filter).toHaveCSS('box-shadow', 'none');
+    const bounds = await filter.boundingBox();
+    expect(bounds?.height).toBeGreaterThanOrEqual(44);
+    expect(bounds?.width).toBeGreaterThanOrEqual(44);
+  }
   const targets = watchReadTargets(operator, id);
   const shell = operator.locator('.adm');
   const menu = operator.locator('.adm-menu');
@@ -325,7 +313,10 @@ test('M4-T6 mobile drawer and sticky header cannot acknowledge occluded bodies',
   await expect(shell).toHaveAttribute('data-nav', 'closed');
   const firstRead = await openedRead;
   expect(firstRead.status()).toBe(200);
-  expect(ReadDTOSchema.parse(await firstRead.json()).lastReadSeq).toBe(1);
+  // Confirm the committed cursor without issuing a second read POST.
+  const snapshot = await operator.request.get(INBOX_API + '/' + id + '?afterSeq=1');
+  expect(snapshot.status()).toBe(200);
+  expect(AdminChatSyncDTOSchema.parse(await snapshot.json()).read.lastReadSeq).toBe(1);
   await expect.poll(() => readCursor(id, user.id)).toBe(1);
   expect(targets).toEqual([1]);
 

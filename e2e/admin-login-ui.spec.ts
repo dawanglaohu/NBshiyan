@@ -2,9 +2,9 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { randomBytes } from 'node:crypto';
 import { PrismaClient, type Role } from '@prisma/client';
-import type { APIRequestContext, APIResponse, Browser, BrowserContext, Page, Response } from '@playwright/test';
+import type { APIRequestContext, APIResponse, Browser, Page } from '@playwright/test';
 import { authenticator } from 'otplib';
-import { test, expect } from './fixtures';
+import { test, expect, readResponseJson } from './fixtures';
 import { BASE } from './base-url';
 import { encrypt, hashSecret } from '../src/lib/server/admin/crypto';
 import { AccountDTOSchema } from '../src/lib/contracts/account';
@@ -69,22 +69,6 @@ function credentialFailureSignature(response: APIResponse) {
     code: parsed?.searchParams.get('code') ?? '',
     hasSessionCookie: hasSessionSetCookie(response),
   };
-}
-
-/**
- * 读取页面真实触发的接口 JSON；当页面在拿到 200 后立刻触发整页跳转（如 window.location.assign）
- * 导致 CDP 回收旧文档响应体时，使用同一已登录浏览器上下文的真实 cookie 重放同一 URL 读取。
- */
-async function readResponseJson(response: Response, context: BrowserContext): Promise<unknown> {
-  try {
-    return await response.json();
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    if (!/No (resource|data) found|navigated away/i.test(message)) throw error;
-    const replay = await context.request.get(response.url());
-    expect(replay.status()).toBe(200);
-    return replay.json();
-  }
 }
 
 async function runCardDensityProbe(page: Page): Promise<DensityReport> {

@@ -28,7 +28,8 @@ import {
   type StatsDTO,
   type StatsSource,
 } from '../src/lib/contracts/ops';
-import { AppError } from '../src/lib/server/http/errors';
+import { AppErrorDTOSchema } from '../src/lib/contracts/errors';
+import { AppError, mapAppError } from '../src/lib/server/http/errors';
 import {
   BACKUP_FRESHNESS_MS,
   canonicalOpsReportHash,
@@ -143,6 +144,11 @@ function makeFakeReportHttp(submitImpl?: (raw: unknown) => Promise<{ accepted: b
     },
   };
   return { services, recorded, submitted };
+}
+
+function assertForbiddenStatsBody(body: unknown) {
+  const error = AppErrorDTOSchema.parse(body);
+  assert.deepEqual(error, { error: 'forbidden', requestId: error.requestId });
 }
 
 function findSource(dto: StatsDTO, source: StatsSource) {
@@ -785,6 +791,10 @@ describe('M6-T3 ops-report, deploy script, ops-sample wiring & pure rules (no da
   });
 
   test('createOpsSourceReaders：非 ADMIN 二次拒绝 403、单源 DB 异常独立降级 query_failed 不影响其余来源（E-66、E-67）', async () => {
+    const denied = mapAppError(new AppError('forbidden'), '60004096-0000-4000-8000-000000000600').body;
+    assertForbiddenStatsBody(denied);
+    assert.throws(() => assertForbiddenStatsBody({ ...denied, value: 600 }));
+
     const failingDb = {
       async $transaction() {
         throw new Error('storage snapshot connection error');
@@ -1411,21 +1421,21 @@ describe('M6-T3 ops-report & ops-sample PostgreSQL + Auth.js integration', {
           headers: { cookie: actor.cookie },
         }));
         assert.equal(denied.status, 403, `expected 403 for ${q}`);
-        const text = await denied.text();
-        assert.equal(text.includes('4096'), false);
-        assert.equal(text.includes('600'), false);
+        assertForbiddenStatsBody(await denied.json());
       }
 
       const mixed = await statsRoute.GET(new Request(`${ORIGIN}/api/admin/stats?sources=visitors,storage,backup`, {
         headers: { cookie: actor.cookie },
       }));
       assert.equal(mixed.status, 200);
-      const rawMixed = await mixed.text();
-      assert.equal(rawMixed.includes('4096'), false);
-      assert.equal(rawMixed.includes('"storage"'), false);
-      assert.equal(rawMixed.includes('"backup"'), false);
-      const mixedDto = StatsDTOSchema.parse(JSON.parse(rawMixed));
+      const mixedDto = StatsDTOSchema.parse(await mixed.json());
       assert.deepEqual(mixedDto.sources.map((item) => item.source), ['visitors']);
+      const permitted = await statsRoute.GET(new Request(`${ORIGIN}/api/admin/stats?sources=visitors`, {
+        headers: { cookie: actor.cookie },
+      }));
+      assert.equal(permitted.status, 200);
+      const permittedDto = StatsDTOSchema.parse(await permitted.json());
+      assert.equal(findSource(mixedDto, 'visitors').value, findSource(permittedDto, 'visitors').value);
     }
   });
 

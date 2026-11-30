@@ -1,4 +1,4 @@
-import { test as base, expect, type BrowserContext, type Page } from '@playwright/test';
+import { test as base, expect, type BrowserContext, type Page, type Response } from '@playwright/test';
 
 // 所有外部请求一律拦截（CI 无外网），Turnstile 脚本用本地桩替代。
 // 桩按真实 API 行为：只有显式 render() 才会出控件（不再自动扫描 .cf-turnstile），这样 #181 这类重挂载问题能被测出来。
@@ -42,5 +42,22 @@ export async function closeRoutedContext(
     await page.unrouteAll({ behavior: 'wait' });
   } finally {
     await context.close();
+  }
+}
+
+/**
+ * 读取页面真实触发的接口 JSON；当浏览器在页面切换时
+ * 释放 GET 正文时，用同一浏览器上下文重读同一 URL，并核对两次 HTTP 状态一致。
+ */
+export async function readResponseJson(response: Response, context: BrowserContext): Promise<unknown> {
+  try {
+    return await response.json();
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    if (response.request().method() !== 'GET' ||
+        !/Network\.getResponseBody.*(?:No data found for resource with given identifier|No resource with given identifier found)|Response body is not available for a response that was navigated away from/i.test(message)) throw error;
+    const replay = await context.request.get(response.url());
+    expect(replay.status()).toBe(response.status());
+    return replay.json();
   }
 }

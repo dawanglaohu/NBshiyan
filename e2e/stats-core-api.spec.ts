@@ -1,4 +1,4 @@
-import { expect, test } from './fixtures';
+import { closeRoutedContext, expect, test } from './fixtures';
 import type { APIRequestContext, Page } from '@playwright/test';
 import { BASE } from './base-url';
 import { loadRunAuth } from './run-auth';
@@ -170,7 +170,7 @@ test.describe('M6-T6 stats HTTP API', () => {
         )
         .toBe(true);
     } finally {
-      await visitorCtx.close();
+      await closeRoutedContext(visitorPage, visitorCtx);
     }
 
     const loadedSuccess = acceptedEvents.find((e) => e.kind === 'model_load_success' && e.productSlug);
