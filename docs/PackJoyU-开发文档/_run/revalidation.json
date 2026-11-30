@@ -1,1 +1,16 @@
-{}
+{
+  "M3-T6": {
+    "contractHash": "17927ed8c327134f5a2561939e0adeea93d7f4bcbe6ef198cc8241e59dce6f5a",
+    "patches": [
+      {
+        "changedFields": [
+          "definition",
+          "effectivePaths"
+        ],
+        "patch": "m3-t6-login-support",
+        "sourceVersion": "52f9bef99b828e5d7bcfd09368859a5a4e0f54dcf2c9067f2a8ed615ff9700c7"
+      }
+    ],
+    "previousStatus": "review"
+  }
+}
