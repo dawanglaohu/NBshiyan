@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { randomBytes } from 'node:crypto';
 import { PrismaClient, type Role } from '@prisma/client';
-import type { APIRequestContext, APIResponse, Browser, BrowserContext, Page } from '@playwright/test';
+import type { APIRequestContext, APIResponse, Browser, Page } from '@playwright/test';
 import { authenticator } from 'otplib';
 import { test, expect, readResponseJson } from './fixtures';
 import { BASE } from './base-url';
