@@ -1,6 +1,6 @@
 {
   "M3-T6": {
-    "contractHash": "17927ed8c327134f5a2561939e0adeea93d7f4bcbe6ef198cc8241e59dce6f5a",
+    "contractHash": "135c6e475bbdafaca85503701c1bed430b34e872dcbfb6e74011dea7a6440db1",
     "patches": [
       {
         "changedFields": [
@@ -9,6 +9,14 @@
         ],
         "patch": "m3-t6-login-support",
         "sourceVersion": "52f9bef99b828e5d7bcfd09368859a5a4e0f54dcf2c9067f2a8ed615ff9700c7"
+      },
+      {
+        "changedFields": [
+          "definition",
+          "effectivePaths"
+        ],
+        "patch": "m3-t6-stats-login-entry",
+        "sourceVersion": "c1f998d69b2c5723568b74d917bc989deca917bf74d0f1100f83ea124aa7443d"
       }
     ],
     "previousStatus": "review"

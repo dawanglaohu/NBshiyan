@@ -1,0 +1,15 @@
+{
+  "scope": "task-contract",
+  "tasks": {
+    "M3-T6": {
+      "contractHash": "135c6e475bbdafaca85503701c1bed430b34e872dcbfb6e74011dea7a6440db1",
+      "verdict": "pass",
+      "evidence": [
+        "承接 M3-T6.review-contract.evidence.json 的前置、接口、13/17/19 节及 integration 阶段复核。补丁仅新增 e2e/stats-source-states.spec.ts 一个支持路径；13 个下游仅前置哈希传播。",
+        "GitHub CI 46363871565 的 PG17 登录模式文件 13 passed、0 failed/skipped/todo/cancelled；两份登录 spec 各 3 passed。d1f3d7e7 的浏览器用例覆盖显式模式与旧表单、角色回跳、en/ru 不可交互恢复说明、三尺寸样式、焦点、密度和成功看板。新增回归先复现未上线的子路径被采用，当前仅保留实际路由形状。",
+        "来自主干 #581 的看板逐源套件仍用旧中文两步登录。CI 在 stats-source-states.spec.ts:155 等待邮箱标签超时。新增支持路径用于改成选密码方式、同次提交 email/password/totp、到询盘页后点击原 stats-link；全部看板业务断言和 PG17 独立库继续生效。",
+        "任务范围、验收强度和其他已落地任务的状态不变。"
+      ]
+    }
+  }
+}
