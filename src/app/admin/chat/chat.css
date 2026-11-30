@@ -1,0 +1,98 @@
+.operator-chat {
+  display: grid;
+  gap: var(--pj-admin-block-gap);
+  line-height: 1.5;
+  min-width: 0;
+}
+
+.operator-chat :where(h1, p, dl, dd, ul, ol) { margin: 0; }
+.operator-chat :where(ol, ul) { padding: 0; list-style: none; }
+.operator-chat-heading,
+.operator-chat-feedback,
+.operator-chat-messages :where(header, footer),
+.operator-chat-pagination,
+.operator-chat-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--pj-admin-block-gap);
+}
+.operator-chat-heading h1 { font-size: 1.5rem; line-height: 1.25; }
+.operator-chat-filters,
+.operator-chat-pagination { justify-content: flex-start; }
+.operator-chat-filters label { display: grid; gap: 4px; font-weight: 600; }
+
+.operator-chat :where(button, select, .operator-chat-button, .operator-chat-panel, .operator-chat-list a) {
+  border: var(--pj-border-width) solid var(--pj-border);
+  border-radius: var(--pj-radius);
+  box-shadow: var(--pj-shadow);
+  background: var(--pj-bg);
+  color: var(--pj-fg);
+}
+.operator-chat :where(button, select, .operator-chat-button) {
+  min-width: var(--pj-admin-control-height);
+  min-height: var(--pj-admin-control-height);
+  padding-inline: 12px;
+  font: inherit;
+}
+.operator-chat :where(button, select):enabled { cursor: pointer; }
+.operator-chat button:disabled { border-style: dashed; }
+.operator-chat .operator-chat-button { display: inline-flex; align-items: center; text-decoration: none; }
+.operator-chat :where(a, button, select):focus-visible {
+  outline: var(--pj-focus-width) solid var(--pj-accent);
+  outline-offset: var(--pj-focus-offset);
+}
+.operator-chat :where(a, button:enabled):hover {
+  background: var(--pj-inverse);
+  color: var(--pj-on-inverse);
+}
+.operator-chat-panel,
+.operator-chat-list a {
+  min-width: 0;
+  padding: var(--pj-admin-card-pad);
+  overflow-wrap: anywhere;
+}
+
+.operator-chat-list,
+.operator-chat-messages {
+  display: grid;
+  gap: var(--pj-admin-block-gap);
+}
+.operator-chat-list a {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: var(--pj-admin-block-gap);
+  min-height: var(--pj-admin-row-height);
+  text-decoration: none;
+}
+.operator-chat-identity { display: grid; gap: 4px; }
+.operator-chat-identity strong { text-decoration: underline; }
+.operator-chat-identity span,
+.operator-chat time,
+.operator-chat-messages footer { font-size: .875rem; }
+.operator-chat-unread { color: var(--pj-accent); font-weight: 700; }
+.operator-chat-list a:hover .operator-chat-unread { color: inherit; }
+
+.operator-chat-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: var(--pj-admin-block-gap);
+}
+.operator-chat-summary dt { font-weight: 600; }
+.operator-chat-messages li { display: grid; gap: var(--pj-admin-block-gap); }
+.operator-chat-body { white-space: pre-wrap; }
+.operator-chat-messages footer { justify-content: flex-start; }
+
+@media (max-width: 767px), (pointer: coarse) {
+  .operator-chat :where(button, select, .operator-chat-button, .operator-chat-list a) {
+    min-width: var(--pj-touch-target);
+    min-height: var(--pj-touch-target);
+  }
+}
+@media (max-width: 767px) {
+  .operator-chat-list a { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .operator-chat-identity,
+  .operator-chat-list time { grid-column: 1 / -1; }
+}
