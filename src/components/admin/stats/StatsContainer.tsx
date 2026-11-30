@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Button, Status } from '@/components/ui';
-import { siteLocalDate } from '@/lib/analytics/day-boundaries';
+import { siteDayUtcBounds, siteLocalDate } from '@/lib/analytics/day-boundaries';
 import { getStats, type StatsResult } from '@/lib/client/ops';
 import type {
   AccountRole,
@@ -391,7 +391,11 @@ export default function StatsContainer({
   } | null>(null);
 
   const snapshotsRef = useRef<Map<string, StatsDTO>>(new Map());
-  const latestRevisionRef = useRef<number | undefined>(undefined);
+  const latestScopeRef = useRef<{
+    revision: number;
+    siteDay: string | null;
+    validUntil: number;
+  } | null>(null);
   const opsForbiddenRef = useRef(false);
   const activeAbortRef = useRef<AbortController | null>(null);
   const initializedDatesRef = useRef(false);
@@ -414,9 +418,14 @@ export default function StatsContainer({
     const controller = new AbortController();
     activeAbortRef.current = controller;
 
-    // R2 + R3：切换查询时仅展示当前已知 timezoneRevision 下目标查询自身的缓存快照或加载态（null），绝不残留上一个查询的计数。
-    const knownRevision = latestRevisionRef.current;
-    const targetKey = knownRevision === undefined ? undefined : snapshotKeyForRevision(knownRevision);
+    const requestedAt = performance.now();
+    const knownScope = latestScopeRef.current;
+    const usesSiteDay = !appliedQuery.from || !appliedQuery.to;
+    const canUseSnapshot = () => !usesSiteDay ||
+      (knownScope?.siteDay != null && performance.now() < knownScope.validUntil);
+    const targetKey = knownScope && canUseSnapshot()
+      ? snapshotKeyForRevision(knownScope.revision, knownScope.siteDay ?? undefined)
+      : undefined;
     const targetCached = targetKey ? snapshotsRef.current.get(targetKey) ?? null : null;
     setDto(targetCached);
     setBusy(true);
@@ -433,6 +442,15 @@ export default function StatsContainer({
         : {}),
     };
 
+    const showReadFailure = (message: string, staleMessage: string) => {
+      if (targetCached && canUseSnapshot()) {
+        setErrorBanner({ kind: 'stale-error', text: staleMessage, snapshotKey: targetKey });
+      } else {
+        setDto(null);
+        setErrorBanner({ kind: 'fatal-error', text: message });
+      }
+    };
+
     void api
       .query(requestQuery, { signal: controller.signal })
       .then((result) => {
@@ -444,9 +462,15 @@ export default function StatsContainer({
           const first = result.data.sources[0];
           const responseRevision = first?.timezoneRevision;
           let resolvedDay: string | null = null;
+          let validUntil = 0;
           if (first) {
             try {
-              resolvedDay = siteLocalDate(new Date(first.queriedAt), first.timezone);
+              const queriedAt = new Date(first.queriedAt);
+              const siteDay = siteLocalDate(queriedAt, first.timezone);
+              const { endUtc } = siteDayUtcBounds(siteDay, first.timezone);
+              resolvedDay = siteDay;
+              // 从请求发起时计时。剩余时间取服务端观测，截止点最多提前一个请求耗时。
+              validUntil = requestedAt + Date.parse(endUtc) - queriedAt.getTime();
             } catch {
               resolvedDay = null;
             }
@@ -459,7 +483,7 @@ export default function StatsContainer({
 
           // R3：按服务端实际返回的 timezoneRevision 隔离快照；版本变更时剔除旧版本快照。
           if (responseRevision !== undefined) {
-            const prevRevision = latestRevisionRef.current;
+            const prevRevision = latestScopeRef.current?.revision;
             if (prevRevision !== undefined && prevRevision !== responseRevision) {
               const suffix = `|${responseRevision}`;
               for (const existingKey of snapshotsRef.current.keys()) {
@@ -468,11 +492,11 @@ export default function StatsContainer({
                 }
               }
             }
-            latestRevisionRef.current = responseRevision;
+            latestScopeRef.current = { revision: responseRevision, siteDay: resolvedDay, validUntil };
           }
 
           // 默认今日按响应的站点日存储，避免跨站点午夜时继承前一天的值。
-          const responseKey = responseRevision === undefined
+          const responseKey = responseRevision === undefined || (usesSiteDay && !resolvedDay)
             ? undefined
             : snapshotKeyForRevision(responseRevision, resolvedDay ?? undefined);
           const previous = responseKey ? snapshotsRef.current.get(responseKey) ?? null : null;
@@ -484,7 +508,7 @@ export default function StatsContainer({
 
         if (result.action === 'login' || result.status === 401) {
           snapshotsRef.current.clear();
-          latestRevisionRef.current = undefined;
+          latestScopeRef.current = null;
           setDto(null);
           setErrorBanner({
             kind: 'unauthorized',
@@ -496,7 +520,7 @@ export default function StatsContainer({
         if (result.status === 403) {
           // R1：收到 403 立即清除失权会话的全部留存快照，并停止该越权查询（回退默认范围且不自动重发）。
           snapshotsRef.current.clear();
-          latestRevisionRef.current = undefined;
+          latestScopeRef.current = null;
           opsForbiddenRef.current = true;
           setDto(null);
           setOpsForbidden(true);
@@ -513,36 +537,12 @@ export default function StatsContainer({
           if (result.fieldErrors.to) setToError(result.fieldErrors.to);
         }
 
-        if (targetCached) {
-          setErrorBanner({
-            kind: 'stale-error',
-            text: '刷新失败。各来源显示最近一次返回的快照。',
-            snapshotKey: targetKey,
-          });
-        } else {
-          setDto(null);
-          setErrorBanner({
-            kind: 'fatal-error',
-            text: result.text || '读取统计数据失败，请点击重试。',
-          });
-        }
+        showReadFailure(result.text || '读取统计数据失败，请点击重试。', '刷新失败。各来源显示最近一次返回的快照。');
       })
       .catch(() => {
         if (controller.signal.aborted) return;
         setBusy(false);
-        if (targetCached) {
-          setErrorBanner({
-            kind: 'stale-error',
-            text: '网络异常。各来源显示最近一次返回的快照。',
-            snapshotKey: targetKey,
-          });
-        } else {
-          setDto(null);
-          setErrorBanner({
-            kind: 'fatal-error',
-            text: '读取统计数据失败，请检查连接后重试。',
-          });
-        }
+        showReadFailure('读取统计数据失败，请检查连接后重试。', '网络异常。各来源显示最近一次返回的快照。');
       });
 
     return () => {
@@ -668,9 +668,6 @@ export default function StatsContainer({
 
   const retryAppliedQuery = () => {
     if (busy) return;
-    if (!appliedQuery.from && !appliedQuery.to && resolvedDefaultDay) {
-      setAppliedQuery({ ...appliedQuery, from: resolvedDefaultDay, to: resolvedDefaultDay });
-    }
     setRefreshNonce((n) => n + 1);
   };
 

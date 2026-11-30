@@ -4,7 +4,7 @@ import path from 'node:path';
 import type { Locator, Page } from '@playwright/test';
 import { authenticator } from 'otplib';
 import { shiftLocalDate } from '../src/lib/analytics/aggregate-plan';
-import { siteLocalDate } from '../src/lib/analytics/day-boundaries';
+import { siteDayUtcBounds, siteLocalDate } from '../src/lib/analytics/day-boundaries';
 import { AnalyticsSettingsDTOSchema, AnalyticsSettingsUpdateDTOSchema } from '../src/lib/contracts/analytics';
 import { OpsReportReceiptDTOSchema, StatsDTOSchema, type OpsReportRequestDTO, type StatsDTO, type StatsSource, type StatsSourceDTO } from '../src/lib/contracts/ops';
 import { BASE } from './base-url';
@@ -44,6 +44,19 @@ async function observeStatsReads(page: Page) {
 
 function retry(page: Page, name: StatsSource): Locator {
   return page.getByTestId(`stats-retry-${name}`);
+}
+
+async function failImplicitRefresh(page: Page, refresh: Locator) {
+  const isStats = (url: URL) => url.pathname === statsPath;
+  await page.route(isStats, (route) => route.abort('failed'), { times: 1 });
+  const [failed] = await Promise.all([
+    page.waitForEvent('requestfailed', (request) => isStats(new URL(request.url()))),
+    refresh.click(),
+  ]);
+  expect(failed.method()).toBe('GET');
+  const { searchParams } = new URL(failed.url());
+  expect(searchParams.has('from')).toBe(false);
+  expect(searchParams.has('to')).toBe(false);
 }
 
 async function assertReading(page: Page, item: StatsSourceDTO) {
@@ -100,8 +113,7 @@ async function verifyDensity(page: Page, item: StatsSourceDTO, attach: (name: st
   }
 }
 
-// Run explicitly on a fresh isolated database. The existing A3 gate pins its collection and needs a contract update to take ownership of this spec.
-if (process.env.M6T7_SOURCE_STATES_E2E === '1') {
+test.describe('Stats source states', () => {
   test.describe.configure({ timeout: 180_000 });
   test.use({ locale: 'zh-CN' });
 
@@ -137,6 +149,7 @@ if (process.env.M6T7_SOURCE_STATES_E2E === '1') {
     };
 
     await page.setViewportSize(viewports[1]!);
+    await page.clock.install();
     const readStatsAfter = await observeStatsReads(page);
     await page.goto('/admin-login');
     await page.getByLabel('邮箱').fill(email);
@@ -250,5 +263,35 @@ if (process.env.M6T7_SOURCE_STATES_E2E === '1') {
       await page.getByTestId('stats-trend-coverage').scrollIntoViewIfNeeded();
       await capture('03-partial-coverage');
     }
+
+    await test.step('R1: retain the site-day snapshot on an undated failure, then discard it after midnight', async () => {
+      const from = page.getByTestId('stats-filter-from');
+      const to = page.getByTestId('stats-filter-to');
+      if (await from.inputValue() !== siteToday) {
+        await readStatsAfter(() => from.fill(siteToday));
+      }
+      const { dto, url } = await readStatsAfter(() => to.fill(siteToday));
+      expect(new URL(url).searchParams.get('from')).toBe(siteToday);
+      expect(new URL(url).searchParams.get('to')).toBe(siteToday);
+      const cached = source(dto, 'storage');
+      expect(cached).toMatchObject({ state: 'ok', value: 2048 });
+      await assertReading(page, cached);
+
+      await from.fill('');
+      await to.fill('');
+      await failImplicitRefresh(page, statRefresh);
+      const banner = page.getByTestId('stats-error-banner');
+      await expect(banner).toBeVisible();
+      await expect(page.getByTestId('stats-value-storage')).toHaveText('2.0 KiB (2,048 B)');
+      await expect(banner).toContainText('各来源显示最近一次返回的快照');
+      await assertReading(page, { ...cached, state: 'stale' });
+
+      const { endUtc } = siteDayUtcBounds(siteToday, cached.timezone);
+      await page.clock.fastForward(Date.parse(endUtc) - Date.parse(cached.queriedAt) + 1_000);
+      await failImplicitRefresh(page, page.getByTestId('stats-retry'));
+      await expect(banner).toHaveAttribute('data-tone', 'error');
+      await expect(banner).not.toContainText('各来源显示最近一次返回的快照');
+      await expect(page.getByTestId('stats-source-storage')).toHaveCount(0);
+    });
   });
-}
+});
