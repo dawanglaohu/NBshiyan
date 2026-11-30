@@ -1,1 +1,1 @@
-window.MAINTENANCE = {"pendingTasks": [], "needsReview": ["M3-T6"]};
+window.MAINTENANCE = {"pendingTasks": [], "needsReview": []};
