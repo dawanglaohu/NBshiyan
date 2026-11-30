@@ -1,0 +1,49 @@
+{
+  "scope": "task-contract",
+  "tasks": {
+    "M6-T7": {
+      "contractHash": "beafd9b27dd749dd8c86bfcb5161cf288b9bf2d674d12e0b91074d138b1b0f2b",
+      "evidence": [
+        "19 节 M6-T7 限定 M6-T4 的已注册后台入口。e2e/stats-source-states.spec.ts:141 从 /admin-login 真实登录并点击侧栏，SourceCard 和 StatsTrend 分别由 StatsContainer 消费。13 节 E-49 至 E-54 与 E-67、17 节看板来源测试及 10 节 DTO 的既有验收语义保持一致。",
+        "原四个交付路径、四项前置能力及全部边界逐字段核对。支持文件限定为 .github/workflows/ci.yml 的 A3 分区、tests/stats-route.test.ts:426 与 tests/stats-reliability.test.ts:874 的精确分母断言。M3-T6 工作树也在改前两个文件，后续推送需按最新主干合并两项用例的数量与执行分区。",
+        "在隔离 PG17 和 standalone 中执行真实 GET、三尺寸 D1–D6 与 Enter 重试。代码验收另见 PR #581，默认站点日快照失效和新增测试的默认 CI 登记仍需实施返工。该记录复核任务定义。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T10": {
+      "contractHash": "1669f01ea7791f9c3011e7f8a825fd258bd28c1415bf77a8a2e6af1e43cd073c",
+      "evidence": [
+        "与补丁基线逐字段比较，本任务定义、有效路径及验收均一致，只有前置任务的契约版本传播。"
+      ],
+      "verdict": "pending"
+    },
+    "M7-T3": {
+      "contractHash": "db2bd1c56d81a6b182fc8fc9bfb89d41d3bd86a4bd1884c6eb29534a744de70d",
+      "evidence": [
+        "与补丁基线逐字段比较，本任务定义、有效路径及验收均一致，只有前置任务的契约版本传播。"
+      ],
+      "verdict": "pending"
+    },
+    "M7-T7": {
+      "contractHash": "2a9c50698016e5336df37e43d8d96906dfd92566d0de74169e5601894641ec96",
+      "evidence": [
+        "与补丁基线逐字段比较，本任务定义、有效路径及验收均一致，只有前置任务的契约版本传播。"
+      ],
+      "verdict": "pending"
+    },
+    "M7-T8": {
+      "contractHash": "9f3dff681b32fe3b3172cd252d8427f0535bc7e9e7962dfc3844ea9a63a24645",
+      "evidence": [
+        "与补丁基线逐字段比较，本任务定义、有效路径及验收均一致，只有前置任务的契约版本传播。"
+      ],
+      "verdict": "pending"
+    },
+    "M7-T9": {
+      "contractHash": "568662e72b7e204c6ae509d41164815ac80f230a5a5401e520c29ff065193514",
+      "evidence": [
+        "与补丁基线逐字段比较，本任务定义、有效路径及验收均一致，只有前置任务的契约版本传播。"
+      ],
+      "verdict": "pending"
+    }
+  }
+}
