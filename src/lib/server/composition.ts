@@ -40,7 +40,7 @@ import { createAnalyticsRetentionJob } from './analytics/retention';
 import { retentionCleanupMode } from './analytics/retention-plan';
 import { createMailQueueJob, MAIL_QUEUE_KEY } from './mail/queue-job';
 import { createChatNotificationJob } from './chat/notification-job';
-import { createChatRetentionJob } from './chat/retention-candidates';
+import { createChatRetentionJob, type IsolatedChatRetentionAuthorization } from './chat/retention-service';
 import { notificationMailConfig, type NotificationMailer } from './chat/notification-mailer';
 import { CHAT_NOTIFICATION_JOB_KEY, type NotificationEnv } from './chat/notification-policy';
 import { defaultAdapter } from './mail/http';
@@ -302,7 +302,7 @@ export type JobServices = {
  * 记一次拒绝、删 0 行。测试用 `deleteAuthorized` 显式注入，不读环境。
  *
  * 聊天保留与既有 `RETENTION_CLEANUP_MODE` 严格隔离：生产缺省始终为未授权与关闭真实清理
- * （E-88），测试仅能通过 `chat.retentionDeleteAuthorized` / `chat.retentionPolicy` 显式注入。
+ * （E-88），真实写入须显式注入独立的隔离数据库及其策略授权。
  */
 export function createJobServices(deps: {
   db?: PrismaClient;
@@ -314,6 +314,7 @@ export function createJobServices(deps: {
     limit?: number;
     retentionDeleteAuthorized?: boolean;
     retentionPolicy?: ChatRetentionPolicy;
+    isolatedRetentionAuthorization?: IsolatedChatRetentionAuthorization;
   };
   /** 邮件队列测试注入点；生产默认用真实 adapter/告警/审计。 */
   mail?: {
@@ -349,6 +350,7 @@ export function createJobServices(deps: {
         clock: deps.clock,
         deleteAuthorized: deps.chat?.retentionDeleteAuthorized ?? false,
         policy: deps.chat?.retentionPolicy ?? CHAT_RETENTION_POLICY,
+        isolatedAuthorization: deps.db ? deps.chat?.isolatedRetentionAuthorization : undefined,
       }),
       createOpsSampleJob({ db, clock: deps.clock, ...deps.ops }),
     ]),
