@@ -239,6 +239,10 @@ describe('M4-T3 operator inbox HTTP', { skip: !url && 'no dedicated M4T3_TEST_DA
     assert.equal(await db.chatReadCursor.count(), 0);
     assert.equal((await inbox(admin.cookie)).unreadTotal, 103);
 
+    const firstRead = await mark(id, admin.cookie, 1);
+    assert.equal(firstRead.status, 200);
+    assert.deepEqual(await firstRead.json(), { lastReadSeq: 1 });
+
     // Acknowledge only the first page while the next page is still unseen.
     const writes = await Promise.all([100, 12, 98, 99].map((seq) => mark(id, admin.cookie, seq)));
     assert.ok(writes.every((response) => response.status === 200));

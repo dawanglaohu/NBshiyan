@@ -5,7 +5,7 @@ import { test as base, expect, type BrowserContext, type Locator, type Page } fr
 import { authenticator } from 'otplib';
 import {
   AdminChatSyncDTOSchema,
-  MessageReceivedDTOSchema, ReadDTOSchema,
+  MessageReceivedDTOSchema,
 } from '../src/lib/contracts/chat';
 import { IdSchema } from '../src/lib/contracts/common';
 import { BASE } from '../scripts/base-url';
@@ -313,7 +313,10 @@ test('M4-T6 mobile drawer and sticky header cannot acknowledge occluded bodies',
   await expect(shell).toHaveAttribute('data-nav', 'closed');
   const firstRead = await openedRead;
   expect(firstRead.status()).toBe(200);
-  expect(ReadDTOSchema.parse(await firstRead.json()).lastReadSeq).toBe(1);
+  // Confirm the committed cursor without issuing a second read POST.
+  const snapshot = await operator.request.get(INBOX_API + '/' + id + '?afterSeq=1');
+  expect(snapshot.status()).toBe(200);
+  expect(AdminChatSyncDTOSchema.parse(await snapshot.json()).read.lastReadSeq).toBe(1);
   await expect.poll(() => readCursor(id, user.id)).toBe(1);
   expect(targets).toEqual([1]);
 
