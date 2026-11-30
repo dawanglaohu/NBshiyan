@@ -93,6 +93,10 @@ export function useOperatorInbox() {
   return inbox;
 }
 
+function unreadMessageLabel(count: number) {
+  return `${count} unread ${count === 1 ? 'message' : 'messages'}`;
+}
+
 export function OperatorInboxLink({ active }: { active: boolean }) {
   const { allowed, unread } = useOperatorInbox();
   if (!allowed) return null;
@@ -101,7 +105,7 @@ export function OperatorInboxLink({ active }: { active: boolean }) {
       aria-current={active ? 'page' : undefined} lang="en">
       Human conversations
       {unread !== null && unread > 0 && <span className="count operator-chat-nav-count" data-testid="admin-chat-unread"
-        aria-label={unread + ' unread conversations'}>{unread}</span>}
+        aria-label={unreadMessageLabel(unread)}>{unread}</span>}
     </Link>
   );
 }
@@ -118,7 +122,7 @@ export default function InboxContainer() {
     <section className="operator-chat" aria-labelledby="chat-inbox-title" lang="en">
       <header className="operator-chat-heading">
         <h1 id="chat-inbox-title">Human conversations</h1>
-        {unread !== null && <p>{unread} unread {unread === 1 ? 'conversation' : 'conversations'}</p>}
+        {unread !== null && <p>{unreadMessageLabel(unread)}</p>}
       </header>
       {!allowed ? <p className="operator-chat-panel" role="status">Conversation access is unavailable.</p> : (
         <>
