@@ -19,10 +19,10 @@ const TALL_MESSAGE = Array(84).fill('More detail about the sample cartons.').joi
 
 type OpenPage = (ip: string, mobile?: boolean) => Promise<Page>;
 const test = base.extend<{ openPage: OpenPage }>({
-  openPage: async ({ browser }, use) => {
+  openPage: async ({ browser }, providePageFactory) => {
     const contexts: BrowserContext[] = [];
     try {
-      await use(async (ip, mobile = false) => {
+      await providePageFactory(async (ip, mobile = false) => {
         const context = await browser.newContext({
           baseURL: BASE,
           viewport: mobile ? { width: 390, height: 844 } : { width: 1440, height: 900 },
