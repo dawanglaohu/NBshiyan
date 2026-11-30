@@ -265,6 +265,15 @@ test('M4-T6 mobile drawer and sticky header cannot acknowledge occluded bodies',
   const user = await seedOperator('SALES');
   await loginFromFooter(operator, user);
   await openInbox(operator, true);
+  for (const label of ['Status', 'Read state']) {
+    const filter = operator.getByLabel(label, { exact: true });
+    await expect(filter).toHaveCSS('border-top', '2px solid rgb(0, 0, 0)');
+    await expect(filter).toHaveCSS('border-radius', '0px');
+    await expect(filter).toHaveCSS('box-shadow', 'none');
+    const bounds = await filter.boundingBox();
+    expect(bounds?.height).toBeGreaterThanOrEqual(44);
+    expect(bounds?.width).toBeGreaterThanOrEqual(44);
+  }
   const targets = watchReadTargets(operator, id);
   const shell = operator.locator('.adm');
   const menu = operator.locator('.adm-menu');

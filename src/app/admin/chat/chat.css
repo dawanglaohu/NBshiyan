@@ -24,7 +24,8 @@
 .operator-chat-filter { display: grid; gap: 4px; }
 .operator-chat-filter label { font-weight: 600; }
 
-.operator-chat :where(button, select, .operator-chat-button, .operator-chat-panel, .operator-chat-list a) {
+.operator-chat .operator-chat-filter select,
+.operator-chat :where(button, .operator-chat-button, .operator-chat-panel, .operator-chat-list a) {
   border: var(--pj-border-width) solid var(--pj-border);
   border-radius: var(--pj-radius);
   box-shadow: var(--pj-shadow);
