@@ -3343,7 +3343,11 @@
       ],
       "stage": "integration",
       "wiring": [],
-      "supportPaths": [],
+      "supportPaths": [
+        ".github/workflows/ci.yml",
+        "tests/stats-route.test.ts",
+        "tests/stats-reliability.test.ts"
+      ],
       "outputPaths": [
         "src/components/admin/stats/SourceCard.tsx",
         "src/components/admin/stats/StatsContainer.tsx",

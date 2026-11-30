@@ -391,7 +391,7 @@ describe('M6-T6 GET /api/admin/stats pure rules & HTTP contract', () => {
     }
   });
 
-  test('R3 PG17 CI workflow enforces 268/237 E2E partition, named stats-core-api execution, and dedicated schema=m6t6 gate', () => {
+  test('R3 PG17 CI workflow enforces 269/238 E2E partition, named stats execution, and dedicated schema=m6t6 gate', () => {
     const workflow = readFileSync(path.resolve(process.cwd(), '.github/workflows/ci.yml'), 'utf8');
     assert.ok(workflow.includes('CREATE DATABASE "m6t6_route_test"'), 'CI must provision dedicated m6t6_route_test DB');
 
@@ -423,20 +423,20 @@ describe('M6-T6 GET /api/admin/stats pure rules & HTTP contract', () => {
       ?.split('- name: Playwright A3 主段')[0];
     assert.ok(e2ePartition, 'e2e_partition step must exist');
     assert.ok(
-      e2ePartition.includes('{ all: 268, main: 237, model: 14, consent: 14, errors: 2, flow: 1 }'),
-      'e2e_partition must require all=268 and main=237',
+      e2ePartition.includes('{ all: 269, main: 238, model: 14, consent: 14, errors: 2, flow: 1 }'),
+      'e2e_partition must require all=269 and main=238',
     );
     assert.ok(
-      e2ePartition.includes('assert.equal(new Set(parts).size, 268'),
-      'e2e_partition must preserve 268 disjointness assertion',
+      e2ePartition.includes('assert.equal(new Set(parts).size, 269'),
+      'e2e_partition must preserve 269 disjointness assertion',
     );
     assert.ok(
       e2ePartition.includes('stats-core-api.spec.ts'),
       'e2e_partition must explicitly check stats-core-api.spec.ts collection',
     );
     assert.ok(
-      workflow.includes('Playwright A3 主段（237例，含同次 RUM 检查）'),
-      'main segment title must reflect 237 tests',
+      workflow.includes('Playwright A3 主段（238例，含同次 RUM 检查）'),
+      'main partition title must reflect 238 tests',
     );
     assert.ok(
       workflow.includes('stats-core-api.txt'),
@@ -447,6 +447,15 @@ describe('M6-T6 GET /api/admin/stats pure rules & HTTP contract', () => {
     assert.match(runner, /main-stats\) args=\(e2e\/stats-core-api\.spec\.ts e2e\/stats-page\.spec\.ts\)/);
     assert.match(workflow, /run: bash "\$A3_DRIVER_DIR\/run\.sh" main-stats/);
     assert.ok(workflow.includes('e2e-evidence/main-stats/stats-core-api.txt'));
+    assert.match(e2ePartition, /assert\.equal\(statsSourceStates\.length, 1,/);
+    assert.match(runner, /mapfile -t main_files[^\n]*stats-source-states/);
+    assert.match(runner, /main-stats-source-states\) args=\(e2e\/stats-source-states\.spec\.ts --reporter=list,json\)/);
+    const sourceStep = workflow.split('id: e2e_source_states')[1]?.split('id: e2e_model')[0];
+    assert.ok(sourceStep);
+    assert.match(sourceStep, /CREATE DATABASE "m6t7_source_states_e2e"/);
+    assert.match(sourceStep, /export DATABASE_URL=postgresql:\/\/postgres:postgres@localhost:5432\/m6t7_source_states_e2e/);
+    assert.match(sourceStep, /bash "\$A3_DRIVER_DIR\/run\.sh" main-stats-source-states/);
+    assert.ok(workflow.includes('e2e-evidence/main-stats-source-states/stats-source-states.txt'));
   });
 });
 

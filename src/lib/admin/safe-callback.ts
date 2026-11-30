@@ -1,5 +1,6 @@
 import type { AccountRole } from '@/lib/contracts/account';
 import { DELIVERED_ADMIN_ROUTE_ROLES } from '@/lib/navigation/routes';
+import { categoryMeta } from '@/lib/seo/categoryMeta';
 
 /**
  * 登录后回跳地址只允许站内相对路径（#91）：以单个 '/' 开头，不能是 '//'、'/\'，不含控制字符或反斜杠。
@@ -74,12 +75,11 @@ export type AdminLoginLocale = 'en' | 'ru';
 export function rolesForLoginCallback(rawPath: string | null | undefined): readonly AccountRole[] {
   if (typeof rawPath !== 'string') return [];
   const cleanPath = (rawPath.split('?')[0] ?? '').replace(/\/+$/, '') || '/';
-  let best: string | null = null;
-  for (const key of Object.keys(DELIVERED_ADMIN_ROUTE_ROLES)) {
-    const hit = cleanPath === key || cleanPath.startsWith(`${key}/`);
-    if (hit && (!best || key.length > best.length)) best = key;
-  }
-  return best ? DELIVERED_ADMIN_ROUTE_ROLES[best] : [];
+  if (Object.hasOwn(DELIVERED_ADMIN_ROUTE_ROLES, cleanPath)) return DELIVERED_ADMIN_ROUTE_ROLES[cleanPath];
+  if (cleanPath === '/admin/models/new') return DELIVERED_ADMIN_ROUTE_ROLES['/admin/models'];
+  if (/^\/admin\/inquiries\/[a-z0-9]{20,40}$/.test(cleanPath)) return DELIVERED_ADMIN_ROUTE_ROLES['/admin/inquiries'];
+  if (categoryMeta.some(({ key }) => cleanPath === `/admin/specs/${key}`)) return DELIVERED_ADMIN_ROUTE_ROLES['/admin/specs'];
+  return [];
 }
 
 /**

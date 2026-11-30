@@ -301,6 +301,11 @@ test('locale resolution, loginCallbackPath, role-filtered redirects, and authRed
     '/admin/chat/thread-1',
     '/admin/samples',
     '/admin/content',
+    '/admin/stats/unpublished',
+    '/admin/settings/unpublished',
+    '/admin/models/unpublished',
+    '/admin/specs/unknown-category',
+    '/admin/inquiries/123/unpublished',
   ]) {
     assert.equal(loginCallbackPath(fallbackCase), LOGIN_DEFAULT_CALLBACK, String(fallbackCase));
   }
@@ -328,6 +333,9 @@ test('locale resolution, loginCallbackPath, role-filtered redirects, and authRed
   assert.equal(resolveLoginRedirectPath('/admin/settings', 'EDITOR'), '/admin/stats');
   assert.equal(resolveLoginRedirectPath('/admin/specs/corrugated-boxes', 'EDITOR'), '/admin/specs/corrugated-boxes');
   assert.equal(resolveLoginRedirectPath('/admin/models/new', 'EDITOR'), '/admin/models/new');
+  const detail = '/admin/inquiries/c123456789012345678901234';
+  assert.equal(resolveLoginRedirectPath(detail, 'SALES'), detail);
+  assert.equal(resolveLoginRedirectPath(detail, 'EDITOR'), '/admin/stats');
 
   assert.equal(resolveLoginRedirectPath('/admin/settings', 'SALES'), '/admin/stats');
   assert.equal(resolveLoginRedirectPath('/admin/users', 'SALES'), '/admin/stats');

@@ -741,8 +741,15 @@ test.describe('M3-T6 唯一后台登录页、明确登录方式字段、E-09/E-9
         await page.goto('/en');
         const footerLink = page.getByTestId('footer-admin-login');
         await footerLink.scrollIntoViewIfNeeded();
+        const saveFrame = (state: string) => page.screenshot({
+          path: testInfo.outputPath(`login-flow-${vp.label}-${state}.png`),
+          animations: 'disabled',
+        });
+        await saveFrame('01-footer');
         await footerLink.click();
         await expect(page).toHaveURL(/\/admin-login$/);
+        await expect(page.getByTestId('login-mode-totp')).toHaveAttribute('aria-pressed', 'true');
+        await saveFrame('02-authenticator');
 
         const probe = await runCardDensityProbe(page);
         expect(probe.contentFound, `${vp.label} contentFound`).toBe(true);
@@ -767,6 +774,7 @@ test.describe('M3-T6 唯一后台登录页、明确登录方式字段、E-09/E-9
         // 切到 password 模式以同时测量密码框与显隐按钮的几何尺寸和计算样式
         await page.getByTestId('login-mode-password').click();
         await expect(page.getByTestId('login-password')).toBeVisible();
+        await saveFrame('03-password');
 
         // R3：恢复链接已改为不可交互说明，不含 /admin-recovery 链接，保留 /admin-enroll 首次绑定入口
         await expect(page.locator('a[href="/admin-recovery"]')).toHaveCount(0);
@@ -917,6 +925,17 @@ test.describe('M3-T6 唯一后台登录页、明确登录方式字段、E-09/E-9
         await page.screenshot({ path: shotPath, fullPage: false });
         expect(existsSync(shotPath)).toBe(true);
         await testInfo.attach(`admin-login-${vp.label}`, { path: shotPath, contentType: 'image/png' });
+
+        const member = await seedLoginUser({ passwordlessEnabled: true });
+        const statsResponse = page.waitForResponse((res) =>
+          res.request().method() === 'GET' && new URL(res.url()).pathname === '/api/admin/stats');
+        await page.getByTestId('login-email').fill(member.email);
+        await page.getByTestId('login-totp').fill(member.code());
+        await page.getByTestId('login-submit').click();
+        expect((await statsResponse).status()).toBe(200);
+        await expect(page).toHaveURL(/\/admin\/stats$/);
+        await expect(page.getByTestId('stats-source-visitors')).toBeVisible();
+        await saveFrame('04-dashboard');
 
         reports.push({
           viewport: vp.label,
