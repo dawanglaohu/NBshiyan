@@ -1,2 +1,2 @@
 import { redirect } from 'next/navigation';
-export default function AdminHome() { redirect('/admin/inquiries'); }
+export default function AdminHome() { redirect('/admin/stats'); }

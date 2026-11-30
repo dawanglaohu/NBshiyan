@@ -1,27 +1,94 @@
 'use client';
 
-import { useEffect, useReducer, useRef, useState, type FormEvent } from 'react';
+import NextLink from 'next/link';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { signIn } from 'next-auth/react';
+import enMessages from '../../../../messages/en.json';
+import ruMessages from '../../../../messages/ru.json';
 import { commitAndReveal } from '@/components/admin/reveal-error';
+import { Button, Input } from '@/components/ui';
+import { getAccount } from '@/lib/client/account';
+import { LoginModeSchema, type LoginMode } from '@/lib/contracts/account';
 import {
-  initialLoginFormState,
-  passwordSubmitAction,
-  reduceLoginForm,
-  totpSubmitAction,
-} from '@/lib/admin/login-form-state';
-import {
-  interpretSignInResult,
-  loginCopy,
-  passwordCredentials,
-  signInOptions,
-  totpCredentials,
-  type LoginLang,
-  type LoginStep,
-} from '@/lib/admin/login-step';
+  LOGIN_DEFAULT_CALLBACK,
+  loginCallbackPath,
+  resolveLoginRedirectPath,
+  type AdminLoginLocale,
+} from '@/lib/admin/safe-callback';
+import { AUTH_ROUTES } from '@/lib/navigation/routes';
+
+export type AdminLoginCopy = typeof enMessages.AdminLogin;
+
+const COPY_BY_LOCALE: Record<AdminLoginLocale, AdminLoginCopy> = {
+  en: enMessages.AdminLogin,
+  ru: ruMessages.AdminLogin,
+};
+
+export function adminLoginCopy(lang: AdminLoginLocale = 'en'): AdminLoginCopy {
+  return COPY_BY_LOCALE[lang] ?? COPY_BY_LOCALE.en;
+}
+
+export type LoginCredentialsPayload =
+  | { email: string; totp: string; mode: 'totp'; rememberDevice: 'true' | 'false' }
+  | { email: string; password: string; totp: string; mode: 'password'; rememberDevice: 'true' | 'false' };
+
+/**
+ * 归一化 6 位验证器码输入：移除空格与连字符以便完整粘贴，保留前导零且不做数字转换。
+ */
+export function normalizeTotpInput(raw: string): string {
+  return raw.replace(/[\s-]+/g, '');
+}
+
+/**
+ * 构造提交给 Auth.js Credentials 的表单字段：
+ * - totp 模式只提交 email、totp、mode='totp'、rememberDevice（不含 password）；
+ * - password 模式提交 email、password、totp、mode='password'、rememberDevice；
+ * - 日常登录绝不携带 recoveryCode（E-96）；rememberDevice 显式传字面 'true' 或 'false'（E-95）。
+ */
+export function buildLoginCredentials(input: {
+  mode: LoginMode;
+  email: string;
+  password: string;
+  totp: string;
+  rememberDevice: boolean;
+}): LoginCredentialsPayload {
+  const checkedMode = LoginModeSchema.parse(input.mode);
+  const email = input.email.trim();
+  const totp = normalizeTotpInput(input.totp);
+  const rememberDevice = input.rememberDevice ? 'true' : 'false';
+  if (checkedMode === 'totp') {
+    return { email, totp, mode: 'totp', rememberDevice };
+  }
+  return { email, password: input.password, totp, mode: 'password', rememberDevice };
+}
+
+export type LoginAlertKind = '' | 'failed' | 'rate' | 'setup';
+
+export function classifySignInFailure(
+  result: { error?: string | null; code?: string | null } | undefined,
+  mode: LoginMode,
+): LoginAlertKind {
+  if (result && !result.error) return '';
+  if (result?.error === 'CredentialsSignin' && result.code === 'rate_limited') return 'rate';
+  if (result?.error === 'CredentialsSignin' && mode === 'password' && result.code === 'totp_setup_required') {
+    return 'setup';
+  }
+  return 'failed';
+}
 
 function PasswordEye({ off }: { off: boolean }) {
   return (
-    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      aria-hidden="true"
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="square"
+      strokeLinejoin="miter"
+    >
       {off ? (
         <>
           <path d="M3 3l18 18" />
@@ -39,45 +106,53 @@ function PasswordEye({ off }: { off: boolean }) {
   );
 }
 
-/**
- * 第一步只有真正发出登录请求时才清掉密码。邮箱或密码为空时保留已输入的内容。
- * 第二步只提交验证码，挑战由 cookie 带上。
- * 地址栏里的 error / code 只用来显示笼统错误，不能决定当前步骤。
- */
+type FieldErrors = {
+  email?: string;
+  password?: string;
+  totp?: string;
+};
+
 export default function LoginForm({
   callbackUrl,
   urlError = false,
-  initialStep = 'password',
+  initialMode = 'totp',
   initialEmail = '',
-  initialLang = 'zh',
+  initialLang = 'en',
   signInFn = signIn,
+  loadAccount = getAccount,
+  navigate,
 }: {
   callbackUrl: string;
   urlError?: boolean;
-  initialStep?: LoginStep;
+  initialMode?: LoginMode;
   initialEmail?: string;
-  initialLang?: LoginLang;
+  initialLang?: AdminLoginLocale;
   signInFn?: typeof signIn;
+  loadAccount?: typeof getAccount;
+  navigate?: (to: string) => void;
 }) {
+  const safeCallback = loginCallbackPath(callbackUrl);
+  const t = adminLoginCopy(initialLang);
+
   const [ready, setReady] = useState(false);
-  const [state, dispatch] = useReducer(reduceLoginForm, { step: initialStep, email: initialEmail, urlError }, initialLoginFormState);
-  const alertRef = useRef<HTMLParagraphElement>(null);
+  const [mode, setMode] = useState<LoginMode>(initialMode);
+  const [email, setEmail] = useState(initialEmail);
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [totp, setTotp] = useState('');
+  const [rememberDevice, setRememberDevice] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+  const [alertKind, setAlertKind] = useState<LoginAlertKind>(urlError ? 'failed' : '');
+  const [busy, setBusy] = useState(false);
+
+  const alertRef = useRef<HTMLDivElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
   const totpRef = useRef<HTMLInputElement>(null);
-  const t = loginCopy(initialLang);
-  const { step, email, password, showPassword, totp, errorKind, notice, busy } = state;
-  const alertText = notice === 'setup' ? t.setupRequired
-    : notice === 'expired' ? t.challengeExpired
-      : errorKind === 'credentials' ? t.badCredentials
-        : errorKind === 'totp' ? t.badTotp
-          : errorKind === 'rate' ? t.rateLimited
-            : '';
-
-  useEffect(() => { setReady(true); }, []);
 
   useEffect(() => {
-    if (step === 'totp') totpRef.current?.focus();
-  }, [step]);
+    setReady(true);
+  }, []);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -87,158 +162,333 @@ export default function LoginForm({
       const next = `${window.location.pathname}${params.toString() ? `?${params}` : ''}`;
       window.history.replaceState(window.history.state, '', next);
     }
-    const clear = () => dispatch({ type: 'clear-password' });
-    window.addEventListener('pagehide', clear);
+    const clearSecrets = () => {
+      setPassword('');
+      setShowPassword(false);
+      setTotp('');
+    };
+    window.addEventListener('pagehide', clearSecrets);
     return () => {
-      window.removeEventListener('pagehide', clear);
-      dispatch({ type: 'clear-password' });
+      window.removeEventListener('pagehide', clearSecrets);
+      clearSecrets();
     };
   }, []);
 
-  function goBack() {
-    commitAndReveal(passwordRef, () => {
-      dispatch({ type: 'back' });
-    });
+  function switchMode(nextMode: LoginMode) {
+    if (busy || nextMode === mode) return;
+    setMode(nextMode);
+    setPassword('');
+    setShowPassword(false);
+    setTotp('');
+    setFieldErrors({});
+    setAlertKind('');
+  }
+
+  function validateFields(): { ok: true } | { ok: false; errors: FieldErrors; first: 'email' | 'password' | 'totp' } {
+    const errors: FieldErrors = {};
+    let first: 'email' | 'password' | 'totp' | null = null;
+    if (!email.trim()) {
+      errors.email = t.emailRequired;
+      first ??= 'email';
+    }
+    if (mode === 'password' && !password) {
+      errors.password = t.passwordRequired;
+      first ??= 'password';
+    }
+    const code = normalizeTotpInput(totp);
+    if (!/^[0-9]{6}$/.test(code)) {
+      errors.totp = t.totpInvalid;
+      first ??= 'totp';
+    }
+    if (first) return { ok: false, errors, first };
+    return { ok: true };
   }
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!ready || busy || step === 'setup') return;
-    if (step === 'password') {
-      const action = passwordSubmitAction(state);
-      if (action.type === 'submit-password-blocked') {
-        commitAndReveal(alertRef, () => { dispatch(action); });
-        return;
-      }
-      dispatch({ type: 'submit-password' });
-      try {
-        const result = await signInFn('credentials', { ...passwordCredentials(action.email, action.password), ...signInOptions(callbackUrl) });
-        const outcome = interpretSignInResult(result, 'password');
-        if (outcome === 'success') {
-          window.location.assign(callbackUrl);
-          dispatch({ type: 'password-outcome', outcome });
-          return;
-        }
-        if (outcome === 'totp') {
-          dispatch({ type: 'password-outcome', outcome });
-          return;
-        }
-        commitAndReveal(alertRef, () => { dispatch({ type: 'password-outcome', outcome }); });
-      } catch {
-        commitAndReveal(alertRef, () => { dispatch({ type: 'password-failed' }); });
-      }
+    if (!ready || busy) return;
+
+    const checked = validateFields();
+    if (!checked.ok) {
+      setAlertKind('');
+      setFieldErrors(checked.errors);
+      const targetRef = checked.first === 'email' ? emailRef : checked.first === 'password' ? passwordRef : totpRef;
+      targetRef.current?.focus();
       return;
     }
-    const action = totpSubmitAction(state);
-    if (action.type === 'submit-totp-blocked') {
-      commitAndReveal(alertRef, () => { dispatch(action); });
-      return;
-    }
-    dispatch({ type: 'submit-totp' });
+
+    const credentials = buildLoginCredentials({
+      mode,
+      email,
+      password,
+      totp,
+      rememberDevice,
+    });
+
+    setFieldErrors({});
+    setAlertKind('');
+    setPassword('');
+    setShowPassword(false);
+    setTotp('');
+    setBusy(true);
+
     try {
-      const result = await signInFn('credentials', { ...totpCredentials(action.code), ...signInOptions(callbackUrl) });
-      const outcome = interpretSignInResult(result, 'totp');
-      if (outcome === 'success') {
-        window.location.assign(callbackUrl);
-        dispatch({ type: 'totp-outcome', outcome });
+      const result = await signInFn('credentials', {
+        ...credentials,
+        redirect: false,
+        redirectTo: safeCallback,
+      });
+      const failure = classifySignInFailure(result, mode);
+      if (failure) {
+        commitAndReveal(alertRef, () => {
+          setBusy(false);
+          setAlertKind(failure);
+        });
         return;
       }
-      if (outcome === 'challenge-invalid') {
-        commitAndReveal(passwordRef, () => { dispatch({ type: 'totp-outcome', outcome }); });
+
+      const accountResult = await loadAccount();
+      if (!accountResult.ok) {
+        if (accountResult.status === 401 || accountResult.action === 'login') {
+          commitAndReveal(alertRef, () => {
+            setBusy(false);
+            setAlertKind('failed');
+          });
+          return;
+        }
+        const fallback = LOGIN_DEFAULT_CALLBACK;
+        if (navigate) navigate(fallback);
+        else window.location.assign(fallback);
+        setBusy(false);
         return;
       }
-      commitAndReveal(alertRef, () => { dispatch({ type: 'totp-outcome', outcome }); });
+
+      const destination = resolveLoginRedirectPath(safeCallback, accountResult.data.role);
+      if (navigate) navigate(destination);
+      else window.location.assign(destination);
+      setBusy(false);
     } catch {
-      commitAndReveal(alertRef, () => { dispatch({ type: 'totp-failed' }); });
+      commitAndReveal(alertRef, () => {
+        setBusy(false);
+        setAlertKind('failed');
+      });
     }
   }
 
+  const alertText = alertKind === 'rate'
+    ? t.rateLimited
+    : alertKind === 'setup'
+      ? t.setupRequired
+      : alertKind === 'failed'
+        ? t.signInFailed
+        : '';
+
+  const passwordErrorId = 'admin-login-password-error';
+
   return (
     <main className="lg-wrap">
-      <form className="lg-card" method="post" data-callback={callbackUrl} onSubmit={onSubmit} noValidate>
-        <p className="lg-brand">PackJoy<i>U</i><span>{t.brand}</span></p>
-        <h1>{t.title}</h1>
-        {alertText ? <p id="admin-login-alert" className="lg-err" role="alert" tabIndex={-1} ref={alertRef}>{alertText}</p> : null}
-        {step === 'password' ? (
-          <>
-            <div className="lg-field">
-              <label htmlFor="admin-login-email">{t.email}</label>
-              <input
-                id="admin-login-email"
-                name="email"
-                type="email"
-                autoComplete="username"
-                autoCapitalize="none"
-                spellCheck={false}
-                value={email}
-                onChange={(event) => dispatch({ type: 'email', value: event.target.value })}
-                required
-              />
-            </div>
-            <div className="lg-field">
-              <label htmlFor="admin-login-password">{t.password}</label>
-              <div className="lg-pw">
-                <input
-                  id="admin-login-password"
-                  ref={passwordRef}
-                  name="password"
-                  type={showPassword ? 'text' : 'password'}
-                  autoComplete="current-password"
-                  value={password}
-                  onChange={(event) => dispatch({ type: 'password', value: event.target.value })}
-                  required
-                />
-                <button
-                  type="button"
-                  className="lg-pw-toggle"
-                  aria-label={showPassword ? t.hidePassword : t.showPassword}
-                  onClick={() => dispatch({ type: 'toggle-password' })}
-                >
-                  <PasswordEye off={showPassword} />
-                </button>
-              </div>
-            </div>
-          </>
-        ) : (
-          <>
-            <button type="button" className="lg-back" onClick={goBack}>{t.back}</button>
-            <div className="lg-field">
-              <label htmlFor="admin-login-email">{t.email}</label>
-              <input
-                id="admin-login-email"
-                name="email"
-                type="email"
-                autoComplete="username"
-                autoCapitalize="none"
-                spellCheck={false}
-                value={email}
-                readOnly
-              />
-            </div>
-          </>
-        )}
-        {step === 'totp' ? (
-          <div className="lg-field">
-            <label htmlFor="admin-login-totp">{t.totp}</label>
-            <p id="admin-login-totp-hint" className="lg-hint">{t.totpHint}</p>
-            <input
-              id="admin-login-totp"
-              ref={totpRef}
-              name="totp"
-              type="text"
-              inputMode="numeric"
-              autoComplete="one-time-code"
-              spellCheck={false}
-              aria-describedby="admin-login-totp-hint"
-              value={totp}
-              onChange={(event) => dispatch({ type: 'totp', value: event.target.value.replace(/\D/g, '').slice(0, 6) })}
-              required
-            />
+      <form
+        className="lg-card"
+        method="post"
+        data-testid="login-card"
+        data-callback={safeCallback}
+        data-mode={mode}
+        onSubmit={onSubmit}
+        noValidate
+      >
+        <div className="lg-head">
+          <p className="lg-brand">
+            Pack<i>Joy</i>U<span>{t.brand}</span>
+          </p>
+          <h1 className="lg-title">{t.title}</h1>
+        </div>
+
+        <div className="lg-modes" role="group" aria-label={t.modeGroupLabel}>
+          <button
+            id="admin-login-mode-totp"
+            data-testid="login-mode-totp"
+            type="button"
+            className="lg-mode-btn"
+            aria-pressed={mode === 'totp'}
+            disabled={busy}
+            onClick={() => switchMode('totp')}
+          >
+            <span className="lg-mode-indicator" aria-hidden="true" />
+            <span>{t.modeTotp}</span>
+          </button>
+          <button
+            id="admin-login-mode-password"
+            data-testid="login-mode-password"
+            type="button"
+            className="lg-mode-btn"
+            aria-pressed={mode === 'password'}
+            disabled={busy}
+            onClick={() => switchMode('password')}
+          >
+            <span className="lg-mode-indicator" aria-hidden="true" />
+            <span>{t.modePassword}</span>
+          </button>
+        </div>
+
+        <p id="admin-login-e09-note" data-testid="login-e09-note" className="lg-e09">
+          <strong className="lg-e09-prefix">{t.securityNotePrefix}</strong> {t.securityNote}
+        </p>
+
+        {alertText ? (
+          <div
+            id="admin-login-alert"
+            data-testid="login-alert"
+            className="lg-alert"
+            role="alert"
+            tabIndex={-1}
+            ref={alertRef}
+          >
+            <span className="lg-alert-prefix">{t.errorPrefix}</span> {alertText}
           </div>
         ) : null}
-        {step === 'setup' ? null : (
-          <button className="lg-submit" type="submit" disabled={!ready || busy} aria-busy={busy}>{busy ? t.busy : t.submit}</button>
-        )}
+
+        <div className="lg-fields">
+          <Input
+            ref={emailRef}
+            id="admin-login-email"
+            data-testid="login-email"
+            name="email"
+            type="email"
+            label={t.emailLabel}
+            autoComplete="username"
+            autoCapitalize="none"
+            spellCheck={false}
+            value={email}
+            error={fieldErrors.email}
+            onChange={(event) => {
+              setEmail(event.target.value);
+              if (fieldErrors.email) setFieldErrors((prev) => ({ ...prev, email: undefined }));
+            }}
+            required
+          />
+
+          {mode === 'password' ? (
+            <div className="pj-field" data-context="admin">
+              <label className="pj-label" htmlFor="admin-login-password">
+                {t.passwordLabel}
+              </label>
+              <div className="lg-pw-row">
+                <input
+                  ref={passwordRef}
+                  id="admin-login-password"
+                  data-testid="login-password"
+                  name="password"
+                  type={showPassword ? 'text' : 'password'}
+                  className="pj-input"
+                  data-context="admin"
+                  autoComplete="current-password"
+                  aria-invalid={fieldErrors.password ? true : undefined}
+                  aria-describedby={fieldErrors.password ? passwordErrorId : undefined}
+                  value={password}
+                  onChange={(event) => {
+                    setPassword(event.target.value);
+                    if (fieldErrors.password) setFieldErrors((prev) => ({ ...prev, password: undefined }));
+                  }}
+                  required
+                />
+                <Button
+                  type="button"
+                  variant="secondary"
+                  context="admin"
+                  className="lg-pw-toggle"
+                  data-testid="login-password-toggle"
+                  aria-label={showPassword ? t.hidePassword : t.showPassword}
+                  onClick={() => setShowPassword((prev) => !prev)}
+                >
+                  <PasswordEye off={showPassword} />
+                </Button>
+              </div>
+              <div className="pj-feedback">
+                {fieldErrors.password ? (
+                  <span id={passwordErrorId} className="pj-field-error">
+                    {fieldErrors.password}
+                  </span>
+                ) : null}
+              </div>
+            </div>
+          ) : null}
+
+          <Input
+            ref={totpRef}
+            id="admin-login-totp"
+            data-testid="login-totp"
+            name="totp"
+            type="text"
+            inputMode="numeric"
+            autoComplete="one-time-code"
+            spellCheck={false}
+            label={t.totpLabel}
+            description={t.totpHint}
+            error={fieldErrors.totp}
+            value={totp}
+            onChange={(event) => {
+              setTotp(normalizeTotpInput(event.target.value));
+              if (fieldErrors.totp) setFieldErrors((prev) => ({ ...prev, totp: undefined }));
+            }}
+            required
+          />
+
+          <div className="lg-remember">
+            <label className="lg-remember-label" htmlFor="admin-login-remember" data-testid="login-remember-label">
+              <input
+                id="admin-login-remember"
+                data-testid="login-remember-device"
+                name="rememberDevice"
+                type="checkbox"
+                className="lg-checkbox"
+                aria-describedby="admin-login-remember-hint"
+                checked={rememberDevice}
+                onChange={(event) => setRememberDevice(event.target.checked)}
+              />
+              <span>{t.rememberDevice}</span>
+            </label>
+            <p id="admin-login-remember-hint" className="lg-remember-hint">
+              {t.rememberDeviceHint}
+            </p>
+          </div>
+        </div>
+
+        <div className="lg-actions">
+          <Button
+            id="admin-login-submit"
+            data-testid="login-submit"
+            data-pj-inverse=""
+            type="submit"
+            variant="primary"
+            context="admin"
+            className="lg-submit"
+            disabled={!ready}
+            busy={busy}
+            busyLabel={t.submitting}
+          >
+            {t.submit}
+          </Button>
+        </div>
+
+        <div className="lg-links">
+          <NextLink
+            id={AUTH_ROUTES.enroll.entryId}
+            data-testid={AUTH_ROUTES.enroll.entryId}
+            href={AUTH_ROUTES.enroll.path}
+            prefetch={false}
+            className="lg-link"
+          >
+            {t.enrollLink}
+          </NextLink>
+          <p
+            id="admin-login-recovery-note"
+            data-testid="login-recovery-note"
+            className="lg-recovery-note"
+          >
+            <strong className="lg-recovery-note-prefix">{t.recoveryNotePrefix}</strong>{' '}
+            {t.recoveryNote}
+          </p>
+        </div>
       </form>
     </main>
   );

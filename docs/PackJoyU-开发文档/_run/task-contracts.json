@@ -995,7 +995,13 @@
         "src/components/layout/SiteFooter.tsx",
         "messages/en.json",
         "messages/ru.json",
-        "e2e/admin-login-ui.spec.ts"
+        "e2e/admin-login-ui.spec.ts",
+        "e2e/admin-login.spec.ts",
+        "e2e/stats-source-states.spec.ts",
+        "tests/admin-login-form.test.ts",
+        "tests/stats-route.test.ts",
+        "tests/stats-reliability.test.ts",
+        ".github/workflows/ci.yml"
       ],
       "outputPaths": [
         "src/app/admin-login/",

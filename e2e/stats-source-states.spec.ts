@@ -151,13 +151,13 @@ test.describe('Stats source states', () => {
     await page.setViewportSize(viewports[1]!);
     await page.clock.install();
     const readStatsAfter = await observeStatsReads(page);
-    await page.goto('/admin-login');
-    await page.getByLabel('邮箱').fill(email);
-    await page.getByLabel('密码', { exact: true }).fill(password);
-    const signIn = page.getByRole('button', { name: '登录', exact: true });
-    await signIn.click();
-    await page.getByLabel('验证码').fill(authenticator.generate(E2E_TOTP));
-    await signIn.click();
+    await page.goto('/admin-login?callbackUrl=%2Fadmin%2Finquiries');
+    await page.getByTestId('login-mode-password').click();
+    await page.getByTestId('login-email').fill(email);
+    await page.getByTestId('login-password').fill(password);
+    await page.getByTestId('login-totp').fill(authenticator.generate(E2E_TOTP));
+    await page.getByTestId('login-submit').click();
+    await expect(page).toHaveURL(/\/admin\/inquiries$/);
 
     const statsLink = page.getByRole('navigation', { name: '后台导航' }).getByTestId('stats-link');
     const { dto: initial } = await readStatsAfter(() => statsLink.click());

@@ -1,3 +1,5 @@
+import type { AccountRole } from '@/lib/contracts/account';
+
 /** Public routes this layer registers. Later tasks append their own entries to this table. */
 export const PUBLIC_ROUTES = {
   home: { id: 'home', path: '/', entryId: 'home-link' },
@@ -20,3 +22,32 @@ export const ADMIN_ROUTES = {
 } as const;
 
 export type AdminRouteId = keyof typeof ADMIN_ROUTES;
+
+/**
+ * 当前已上线且可供登录后回跳进入的后台路由及其允许角色（与服务端 layout-gate 对齐，不含未交付或关闭页面）。
+ * 仅用于登录后跳转目标筛选，不替代服务端页面与 API 的独立鉴权。
+ */
+export const DELIVERED_ADMIN_ROUTE_ROLES: Readonly<Record<string, readonly AccountRole[]>> = {
+  '/admin/stats': ['ADMIN', 'EDITOR', 'SALES'],
+  '/admin/inquiries': ['ADMIN', 'SALES'],
+  '/admin/models': ['ADMIN', 'EDITOR'],
+  '/admin/specs': ['ADMIN', 'EDITOR'],
+  '/admin/settings': ['ADMIN'],
+  '/admin/users': ['ADMIN'],
+};
+
+/** Public-to-admin auth entry routes delivered by M3-T6; recovery route stays unregistered until M3-T11 ships /admin-recovery. */
+export const AUTH_ROUTES = {
+  login: {
+    id: 'admin-login',
+    path: '/admin-login',
+    entryId: 'footer-admin-login',
+  },
+  enroll: {
+    id: 'admin-enroll',
+    path: '/admin-enroll',
+    entryId: 'login-enroll',
+  },
+} as const;
+
+export type AuthRouteId = keyof typeof AUTH_ROUTES;

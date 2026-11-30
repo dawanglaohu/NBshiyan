@@ -1,0 +1,75 @@
+{
+  "scope": "task-contract",
+  "tasks": {
+    "M3-T10": {
+      "contractHash": "5e25db83013658c479545f3e0e1918b0837aac8bde6835971ba50de78dc17ed9",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M3-T11": {
+      "contractHash": "7194a06e05ff334c7a3b712db1fcfab81933d54a5ae9979ff84be11cf5371e43",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M3-T12": {
+      "contractHash": "800113af3c391b60d5e68dc1f6739a2efd402776c94fcba4b5674f021ab29657",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M3-T13": {
+      "contractHash": "dd954ab7e0ed1cf305669ac60f5a48892cb4f354598902ef15fe10db5403a393",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M3-T25": {
+      "contractHash": "ee4e23b6fedb205ea40777b3f4fac5b4f6290182c3f8c568f473bfcc3d73e3cd",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M3-T6": {
+      "contractHash": "135c6e475bbdafaca85503701c1bed430b34e872dcbfb6e74011dea7a6440db1",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M3-T8": {
+      "contractHash": "5dd5356e0722b097d49cb4ec256aafbb2839da9ebfc8c7915fab16dd54bcf59d",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M3-T9": {
+      "contractHash": "7caf45562f7ea2c7ce3d4dd8f82eac5fdf31f0ffdd1a9ebdb97dc5f628014272",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M7-T10": {
+      "contractHash": "0ee9e9e9fac8f1411223d67bab02c01f349cc522900ca8119ed26db422be6dde",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M7-T2": {
+      "contractHash": "cba283e18bd33dff46c9c09c3d406b1f3d5da14cc74860301be072e4ff9ec702",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M7-T5": {
+      "contractHash": "05a5fce42109766b147d0a15a8a0285c22fa5d35421c095dd03e1c1feae6566b",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M7-T6": {
+      "contractHash": "92991e34970ed4ad31500235f8a6fe6f095f81439bb13652a3315c85e9718c9e",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M7-T8": {
+      "contractHash": "167d7666543d97e917a4bdb4c8729be109aff37f1de60388bbf341171bb65f26",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M7-T9": {
+      "contractHash": "0254c95d6c3b93cb126db93d11217598228a42aa44b1ef0e7146da78ef42407a",
+      "evidence": [],
+      "verdict": "pending"
+    }
+  }
+}
