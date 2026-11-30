@@ -4,6 +4,7 @@ import Credentials from 'next-auth/providers/credentials';
 import { decode, encode as defaultEncode } from 'next-auth/jwt';
 import { NextRequest } from 'next/server';
 import { LoginRequestSchema, type LoginRequest } from '@/lib/contracts/account';
+import { authRedirectUrl } from '@/lib/admin/safe-callback';
 import { ADMIN_SESSION_POLICY } from '@/lib/server/config';
 import { clientIp } from '@/lib/server/security';
 import { authorizeLogin } from '@/lib/server/admin/login';
@@ -157,6 +158,9 @@ export const { handlers, auth } = NextAuth({
     },
   },
   callbacks: {
+    redirect({ url, baseUrl }) {
+      return authRedirectUrl(url, baseUrl);
+    },
     // 客户端 session.update 的字段不读。角色、sv、sid 和期限都以这次数据库结果为准。
     async jwt({ token, user }) {
       if (user) {

@@ -1,9 +1,10 @@
+import NextLink from 'next/link';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { categoryProducts as products } from '@/data/categories';
 import { categoryHref } from '@/lib/seo/categoryPages';
 import { categoryPagesLive } from '@/lib/seo/mock';
-import { PUBLIC_ROUTES } from '@/lib/navigation/routes';
+import { AUTH_ROUTES, PUBLIC_ROUTES } from '@/lib/navigation/routes';
 import LangLinks from './LangLink';
 import CookieSettingsLink from '@/components/consent/CookieSettingsLink';
 import '@/components/consent/consent-flat.css';
@@ -38,6 +39,7 @@ export default async function SiteFooter({ aboutVisible = false }: { aboutVisibl
         {aboutVisible && <Link href="/about">{nav('about')}</Link>}
         <Link id="footer-contact-link" href={PUBLIC_ROUTES.contact.path}>{nav('contact')}</Link>
         <Link id={PUBLIC_ROUTES.privacy.entryId} href={PUBLIC_ROUTES.privacy.path} data-testid={PUBLIC_ROUTES.privacy.entryId}>{t('privacy')}</Link>
+        <NextLink id={AUTH_ROUTES.login.entryId} href={AUTH_ROUTES.login.path} data-testid={AUTH_ROUTES.login.entryId} prefetch={false}>{t('adminLogin')}</NextLink>
         <span id="analytics-preferences"><CookieSettingsLink label={t('cookieSettings')} /></span>
         <LangLinks />
       </div>

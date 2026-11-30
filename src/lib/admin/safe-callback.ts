@@ -64,3 +64,118 @@ export function adminCallbackPath(raw: string | null | undefined): string {
 export function adminLoginHref(path: string | null | undefined): string {
   return `/admin-login?callbackUrl=${encodeURIComponent(adminCallbackPath(path))}`;
 }
+
+export const LOGIN_DEFAULT_CALLBACK = '/admin/stats';
+export type LoginRole = 'ADMIN' | 'SALES' | 'EDITOR';
+export type AdminLoginLocale = 'en' | 'ru';
+
+/**
+ * 唯一登录页按角色可见性核对的已开放后台路由前缀（与服务端 layout-gate 角色范围对齐，排除未上线或关闭门禁路径）。
+ * 只做登录后客户端/重定向目标过滤，不替代服务端页面与 API 的独立鉴权。
+ */
+export const LOGIN_ROUTE_ROLES: Readonly<Record<string, readonly LoginRole[]>> = {
+  '/admin/stats': ['ADMIN', 'EDITOR', 'SALES'],
+  '/admin/account': ['ADMIN', 'EDITOR', 'SALES'],
+  '/admin/inquiries': ['ADMIN', 'SALES'],
+  '/admin/chat': ['ADMIN', 'SALES'],
+  '/admin/models': ['ADMIN', 'EDITOR'],
+  '/admin/specs': ['ADMIN', 'EDITOR'],
+  '/admin/settings': ['ADMIN'],
+  '/admin/users': ['ADMIN'],
+};
+
+/**
+ * 新登录流程的站内后台回跳规范化：
+ * 空值、默认 /admin、跨源地址、编码路径穿越、非 /admin/ 路径及关闭门禁的 /admin/mail 一律归一到 /admin/stats。
+ */
+export function loginCallbackPath(raw: string | null | undefined): string {
+  const candidate = relativeAdminCallback(raw);
+  if (typeof candidate !== 'string' || /%2f|%5c|%2e/i.test(candidate)) return LOGIN_DEFAULT_CALLBACK;
+  const normalized = safeCallbackPath(candidate, '');
+  if (!normalized) return LOGIN_DEFAULT_CALLBACK;
+  const cleanPath = (normalized.split('?')[0] ?? '').replace(/\/+$/, '') || '/';
+  if (cleanPath === '/admin' || !cleanPath.startsWith('/admin/')) return LOGIN_DEFAULT_CALLBACK;
+  if (cleanPath === '/admin/mail' || cleanPath.startsWith('/admin/mail/')) return LOGIN_DEFAULT_CALLBACK;
+  return normalized;
+}
+
+export function rolesForLoginCallback(rawPath: string | null | undefined): readonly LoginRole[] {
+  if (typeof rawPath !== 'string') return [];
+  const cleanPath = (rawPath.split('?')[0] ?? '').replace(/\/+$/, '') || '/';
+  let best: string | null = null;
+  for (const key of Object.keys(LOGIN_ROUTE_ROLES)) {
+    const hit = cleanPath === key || cleanPath.startsWith(`${key}/`);
+    if (hit && (!best || key.length > best.length)) best = key;
+  }
+  return best ? LOGIN_ROUTE_ROLES[best] : [];
+}
+
+/** 登录成功后结合服务端 GET /api/admin/account 返回的权威角色裁剪回跳，无当前角色权限的路径回落到 /admin/stats（E-96）。 */
+export function resolveLoginRedirectPath(raw: string | null | undefined, role: string | null | undefined): string {
+  const target = loginCallbackPath(raw);
+  if (typeof role !== 'string' || !role) return LOGIN_DEFAULT_CALLBACK;
+  const allowed = rolesForLoginCallback(target);
+  return (allowed as readonly string[]).includes(role) ? target : LOGIN_DEFAULT_CALLBACK;
+}
+
+/**
+ * Auth.js callbacks.redirect 安全同源重定向：
+ * 保留 /admin-login、/admin-enroll、/admin-recovery 与 /api/auth/* 的错误/退出跳转；
+ * 其余登录成功目标跨源、非后台或默认 /admin 统一收口到同源 /admin/stats。
+ */
+export function authRedirectUrl(url: string, baseUrl: string): string {
+  let baseOrigin: string;
+  try {
+    baseOrigin = new URL(baseUrl).origin;
+  } catch {
+    return LOGIN_DEFAULT_CALLBACK;
+  }
+  const fallback = `${baseOrigin}${LOGIN_DEFAULT_CALLBACK}`;
+  if (typeof url !== 'string' || url.length === 0 || url.length > 2048) return fallback;
+  if (url.startsWith('//') || /[\\\u0000-\u001f\u007f]/.test(url) || /%2f|%5c|%2e/i.test(url)) return fallback;
+  let parsed: URL;
+  try {
+    parsed = new URL(url, baseOrigin);
+  } catch {
+    return fallback;
+  }
+  if (parsed.origin !== baseOrigin) return fallback;
+  if (
+    parsed.pathname === '/admin-login'
+    || parsed.pathname === '/admin-enroll'
+    || parsed.pathname === '/admin-recovery'
+    || parsed.pathname.startsWith('/api/auth/')
+  ) {
+    return `${baseOrigin}${parsed.pathname}${parsed.search}`;
+  }
+  return `${baseOrigin}${loginCallbackPath(`${parsed.pathname}${parsed.search}`)}`;
+}
+
+/** 解析 /admin-login 展示语言：优先采用公开站点 NEXT_LOCALE cookie（en/ru），其次按 Accept-Language 在 en/ru 间选择，默认 en。 */
+export function resolveAdminLoginLocale(
+  cookieLocale: string | null | undefined,
+  acceptLanguage: string | null | undefined,
+): AdminLoginLocale {
+  const normalizedCookie = cookieLocale?.trim().toLowerCase();
+  if (normalizedCookie === 'ru') return 'ru';
+  if (normalizedCookie === 'en') return 'en';
+  if (!acceptLanguage) return 'en';
+  const ranked: { lang: AdminLoginLocale; q: number; index: number }[] = [];
+  for (const [index, part] of acceptLanguage.split(',').entries()) {
+    const [rawTag, ...params] = part.split(';');
+    const tag = rawTag?.trim().toLowerCase() ?? '';
+    if (!tag || tag === '*') continue;
+    let q = 1;
+    for (const param of params) {
+      const [key, value] = param.split('=');
+      if (key?.trim().toLowerCase() !== 'q') continue;
+      const parsed = Number(value);
+      if (Number.isFinite(parsed)) q = parsed;
+    }
+    if (!(q > 0)) continue;
+    const lang: AdminLoginLocale | null = tag.startsWith('ru') ? 'ru' : tag.startsWith('en') ? 'en' : null;
+    if (lang) ranked.push({ lang, q, index });
+  }
+  ranked.sort((left, right) => (right.q - left.q) || (left.index - right.index));
+  return ranked[0]?.lang ?? 'en';
+}

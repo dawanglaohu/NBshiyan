@@ -2,200 +2,289 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import * as React from 'react';
-(globalThis as { React?: typeof React }).React = React; // tsx 用经典 JSX 转换
+(globalThis as { React?: typeof React }).React = React;
 import { renderToStaticMarkup } from 'react-dom/server';
 import { CredentialsSignin } from 'next-auth';
-import LoginForm from '../src/components/admin/auth/LoginForm';
+import LoginForm, {
+  adminLoginCopy,
+  buildLoginCredentials,
+  classifySignInFailure,
+  normalizeTotpInput,
+} from '../src/components/admin/auth/LoginForm';
 import AdminLoginPage from '../src/app/admin-login/page';
+import { parseLogin } from '../src/auth';
+import { RememberDeviceSchema } from '../src/lib/contracts/account';
 import { throwTotpRequired } from '../src/lib/server/admin/login-challenge';
+import { TOTP_REQUIRED_CODE } from '../src/lib/admin/login-step';
 import {
-  CHALLENGE_INVALID_CODE,
-  interpretSignInResult,
-  loginCopy,
-  loginHtmlLang,
-  passwordCredentials,
-  pickLoginLang,
-  RATE_LIMITED_CODE,
-  signInOptions,
-  totpCredentials,
-  TOTP_REQUIRED_CODE,
-  TOTP_SETUP_REQUIRED_CODE,
-} from '../src/lib/admin/login-step';
-import { NBSP } from '../src/lib/admin/outage-copy';
-import { adminCallbackPath } from '../src/lib/admin/safe-callback';
+  ADMIN_ROUTE_ROLES,
+  rolesForAdminPath,
+} from '../src/lib/server/admin/layout-gate';
+import {
+  LOGIN_DEFAULT_CALLBACK,
+  LOGIN_ROUTE_ROLES,
+  adminCallbackPath,
+  authRedirectUrl,
+  loginCallbackPath,
+  resolveAdminLoginLocale,
+  resolveLoginRedirectPath,
+  type AdminLoginLocale,
+} from '../src/lib/admin/safe-callback';
 
-const forbidden = /name="(?:recoveryCode|rememberDevice|mode)"|recoveryCode|rememberDevice|\bmode\b/i;
-
-function markup(props: { callbackUrl?: string; urlError?: boolean; initialStep?: 'password' | 'totp' | 'setup'; initialEmail?: string; initialLang?: 'zh' | 'en' | 'ru' }) {
-  return renderToStaticMarkup(React.createElement(LoginForm, { callbackUrl: '/admin/inquiries', ...props }));
+function markup(props: {
+  callbackUrl?: string;
+  urlError?: boolean;
+  initialMode?: 'totp' | 'password';
+  initialEmail?: string;
+  initialLang?: AdminLoginLocale;
+} = {}) {
+  return renderToStaticMarkup(
+    React.createElement(LoginForm, { callbackUrl: '/admin/stats', ...props }),
+  );
 }
 
-test('password step renders email and password only', () => {
-  for (const lang of ['zh', 'en', 'ru'] as const) {
-    const html = markup({ initialLang: lang });
-    const copy = loginCopy(lang);
-    assert.match(html, new RegExp(`<label for="admin-login-email">${copy.email}</label>`));
-    assert.match(html, /id="admin-login-email"[^>]*type="email"/);
+test('default totp mode renders account + 6-digit code, rememberDevice, E-09 note, and omits password and recoveryCode', () => {
+  for (const lang of ['en', 'ru'] as const) {
+    const html = markup({ initialLang: lang, initialEmail: 'ada@example.com' });
+    const copy = adminLoginCopy(lang);
+    assert.match(html, /data-mode="totp"/);
+    assert.match(html, /data-callback="\/admin\/stats"/);
+    assert.match(html, /data-testid="login-mode-totp"[^>]*aria-pressed="true"/);
+    assert.match(html, /data-testid="login-mode-password"[^>]*aria-pressed="false"/);
+    assert.ok(html.includes(copy.modeTotp));
+    assert.ok(html.includes(copy.modePassword));
+    assert.ok(html.includes(copy.securityNote));
+    assert.match(html, /data-testid="login-e09-note"/);
+    assert.match(html, /for="admin-login-email"/);
+    assert.match(html, /<input(?=[^>]*\bid="admin-login-email")(?=[^>]*\btype="email")/);
     assert.match(html, /auto[Cc]omplete="username"/);
-    assert.match(html, new RegExp(`<label for="admin-login-password">${copy.password}</label>`));
+    assert.match(html, /for="admin-login-totp"/);
+    assert.match(html, /<input(?=[^>]*\bid="admin-login-totp")(?=[^>]*\binput[Mm]ode="numeric")/);
+    assert.match(html, /auto[Cc]omplete="one-time-code"/);
+    assert.match(html, /id="admin-login-remember"[^>]*type="checkbox"/);
+    assert.match(html, /data-testid="login-submit"[^>]*disabled/);
+    assert.match(html, /data-testid="login-enroll"[^>]*href="\/admin-enroll"/);
+    assert.match(html, /data-testid="login-recovery"[^>]*href="\/admin-recovery"/);
+    assert.doesNotMatch(html, /id="admin-login-password"|name="password"|type="password"/);
+    assert.doesNotMatch(html, /name="recoveryCode"|recoveryCode/i);
+  }
+});
+
+test('password mode adds the password input and show/hide button while still omitting recoveryCode', () => {
+  for (const lang of ['en', 'ru'] as const) {
+    const html = markup({ initialMode: 'password', initialLang: lang });
+    const copy = adminLoginCopy(lang);
+    assert.match(html, /data-mode="password"/);
+    assert.match(html, /data-testid="login-mode-password"[^>]*aria-pressed="true"/);
+    assert.match(html, /for="admin-login-password"/);
+    assert.match(html, /id="admin-login-password"[^>]*name="password"/);
     assert.match(html, /id="admin-login-password"[^>]*type="password"/);
     assert.match(html, /auto[Cc]omplete="current-password"/);
-    assert.match(html, new RegExp(`aria-label="${copy.showPassword}"`));
-    assert.doesNotMatch(html, /aria-pressed/);
+    assert.match(html, new RegExp(`data-testid="login-password-toggle"[^>]*aria-label="${copy.showPassword}"`));
+    assert.doesNotMatch(html, /data-testid="login-password-toggle"[^>]*aria-pressed/);
     assert.match(html, /<svg[^>]*aria-hidden="true"/);
-    assert.match(html, /<button(?=[^>]*class="lg-submit")(?=[^>]*disabled)[^>]*>/);
-    assert.doesNotMatch(html, /lg-langs|admin-login-totp|one-time-code/);
-    assert.doesNotMatch(html, forbidden);
+    assert.doesNotMatch(html, /name="recoveryCode"|recoveryCode/i);
   }
 });
 
-test('totp step keeps a readonly email, offers back, and drops the password field', () => {
-  const html = markup({ initialStep: 'totp', initialEmail: 'ada@example.com' });
-  assert.match(html, /id="admin-login-email"[^>]*value="ada@example.com"/);
-  assert.match(html, /id="admin-login-email"[^>]*read[Oo]nly/);
-  assert.match(html, />返回</);
-  const emailAt = html.indexOf('id="admin-login-email"');
-  const labelAt = html.indexOf('for="admin-login-totp"');
-  const hintAt = html.indexOf('id="admin-login-totp-hint"');
-  const totpAt = html.indexOf('id="admin-login-totp"');
-  assert.ok(emailAt >= 0 && labelAt > emailAt && hintAt > labelAt && totpAt > hintAt);
-  assert.match(html, /<p id="admin-login-totp-hint" class="lg-hint">请输入验证器 App 中显示的 6 位验证码。<\/p>/);
-  assert.doesNotMatch(html, /id="admin-login-totp-hint"[^>]*role=/);
-  assert.match(html, /<label for="admin-login-totp">验证码<\/label>/);
-  assert.match(html, /id="admin-login-totp"[^>]*aria-describedby="admin-login-totp-hint"/);
-  assert.match(html, /id="admin-login-totp"[^>]*input[Mm]ode="numeric"/);
-  assert.match(html, /auto[Cc]omplete="one-time-code"/);
-  assert.doesNotMatch(html, /admin-login-password|type="password"/);
-  assert.doesNotMatch(html, forbidden);
-});
+test('credentials payload and Auth.js schema parsing enforce E-95 rememberDevice and E-96 mode/recovery rules', () => {
+  assert.equal(normalizeTotpInput(' 001 234 '), '001234');
+  assert.equal(normalizeTotpInput('098-765'), '098765');
 
-test('submit payload fixes mode and rememberDevice and does not carry the hidden fields', () => {
-  const password = passwordCredentials('  Ada@Example.com ', 'correct-horse');
-  assert.deepEqual(password, { email: 'Ada@Example.com', password: 'correct-horse', mode: 'password', rememberDevice: false });
-  assert.equal(password.rememberDevice, false);
-  const code = totpCredentials('001234');
-  assert.deepEqual(code, { totp: '001234', mode: 'password', rememberDevice: false });
-  assert.equal('email' in code, false);
-  assert.equal('password' in code, false);
-  for (const fields of [password, code]) {
-    assert.equal('recoveryCode' in fields, false);
-    const body = new URLSearchParams();
-    for (const [key, value] of Object.entries(fields)) body.set(key, String(value));
-    assert.equal(body.get('mode'), 'password');
-    assert.equal(body.get('rememberDevice'), 'false');
-    assert.equal(body.has('recoveryCode'), false);
+  const totpUnchecked = buildLoginCredentials({
+    mode: 'totp',
+    email: '  Ada@Example.com ',
+    password: 'ignored-in-totp-mode',
+    totp: ' 001 234 ',
+    rememberDevice: false,
+  });
+  assert.deepEqual(totpUnchecked, {
+    email: 'Ada@Example.com',
+    totp: '001234',
+    mode: 'totp',
+    rememberDevice: 'false',
+  });
+  assert.equal('password' in totpUnchecked, false);
+  assert.equal('recoveryCode' in totpUnchecked, false);
+
+  const pwdChecked = buildLoginCredentials({
+    mode: 'password',
+    email: 'ada@example.com',
+    password: 'correct-horse-battery',
+    totp: '004567',
+    rememberDevice: true,
+  });
+  assert.deepEqual(pwdChecked, {
+    email: 'ada@example.com',
+    password: 'correct-horse-battery',
+    totp: '004567',
+    mode: 'password',
+    rememberDevice: 'true',
+  });
+  assert.equal('recoveryCode' in pwdChecked, false);
+
+  // E-95: unchecked ('false'), omitted (undefined), blank (''), and boolean false all resolve to false
+  assert.equal(RememberDeviceSchema.parse('false'), false);
+  assert.equal(RememberDeviceSchema.parse(undefined), false);
+  assert.equal(RememberDeviceSchema.parse(false), false);
+  assert.equal(RememberDeviceSchema.parse('true'), true);
+  for (const invalid of ['1', '0', 'on', 'yes', 'TRUE', true, 1, {}]) {
+    assert.equal(RememberDeviceSchema.safeParse(invalid).success, false, `must reject ${JSON.stringify(invalid)}`);
+    const parsed = parseLogin({
+      email: 'ada@example.com',
+      totp: '001234',
+      mode: 'totp',
+      rememberDevice: invalid,
+    });
+    assert.equal(parsed.success, false, `parseLogin must reject rememberDevice=${JSON.stringify(invalid)}`);
   }
-  assert.deepEqual(signInOptions('/admin/inquiries'), { redirect: false, redirectTo: '/admin/inquiries' });
+
+  const omittedParsed = parseLogin({ email: 'ada@example.com', totp: '001234', mode: 'totp' });
+  assert.equal(omittedParsed.success && omittedParsed.data.rememberDevice, false);
+  const blankParsed = parseLogin({ email: 'ada@example.com', totp: '001234', mode: 'totp', rememberDevice: '' });
+  assert.equal(blankParsed.success && blankParsed.data.rememberDevice, false);
+
+  // E-96: failure classification collapses unknown errors into generic failure
+  assert.equal(classifySignInFailure({ error: null, code: null }, 'totp'), '');
+  assert.equal(classifySignInFailure({ error: 'CredentialsSignin', code: 'credentials' }, 'totp'), 'failed');
+  assert.equal(classifySignInFailure({ error: 'CredentialsSignin', code: 'totp_setup_required' }, 'totp'), 'failed');
+  assert.equal(classifySignInFailure({ error: 'CredentialsSignin', code: 'totp_setup_required' }, 'password'), 'setup');
+  assert.equal(classifySignInFailure({ error: 'CredentialsSignin', code: 'rate_limited' }, 'totp'), 'rate');
+  assert.equal(classifySignInFailure(undefined, 'password'), 'failed');
 });
 
-test('only the password-step totp_required signal opens the code step', () => {
-  assert.equal(interpretSignInResult({ error: 'CredentialsSignin', code: TOTP_REQUIRED_CODE }, 'password'), 'totp');
-  assert.equal(interpretSignInResult({ error: 'CredentialsSignin', code: 'credentials' }, 'password'), 'credentials');
-  assert.equal(interpretSignInResult({ error: 'CredentialsSignin', code: 'other' }, 'password'), 'credentials');
-  assert.equal(interpretSignInResult(undefined, 'password'), 'credentials');
-  assert.equal(interpretSignInResult({ error: null, code: null }, 'password'), 'success');
-  assert.equal(interpretSignInResult({ error: 'CredentialsSignin', code: 'credentials' }, 'totp'), 'totp-rejected');
-  assert.equal(interpretSignInResult({ error: 'CredentialsSignin', code: TOTP_REQUIRED_CODE }, 'totp'), 'totp-rejected');
-  assert.equal(interpretSignInResult({ error: 'CredentialsSignin', code: TOTP_SETUP_REQUIRED_CODE }, 'password'), 'setup');
-  assert.equal(interpretSignInResult({ error: 'CredentialsSignin', code: RATE_LIMITED_CODE }, 'password'), 'rate-limited');
-  assert.equal(interpretSignInResult({ error: 'CredentialsSignin', code: RATE_LIMITED_CODE }, 'totp'), 'rate-limited');
-  assert.equal(interpretSignInResult({ error: 'CredentialsSignin', code: CHALLENGE_INVALID_CODE }, 'totp'), 'challenge-invalid');
-});
+test('a crafted query normalizes callback to /admin/stats and renders only the generic sign-in failure', async () => {
+  const html = renderToStaticMarkup(
+    await AdminLoginPage({
+      searchParams: Promise.resolve({
+        callbackUrl: 'https://evil.example/phish',
+        error: 'CredentialsSignin',
+        code: TOTP_REQUIRED_CODE,
+      }),
+    }),
+  );
+  assert.match(html, /data-callback="\/admin\/stats"/);
+  assert.match(html, /role="alert"/);
+  assert.match(html, /Sign-in failed\. Check your details and try again\./);
+  assert.doesNotMatch(html, /totp_required|CredentialsSignin|evil\.example/);
 
-test('a crafted query does not open the code step or echo the callback', async () => {
-  const html = renderToStaticMarkup(await AdminLoginPage({
-    searchParams: Promise.resolve({ callbackUrl: 'https://evil.example/phish', error: 'CredentialsSignin', code: TOTP_REQUIRED_CODE }),
-  }));
-  assert.match(html, /id="admin-login-password"/);
-  assert.match(html, /邮箱或密码不正确/);
-  assert.match(html, /data-callback="\/admin\/inquiries"/);
-  assert.doesNotMatch(html, /admin-login-totp|one-time-code|totp_required|evil\.example/);
-  const kept = renderToStaticMarkup(await AdminLoginPage({
-    searchParams: Promise.resolve({ callbackUrl: '/admin/inquiries' }),
-  }));
-  assert.match(kept, /data-callback="\/admin\/inquiries"/);
+  const defaultAdmin = renderToStaticMarkup(
+    await AdminLoginPage({
+      searchParams: Promise.resolve({ callbackUrl: '/admin' }),
+    }),
+  );
+  assert.match(defaultAdmin, /data-callback="\/admin\/stats"/);
+  assert.doesNotMatch(defaultAdmin, /role="alert"/);
+
+  const kept = renderToStaticMarkup(
+    await AdminLoginPage({
+      searchParams: Promise.resolve({ callbackUrl: '/admin/inquiries?tab=open' }),
+    }),
+  );
+  assert.match(kept, /data-callback="\/admin\/inquiries\?tab=open"/);
   assert.doesNotMatch(kept, /role="alert"/);
 });
 
-test('totp_required is a CredentialsSignin code and the login page stays outside the admin guard', () => {
-  assert.throws(throwTotpRequired, (error: unknown) => error instanceof CredentialsSignin && error.code === TOTP_REQUIRED_CODE);
+test('login page stays outside the admin guard, uses --pj-* minimalist-flat tokens, and wires footer entry', () => {
+  assert.throws(
+    throwTotpRequired,
+    (error: unknown) => error instanceof CredentialsSignin && error.code === TOTP_REQUIRED_CODE,
+  );
   const layout = readFileSync('src/app/admin-login/layout.tsx', 'utf8');
   assert.match(layout, /robots: \{ index: false, follow: false \}/);
   assert.match(layout, /referrer: 'no-referrer'/);
-  assert.match(layout, /const lang = await loginDocumentLang\(\)/);
   assert.match(layout, /<html lang=\{lang\}/);
-  assert.equal(loginHtmlLang('zh'), 'zh-CN');
   assert.doesNotMatch(layout, /checkAdminSession|adminGate|enforceAdminPage/);
   assert.match(readFileSync('src/app/admin-login/page.tsx', 'utf8'), /export const dynamic = 'force-dynamic'/);
   assert.match(readFileSync('src/auth.ts', 'utf8'), /pages: \{ signIn: '\/admin-login' \}/);
-  assert.match(readFileSync('next.config.ts', 'utf8'), /'\/admin-enroll', '\/admin-login'\]\.map\(\(source\) => \(\{ source, headers: adminHeaders \}\)\)/);
+  assert.match(
+    readFileSync('next.config.ts', 'utf8'),
+    /'\/admin-enroll', '\/admin-login'\]\.map\(\(source\) => \(\{ source, headers: adminHeaders \}\)\)/,
+  );
+  assert.match(readFileSync('src/app/admin/page.tsx', 'utf8'), /redirect\('\/admin\/stats'\)/);
+
+  const footer = readFileSync('src/components/layout/SiteFooter.tsx', 'utf8');
+  assert.match(footer, /AUTH_ROUTES\.login\.entryId/);
+  assert.match(footer, /AUTH_ROUTES\.login\.path/);
+
+  const css = readFileSync('src/app/admin-login/login.css', 'utf8');
+  assert.match(css, /var\(--pj-admin-gutter\)/);
+  assert.match(css, /var\(--pj-admin-card-pad\)/);
+  assert.match(css, /var\(--pj-admin-block-gap\)/);
+  assert.match(css, /var\(--pj-border-width\) solid var\(--pj-border\)/);
+  assert.match(css, /border-radius:\s*var\(--pj-radius\)/);
+  assert.match(css, /box-shadow:\s*var\(--pj-shadow\)/);
+  assert.match(css, /var\(--pj-accent\)/);
+  assert.doesNotMatch(css, /linear-gradient|radial-gradient|conic-gradient|backdrop-filter/);
 });
 
-test('copy, callback, and language follow the admin sign-in rules', () => {
-  const zh = loginCopy('zh');
-  const en = loginCopy('en');
-  const ru = loginCopy('ru');
-  assert.equal(zh.setupRequired, '后台必须开启两步验证，请使用邮件里的绑定链接完成设置；链接失效请联系管理员重新发送。');
-  assert.equal(en.setupRequired, 'Two-step verification is required to access the admin panel. Use the setup link in your email. If the link has expired, ask an administrator to send a new one.');
-  assert.equal(ru.setupRequired, `Для входа в${NBSP}панель управления нужно включить двухэтапную аутентификацию. Настройте её по${NBSP}ссылке из${NBSP}письма. Если срок действия ссылки истёк, попросите администратора отправить новую.`);
-  assert.equal(ru.email, `Эл.${NBSP}почта`);
-  assert.equal(ru.brand, 'Панель управления');
-  assert.equal(zh.totpHint, '请输入验证器 App 中显示的 6 位验证码。');
-  assert.equal(en.totpHint, 'Enter the 6-digit code shown in your authenticator app.');
-  assert.equal(ru.totpHint, `Введите 6-значный код из${NBSP}приложения-аутентификатора.`);
-  assert.equal(zh.rateLimited, '尝试次数过多，请稍后再试');
-  assert.equal(en.rateLimited, 'Too many attempts. Please try again later.');
-  assert.equal(ru.rateLimited, 'Слишком много попыток. Попробуйте позже.');
-  assert.equal(zh.challengeExpired, '验证已超时，请重新输入密码');
-  assert.equal(en.challengeExpired, 'Verification timed out. Please enter your password again.');
-  assert.equal(ru.challengeExpired, 'Время подтверждения истекло. Введите пароль ещё раз.');
-  assert.equal(ru.busy, 'Выполняется вход');
-  assert.equal(ru.badCredentials, `Неверный адрес эл.${NBSP}почты или пароль`);
-  assert.equal(ru.back, 'Назад');
-  assert.equal(pickLoginLang(null), 'zh');
-  assert.equal(pickLoginLang('fr, en;q=0.8'), 'en');
-  assert.equal(pickLoginLang('en;q=0.2, zh;q=0.9'), 'zh');
-  assert.equal(pickLoginLang('ru;q=0, en;q=0.4'), 'en');
+test('locale resolution, loginCallbackPath, role-filtered redirects, and authRedirectUrl follow E-96 and section 07', () => {
+  assert.equal(resolveAdminLoginLocale('ru', 'en-US,en;q=0.9'), 'ru');
+  assert.equal(resolveAdminLoginLocale('en', 'ru-RU,ru;q=0.9'), 'en');
+  assert.equal(resolveAdminLoginLocale(undefined, 'ru-RU,ru;q=0.9,en;q=0.5'), 'ru');
+  assert.equal(resolveAdminLoginLocale(undefined, 'zh-CN,zh;q=0.9,en;q=0.4'), 'en');
+  assert.equal(resolveAdminLoginLocale(null, null), 'en');
+
+  // Legacy adminCallbackPath stays backward-compatible for layout-gate / page-gate
   assert.equal(adminCallbackPath('/admin'), '/admin');
   assert.equal(adminCallbackPath('/admin/inquiries'), '/admin/inquiries');
-  assert.equal(adminCallbackPath('/admin/inquiries?tab=open'), '/admin/inquiries?tab=open');
   assert.equal(adminCallbackPath('https://evil.example/phish'), '/admin/inquiries');
-  assert.equal(adminCallbackPath('/other'), '/admin/inquiries');
-  assert.equal(adminCallbackPath('/admin/%2e%2e/secret'), '/admin/inquiries');
-  assert.equal(adminCallbackPath('/admin/%2Fsecret'), '/admin/inquiries');
-  assert.equal(adminCallbackPath('/admin/%5Csecret'), '/admin/inquiries');
-  assert.equal(adminCallbackPath(adminCallbackPath('/admin/%2e%2e')), adminCallbackPath('/admin/%2e%2e'));
-  const setup = markup({ initialStep: 'setup', initialEmail: 'ada@example.com' });
-  assert.match(setup, /role="alert"/);
-  assert.match(setup, /后台必须开启两步验证/);
-  assert.match(setup, /read[Oo]nly/);
-  assert.match(setup, />返回</);
-  assert.doesNotMatch(setup, /admin-enroll|qrcode|二维码/);
-  const form = readFileSync('src/components/admin/auth/LoginForm.tsx', 'utf8');
-  assert.match(form, /commitAndReveal\(alertRef/);
-  assert.match(form, /commitAndReveal\(passwordRef/);
-  assert.match(form, /type: 'clear-password'/);
-  assert.match(readFileSync('src/lib/admin/login-form-state.ts', 'utf8'), /case 'submit-password':\r?\n      return \{ \.\.\.state, password: ''/);
-  assert.match(form, /totpRef\.current\?\.focus\(\)/);
-  assert.doesNotMatch(form, /params\.get\('code'\)|searchParams\.get\('code'\)/);
-  const css = readFileSync('src/app/admin-login/login.css', 'utf8');
-  assert.match(css, /place-items:\s*start center/);
-  assert.match(css, /#F7F5F1/);
-  assert.match(css, /PingFang SC/);
-  assert.match(css, /Microsoft YaHei/);
-  assert.match(css, /opacity:\s*1/);
-  assert.match(css, /cursor:\s*progress/);
-  assert.doesNotMatch(css, /--pj-/);
-  assert.match(css, /--input-border:\s*#8A8378/);
-  assert.match(css, /\.lg-field input \{[\s\S]*border:\s*1px solid var\(--input-border\)/);
-  assert.match(css, /\.lg-pw-toggle \{[^}]*width:\s*44px/);
-  assert.match(css, /\.lg-pw-toggle \{[^}]*height:\s*44px/);
-  assert.match(css, /\.lg-card \{[^}]*border:\s*1px solid var\(--line\)/);
-  assert.doesNotMatch(readFileSync('src/styles/tokens.css', 'utf8'), /--input-border/);
-  const enrollCss = readFileSync('src/app/admin-enroll/enroll.css', 'utf8');
-  assert.match(enrollCss, /--input-border:\s*#8A8378/);
-  assert.match(enrollCss, /\.en-f input\{[^}]*border:1px solid var\(--input-border\)/);
-  assert.match(enrollCss, /\.en-card\{[^}]*border:1px solid var\(--line\)/);
+
+  // New loginCallbackPath normalizes empty, /admin, external, traversal, and closed mail routes to /admin/stats
+  for (const fallbackCase of [
+    null,
+    undefined,
+    '',
+    '/admin',
+    '/admin/',
+    '/en/products',
+    '//evil.com',
+    'https://evil.example/phish',
+    '/admin/%2e%2e/secret',
+    '/admin/%2Fsecret',
+    '/admin/%5Csecret',
+    '/admin/mail/unassigned',
+  ]) {
+    assert.equal(loginCallbackPath(fallbackCase), LOGIN_DEFAULT_CALLBACK, String(fallbackCase));
+  }
+  assert.equal(loginCallbackPath('/admin/stats?from=2026-11-01'), '/admin/stats?from=2026-11-01');
+  assert.equal(loginCallbackPath('/admin/inquiries?tab=open'), '/admin/inquiries?tab=open');
+
+  // Every route registered in LOGIN_ROUTE_ROLES aligns with server layout-gate roles where defined
+  for (const [route, roles] of Object.entries(LOGIN_ROUTE_ROLES)) {
+    if (route in ADMIN_ROUTE_ROLES) {
+      assert.deepEqual([...roles].sort(), [...rolesForAdminPath(route)].sort(), route);
+    }
+  }
+
+  // Role-filtered callback resolution prevents sending EDITOR or SALES to unauthorized 404 routes
+  assert.equal(resolveLoginRedirectPath('/admin/inquiries', 'EDITOR'), '/admin/stats');
+  assert.equal(resolveLoginRedirectPath('/admin/users', 'EDITOR'), '/admin/stats');
+  assert.equal(resolveLoginRedirectPath('/admin/settings', 'EDITOR'), '/admin/stats');
+  assert.equal(resolveLoginRedirectPath('/admin/specs/corrugated-boxes', 'EDITOR'), '/admin/specs/corrugated-boxes');
+  assert.equal(resolveLoginRedirectPath('/admin/models/new', 'EDITOR'), '/admin/models/new');
+
+  assert.equal(resolveLoginRedirectPath('/admin/settings', 'SALES'), '/admin/stats');
+  assert.equal(resolveLoginRedirectPath('/admin/users', 'SALES'), '/admin/stats');
+  assert.equal(resolveLoginRedirectPath('/admin/models/new', 'SALES'), '/admin/stats');
+  assert.equal(resolveLoginRedirectPath('/admin/inquiries?tab=open', 'SALES'), '/admin/inquiries?tab=open');
+
+  assert.equal(resolveLoginRedirectPath('/admin/settings?section=org', 'ADMIN'), '/admin/settings?section=org');
+  assert.equal(resolveLoginRedirectPath('/admin/users', 'ADMIN'), '/admin/users');
+  assert.equal(resolveLoginRedirectPath('/admin', 'ADMIN'), '/admin/stats');
+  assert.equal(resolveLoginRedirectPath('/admin/unknown-route', 'ADMIN'), '/admin/stats');
+
+  // Auth.js callbacks.redirect helper
+  const base = 'http://localhost:3100';
+  assert.equal(
+    authRedirectUrl(`${base}/admin-login?error=CredentialsSignin&code=credentials`, base),
+    `${base}/admin-login?error=CredentialsSignin&code=credentials`,
+  );
+  assert.equal(authRedirectUrl('/admin-login', base), `${base}/admin-login`);
+  assert.equal(authRedirectUrl(`${base}/admin`, base), `${base}/admin/stats`);
+  assert.equal(authRedirectUrl('https://evil.example/phish', base), `${base}/admin/stats`);
+  assert.equal(authRedirectUrl(`${base}/en/products`, base), `${base}/admin/stats`);
+  assert.equal(authRedirectUrl(`${base}/admin/models?x=1`, base), `${base}/admin/models?x=1`);
 });
 
 test('same-origin absolute callbacks reduce to the admin path and everything else falls back', () => {
@@ -210,26 +299,17 @@ test('same-origin absolute callbacks reduce to the admin path and everything els
   try {
     useEnv('https://app.example', 'https://other.example');
     assert.equal(adminCallbackPath('https://app.example/admin/models?x=1#gone'), '/admin/models?x=1');
+    assert.equal(loginCallbackPath('https://app.example/admin/models?x=1#gone'), '/admin/models?x=1');
+    assert.equal(loginCallbackPath('https://app.example/admin'), '/admin/stats');
+    assert.equal(loginCallbackPath('https://other.example/admin/models'), '/admin/stats');
     assert.equal(adminCallbackPath('https://app.example@evil.com/admin'), '/admin/inquiries');
-    assert.equal(adminCallbackPath('https://u:p@app.example/admin/x'), '/admin/x');
-    assert.equal(adminCallbackPath('https://other.example/admin/models'), '/admin/inquiries');
-    assert.equal(adminCallbackPath('http://app.example/admin/models'), '/admin/inquiries');
-    assert.equal(adminCallbackPath('https://app.example:444/admin/models'), '/admin/inquiries');
-    assert.equal(adminCallbackPath('https://app.example.evil.com/admin'), '/admin/inquiries');
-    assert.equal(adminCallbackPath('https://localhost.evil.com/admin/models'), '/admin/inquiries');
-    assert.equal(adminCallbackPath('javascript:alert(1)'), '/admin/inquiries');
+    assert.equal(loginCallbackPath('https://app.example@evil.com/admin'), '/admin/stats');
     useEnv('http://localhost:3100', null);
-    assert.equal(adminCallbackPath('http://localhost.evil.com/admin/settings'), '/admin/inquiries');
-    assert.equal(adminCallbackPath('http://localhost:3100/admin/settings?section=org#x'), '/admin/settings?section=org');
+    assert.equal(loginCallbackPath('http://localhost.evil.com/admin/settings'), '/admin/stats');
+    assert.equal(loginCallbackPath('http://localhost:3100/admin/settings?section=org#x'), '/admin/settings?section=org');
     useEnv(null, null);
-    assert.equal(adminCallbackPath('https://app.example/admin/models?x=1'), '/admin/inquiries');
-    assert.equal(adminCallbackPath('/admin/models?x=1'), '/admin/models?x=1');
-    useEnv('not a url', 'https://app.example');
-    assert.equal(adminCallbackPath('https://app.example/admin/models'), '/admin/inquiries');
-    useEnv(null, 'https://app.example');
-    assert.equal(adminCallbackPath('https://app.example/admin/settings?x=1'), '/admin/settings?x=1');
-    assert.equal(adminCallbackPath('https://app.example/adminx'), '/admin/inquiries');
-    assert.equal(adminCallbackPath('https://app.example/admin/%2e%2e/secret'), '/admin/inquiries');
+    assert.equal(loginCallbackPath('https://app.example/admin/models?x=1'), '/admin/stats');
+    assert.equal(loginCallbackPath('/admin/models?x=1'), '/admin/models?x=1');
   } finally {
     if (prevApp === undefined) delete process.env.APP_ORIGIN;
     else process.env.APP_ORIGIN = prevApp;

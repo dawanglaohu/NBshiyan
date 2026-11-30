@@ -20,3 +20,24 @@ export const ADMIN_ROUTES = {
 } as const;
 
 export type AdminRouteId = keyof typeof ADMIN_ROUTES;
+
+/** Public-to-admin auth entry routes registered by M3-T6; display hint only, never authorization. */
+export const AUTH_ROUTES = {
+  login: {
+    id: 'admin-login',
+    path: '/admin-login',
+    entryId: 'footer-admin-login',
+  },
+  enroll: {
+    id: 'admin-enroll',
+    path: '/admin-enroll',
+    entryId: 'login-enroll',
+  },
+  recovery: {
+    id: 'admin-recovery',
+    path: '/admin-recovery',
+    entryId: 'login-recovery',
+  },
+} as const;
+
+export type AuthRouteId = keyof typeof AUTH_ROUTES;
