@@ -1,18 +1,18 @@
 import { execFileSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { PrismaClient, type Role } from '@prisma/client';
-import { test as base, expect, type BrowserContext, type Locator, type Page, type Response } from '@playwright/test';
+import { test as base, expect, type BrowserContext, type Locator, type Page } from '@playwright/test';
 import { authenticator } from 'otplib';
 import {
-  AdminChatSyncDTOSchema, ChatSummaryPageDTOSchema,
+  AdminChatSyncDTOSchema,
   MessageReceivedDTOSchema, ReadDTOSchema,
 } from '../src/lib/contracts/chat';
 import { IdSchema } from '../src/lib/contracts/common';
 import { BASE } from '../scripts/base-url';
 import { E2E_EDGE_AUTH_SECRET } from '../scripts/e2e-edge-auth';
 import { RUN_AUTH_TOTP } from './run-auth';
+import { INBOX_API, inboxDTO, openInbox, watchInbox } from './operator-inbox';
 
-const INBOX_API = '/api/admin/chat/conversations';
 const VISITOR_API = '/api/chat/conversations';
 const PASSWORD = 'm4t6-e2e-Passw0rd!';
 const TALL_MESSAGE = Array(84).fill('More detail about the sample cartons.').join('\n');
@@ -115,28 +115,6 @@ async function loginFromFooter(page: Page, user: Awaited<ReturnType<typeof seedO
   await page.getByTestId('footer-admin-login').click();
   await expect(page).toHaveURL(/\/admin-login(?:\?.*)?$/);
   await enterCredentials(page, user);
-}
-
-function watchInbox(page: Page, matches: (url: URL) => boolean = () => true) {
-  return page.waitForResponse((response) => {
-    const url = new URL(response.url());
-    return response.request().method() === 'GET' && url.pathname === INBOX_API &&
-      url.searchParams.get('limit') === '25' && matches(url);
-  });
-}
-
-async function inboxDTO(response: Response) {
-  expect(response.status()).toBe(200);
-  return ChatSummaryPageDTOSchema.parse(await response.json());
-}
-
-async function openInbox(page: Page, mobile = false) {
-  if (mobile) await page.locator('.adm-menu').tap();
-  const response = watchInbox(page);
-  const link = page.getByTestId('admin-chat-link');
-  await (mobile ? link.tap() : link.click());
-  await expect(page).toHaveURL(/\/admin\/chat$/);
-  return inboxDTO(await response);
 }
 
 function readPOST(page: Page, id: string) {
