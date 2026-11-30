@@ -21,7 +21,8 @@
 .operator-chat-heading h1 { font-size: 1.5rem; line-height: 1.25; }
 .operator-chat-filters,
 .operator-chat-pagination { justify-content: flex-start; }
-.operator-chat-filters label { display: grid; gap: 4px; font-weight: 600; }
+.operator-chat-filter { display: grid; gap: 4px; }
+.operator-chat-filter label { font-weight: 600; }
 
 .operator-chat :where(button, select, .operator-chat-button, .operator-chat-panel, .operator-chat-list a) {
   border: var(--pj-border-width) solid var(--pj-border);

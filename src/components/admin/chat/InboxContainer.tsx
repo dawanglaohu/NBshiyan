@@ -123,9 +123,9 @@ export default function InboxContainer() {
       {!allowed ? <p className="operator-chat-panel" role="status">Conversation access is unavailable.</p> : (
         <>
           <div className="operator-chat-filters" role="group" aria-label="Conversation filters">
-            <label>
-              Status
-              <select value={filters.status ?? ''} onChange={(event) => {
+            <div className="operator-chat-filter">
+              <label htmlFor="chat-filter-status">Status</label>
+              <select id="chat-filter-status" value={filters.status ?? ''} onChange={(event) => {
                 const status = event.target.value;
                 changeFilters({ ...filters, status: status === 'OPEN' || status === 'CLOSED' ? status : undefined });
               }}>
@@ -133,15 +133,15 @@ export default function InboxContainer() {
                 <option value="OPEN">Open</option>
                 <option value="CLOSED">Closed</option>
               </select>
-            </label>
-            <label>
-              Read state
-              <select value={String(filters.unreadOnly)}
+            </div>
+            <div className="operator-chat-filter">
+              <label htmlFor="chat-filter-read">Read state</label>
+              <select id="chat-filter-read" value={String(filters.unreadOnly)}
                 onChange={(event) => changeFilters({ ...filters, unreadOnly: event.target.value === 'true' })}>
                 <option value="false">All conversations</option>
                 <option value="true">Unread only</option>
               </select>
-            </label>
+            </div>
           </div>
           {failed && <div className="operator-chat-panel operator-chat-feedback">
             <p role="status">Could not load conversations. {page && 'Showing the last loaded page.'}</p>
