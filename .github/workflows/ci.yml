@@ -485,6 +485,8 @@ jobs:
           # M4-T7 聊天保留候选与默认拒绝真实清理：专属回环地址 + require；缺地址直接失败，不回退通用 DATABASE_URL。
           M4T7_TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/e2e
           M4T7_REQUIRE_DATABASE: 'true'
+          M4T13_TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/e2e
+          M4T13_REQUIRE_DATABASE: 'true'
         run: |
           set -o pipefail
           cat > /tmp/m3t2-file-gate.cjs <<'EOF'
@@ -504,6 +506,7 @@ jobs:
               'tests/chat-operator-read.http.test.ts',
               'tests/chat-operator-write.http.test.ts',
               'tests/chat-retention-dryrun.http.test.ts',
+              'tests/chat-retention-concurrency.db.test.ts',
               'tests/stats-query.db.test.ts',
               'tests/stats-route.test.ts',
               'tests/stats-business.test.ts',
@@ -569,6 +572,7 @@ jobs:
             tests/chat-operator-read.http.test.ts \
             tests/chat-operator-write.http.test.ts \
             tests/chat-retention-dryrun.http.test.ts \
+            tests/chat-retention-concurrency.db.test.ts \
             tests/stats-query.db.test.ts \
             tests/stats-route.test.ts \
             tests/stats-business.test.ts \
@@ -620,6 +624,7 @@ jobs:
             'tests/chat-operator-read.http.test.ts',
             'tests/chat-operator-write.http.test.ts',
             'tests/chat-retention-dryrun.http.test.ts',
+            'tests/chat-retention-concurrency.db.test.ts',
             'tests/stats-query.db.test.ts',
             'tests/stats-route.test.ts',
             'tests/stats-business.test.ts',
@@ -682,6 +687,8 @@ jobs:
           # M4-T7 精确分母 16（9 纯单测 + 7 隔离 PG 真库用例）；防止真库 suite 级 skip 被 pass>=1 宽门吞掉。
           grep -Fqx $'tests/chat-retention-dryrun.http.test.ts\tpass=16\tfail=0\tskip=0\ttodo=0\tcancelled=0' /tmp/m3t2-file-gate.txt
           grep -Eq '^[[:space:]]*ok [0-9]+ - M4-T7 隔离 PostgreSQL 真实接线、保留期限与拒绝删除验收$' /tmp/pg-regressions.tap
+          grep -Fqx $'tests/chat-retention-concurrency.db.test.ts\tpass=7\tfail=0\tskip=0\ttodo=0\tcancelled=0' /tmp/m3t2-file-gate.txt
+          grep -Eq '^[[:space:]]*ok [0-9]+ - M4-T13 isolated PostgreSQL chat retention$' /tmp/pg-regressions.tap
           # M6-T6 精确分母 9（6 纯契约单测 + 3 PG/Auth.js 真库用例）；防止真库 suite 级 skip 被 pass>=1 宽门吞掉。
           grep -Fqx $'tests/stats-route.test.ts\tpass=9\tfail=0\tskip=0\ttodo=0\tcancelled=0' /tmp/m3t2-file-gate.txt
           grep -Eq '^[[:space:]]*ok [0-9]+ - M6-T6 GET /api/admin/stats PostgreSQL \+ Auth\.js integration$' /tmp/pg-regressions.tap
