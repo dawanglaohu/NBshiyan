@@ -1150,8 +1150,19 @@ jobs:
             printf 'A3_ERROR_PATTERN=%s\n' "$error_pattern"
             printf 'A3_FLOW_PATTERN=%s\n' "$flow_pattern"
           } >> "$GITHUB_ENV"
+      - name: Playwright A3 运营收件箱（3/241，独立数据库与应用进程）
+        id: e2e_chat_inbox
+        if: ${{ !cancelled() && steps.e2e_partition.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -c 'CREATE DATABASE "m4t6_chat_inbox_e2e"'
+          export DATABASE_URL=postgresql://postgres:postgres@localhost:5432/m4t6_chat_inbox_e2e
+          pnpm exec prisma db push --skip-generate
+          bash "$A3_DRIVER_DIR/run.sh" main-chat-inbox
       - name: Playwright A3 主段（241例，含同次 RUM 检查）
         id: e2e_main
+        if: ${{ !cancelled() && steps.e2e_partition.outcome == 'success' && steps.e2e_chat_inbox.outputs.released == 'true' }}
         shell: bash
         run: bash "$A3_DRIVER_DIR/run.sh" main
       - name: Playwright A3 主段统计用例（3/241，独立应用进程）
@@ -1174,19 +1185,9 @@ jobs:
           export DATABASE_URL=postgresql://postgres:postgres@localhost:5432/m6t7_source_states_e2e
           pnpm exec prisma db push --skip-generate
           bash "$A3_DRIVER_DIR/run.sh" main-stats-source-states
-      - name: Playwright A3 运营收件箱（3/241，独立数据库与应用进程）
-        id: e2e_chat_inbox
-        if: ${{ !cancelled() && steps.e2e_partition.outcome == 'success' && steps.e2e_source_states.outputs.released == 'true' }}
-        shell: bash
-        run: |
-          set -Eeuo pipefail
-          psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -c 'CREATE DATABASE "m4t6_chat_inbox_e2e"'
-          export DATABASE_URL=postgresql://postgres:postgres@localhost:5432/m4t6_chat_inbox_e2e
-          pnpm exec prisma db push --skip-generate
-          bash "$A3_DRIVER_DIR/run.sh" main-chat-inbox
       - name: Playwright A3 模型事件段（14例，新应用进程）
         id: e2e_model
-        if: ${{ !cancelled() && steps.e2e_partition.outcome == 'success' && steps.e2e_chat_inbox.outputs.released == 'true' }}
+        if: ${{ !cancelled() && steps.e2e_partition.outcome == 'success' && steps.e2e_source_states.outputs.released == 'true' }}
         shell: bash
         run: bash "$A3_DRIVER_DIR/run.sh" model
       - name: Playwright A3 同意写段（14例，新应用进程）

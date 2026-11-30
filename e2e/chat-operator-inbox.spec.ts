@@ -4,9 +4,10 @@ import { PrismaClient, type Role } from '@prisma/client';
 import { test as base, expect, type BrowserContext, type Locator, type Page, type Response } from '@playwright/test';
 import { authenticator } from 'otplib';
 import {
-  AdminChatSyncDTOSchema, ChatSummaryPageDTOSchema, ConversationReceivedDTOSchema,
+  AdminChatSyncDTOSchema, ChatSummaryPageDTOSchema,
   MessageReceivedDTOSchema, ReadDTOSchema,
 } from '../src/lib/contracts/chat';
+import { IdSchema } from '../src/lib/contracts/common';
 import { BASE } from '../scripts/base-url';
 import { E2E_EDGE_AUTH_SECRET } from '../scripts/e2e-edge-auth';
 import { RUN_AUTH_TOTP } from './run-auth';
@@ -81,10 +82,15 @@ async function submitConsultation(page: Page, bodyText: string) {
   await page.getByTestId('chat-send').click();
   const response = await posted;
   expect([200, 201]).toContain(response.status());
-  const received = ConversationReceivedDTOSchema.parse(await response.json());
-  expect(received.message.bodyText).toBe(bodyText);
   await expect(page.getByTestId('chat-receipt')).toHaveAttribute('data-seq', '1');
-  return received.conversationId;
+  // The persisted receipt survives Chromium discarding the original response body.
+  const id = IdSchema.parse(await page.getByTestId('chat-panel').getAttribute('data-conversation-id'));
+  const saved = await db.chatMessage.findUniqueOrThrow({
+    where: { conversationId_seq: { conversationId: id, seq: 1 } },
+    select: { bodyText: true },
+  });
+  expect(saved.bodyText).toBe(bodyText);
+  return id;
 }
 
 async function appendVisitor(page: Page, id: string, bodyText: string) {
