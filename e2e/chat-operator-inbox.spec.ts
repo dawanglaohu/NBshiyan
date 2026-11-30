@@ -231,10 +231,10 @@ test('M4-T6 footer login, persisted inbox paging, unseen sequence and revocation
   });
   const denied = operator.waitForResponse((response) => {
     const { pathname } = new URL(response.url());
-    return response.status() === 403 && (pathname === INBOX_API || pathname === INBOX_API + '/' + id);
+    return response.request().method() === 'GET' && response.status() === 403 && (pathname === INBOX_API || pathname === INBOX_API + '/' + id);
   });
   await db.user.update({ where: { id: user.id }, data: { role: 'EDITOR' } });
-  expect(await (await denied).json()).toMatchObject({ error: 'forbidden' });
+  expect(await readResponseJson(await denied, operator.context())).toMatchObject({ error: 'forbidden' });
   await expect(operator.getByText(body, { exact: true })).toHaveCount(0);
   await expect(operator.getByTestId('admin-chat-link')).toHaveCount(0);
   const afterDenial = chatRequests.length;

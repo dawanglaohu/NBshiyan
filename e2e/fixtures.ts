@@ -46,8 +46,8 @@ export async function closeRoutedContext(
 }
 
 /**
- * 读取页面真实触发的接口 JSON；当页面在拿到 200 后立刻触发整页跳转（如 window.location.assign）
- * 导致 CDP 回收旧文档响应体时，使用同一已登录浏览器上下文的真实 cookie 重放同一 URL 读取。
+ * 读取页面真实触发的接口 JSON；当浏览器在页面切换时
+ * 释放 GET 正文时，用同一浏览器上下文重读同一 URL，并核对两次 HTTP 状态一致。
  */
 export async function readResponseJson(response: Response, context: BrowserContext): Promise<unknown> {
   try {
@@ -57,7 +57,7 @@ export async function readResponseJson(response: Response, context: BrowserConte
     if (response.request().method() !== 'GET' ||
         !/Network\.getResponseBody.*(?:No data found for resource with given identifier|No resource with given identifier found)|Response body is not available for a response that was navigated away from/i.test(message)) throw error;
     const replay = await context.request.get(response.url());
-    expect(replay.status()).toBe(200);
+    expect(replay.status()).toBe(response.status());
     return replay.json();
   }
 }
