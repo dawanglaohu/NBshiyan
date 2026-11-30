@@ -7,6 +7,7 @@ import AdminSessionActivity, { reportAdminActivity } from '@/components/admin/au
 import { getAccount } from '@/lib/client/account';
 import type { AccountDTO } from '@/lib/contracts/account';
 import { ADMIN_ROUTES } from '@/lib/navigation/routes';
+import { OperatorInboxLink, OperatorInboxProvider } from './chat/InboxContainer';
 import { signOut } from 'next-auth/react';
 import UnassignedNav from './mail/UnassignedNav';
 import { UNASSIGNED_MAIL_LIVE } from '@/lib/admin/mail/features';
@@ -110,7 +111,12 @@ export default function AdminShell({ children, role }: { children: React.ReactNo
   // 手机端抽屉关着时侧栏整块 inert（不可聚焦、读屏读不到）；桌面端常驻
   const hidden = mobile && !open;
 
+  const chatPath = ADMIN_ROUTES.chat.path;
+  const currentRole = account?.role ?? role;
+  const chatEnabled = !accountCleared && (currentRole === 'ADMIN' || currentRole === 'SALES');
+
   return (
+    <OperatorInboxProvider enabled={chatEnabled} showPage={path === chatPath}>
     <MailGateContext.Provider value={mailGate}>
     <div className="adm" data-nav={open ? 'open' : 'closed'} data-mail={mailGate.state}>
       <AdminSessionActivity onUnauthorized={onUnauthorized} />
@@ -129,6 +135,7 @@ export default function AdminShell({ children, role }: { children: React.ReactNo
               {n.label}{n.href === '/admin/inquiries' && newCount ? <span className="count" aria-label={`${newCount} 条新询盘`}>{newCount}</span> : null}
             </Link>
           : <a key={n.href} className="soon" role="link" aria-disabled="true" title="待开发">{n.label}</a>)}
+        <OperatorInboxLink active={path === chatPath || path.startsWith(chatPath + '/')} />
         {UNASSIGNED_MAIL_LIVE && mailEnabled && mailGate.state !== 'off' && role === 'ADMIN' && <UnassignedNav active={path.startsWith('/admin/mail')} />}
         {/* 账号区：角色与账号数据来自 GET /api/admin/account（服务端会话），不由客户端推断。 */}
         <div className="adm-account" data-testid="admin-account">
@@ -152,5 +159,6 @@ export default function AdminShell({ children, role }: { children: React.ReactNo
       </main>
     </div>
     </MailGateContext.Provider>
+    </OperatorInboxProvider>
   );
 }

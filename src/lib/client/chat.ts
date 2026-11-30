@@ -6,6 +6,9 @@ import {
   type AnalyticsEventDTO,
 } from '@/lib/contracts/analytics';
 import {
+  AdminChatSyncDTOSchema,
+  ChatSummaryPageDTOSchema,
+  ChatSummaryQuerySchema,
   ChatMessageRequestSchema,
   ChatMessagesQuerySchema,
   ChatReadRequestSchema,
@@ -16,6 +19,8 @@ import {
   ConversationReceivedDTOSchema,
   MessageReceivedDTOSchema,
   ReadDTOSchema,
+  type AdminChatSyncDTO,
+  type ChatSummaryQuery,
   type ChatAuthorReferenceDTO,
   type ChatConversationDTO,
   type ChatMessageDTO,
@@ -477,6 +482,70 @@ export async function markChatRead(
     locale,
     signal: options?.signal,
     transport: options?.transport,
+  });
+}
+
+const ADMIN_CHAT_CONVERSATIONS = '/api/admin/chat/conversations';
+
+export function fetchAdminChatInbox(query: Partial<ChatSummaryQuery>, signal: AbortSignal) {
+  const { status, cursor, limit, unreadOnly } = ChatSummaryQuerySchema.parse(query);
+  const search = new URLSearchParams({ limit: String(limit), unreadOnly: String(unreadOnly) });
+  if (status) search.set('status', status);
+  if (cursor) search.set('cursor', cursor);
+  return requestApi({
+    path: `${ADMIN_CHAT_CONVERSATIONS}?${search}`,
+    method: 'GET',
+    schema: ChatSummaryPageDTOSchema,
+    audience: 'admin',
+    locale: 'en',
+    signal,
+  });
+}
+
+export async function fetchAdminChatUpdates(id: string, afterSeq: number, signal: AbortSignal):
+Promise<ClientApiResult<AdminChatSyncDTO>> {
+  const safeId = IdSchema.parse(id);
+  let cursor = afterSeq;
+  const { limit } = ChatMessagesQuerySchema.parse({});
+  const messages: AdminChatSyncDTO['messages'] = [];
+  const authors: AdminChatSyncDTO['authors'] = [];
+  const notifications: AdminChatSyncDTO['notifications'] = [];
+  for (let page = 1; ; page += 1) {
+    const search = new URLSearchParams({ afterSeq: String(cursor), limit: String(limit) });
+    const result = await requestApi({
+      path: `${ADMIN_CHAT_CONVERSATIONS}/${safeId}?${search}`,
+      method: 'GET',
+      schema: AdminChatSyncDTOSchema,
+      audience: 'admin',
+      locale: 'en',
+      signal,
+    });
+    if (signal.aborted) return adaptApiError({ kind: 'cancelled', locale: 'en', audience: 'admin', attempts: page });
+    if (!result.ok) return result;
+    const data = result.data;
+    if (data.conversation.id !== safeId || data.nextAfterSeq < cursor ||
+        (data.messages[0] && data.messages[0].seq !== cursor + 1)) {
+      return adaptApiError({ kind: 'http', status: 502, locale: 'en', audience: 'admin', attempts: page });
+    }
+    messages.push(...data.messages);
+    authors.push(...data.authors);
+    notifications.push(...data.notifications);
+    if (!data.hasMore || page === CHAT_SYNC_MAX_PAGES) {
+      return { ...result, data: { ...data, messages, authors, notifications } };
+    }
+    cursor = data.nextAfterSeq;
+  }
+}
+
+export function markAdminChatRead(id: string, lastReadSeq: number, signal: AbortSignal) {
+  return requestApi({
+    path: `${ADMIN_CHAT_CONVERSATIONS}/${IdSchema.parse(id)}/read`,
+    method: 'POST',
+    body: ChatReadRequestSchema.parse({ lastReadSeq }),
+    schema: ReadDTOSchema,
+    audience: 'admin',
+    locale: 'en',
+    signal,
   });
 }
 

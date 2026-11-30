@@ -183,6 +183,13 @@
   border-left:var(--pj-border-width) solid var(--pj-accent);
   font-weight:600;
 }
+.adm-side .operator-chat-nav-count{
+  background:var(--pj-accent);
+  color:var(--pj-on-accent);
+  border:var(--pj-border-width) solid var(--pj-border);
+  border-radius:var(--pj-radius);
+  box-shadow:var(--pj-shadow);
+}
 .adm-side a:focus-visible{
   outline:var(--pj-focus-width) solid var(--pj-accent);
   outline-offset:var(--pj-focus-offset);

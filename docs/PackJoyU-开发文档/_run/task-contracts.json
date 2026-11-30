@@ -1994,7 +1994,15 @@
         "src/lib/navigation/routes.ts",
         "messages/en.json",
         "messages/ru.json",
-        "e2e/chat-operator-inbox.spec.ts"
+        "e2e/chat-operator-inbox.spec.ts",
+        "src/lib/server/admin/layout-gate.ts",
+        "src/lib/admin/safe-callback.ts",
+        "tests/admin-login-form.test.ts",
+        "tests/admin-page-outage.test.ts",
+        "e2e/admin-login-ui.spec.ts",
+        ".github/workflows/ci.yml",
+        "tests/stats-route.test.ts",
+        "tests/stats-reliability.test.ts"
       ],
       "outputPaths": [
         "src/app/admin/chat/",

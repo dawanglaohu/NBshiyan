@@ -28,6 +28,8 @@ function fail(): never {
 };
 
 const PAGE_FILES = [
+  'src/app/admin/chat/page.tsx',
+  'src/app/admin/chat/[id]/page.tsx',
   'src/app/admin/inquiries/page.tsx',
   'src/app/admin/inquiries/[id]/page.tsx',
   'src/app/admin/mail/unassigned/page.tsx',
@@ -125,6 +127,8 @@ before(async () => {
   const require = createRequire(import.meta.url);
   const extensions = (require('node:module') as { _extensions: Record<string, (module: NodeModule & { _compile: (code: string, filename: string) => void }, filename: string) => void> })._extensions;
   extensions['.css'] = (module, filename) => { module._compile('module.exports = {};', filename); };
+  const inbox = (await import('../src/app/admin/chat/page')).default;
+  const thread = (await import('../src/app/admin/chat/[id]/page')).default;
   const inquiries = (await import('../src/app/admin/inquiries/page')).default;
   const inquiryId = (await import('../src/app/admin/inquiries/[id]/page')).default;
   const mail = (await import('../src/app/admin/mail/unassigned/page')).default;
@@ -135,6 +139,8 @@ before(async () => {
   const stats = (await import('../src/app/admin/stats/page')).default;
   const users = (await import('../src/app/admin/users/page')).default;
   loaded.push(
+    { href: '/admin/chat', render: () => inbox() },
+    { href: '/admin/chat/abc', render: () => thread({ params: Promise.resolve({ id: 'abc' }) }) },
     { href: '/admin/inquiries', render: () => inquiries() },
     { href: '/admin/inquiries/abc', render: () => inquiryId({ params: Promise.resolve({ id: 'abc' }) }) },
     { href: '/admin/mail/unassigned', render: () => mail() },
@@ -162,15 +168,18 @@ async function assertCards(body: RegExp, other: RegExp) {
     assert.match(html, new RegExp(`href="${page.href}"`), page.href);
     assert.equal(html.includes('evil'), false, page.href);
     assert.equal(html.includes('signin'), false, page.href);
+    if (page.href === '/admin/chat' || page.href.startsWith('/admin/chat/')) {
+      assert.doesNotMatch(html, /operator-chat|aria-label="Messages"/, page.href);
+    }
   }
 }
 
-test('503 render: all eight admin pages show the database card', async () => {
+test('503 render: all guarded admin pages show the database card', async () => {
   mode = 'down';
   await assertCards(/数据库连接出现问题，这不会让你退出登录，请稍后重试。/, /服务暂时出错/);
 });
 
-test('500 render: all eight admin pages show the internal card', async () => {
+test('500 render: all guarded admin pages show the internal card', async () => {
   mode = 'unknown';
   await assertCards(/服务暂时出错，这不会让你退出登录，请稍后重试。/, /数据库连接出现问题/);
 });

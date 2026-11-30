@@ -1,0 +1,51 @@
+{
+  "scope": "task-contract",
+  "tasks": {
+    "M2-T8": {
+      "contractHash": "b72d0378b731fab402ccf2d7e35d2272eec37e2108b320145368e5af5d080749",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M4-T14": {
+      "contractHash": "89d4d5900ff1fded7cf0335a61f165dab510c7aa959010dc37a4d3e271b925f7",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M4-T6": {
+      "contractHash": "ae5b2750f1f184277622bd1316199d6a54ae8c860bbc3d6dfec31a83f7d0bbc4",
+      "evidence": [
+        "第19节 M4-T6 和第13节 E-31/32/34/35/41/76/77/78/79 要求从角色菜单进入真实收件箱和只读正文，只确认实际可见的连续消息。人工发送控件归 M4-T14。第07节的 frontendRoutes 是全项目注册范围，当前入口是 SiteFooter.tsx 的登录链接、AdminShell.tsx:138 和两张聊天页。第17节要求真实服务、PostgreSQL 与 CI 浏览器回归。",
+        "M4-T3 的列表、正文及 read 路由分别在 src/app/api/admin/chat/conversations/route.ts:9、[id]/route.ts:9、[id]/read/route.ts:11。M3-T7 提供后台壳；M4-T9 的 createChatPoller 在两个容器使用。src/lib/client/chat.ts:491、505、540 复用同源 DTO 和请求适配器。列表游标为快照键，消息 afterSeq 单独分页；read 事务重查当前运营角色并按 MAX 写入。",
+        "补丁只给 M4-T6 增列中央角色表、安全回跳、两个单测、登录 E2E、CI 工作流和 A3 分区断言共七条支持路径。M2-T8、M4-T14、M7-T1/T4/T8/T9/T10 的上下文字段逐一对比相同，仅供应方哈希传播；revalidation.json 为空。开放 PR #563 也触及 CI，M4-T6 的 CI 编辑限定到 A3 实际收集和执行。",
+        "PR #584 实施 head 2801849e 的 build-and-audit 单测两项红；e2e 的登录分段仍预期 SALES 访问已上线收件箱回退。任务范围内 e2e/chat-operator-inbox.spec.ts 尚未提交。契约复核仅登记要求和有效路径，产品验收仍在原 PR 返工。",
+        "三种视口 GIF 均为66帧，与资产树的 blob 及本地清单相符。两页的六份密度报告均无横向溢出；桌面 D1-D6 均通过，移动端适用项通过。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T1": {
+      "contractHash": "fe3ac95bf4236cb28d99a035b8378163492b88b2fef3b5bdb6a4b24abadbdaf2",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M7-T10": {
+      "contractHash": "8c22597ca86e8fe998b12caba2b812b543cb9cb13453f766799ef3d7fac3224f",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M7-T4": {
+      "contractHash": "b4b139bf261ecefc700fba42754a821aea45589c24944fa54b66fa218c790f32",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M7-T8": {
+      "contractHash": "d069b77bbcd0f28db816e20e444fa466856f77497b14d48a31e9c1d8f67a1435",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M7-T9": {
+      "contractHash": "f3f84eb43094ffd2e47e9ab2d2a39771d02b06b3929b3e9132d1535161c0b45a",
+      "evidence": [],
+      "verdict": "pending"
+    }
+  }
+}

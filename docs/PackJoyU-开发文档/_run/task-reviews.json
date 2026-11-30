@@ -956,15 +956,15 @@
     "verdict": "pass"
   },
   "M4-T6": {
-    "compiler": "dca50b4d1e98373ff7d58d42cec1ed1ad07e7837d20386f3fbfd077b9dc72469",
-    "contractHash": "764beea99fcb0fb93b3b3dafbe6e0962cc3d2fdb3f299e0779296ea29b4517ba",
+    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+    "contractHash": "80e2e4b33fe879af31a92a6d5dfddaa2eb1f75e912972273bd6e99833fb7ab6b",
     "evidence": [
-      "本项仅为文档契约差量复核，非代码实现验收：任务M4-T6《接通运营收件箱和只读会话页》；逐字段比较M3-T1-security-repair补丁before/after，本任务唯一变化严格为hash，完整context和effectivePaths逐值相等。",
-      "任务标题/模块/前置/input/output/accept/edges、definition能力与阶段、有效路径、wiring、共享章节与架构/视觉/skill指引均未改变；哈希变化来自上游M3-T1契约补齐必要支持路径的依赖传播，不引入或删除本任务验收条款。",
-      "补丁直接源差异仅_run/task-contracts.json中M3-T1追加11个必要支持路径：合法account实现模块、实际Auth.js route及旧凭证撤销调用路由、相关回归夹具和既有CI/standalone中的network验收；M3-T1三项原验收标准和边界不变。未运行或声明本任务业务代码/页面/素材通过，不执行--landed，不清除继承的needsReview。",
-      "可复算证据：contract-review/inspect-network-delta-only.py及network-delta-inspection.json（仓库外planning）；以当前补丁完整before/after和实际源JSON一致性校验为准，源再变更须重新核对。"
+      "复核第19节 M4-T6、13节 E-31/32/34/35/41/76/77/78/79 及17节真实浏览器验收。前置 M4-T3 的运营列表、正文及 read 接口、M3-T7 后台壳、M4-T9 单在途轮询继续复用。本轮核对上一轮 R1–R4，产品改动对应 b6e138df0caf84caa27b2c8a51890282e75d2b56。",
+      "R1: ThreadContainer.tsx:73 处理打开的抽屉、收起过渡与固定顶栏裁剪；e2e/chat-operator-inbox.spec.ts:281 等待真实响应，核对遮挡命中、POST 目标和数据库游标 0→1，顶栏遮住下一条时维持 1。R2: layout-gate.ts:22 和 safe-callback.ts:85 登记相同角色并校验单段 ID，详情页和 API 保留独立守卫；同一 E2E 文件:355 核对授权和默认回跳。",
+      "R3: tests/admin-page-outage.test.ts:130、171 将两个真实页面加入 500/503 渲染及正文排除断言。R4: GitHub Actions 46414072807 的 build-and-audit 已成功，e2e job 141832166981 的独立收件箱步骤已成功。E2E 以真实 POST、UI 回执和数据库消息核验建会；配置收集 272，分区 241/14/14/2/1，三个指定用例须无跳过。PR 内三份 GIF 的 Git blob 与资产分支一致，六份 JSON 对应同一实现提交，横溢出为零。",
+      "本补丁仅将 tests/stats-reliability.test.ts 加入 M4-T6 支持路径；第864行起与 tests/stats-route.test.ts 都校验同一 A3 分区，既有专库与 14 项执行断言保留。其余开放 PR 未修改该文件。逐项比较七个下游契约上下文未变，只传播前置哈希；已落地待复验数为零。"
     ],
-    "reviewed": "2026-10-22T15:02:58.343129+00:00",
+    "reviewed": "2026-11-30T12:38:57.500610+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
