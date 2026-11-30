@@ -177,7 +177,8 @@
     "passwordRequired": "Enter your password.",
     "totpInvalid": "Enter a 6-digit numeric authenticator code.",
     "enrollLink": "First authenticator setup",
-    "recoveryLink": "Cannot use your authenticator?"
+    "recoveryNotePrefix": "Cannot use your authenticator?",
+    "recoveryNote": "Self-service recovery is not yet available on this page. Contact an administrator or the server owner for recovery assistance."
   },
   "Quote": {
     "title": "Quote list",

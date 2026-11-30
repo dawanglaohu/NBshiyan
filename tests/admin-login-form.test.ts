@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import * as React from 'react';
 (globalThis as { React?: typeof React }).React = React;
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -12,7 +12,7 @@ import LoginForm, {
   normalizeTotpInput,
 } from '../src/components/admin/auth/LoginForm';
 import AdminLoginPage from '../src/app/admin-login/page';
-import { parseLogin } from '../src/auth';
+import { credentialsFromRaw, parseLogin } from '../src/auth';
 import { RememberDeviceSchema } from '../src/lib/contracts/account';
 import { throwTotpRequired } from '../src/lib/server/admin/login-challenge';
 import { TOTP_REQUIRED_CODE } from '../src/lib/admin/login-step';
@@ -21,8 +21,11 @@ import {
   rolesForAdminPath,
 } from '../src/lib/server/admin/layout-gate';
 import {
+  AUTH_ROUTES,
+  DELIVERED_ADMIN_ROUTE_ROLES,
+} from '../src/lib/navigation/routes';
+import {
   LOGIN_DEFAULT_CALLBACK,
-  LOGIN_ROUTE_ROLES,
   adminCallbackPath,
   authRedirectUrl,
   loginCallbackPath,
@@ -64,7 +67,11 @@ test('default totp mode renders account + 6-digit code, rememberDevice, E-09 not
     assert.match(html, /id="admin-login-remember"[^>]*type="checkbox"/);
     assert.match(html, /data-testid="login-submit"[^>]*disabled/);
     assert.match(html, /data-testid="login-enroll"[^>]*href="\/admin-enroll"/);
-    assert.match(html, /data-testid="login-recovery"[^>]*href="\/admin-recovery"/);
+    assert.match(html, /<p(?=[^>]*\bid="admin-login-recovery-note")(?=[^>]*\bdata-testid="login-recovery-note")/);
+    assert.ok(html.includes(copy.recoveryNotePrefix));
+    assert.ok(html.includes(copy.recoveryNote));
+    assert.doesNotMatch(html, /href="\/admin-recovery"|data-testid="login-recovery"/);
+    assert.equal('recovery' in AUTH_ROUTES, false);
     assert.doesNotMatch(html, /id="admin-login-password"|name="password"|type="password"/);
     assert.doesNotMatch(html, /name="recoveryCode"|recoveryCode/i);
   }
@@ -123,26 +130,70 @@ test('credentials payload and Auth.js schema parsing enforce E-95 rememberDevice
   });
   assert.equal('recoveryCode' in pwdChecked, false);
 
-  // E-95: unchecked ('false'), omitted (undefined), blank (''), and boolean false all resolve to false
+  // E-95 & R1: explicit password/totp modes accept omitted/false/'false' -> false and 'true' -> true,
+  // but reject blank/whitespace and arbitrary invalid rememberDevice strings.
   assert.equal(RememberDeviceSchema.parse('false'), false);
   assert.equal(RememberDeviceSchema.parse(undefined), false);
   assert.equal(RememberDeviceSchema.parse(false), false);
   assert.equal(RememberDeviceSchema.parse('true'), true);
-  for (const invalid of ['1', '0', 'on', 'yes', 'TRUE', true, 1, {}]) {
+  for (const invalid of ['', '   ', '\t\n', '1', '0', 'on', 'yes', 'TRUE', true, 1, {}]) {
     assert.equal(RememberDeviceSchema.safeParse(invalid).success, false, `must reject ${JSON.stringify(invalid)}`);
-    const parsed = parseLogin({
-      email: 'ada@example.com',
-      totp: '001234',
-      mode: 'totp',
-      rememberDevice: invalid,
-    });
-    assert.equal(parsed.success, false, `parseLogin must reject rememberDevice=${JSON.stringify(invalid)}`);
+    for (const explicitPayload of [
+      { email: 'ada@example.com', totp: '001234', mode: 'totp', rememberDevice: invalid },
+      { email: 'ada@example.com', password: 'secret', totp: '001234', mode: 'password', rememberDevice: invalid },
+      { email: 'ada@example.com', password: 'secret', mode: 'password', rememberDevice: invalid },
+    ]) {
+      assert.equal(
+        parseLogin(explicitPayload).success,
+        false,
+        `parseLogin must reject explicit mode rememberDevice=${JSON.stringify(invalid)}`,
+      );
+      assert.equal(
+        credentialsFromRaw(explicitPayload),
+        null,
+        `credentialsFromRaw must reject explicit mode rememberDevice=${JSON.stringify(invalid)}`,
+      );
+    }
   }
 
-  const omittedParsed = parseLogin({ email: 'ada@example.com', totp: '001234', mode: 'totp' });
-  assert.equal(omittedParsed.success && omittedParsed.data.rememberDevice, false);
-  const blankParsed = parseLogin({ email: 'ada@example.com', totp: '001234', mode: 'totp', rememberDevice: '' });
-  assert.equal(blankParsed.success && blankParsed.data.rememberDevice, false);
+  const omittedTotp = parseLogin({ email: 'ada@example.com', totp: '001234', mode: 'totp' });
+  assert.equal(omittedTotp.success && omittedTotp.data.rememberDevice, false);
+  const omittedPassword = parseLogin({ email: 'ada@example.com', password: 'secret', totp: '001234', mode: 'password' });
+  assert.equal(omittedPassword.success && omittedPassword.data.rememberDevice, false);
+  const falsePassword = parseLogin({ email: 'ada@example.com', password: 'secret', totp: '001234', mode: 'password', rememberDevice: 'false' });
+  assert.equal(falsePassword.success && falsePassword.data.rememberDevice, false);
+  const truePassword = parseLogin({ email: 'ada@example.com', password: 'secret', totp: '001234', mode: 'password', rememberDevice: 'true' });
+  assert.equal(truePassword.success && truePassword.data.rememberDevice, true);
+
+  // R1 legacy default form compatibility: blank/whitespace rememberDevice without an explicit mode falls back to false,
+  // while non-blank invalid values stay rejected.
+  const legacyBlank = parseLogin({
+    email: 'ada@example.com',
+    password: 'secret',
+    totp: '001234',
+    mode: '',
+    rememberDevice: '',
+    recoveryCode: '',
+  });
+  assert.equal(legacyBlank.success && legacyBlank.data.rememberDevice, false);
+  const legacyWhitespace = credentialsFromRaw({
+    email: 'ada@example.com',
+    password: 'secret',
+    totp: '001234',
+    mode: '   ',
+    rememberDevice: '   ',
+  });
+  assert.equal(legacyWhitespace?.rememberDevice, false);
+  const legacyStepOne = credentialsFromRaw({
+    email: 'ada@example.com',
+    password: 'secret',
+    rememberDevice: '',
+  });
+  assert.equal(legacyStepOne?.rememberDevice, false);
+  assert.equal(
+    credentialsFromRaw({ email: 'ada@example.com', password: 'secret', totp: '001234', mode: '', rememberDevice: '1' }),
+    null,
+  );
 
   // E-96: failure classification collapses unknown errors into generic failure
   assert.equal(classifySignInFailure({ error: null, code: null }, 'totp'), '');
@@ -230,7 +281,7 @@ test('locale resolution, loginCallbackPath, role-filtered redirects, and authRed
   assert.equal(adminCallbackPath('/admin/inquiries'), '/admin/inquiries');
   assert.equal(adminCallbackPath('https://evil.example/phish'), '/admin/inquiries');
 
-  // New loginCallbackPath normalizes empty, /admin, external, traversal, and closed mail routes to /admin/stats
+  // New loginCallbackPath normalizes empty, /admin, external, traversal, closed mail, and undelivered routes to /admin/stats
   for (const fallbackCase of [
     null,
     undefined,
@@ -244,20 +295,34 @@ test('locale resolution, loginCallbackPath, role-filtered redirects, and authRed
     '/admin/%2Fsecret',
     '/admin/%5Csecret',
     '/admin/mail/unassigned',
+    '/admin/account',
+    '/admin/account?tab=devices',
+    '/admin/chat',
+    '/admin/chat/thread-1',
+    '/admin/samples',
+    '/admin/content',
   ]) {
     assert.equal(loginCallbackPath(fallbackCase), LOGIN_DEFAULT_CALLBACK, String(fallbackCase));
   }
   assert.equal(loginCallbackPath('/admin/stats?from=2026-11-01'), '/admin/stats?from=2026-11-01');
   assert.equal(loginCallbackPath('/admin/inquiries?tab=open'), '/admin/inquiries?tab=open');
 
-  // Every route registered in LOGIN_ROUTE_ROLES aligns with server layout-gate roles where defined
-  for (const [route, roles] of Object.entries(LOGIN_ROUTE_ROLES)) {
-    if (route in ADMIN_ROUTE_ROLES) {
-      assert.deepEqual([...roles].sort(), [...rolesForAdminPath(route)].sort(), route);
-    }
+  // R2: safe-callback reuses shared AccountRole and DELIVERED_ADMIN_ROUTE_ROLES only contains delivered pages aligned with layout-gate
+  const safeCallbackSrc = readFileSync('src/lib/admin/safe-callback.ts', 'utf8');
+  assert.match(safeCallbackSrc, /import type \{ AccountRole \} from '@\/lib\/contracts\/account'/);
+  assert.doesNotMatch(safeCallbackSrc, /\bLoginRole\b|\bLOGIN_ROUTE_ROLES\b/);
+  for (const [route, roles] of Object.entries(DELIVERED_ADMIN_ROUTE_ROLES)) {
+    const segment = route.replace(/^\/admin\//, '');
+    assert.equal(existsSync(`src/app/admin/${segment}/page.tsx`), true, `delivered route missing page: ${route}`);
+    assert.equal(route in ADMIN_ROUTE_ROLES, true, `delivered route missing in ADMIN_ROUTE_ROLES: ${route}`);
+    assert.deepEqual([...roles].sort(), [...rolesForAdminPath(route)].sort(), route);
   }
 
-  // Role-filtered callback resolution prevents sending EDITOR or SALES to unauthorized 404 routes
+  // R2: undelivered routes and unauthorized roles fall back to /admin/stats while authorized deep links stay reachable
+  assert.equal(resolveLoginRedirectPath('/admin/account', 'EDITOR'), '/admin/stats');
+  assert.equal(resolveLoginRedirectPath('/admin/account', 'ADMIN'), '/admin/stats');
+  assert.equal(resolveLoginRedirectPath('/admin/chat', 'SALES'), '/admin/stats');
+  assert.equal(resolveLoginRedirectPath('/admin/chat', 'ADMIN'), '/admin/stats');
   assert.equal(resolveLoginRedirectPath('/admin/inquiries', 'EDITOR'), '/admin/stats');
   assert.equal(resolveLoginRedirectPath('/admin/users', 'EDITOR'), '/admin/stats');
   assert.equal(resolveLoginRedirectPath('/admin/settings', 'EDITOR'), '/admin/stats');
@@ -281,6 +346,10 @@ test('locale resolution, loginCallbackPath, role-filtered redirects, and authRed
     `${base}/admin-login?error=CredentialsSignin&code=credentials`,
   );
   assert.equal(authRedirectUrl('/admin-login', base), `${base}/admin-login`);
+  assert.equal(authRedirectUrl(`${base}/admin-enroll`, base), `${base}/admin-enroll`);
+  assert.equal(authRedirectUrl(`${base}/admin-recovery`, base), `${base}/admin/stats`);
+  assert.equal(authRedirectUrl(`${base}/admin/account`, base), `${base}/admin/stats`);
+  assert.equal(authRedirectUrl(`${base}/admin/chat`, base), `${base}/admin/stats`);
   assert.equal(authRedirectUrl(`${base}/admin`, base), `${base}/admin/stats`);
   assert.equal(authRedirectUrl('https://evil.example/phish', base), `${base}/admin/stats`);
   assert.equal(authRedirectUrl(`${base}/en/products`, base), `${base}/admin/stats`);

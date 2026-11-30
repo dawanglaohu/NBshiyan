@@ -480,15 +480,14 @@ export default function LoginForm({
           >
             {t.enrollLink}
           </NextLink>
-          <NextLink
-            id={AUTH_ROUTES.recovery.entryId}
-            data-testid={AUTH_ROUTES.recovery.entryId}
-            href={AUTH_ROUTES.recovery.path}
-            prefetch={false}
-            className="lg-link"
+          <p
+            id="admin-login-recovery-note"
+            data-testid="login-recovery-note"
+            className="lg-recovery-note"
           >
-            {t.recoveryLink}
-          </NextLink>
+            <strong className="lg-recovery-note-prefix">{t.recoveryNotePrefix}</strong>{' '}
+            {t.recoveryNote}
+          </p>
         </div>
       </form>
     </main>

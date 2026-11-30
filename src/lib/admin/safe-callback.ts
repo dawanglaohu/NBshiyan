@@ -1,3 +1,6 @@
+import type { AccountRole } from '@/lib/contracts/account';
+import { DELIVERED_ADMIN_ROUTE_ROLES } from '@/lib/navigation/routes';
+
 /**
  * 登录后回跳地址只允许站内相对路径（#91）：以单个 '/' 开头，不能是 '//'、'/\'，不含控制字符或反斜杠。
  * 不合法一律回落到 fallback，防止开放重定向。
@@ -66,27 +69,22 @@ export function adminLoginHref(path: string | null | undefined): string {
 }
 
 export const LOGIN_DEFAULT_CALLBACK = '/admin/stats';
-export type LoginRole = 'ADMIN' | 'SALES' | 'EDITOR';
 export type AdminLoginLocale = 'en' | 'ru';
 
-/**
- * 唯一登录页按角色可见性核对的已开放后台路由前缀（与服务端 layout-gate 角色范围对齐，排除未上线或关闭门禁路径）。
- * 只做登录后客户端/重定向目标过滤，不替代服务端页面与 API 的独立鉴权。
- */
-export const LOGIN_ROUTE_ROLES: Readonly<Record<string, readonly LoginRole[]>> = {
-  '/admin/stats': ['ADMIN', 'EDITOR', 'SALES'],
-  '/admin/account': ['ADMIN', 'EDITOR', 'SALES'],
-  '/admin/inquiries': ['ADMIN', 'SALES'],
-  '/admin/chat': ['ADMIN', 'SALES'],
-  '/admin/models': ['ADMIN', 'EDITOR'],
-  '/admin/specs': ['ADMIN', 'EDITOR'],
-  '/admin/settings': ['ADMIN'],
-  '/admin/users': ['ADMIN'],
-};
+export function rolesForLoginCallback(rawPath: string | null | undefined): readonly AccountRole[] {
+  if (typeof rawPath !== 'string') return [];
+  const cleanPath = (rawPath.split('?')[0] ?? '').replace(/\/+$/, '') || '/';
+  let best: string | null = null;
+  for (const key of Object.keys(DELIVERED_ADMIN_ROUTE_ROLES)) {
+    const hit = cleanPath === key || cleanPath.startsWith(`${key}/`);
+    if (hit && (!best || key.length > best.length)) best = key;
+  }
+  return best ? DELIVERED_ADMIN_ROUTE_ROLES[best] : [];
+}
 
 /**
  * 新登录流程的站内后台回跳规范化：
- * 空值、默认 /admin、跨源地址、编码路径穿越、非 /admin/ 路径及关闭门禁的 /admin/mail 一律归一到 /admin/stats。
+ * 空值、默认 /admin、跨源地址、编码路径穿越、非 /admin/ 路径以及尚未上线或关闭门禁的后台路由一律归一到 /admin/stats。
  */
 export function loginCallbackPath(raw: string | null | undefined): string {
   const candidate = relativeAdminCallback(raw);
@@ -95,23 +93,15 @@ export function loginCallbackPath(raw: string | null | undefined): string {
   if (!normalized) return LOGIN_DEFAULT_CALLBACK;
   const cleanPath = (normalized.split('?')[0] ?? '').replace(/\/+$/, '') || '/';
   if (cleanPath === '/admin' || !cleanPath.startsWith('/admin/')) return LOGIN_DEFAULT_CALLBACK;
-  if (cleanPath === '/admin/mail' || cleanPath.startsWith('/admin/mail/')) return LOGIN_DEFAULT_CALLBACK;
+  if (rolesForLoginCallback(cleanPath).length === 0) return LOGIN_DEFAULT_CALLBACK;
   return normalized;
 }
 
-export function rolesForLoginCallback(rawPath: string | null | undefined): readonly LoginRole[] {
-  if (typeof rawPath !== 'string') return [];
-  const cleanPath = (rawPath.split('?')[0] ?? '').replace(/\/+$/, '') || '/';
-  let best: string | null = null;
-  for (const key of Object.keys(LOGIN_ROUTE_ROLES)) {
-    const hit = cleanPath === key || cleanPath.startsWith(`${key}/`);
-    if (hit && (!best || key.length > best.length)) best = key;
-  }
-  return best ? LOGIN_ROUTE_ROLES[best] : [];
-}
-
-/** 登录成功后结合服务端 GET /api/admin/account 返回的权威角色裁剪回跳，无当前角色权限的路径回落到 /admin/stats（E-96）。 */
-export function resolveLoginRedirectPath(raw: string | null | undefined, role: string | null | undefined): string {
+/** 登录成功后结合服务端 GET /api/admin/account 返回的权威角色裁剪回跳，无当前角色权限或未上线路径回落到 /admin/stats（E-96）。 */
+export function resolveLoginRedirectPath(
+  raw: string | null | undefined,
+  role: AccountRole | string | null | undefined,
+): string {
   const target = loginCallbackPath(raw);
   if (typeof role !== 'string' || !role) return LOGIN_DEFAULT_CALLBACK;
   const allowed = rolesForLoginCallback(target);
@@ -120,8 +110,8 @@ export function resolveLoginRedirectPath(raw: string | null | undefined, role: s
 
 /**
  * Auth.js callbacks.redirect 安全同源重定向：
- * 保留 /admin-login、/admin-enroll、/admin-recovery 与 /api/auth/* 的错误/退出跳转；
- * 其余登录成功目标跨源、非后台或默认 /admin 统一收口到同源 /admin/stats。
+ * 保留 /admin-login、/admin-enroll 与 /api/auth/* 的错误/退出跳转；
+ * 其余登录成功目标跨源、非已上线后台路由或默认 /admin 统一收口到同源 /admin/stats。
  */
 export function authRedirectUrl(url: string, baseUrl: string): string {
   let baseOrigin: string;
@@ -143,7 +133,6 @@ export function authRedirectUrl(url: string, baseUrl: string): string {
   if (
     parsed.pathname === '/admin-login'
     || parsed.pathname === '/admin-enroll'
-    || parsed.pathname === '/admin-recovery'
     || parsed.pathname.startsWith('/api/auth/')
   ) {
     return `${baseOrigin}${parsed.pathname}${parsed.search}`;

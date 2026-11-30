@@ -317,6 +317,24 @@
   outline-offset: var(--pj-focus-offset);
 }
 
+.lg-recovery-note {
+  flex: 1 1 100%;
+  margin: 0;
+  padding: calc(var(--pj-space-unit) * 3);
+  border: var(--pj-border-width) solid var(--pj-border);
+  border-radius: var(--pj-radius);
+  box-shadow: var(--pj-shadow);
+  background: var(--pj-bg);
+  color: var(--pj-fg);
+  font-size: var(--pj-ui-size);
+  line-height: var(--pj-ui-line);
+  overflow-wrap: anywhere;
+}
+
+.lg-recovery-note-prefix {
+  font-weight: var(--pj-weight-control);
+}
+
 @media (max-width: 520px) {
   .lg-modes {
     grid-template-columns: 1fr;
