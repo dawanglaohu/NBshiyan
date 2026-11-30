@@ -57,6 +57,9 @@ function ThreadMessages({ id, deny, refreshInbox }: { id: string; deny: () => vo
     let stopped = false;
     let frame = 0;
     const seen = new Set<number>();
+    const shell = document.querySelector<HTMLElement>('.adm');
+    const topBar = shell?.querySelector<HTMLElement>('.adm-top');
+    const drawer = shell?.querySelector<HTMLElement>('.adm-side');
 
     function stop(reason: ChatTerminalReason) {
       stopped = true;
@@ -69,10 +72,16 @@ function ThreadMessages({ id, deny, refreshInbox }: { id: string; deny: () => vo
 
     function collectVisible() {
       frame = 0;
-      if (stopped || document.visibilityState !== 'visible' || !listRef.current) return;
+      if (stopped || document.visibilityState !== 'visible' || !listRef.current || shell?.dataset.nav === 'open') return;
+      const toolbar = topBar?.getBoundingClientRect();
+      // The drawer can still overlap the thread during its closing transition.
+      if (toolbar?.height && drawer && getComputedStyle(drawer).visibility === 'visible' &&
+          drawer.getBoundingClientRect().right > 0) return;
+
       const root = document.documentElement;
-      const top = window.visualViewport?.offsetTop ?? 0;
-      const bottom = Math.min(root.clientHeight, top + (window.visualViewport?.height ?? root.clientHeight));
+      const viewportTop = window.visualViewport?.offsetTop ?? 0;
+      const top = Math.max(viewportTop, toolbar?.bottom ?? 0);
+      const bottom = Math.min(root.clientHeight, viewportTop + (window.visualViewport?.height ?? root.clientHeight));
       for (const node of listRef.current.querySelectorAll<HTMLElement>('[data-chat-seq]')) {
         const seq = Number(node.dataset.chatSeq);
         if (seq <= confirmed || seen.has(seq)) continue;
@@ -125,16 +134,22 @@ function ThreadMessages({ id, deny, refreshInbox }: { id: string; deny: () => vo
       if (!stopped && !frame) frame = window.requestAnimationFrame(collectVisible);
     }
 
-    function visibilityChanged() {
-      if (document.visibilityState === 'hidden') {
-        readRequest?.abort();
-        readRequest = null;
-        window.cancelAnimationFrame(frame);
-        frame = 0;
-      } else {
-        sample();
-      }
+    function pauseRead() {
+      readRequest?.abort();
+      readRequest = null;
+      window.cancelAnimationFrame(frame);
+      frame = 0;
     }
+
+    function visibilityChanged() {
+      if (document.visibilityState === 'hidden') pauseRead();
+      else sample();
+    }
+
+    const drawerObserver = new MutationObserver(() => {
+      if (shell?.dataset.nav === 'open') pauseRead();
+      else sample();
+    });
 
     const poller = createChatPoller({
       audience: 'admin',
@@ -163,6 +178,9 @@ function ThreadMessages({ id, deny, refreshInbox }: { id: string; deny: () => vo
 
     sampleRef.current = sample;
     refreshRef.current = refresh;
+    if (shell) drawerObserver.observe(shell, { attributes: true, attributeFilter: ['data-nav'] });
+    drawer?.addEventListener('transitionend', sample);
+    drawer?.addEventListener('transitioncancel', sample);
     document.addEventListener('visibilitychange', visibilityChanged);
     window.addEventListener('scroll', sample, { capture: true, passive: true });
     window.addEventListener('resize', sample);
@@ -174,8 +192,10 @@ function ThreadMessages({ id, deny, refreshInbox }: { id: string; deny: () => vo
       stopped = true;
       sampleRef.current = null;
       refreshRef.current = null;
-      readRequest?.abort();
-      window.cancelAnimationFrame(frame);
+      pauseRead();
+      drawerObserver.disconnect();
+      drawer?.removeEventListener('transitionend', sample);
+      drawer?.removeEventListener('transitioncancel', sample);
       document.removeEventListener('visibilitychange', visibilityChanged);
       window.removeEventListener('scroll', sample, true);
       window.removeEventListener('resize', sample);

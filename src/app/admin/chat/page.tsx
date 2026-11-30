@@ -6,5 +6,6 @@ import './chat.css';
 
 export default async function AdminChatInboxPage() {
   const gate = await enforceAdminPage(CHAT_OPERATOR_ROLES, ADMIN_ROUTES.chat.path);
-  return gate.ok ? <InboxContainer /> : gate.notice;
+  if (!gate.ok) return gate.notice;
+  return <InboxContainer />;
 }

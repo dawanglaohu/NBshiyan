@@ -6,10 +6,8 @@ import AdminOutageNotice from '@/components/admin/AdminOutageNotice';
 import AdminShell from '@/components/admin/AdminShell';
 import { outageCopy, outageLang } from '@/lib/admin/outage-copy';
 import { checkAdminSession } from '@/lib/server/admin/guard';
-import { adminGate, ADMIN_AREA_ROLES, normalizeAdminPath } from '@/lib/server/admin/layout-gate';
+import { adminGate, ADMIN_AREA_ROLES } from '@/lib/server/admin/layout-gate';
 import { adminNoticeHref } from '@/lib/server/admin/page-access';
-import { CHAT_OPERATOR_ROLES } from '@/lib/server/chat/operator-read';
-import { ADMIN_ROUTES } from '@/lib/navigation/routes';
 
 // 后台不收录：noindex，且不在 sitemap（sitemap.ts 只列多语言前台页面），robots.txt 已 disallow /admin
 export const metadata = { title: 'PackJoyU 管理后台', robots: { index: false, follow: false } };
@@ -28,12 +26,7 @@ const manrope = Manrope({ subsets: ['latin', 'cyrillic'], display: 'swap', varia
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const requestHeaders = await headers();
   const check = await checkAdminSession([...ADMIN_AREA_ROLES]);
-  const path = requestHeaders.get('x-admin-path');
-  const pathname = normalizeAdminPath(path);
-  const chatPath = pathname === ADMIN_ROUTES.chat.path || pathname?.startsWith(ADMIN_ROUTES.chat.path + '/');
-  const gate = check.ok && chatPath
-    ? { action: CHAT_OPERATOR_ROLES.includes(check.user.role) ? 'render' : 'notFound' } as const
-    : adminGate(check.ok ? { ok: true, role: check.user.role } : { ok: false, reason: check.reason }, path);
+  const gate = adminGate(check.ok ? { ok: true, role: check.user.role } : { ok: false, reason: check.reason }, requestHeaders.get('x-admin-path'));
   if (gate.action === 'redirect') redirect(gate.to);
   if (gate.action === 'notFound') notFound();
   const accept = requestHeaders.get('accept-language');

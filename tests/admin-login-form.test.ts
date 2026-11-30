@@ -297,8 +297,12 @@ test('locale resolution, loginCallbackPath, role-filtered redirects, and authRed
     '/admin/mail/unassigned',
     '/admin/account',
     '/admin/account?tab=devices',
-    '/admin/chat',
-    '/admin/chat/thread-1',
+    '/admin/chat/thread-1/extra',
+    '/admin/chat/thread-1//',
+    '/admin/chat/unrelated/../thread-1',
+    '/admin/chat/thread.!',
+    '/admin/chat/thread%2Fextra',
+    '/admin/chat/' + 'a'.repeat(129),
     '/admin/samples',
     '/admin/content',
     '/admin/stats/unpublished',
@@ -310,6 +314,13 @@ test('locale resolution, loginCallbackPath, role-filtered redirects, and authRed
     assert.equal(loginCallbackPath(fallbackCase), LOGIN_DEFAULT_CALLBACK, String(fallbackCase));
   }
   assert.equal(loginCallbackPath('/admin/stats?from=2026-11-01'), '/admin/stats?from=2026-11-01');
+  assert.equal(loginCallbackPath('/admin/chat'), '/admin/chat');
+  const chatThread = '/admin/chat/thread-1_A';
+  assert.equal(loginCallbackPath(chatThread), chatThread);
+  assert.equal(resolveLoginRedirectPath(chatThread, 'ADMIN'), chatThread);
+  assert.equal(resolveLoginRedirectPath(chatThread, 'SALES'), chatThread);
+  assert.equal(resolveLoginRedirectPath(chatThread, 'EDITOR'), '/admin/stats');
+  assert.equal(resolveLoginRedirectPath(chatThread + '/extra', 'ADMIN'), '/admin/stats');
   assert.equal(loginCallbackPath('/admin/inquiries?tab=open'), '/admin/inquiries?tab=open');
 
   // R2: safe-callback reuses shared AccountRole and DELIVERED_ADMIN_ROUTE_ROLES only contains delivered pages aligned with layout-gate
@@ -326,8 +337,9 @@ test('locale resolution, loginCallbackPath, role-filtered redirects, and authRed
   // R2: undelivered routes and unauthorized roles fall back to /admin/stats while authorized deep links stay reachable
   assert.equal(resolveLoginRedirectPath('/admin/account', 'EDITOR'), '/admin/stats');
   assert.equal(resolveLoginRedirectPath('/admin/account', 'ADMIN'), '/admin/stats');
-  assert.equal(resolveLoginRedirectPath('/admin/chat', 'SALES'), '/admin/stats');
-  assert.equal(resolveLoginRedirectPath('/admin/chat', 'ADMIN'), '/admin/stats');
+  assert.equal(resolveLoginRedirectPath('/admin/chat', 'SALES'), '/admin/chat');
+  assert.equal(resolveLoginRedirectPath('/admin/chat', 'ADMIN'), '/admin/chat');
+  assert.equal(resolveLoginRedirectPath('/admin/chat', 'EDITOR'), '/admin/stats');
   assert.equal(resolveLoginRedirectPath('/admin/inquiries', 'EDITOR'), '/admin/stats');
   assert.equal(resolveLoginRedirectPath('/admin/users', 'EDITOR'), '/admin/stats');
   assert.equal(resolveLoginRedirectPath('/admin/settings', 'EDITOR'), '/admin/stats');
@@ -357,7 +369,9 @@ test('locale resolution, loginCallbackPath, role-filtered redirects, and authRed
   assert.equal(authRedirectUrl(`${base}/admin-enroll`, base), `${base}/admin-enroll`);
   assert.equal(authRedirectUrl(`${base}/admin-recovery`, base), `${base}/admin/stats`);
   assert.equal(authRedirectUrl(`${base}/admin/account`, base), `${base}/admin/stats`);
-  assert.equal(authRedirectUrl(`${base}/admin/chat`, base), `${base}/admin/stats`);
+  assert.equal(authRedirectUrl(`${base}/admin/chat`, base), `${base}/admin/chat`);
+  assert.equal(authRedirectUrl(`${base}${chatThread}`, base), `${base}${chatThread}`);
+  assert.equal(authRedirectUrl(`${base}/admin/chat/unrelated/../thread-1`, base), `${base}/admin/stats`);
   assert.equal(authRedirectUrl(`${base}/admin`, base), `${base}/admin/stats`);
   assert.equal(authRedirectUrl('https://evil.example/phish', base), `${base}/admin/stats`);
   assert.equal(authRedirectUrl(`${base}/en/products`, base), `${base}/admin/stats`);

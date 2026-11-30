@@ -576,7 +576,7 @@ test.describe('M3-T6 唯一后台登录页、明确登录方式字段、E-09/E-9
       expect(refreshedStandard.recoveryCodes).toHaveLength(1);
       expect(refreshedStandard.totpLastStep).toBeNull();
 
-      // 3. R2 & E-96：实测未上线路由（EDITOR->/admin/account、SALES->/admin/chat）、非站内与无权路由（EDITOR->/admin/inquiries）均回到可见看板，
+      // 3. R2 & E-96：实测未上线路由（EDITOR->/admin/account）、非站内与无权路由（EDITOR->/admin/inquiries）均回到可见看板，
       //    同时实测有权限的已上线深链接（EDITOR->/admin/specs/corrugated-boxes、SALES->/admin/inquiries?status=NEW）仍可达。
       const redirectResults: Array<Record<string, unknown>> = [];
 
@@ -638,8 +638,32 @@ test.describe('M3-T6 唯一后台登录页、明确登录方式字段、E-09/E-9
       }
 
       await verifyFallbackToStats('EDITOR->/admin/account', editorAccountUser, '/admin/account', '/admin/stats');
-      await verifyFallbackToStats('SALES->/admin/chat', salesChatUser, '/admin/chat', '/admin/stats');
       await verifyFallbackToStats('EDITOR->/admin/inquiries', editorDeniedUser, '/admin/inquiries', '/admin/inquiries');
+
+      const salesChat = await openCleanBrowserPage(browser, { width: 1440, height: 900 });
+      try {
+        const { page } = salesChat;
+        await page.goto('/admin-login?callbackUrl=%2Fadmin%2Fchat');
+        await expect(page.getByTestId('login-card')).toHaveAttribute('data-callback', '/admin/chat');
+        const inboxPromise = page.waitForResponse((res) => {
+          const url = new URL(res.url());
+          return res.request().method() === 'GET' && url.pathname === '/api/admin/chat/conversations' &&
+            url.searchParams.get('limit') === '25';
+        });
+        await page.getByTestId('login-email').fill(salesChatUser.email);
+        await page.getByTestId('login-totp').fill(salesChatUser.code());
+        await page.getByTestId('login-submit').click();
+        const inboxStatus = (await inboxPromise).status();
+        expect(inboxStatus).toBe(200);
+        await expect(page).toHaveURL(/\/admin\/chat$/);
+        await expect(page.getByRole('heading', { level: 1, name: 'Human conversations' })).toBeVisible();
+        redirectResults.push({
+          label: 'SALES->/admin/chat', role: salesChatUser.user.role, requestedCallback: '/admin/chat',
+          cardCallback: '/admin/chat', finalPath: new URL(page.url()).pathname, inboxStatus,
+        });
+      } finally {
+        await salesChat.context.close();
+      }
 
       // 有权限的已上线深链接 1：EDITOR -> /admin/specs/corrugated-boxes
       const editorDeep = await openCleanBrowserPage(browser, { width: 1440, height: 900 });

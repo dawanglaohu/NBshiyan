@@ -1,4 +1,5 @@
 import type { AccountRole } from '@/lib/contracts/account';
+import { IdSchema } from '@/lib/contracts/common';
 import { DELIVERED_ADMIN_ROUTE_ROLES } from '@/lib/navigation/routes';
 import { categoryMeta } from '@/lib/seo/categoryMeta';
 
@@ -69,13 +70,20 @@ export function adminLoginHref(path: string | null | undefined): string {
   return `/admin-login?callbackUrl=${encodeURIComponent(adminCallbackPath(path))}`;
 }
 
+function hasDotPathSegment(path: string | null | undefined): boolean {
+  return typeof path === 'string' && /(?:^|\/)\.\.?(?:\/|$)/.test(path.split(/[?#]/, 1)[0] ?? '');
+}
+
 export const LOGIN_DEFAULT_CALLBACK = '/admin/stats';
 export type AdminLoginLocale = 'en' | 'ru';
 
 export function rolesForLoginCallback(rawPath: string | null | undefined): readonly AccountRole[] {
   if (typeof rawPath !== 'string') return [];
-  const cleanPath = (rawPath.split('?')[0] ?? '').replace(/\/+$/, '') || '/';
+  const pathname = rawPath.split('?')[0] ?? '';
+  const cleanPath = pathname.replace(/\/+$/, '') || '/';
   if (Object.hasOwn(DELIVERED_ADMIN_ROUTE_ROLES, cleanPath)) return DELIVERED_ADMIN_ROUTE_ROLES[cleanPath];
+  const chatThread = /^\/admin\/chat\/([^/]+)\/?$/.exec(pathname);
+  if (chatThread && IdSchema.safeParse(chatThread[1]).success) return DELIVERED_ADMIN_ROUTE_ROLES['/admin/chat'];
   if (cleanPath === '/admin/models/new') return DELIVERED_ADMIN_ROUTE_ROLES['/admin/models'];
   if (/^\/admin\/inquiries\/[a-z0-9]{20,40}$/.test(cleanPath)) return DELIVERED_ADMIN_ROUTE_ROLES['/admin/inquiries'];
   if (categoryMeta.some(({ key }) => cleanPath === `/admin/specs/${key}`)) return DELIVERED_ADMIN_ROUTE_ROLES['/admin/specs'];
@@ -87,13 +95,14 @@ export function rolesForLoginCallback(rawPath: string | null | undefined): reado
  * 空值、默认 /admin、跨源地址、编码路径穿越、非 /admin/ 路径以及尚未上线或关闭门禁的后台路由一律归一到 /admin/stats。
  */
 export function loginCallbackPath(raw: string | null | undefined): string {
+  if (hasDotPathSegment(raw)) return LOGIN_DEFAULT_CALLBACK;
   const candidate = relativeAdminCallback(raw);
   if (typeof candidate !== 'string' || /%2f|%5c|%2e/i.test(candidate)) return LOGIN_DEFAULT_CALLBACK;
   const normalized = safeCallbackPath(candidate, '');
   if (!normalized) return LOGIN_DEFAULT_CALLBACK;
   const cleanPath = (normalized.split('?')[0] ?? '').replace(/\/+$/, '') || '/';
   if (cleanPath === '/admin' || !cleanPath.startsWith('/admin/')) return LOGIN_DEFAULT_CALLBACK;
-  if (rolesForLoginCallback(cleanPath).length === 0) return LOGIN_DEFAULT_CALLBACK;
+  if (rolesForLoginCallback(normalized).length === 0) return LOGIN_DEFAULT_CALLBACK;
   return normalized;
 }
 
@@ -122,7 +131,7 @@ export function authRedirectUrl(url: string, baseUrl: string): string {
   }
   const fallback = `${baseOrigin}${LOGIN_DEFAULT_CALLBACK}`;
   if (typeof url !== 'string' || url.length === 0 || url.length > 2048) return fallback;
-  if (url.startsWith('//') || /[\\\u0000-\u001f\u007f]/.test(url) || /%2f|%5c|%2e/i.test(url)) return fallback;
+  if (hasDotPathSegment(url) || url.startsWith('//') || /[\\\u0000-\u001f\u007f]/.test(url) || /%2f|%5c|%2e/i.test(url)) return fallback;
   let parsed: URL;
   try {
     parsed = new URL(url, baseOrigin);

@@ -10,5 +10,6 @@ export default async function AdminChatThreadPage({ params }: { params: Promise<
   const id = IdSchema.safeParse((await params).id);
   if (!id.success) notFound();
   const gate = await enforceAdminPage(CHAT_OPERATOR_ROLES, ADMIN_ROUTES.chat.path + '/' + id.data);
-  return gate.ok ? <ThreadContainer key={id.data} id={id.data} /> : gate.notice;
+  if (!gate.ok) return gate.notice;
+  return <ThreadContainer key={id.data} id={id.data} />;
 }
