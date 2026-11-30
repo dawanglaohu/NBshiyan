@@ -2001,7 +2001,8 @@
         "tests/admin-page-outage.test.ts",
         "e2e/admin-login-ui.spec.ts",
         ".github/workflows/ci.yml",
-        "tests/stats-route.test.ts"
+        "tests/stats-route.test.ts",
+        "tests/stats-reliability.test.ts"
       ],
       "outputPaths": [
         "src/app/admin/chat/",
