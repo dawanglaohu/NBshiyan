@@ -11,6 +11,7 @@ import { IdSchema } from '../src/lib/contracts/common';
 import { BASE } from '../scripts/base-url';
 import { E2E_EDGE_AUTH_SECRET } from '../scripts/e2e-edge-auth';
 import { RUN_AUTH_TOTP } from './run-auth';
+import { readResponseJson } from './fixtures';
 import { INBOX_API, inboxDTO, openInbox, watchInbox } from './operator-inbox';
 
 const VISITOR_API = '/api/chat/conversations';
@@ -206,7 +207,7 @@ test('M4-T6 footer login, persisted inbox paging, unseen sequence and revocation
   const readFirst = readPOST(operator, id);
   await operator.getByTestId('chat-thread-link-' + id).click();
   await expect(operator).toHaveURL('/admin/chat/' + id);
-  const thread = AdminChatSyncDTOSchema.parse(await (await synced).json());
+  const thread = AdminChatSyncDTOSchema.parse(await readResponseJson(await synced, operator.context()));
   expect(thread.messages[0].bodyText).toBe(body);
   await expect(operator.getByText(body, { exact: true })).toBeVisible();
   await expect(operator.locator('[data-chat-seq="1"] strong')).toHaveText('Visitor');
