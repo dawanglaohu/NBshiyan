@@ -197,6 +197,9 @@ test('pagehide clears enrollment material and a late real response cannot reopen
   try {
     await page.getByRole('button', { name: '继续', exact: true }).click();
     expect(await received).toBe(200);
+    for (const field of ['绑定令牌', '邮箱', '初始密码']) {
+      expect(await page.getByLabel(field, { exact: true }).isEditable(), field).toBe(false);
+    }
     await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })));
     await expect(tokenInput).toBeEmpty();
     await expect(page.getByLabel('初始密码')).toBeEmpty();

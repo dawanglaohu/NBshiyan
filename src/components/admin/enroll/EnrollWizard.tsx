@@ -229,16 +229,16 @@ export default function EnrollWizard() {
             {topErr}
             <div className="en-f">
               <label htmlFor="en-token">绑定令牌</label>
-              <input id="en-token" type="password" required maxLength={200} autoComplete="off" value={enrollToken} onChange={(e) => setEnrollToken(e.target.value)} />
+              <input id="en-token" type="password" required readOnly={busy} maxLength={200} autoComplete="off" value={enrollToken} onChange={(e) => setEnrollToken(e.target.value)} />
             </div>
             <div className="en-f">
               <label htmlFor="en-email">邮箱</label>
-              <input id="en-email" type="email" name="username" required maxLength={200} autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} />
+              <input id="en-email" type="email" name="username" required readOnly={busy} maxLength={200} autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} />
             </div>
             <div className="en-f">
               <label htmlFor="en-pw">初始密码</label>
               <div className="en-pw">
-                <input ref={pwInput} id="en-pw" type={showPw ? 'text' : 'password'} name="password" required maxLength={200} autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+                <input ref={pwInput} id="en-pw" type={showPw ? 'text' : 'password'} name="password" required readOnly={busy} maxLength={200} autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
                 <button type="button" className="en-link" aria-pressed={showPw} aria-controls="en-pw" aria-label={showPw ? '隐藏密码' : '显示密码'} onClick={() => setShowPw((v) => !v)}>{showPw ? '隐藏' : '显示'}</button>
               </div>
             </div>
