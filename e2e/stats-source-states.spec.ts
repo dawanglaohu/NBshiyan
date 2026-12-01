@@ -1,10 +1,11 @@
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import type { Locator, Page } from '@playwright/test';
+import type { Locator, Page, Request } from '@playwright/test';
 import { authenticator } from 'otplib';
 import { shiftLocalDate } from '../src/lib/analytics/aggregate-plan';
 import { siteDayUtcBounds, siteLocalDate } from '../src/lib/analytics/day-boundaries';
+import { CHAT_POLL_INTERVAL_MS } from '../src/lib/client/chat-poller';
 import { AnalyticsSettingsDTOSchema, AnalyticsSettingsUpdateDTOSchema } from '../src/lib/contracts/analytics';
 import { OpsReportReceiptDTOSchema, StatsDTOSchema, type OpsReportRequestDTO, type StatsDTO, type StatsSource, type StatsSourceDTO } from '../src/lib/contracts/ops';
 import { BASE } from './base-url';
@@ -14,6 +15,7 @@ import { E2E_TOTP } from './shared-admin';
 const viewports = [{ width: 1920, height: 1080 }, { width: 1440, height: 900 }, { width: 390, height: 844 }];
 const statsPath = '/api/admin/stats';
 const settingsPath = '/api/admin/settings/analytics';
+const inboxPath = '/api/admin/chat/conversations';
 const proofDirectory = process.env.M6T7_GIF_FRAMES;
 
 function source(dto: StatsDTO, name: StatsSource): StatsSourceDTO {
@@ -22,23 +24,41 @@ function source(dto: StatsDTO, name: StatsSource): StatsSourceDTO {
   return item;
 }
 
+function isShellInboxPoll(request: Request) {
+  const { origin, pathname, searchParams } = new URL(request.url());
+  return origin === BASE && pathname === inboxPath && request.method() === 'GET'
+    && searchParams.size === 2 && searchParams.get('limit') === '1' && searchParams.get('unreadOnly') === 'false';
+}
+
+type StatsDelivery = { ready: () => void; proceed: Promise<void> };
+
 async function observeStatsReads(page: Page) {
   const entries: { status: number; url: string; body: Buffer }[] = [];
+  let nextDelivery: StatsDelivery | undefined;
   // Retain the real response before Chromium can evict its response-body buffer.
   await page.route((url) => url.pathname === statsPath, async (route) => {
     if (route.request().method() !== 'GET') return route.continue();
+    const delivery = nextDelivery;
+    nextDelivery = undefined;
     const response = await route.fetch();
     const body = await response.body();
+    delivery?.ready();
+    await delivery?.proceed;
     await route.fulfill({ response, body });
     entries.push({ status: response.status(), url: route.request().url(), body });
   });
-  return async (action: () => Promise<void>): Promise<{ dto: StatsDTO; url: string }> => {
+  return async (action: () => Promise<void>, delivery?: StatsDelivery): Promise<{ dto: StatsDTO; url: string }> => {
     const next = entries.length;
-    await action();
-    await expect.poll(() => entries.length).toBe(next + 1);
-    const entry = entries[next]!;
-    expect(entry.status).toBe(200);
-    return { dto: StatsDTOSchema.parse(JSON.parse(entry.body.toString('utf8'))), url: entry.url };
+    nextDelivery = delivery;
+    try {
+      await action();
+      await expect.poll(() => entries.length).toBe(next + 1);
+      const entry = entries[next]!;
+      expect(entry.status).toBe(200);
+      return { dto: StatsDTOSchema.parse(JSON.parse(entry.body.toString('utf8'))), url: entry.url };
+    } finally {
+      nextDelivery = undefined;
+    }
   };
 }
 
@@ -191,16 +211,34 @@ test.describe('Stats source states', () => {
 
     await report({ source: 'STORAGE', status: 'FAILED', measuredAt: attempt(2), safeErrorCode: 'service_unavailable' });
     const requests: string[] = [];
-    const trackStatsActions = (event: import('@playwright/test').Request) => {
-      const { pathname } = new URL(event.url());
-      if (pathname.startsWith('/api/') && pathname !== '/api/admin/account/session/activity') {
-        requests.push(`${event.method()} ${pathname}`);
-      }
+    const trackStatsActions = (event: Request) => {
+      const { origin, pathname } = new URL(event.url());
+      const method = event.method();
+      if (!pathname.startsWith('/api/') || isShellInboxPoll(event)) return;
+      if (origin === BASE && method === 'POST' && pathname === '/api/admin/account/session/activity') return;
+      requests.push(`${method} ${origin === BASE ? pathname : origin + pathname}`);
     };
+    const statsResponseReady = Promise.withResolvers<void>();
+    const releaseStatsResponse = Promise.withResolvers<void>();
+    let inboxPollStatus: number | undefined;
     page.on('request', trackStatsActions);
-    const { dto: after, url } = await readStatsAfter(() => retry(page, 'backup').press('Enter'));
+    const { dto: after, url } = await readStatsAfter(async () => {
+      try {
+        await retry(page, 'backup').press('Enter');
+        await statsResponseReady.promise;
+        // Run the shell's real poll while the retry response is still pending in Chromium.
+        const [poll] = await Promise.all([
+          page.waitForResponse((response) => isShellInboxPoll(response.request())),
+          page.clock.fastForward(CHAT_POLL_INTERVAL_MS),
+        ]);
+        inboxPollStatus = poll.status();
+        expect(inboxPollStatus).toBe(200);
+      } finally {
+        releaseStatsResponse.resolve();
+      }
+    }, { ready: statsResponseReady.resolve, proceed: releaseStatsResponse.promise })
+      .finally(() => page.off('request', trackStatsActions));
     expect(requests).toEqual([`GET ${statsPath}`]);
-    page.off('request', trackStatsActions);
     expect(new URL(url).searchParams.get('from')).toBe(await page.getByTestId('stats-filter-from').inputValue());
     const oldStorage = source(after, 'storage');
     expect(oldStorage).toMatchObject({
@@ -213,6 +251,10 @@ test.describe('Stats source states', () => {
     await expect(page.getByTestId('stats-source-storage')).toContainText('旧值');
     await expect(page.getByTestId('stats-value-storage')).toHaveText('0 B');
     await expect(page.getByTestId('stats-row-storage')).toContainText('旧值');
+    await testInfo.attach('stats-retry-with-inbox-poll', {
+      contentType: 'application/json',
+      body: JSON.stringify({ requests, inboxPollStatus, before: storageZero, after: oldStorage }, null, 2),
+    });
     await capture('01-old-value-and-times');
     await verifyDensity(page, oldStorage, (name, json) => testInfo.attach(name, {
       body: JSON.stringify(json, null, 2), contentType: 'application/json',

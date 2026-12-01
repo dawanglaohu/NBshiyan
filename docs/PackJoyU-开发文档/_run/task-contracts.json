@@ -3647,7 +3647,9 @@
       ],
       "stage": "integration",
       "wiring": [],
-      "supportPaths": [],
+      "supportPaths": [
+        "e2e/stats-source-states.spec.ts"
+      ],
       "outputPaths": [
         "e2e/operations-sources-integration.spec.ts",
         "tests/chat-notification-restart.integration.test.ts",
