@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
+import { BoundedPasswordSchema } from '@/lib/contracts/common';
 import { prisma } from '@/lib/server/db';
 import { requireAdmin, assertSameOrigin, enforceAdminRateLimit } from '@/lib/server/auth';
 import { jsonErr, noStore } from '@/lib/server/admin/guard';
@@ -36,7 +37,7 @@ const Create = z.object({
   email: z.string().max(254).transform(normalizeAccountEmail).pipe(z.string().email().max(200)),
   name: z.string().trim().min(1).max(100),
   role: z.enum(['ADMIN', 'SALES', 'EDITOR']),
-  password: z.string().max(200), // 初始密码，线下告知；对方登录前须先绑定 2FA
+  password: BoundedPasswordSchema, // 初始密码，线下告知；对方登录前须先绑定 2FA
 }).strict();
 
 /**

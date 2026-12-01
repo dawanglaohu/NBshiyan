@@ -83,6 +83,11 @@ test('account mutations require explicit fresh credentials and preserve named se
   assert.deepEqual(contracts.AccountModeDTOSchema.parse({ passwordlessEnabled: false, changedAt: at }), { passwordlessEnabled: false, changedAt: at });
   const passwordChange = { newPassword: 'New password 123!', actionGrant: token };
   assert.deepEqual(contracts.PasswordChangeRequestSchema.parse(passwordChange), passwordChange);
+  const shortestAstralPassword = '😀'.repeat(6);
+  assert.equal(contracts.PasswordChangeRequestSchema.safeParse({ ...passwordChange, newPassword: shortestAstralPassword }).success, true);
+  const overPasswordLimit = '😀'.repeat(100) + 'x';
+  rejects(contracts.PasswordChangeRequestSchema, [{ ...passwordChange, newPassword: overPasswordLimit }]);
+  rejects(contracts.LegacyEnrollRequestSchema, [{ email: 'ops@example.com', password: overPasswordLimit }]);
   const legacyPasswordChange = { newPassword: passwordChange.newPassword, currentPassword: 'old password', totp: '001234', recoveryCode: '' };
   assert.deepEqual(contracts.PasswordChangeRequestSchema.parse(legacyPasswordChange), legacyPasswordChange);
   rejects(contracts.PasswordChangeRequestSchema, [
@@ -211,6 +216,7 @@ test('shared scalar boundaries preserve Unicode, reject control characters and n
 
 test('shared identifiers, integers, UTC timestamps, dates and timezones reject invalid wire values', () => {
   assert.equal(contracts.UuidSchema.parse(uuid), uuid);
+  assert.equal(contracts.UuidSchema.parse('11111111-1111-1111-1111-111111111111'), '11111111-1111-1111-1111-111111111111');
   rejects(contracts.UuidSchema, ['1', 'cm_example', '', null]);
   assert.equal(contracts.NonNegativeIntSchema.parse(2147483647), 2147483647);
   rejects(contracts.NonNegativeIntSchema, [-1, 0.5, 2147483648, '1', Infinity, NaN]);

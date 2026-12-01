@@ -132,23 +132,9 @@ test('npm v2 报告按 via 对象认 GHSA，字符串传递不另算一条', () 
   assert.equal(decision.suppressed, 1);
 });
 
-test('仓库里的豁免文件只有这一条已批准记录', () => {
+test('仓库生产依赖审计的豁免清单为空', () => {
   const file = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'scripts', 'audit-exceptions.json');
-  const parsed = JSON.parse(readFileSync(file, 'utf8')) as { exceptions: Record<string, string>[] };
-  assert.equal(parsed.exceptions.length, 1);
-  const entry = parsed.exceptions[0];
-  assert.equal(entry.ghsa, APPROVED_EXCEPTION.ghsa);
-  assert.equal(entry.package, APPROVED_EXCEPTION.package);
-  assert.equal(entry.owner, APPROVED_EXCEPTION.owner);
-  assert.equal(entry.expires, APPROVED_EXCEPTION.expires);
-  assert.match(entry.reason, /Ryan/);
-  assert.match(entry.reason, /2026-11-30|4\.6\.6|zod 4/);
-  const decision = evaluateAudit({
-    report: advisoryReport([zod]),
-    exceptions: parsed.exceptions,
-    now: new Date('2026-11-30T00:00:00.000Z'),
-  });
-  assert.equal(decision.ok, true);
+  assert.deepEqual(JSON.parse(readFileSync(file, 'utf8')), { exceptions: [] });
 });
 
 const cleanReport = {
@@ -234,7 +220,7 @@ describe('无法确认的审计结果拒绝放行', { concurrency: false }, () =
     }
   });
 
-  test('退出码 1 且只命中已批准的 zod 公告时通过', () => {
+  test('生产配置始终阻断 zod 高危公告，包括历史豁免截止日', () => {
     const report = {
       advisories: {
         '111': {
@@ -248,8 +234,8 @@ describe('无法确认的审计结果拒绝放行', { concurrency: false }, () =
     const fake = writeFakePnpm(JSON.stringify(report), 1);
     try {
       const result = captureAudit(envWithoutCi({ AUDIT_PNPM_BIN: fake.bin }));
-      assert.equal(result.code, 0);
-      assert.match(result.logs, /已豁免 1 条/);
+      assert.equal(result.code, 1);
+      assert.match(result.errors, /high zod ghsa-mrhx-c7xc-m3w5/);
     } finally {
       rmSync(fake.dir, { recursive: true, force: true });
     }

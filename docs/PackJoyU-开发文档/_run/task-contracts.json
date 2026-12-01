@@ -3789,7 +3789,9 @@
         "buildPipeline",
         "sharedTypes"
       ],
-      "supportPaths": [],
+      "supportPaths": [
+        "patches/zod@4.6.7.patch"
+      ],
       "outputPaths": [
         "package.json",
         "pnpm-lock.yaml",
