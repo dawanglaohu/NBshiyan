@@ -41,7 +41,7 @@ function observeRecoveryRequests(page: Page) {
   const requests: string[] = [];
   page.on('request', (request) => {
     const path = new URL(request.url()).pathname;
-    if (path.startsWith(API)) requests.push(`${request.method()} ${path}`);
+    if (path.startsWith(API) || path.endsWith('/recovery-authorizations')) requests.push(`${request.method()} ${path}`);
   });
   return requests;
 }
@@ -131,12 +131,12 @@ test('visible recovery link, restricted resume, one-time codes and fresh login',
     expect(requests).toEqual([`POST ${API}/start`]);
     const cookie = (await page.context().cookies()).find(({ name }) => name === 'pj_recovery');
     if (!cookie) throw new Error('The restricted cookie was not issued');
-    expect({ httpOnly: cookie.httpOnly, sameSite: cookie.sameSite, path: cookie.path }).toEqual({
-      httpOnly: true, sameSite: 'Strict', path: API,
+    expect({ secure: cookie.secure, httpOnly: cookie.httpOnly, sameSite: cookie.sameSite, path: cookie.path }).toEqual({
+      secure: true, httpOnly: true, sameSite: 'Strict', path: API,
     });
     const unauthorized = await page.request.get('/api/admin/account', { headers: { cookie: `${cookie.name}=${cookie.value}` } });
     expect(unauthorized.status()).toBe(401);
-    expect(Object.keys(await unauthorized.json())).not.toContain('email');
+    expect(Object.keys(await unauthorized.json()).filter((key) => ['id', 'name', 'email', 'role', 'device'].includes(key))).toEqual([]);
     expect((await oldPage.request.get('/api/admin/account')).status()).toBe(401);
 
     const first = await enroll(page);
