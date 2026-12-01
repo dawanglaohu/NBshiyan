@@ -1291,13 +1291,13 @@
   },
   "M7-T3": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "edcec4f3d04e5d143c3ff1dd9cd45fc5c2c22ad8a72accc4fde45b6a8678a2d4",
+    "contractHash": "0aece9a63929f5aaacc6b96ac349b481af58377fbc989ba1b9f2db541eb3fe67",
     "evidence": [
-      "固定对象：L bed4436b7bb26d67583373c24777eb2953f19cc3 / tree ace1e3fc305c882758b406ffb2cd00d5012aea0c / 唯一父 K 81cdb260224d359bb04bb6d35306c2e944a6958f；task/M5-T4 工作树 clean；本登记只写本补丁证据、task-reviews 与正常派生，不改 task-contracts.json、任务状态、源码/测试/CI/包锁/schema 与生成器。",
-      "本键为传播变更：契约对象在 K→L 逐字节相同（对象摘要 69b394dee3ead029 = 69b394dee3ead029）；provides=1/requires=4/sections=14/supportPaths=0/outputPaths=3 全为原值；当前契约 hash edcec4f3d04e5d143c3ff1dd9cd45fc5c2c22ad8a72accc4fde45b6a8678a2d4 变化仅因依赖闭包含 M5-T4（经 M5-T10 → M5-T4），能力与接口未变。",
-      "范围限定：本记录只是 L 当前契约语义复核，不证明该任务已实现、不改变其 todo/status；M5-T4 亦不证明真实 PG 用例 15./16. 通过、不证明新 CI 转绿；未重验 P2/O1 或旧 43，未顺手清理既有 stale。"
+      "04-执行/19-模块任务拆分.md 第 89 行、03-质量/13-边界问题与异常处理.md 与 03-质量/17-测试策略.md 定义了分析集成终验。已有同意、模型事件、聚合、保留、时区与看板服务供测试消费。生产接口、作业注册和数据模型沿用前置任务。",
+      "e2e/analytics-integration.spec.ts:116 从同意控件进入真实 GLB、作业和已认证看板，按产品及 viewId 与数据库核对。tests/analytics-time-integration.db.test.ts:197、234、294、345、370 覆盖日界、迟到、快照、租约、统计口径及保留授权。专用 PG17 审查复跑 6/6、跳过 0。",
+      "第17节的具名 CI 运行需要 .github/workflows/ci.yml。补丁只在本任务 supportPaths 增加该文件。两个用例均有显式运行条件，当前 PR 的 CI 尚未配置，列为实施返工。依赖审计在当前 head 失败，属于落地门禁。"
     ],
-    "reviewed": "2026-11-11T05:34:58.660575+00:00",
+    "reviewed": "2026-12-01T02:25:35.007257+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },

@@ -1,0 +1,35 @@
+{
+  "scope": "task-contract",
+  "tasks": {
+    "M7-T10": {
+      "contractHash": "8884ebf3a25bd3449501541968c34116b4981ab87ef385c198de73a808e05728",
+      "evidence": [
+        "04-执行/19-模块任务拆分.md:96 和 scripts/audit-exceptions.json:8 仍要求由该迁移消除 Zod 豁免并通过生产依赖审计。上游 CI 路径补丁保留版本、契约与全量回归条件，前置仍包含 M7-T9。本次未给该迁移登记实现通过。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T3": {
+      "contractHash": "0aece9a63929f5aaacc6b96ac349b481af58377fbc989ba1b9f2db541eb3fe67",
+      "evidence": [
+        "04-执行/19-模块任务拆分.md 第 89 行、03-质量/13-边界问题与异常处理.md 与 03-质量/17-测试策略.md 定义了分析集成终验。已有同意、模型事件、聚合、保留、时区与看板服务供测试消费。生产接口、作业注册和数据模型沿用前置任务。",
+        "e2e/analytics-integration.spec.ts:116 从同意控件进入真实 GLB、作业和已认证看板，按产品及 viewId 与数据库核对。tests/analytics-time-integration.db.test.ts:197、234、294、345、370 覆盖日界、迟到、快照、租约、统计口径及保留授权。专用 PG17 审查复跑 6/6、跳过 0。",
+        "第17节的具名 CI 运行需要 .github/workflows/ci.yml。补丁只在本任务 supportPaths 增加该文件。两个用例均有显式运行条件，当前 PR 的 CI 尚未配置，列为实施返工。依赖审计在当前 head 失败，属于落地门禁。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T8": {
+      "contractHash": "9247475bd8bf16ff8aa8c41e5c3513949963454613f1ffb71ab4756f1e2e3506",
+      "evidence": [
+        "04-执行/19-模块任务拆分.md:94 依赖 M7-T3 的 analytics-acceptance 与已有终验证据，消费当前 PR head/base/check 及批准情况。补丁只给上游的具名 CI 授权工作流路径，保留这些证据的入口、语义及来源核查要求。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T9": {
+      "contractHash": "f270b93e1e85b8e9e3bea3f9693e0124ed7b0bce44291c04eb5b23c6ac01b59a",
+      "evidence": [
+        "04-执行/19-模块任务拆分.md:95 与 _run/task-contracts.json 中的前置仍包含 M7-T8 的 provenance-acceptance。M7-T3 允许具名 CI 的改动未涉及分发脚本、隔离恢复路径或交付核验条款。"
+      ],
+      "verdict": "pass"
+    }
+  }
+}
