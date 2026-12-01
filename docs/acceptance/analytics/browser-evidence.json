@@ -1,0 +1,501 @@
+{
+  "runtimeBase": "9ea4849775e6dd6f429702a1eadd21bec3a3e4a3",
+  "postgresql": "17.5",
+  "next": "15.5.28",
+  "chromium": "156.0.8078.4",
+  "durationMs": 106089,
+  "chain": {
+    "day": "2026-12-01",
+    "firstRound": {
+      "jobKey": "analytics-aggregate",
+      "status": "SUCCEEDED",
+      "counts": {
+        "candidateCount": 3
+      },
+      "finishedAt": "2026-12-01T02:01:39.964Z"
+    },
+    "finalRound": {
+      "jobKey": "analytics-aggregate",
+      "status": "SUCCEEDED",
+      "counts": {
+        "candidateCount": 3
+      },
+      "finishedAt": "2026-12-01T02:02:28.029Z"
+    },
+    "retention": {
+      "jobKey": "analytics-retention",
+      "status": "FAILED",
+      "counts": {
+        "candidateCount": 0,
+        "deletedCount": 0
+      },
+      "finishedAt": "2026-12-01T02:02:33.457Z"
+    },
+    "jobGeneration": 3,
+    "aggregatedAt": "2026-12-01T02:02:27.692Z",
+    "jobSucceededAt": "2026-12-01T02:02:28.026Z",
+    "productSlug": "corrugated-boxes",
+    "site": [
+      {
+        "source": "page_views",
+        "state": "ok",
+        "value": 4,
+        "timezone": "UTC",
+        "timezoneRevision": 1,
+        "dataThrough": "2026-12-01T02:02:22.339Z",
+        "queriedAt": "2026-12-01T02:02:28.573Z",
+        "lastSucceededAt": "2026-12-01T02:02:27.692Z",
+        "coverage": "full"
+      },
+      {
+        "source": "visitors",
+        "state": "ok",
+        "value": 1,
+        "timezone": "UTC",
+        "timezoneRevision": 1,
+        "dataThrough": "2026-12-01T02:02:22.339Z",
+        "queriedAt": "2026-12-01T02:02:28.573Z",
+        "lastSucceededAt": "2026-12-01T02:02:27.692Z",
+        "coverage": "full"
+      },
+      {
+        "source": "product_views",
+        "state": "ok",
+        "value": 10,
+        "timezone": "UTC",
+        "timezoneRevision": 1,
+        "dataThrough": "2026-12-01T02:02:22.339Z",
+        "queriedAt": "2026-12-01T02:02:28.573Z",
+        "lastSucceededAt": "2026-12-01T02:02:27.692Z",
+        "coverage": "full"
+      },
+      {
+        "source": "model_starts",
+        "state": "ok",
+        "value": 11,
+        "timezone": "UTC",
+        "timezoneRevision": 1,
+        "dataThrough": "2026-12-01T02:02:22.339Z",
+        "queriedAt": "2026-12-01T02:02:28.573Z",
+        "lastSucceededAt": "2026-12-01T02:02:27.692Z",
+        "coverage": "full"
+      },
+      {
+        "source": "model_successes",
+        "state": "ok",
+        "value": 3,
+        "timezone": "UTC",
+        "timezoneRevision": 1,
+        "dataThrough": "2026-12-01T02:02:22.339Z",
+        "queriedAt": "2026-12-01T02:02:28.573Z",
+        "lastSucceededAt": "2026-12-01T02:02:27.692Z",
+        "coverage": "full"
+      },
+      {
+        "source": "model_failures",
+        "state": "ok",
+        "value": 8,
+        "timezone": "UTC",
+        "timezoneRevision": 1,
+        "dataThrough": "2026-12-01T02:02:22.339Z",
+        "queriedAt": "2026-12-01T02:02:28.573Z",
+        "lastSucceededAt": "2026-12-01T02:02:27.692Z",
+        "coverage": "full"
+      },
+      {
+        "source": "mean_load_duration_ms",
+        "state": "ok",
+        "value": 11249.181818181818,
+        "timezone": "UTC",
+        "timezoneRevision": 1,
+        "dataThrough": "2026-12-01T02:02:22.339Z",
+        "queriedAt": "2026-12-01T02:02:28.573Z",
+        "lastSucceededAt": "2026-12-01T02:02:27.692Z",
+        "coverage": "full",
+        "loadDurationSamples": 11
+      }
+    ],
+    "product": [
+      {
+        "source": "page_views",
+        "state": "no_data",
+        "value": null,
+        "timezone": "UTC",
+        "timezoneRevision": 1,
+        "dataThrough": null,
+        "queriedAt": "2026-12-01T02:02:29.722Z",
+        "lastSucceededAt": null,
+        "coverage": "unavailable"
+      },
+      {
+        "source": "visitors",
+        "state": "ok",
+        "value": 1,
+        "timezone": "UTC",
+        "timezoneRevision": 1,
+        "dataThrough": "2026-12-01T02:02:22.339Z",
+        "queriedAt": "2026-12-01T02:02:29.722Z",
+        "lastSucceededAt": "2026-12-01T02:02:27.692Z",
+        "coverage": "full"
+      },
+      {
+        "source": "product_views",
+        "state": "ok",
+        "value": 2,
+        "timezone": "UTC",
+        "timezoneRevision": 1,
+        "dataThrough": "2026-12-01T02:02:22.339Z",
+        "queriedAt": "2026-12-01T02:02:29.722Z",
+        "lastSucceededAt": "2026-12-01T02:02:27.692Z",
+        "coverage": "full"
+      },
+      {
+        "source": "model_starts",
+        "state": "ok",
+        "value": 3,
+        "timezone": "UTC",
+        "timezoneRevision": 1,
+        "dataThrough": "2026-12-01T02:02:22.339Z",
+        "queriedAt": "2026-12-01T02:02:29.722Z",
+        "lastSucceededAt": "2026-12-01T02:02:27.692Z",
+        "coverage": "full"
+      },
+      {
+        "source": "model_successes",
+        "state": "ok",
+        "value": 1,
+        "timezone": "UTC",
+        "timezoneRevision": 1,
+        "dataThrough": "2026-12-01T02:02:22.339Z",
+        "queriedAt": "2026-12-01T02:02:29.722Z",
+        "lastSucceededAt": "2026-12-01T02:02:27.692Z",
+        "coverage": "full"
+      },
+      {
+        "source": "model_failures",
+        "state": "ok",
+        "value": 2,
+        "timezone": "UTC",
+        "timezoneRevision": 1,
+        "dataThrough": "2026-12-01T02:02:22.339Z",
+        "queriedAt": "2026-12-01T02:02:29.722Z",
+        "lastSucceededAt": "2026-12-01T02:02:27.692Z",
+        "coverage": "full"
+      },
+      {
+        "source": "mean_load_duration_ms",
+        "state": "ok",
+        "value": 10384,
+        "timezone": "UTC",
+        "timezoneRevision": 1,
+        "dataThrough": "2026-12-01T02:02:22.339Z",
+        "queriedAt": "2026-12-01T02:02:29.722Z",
+        "lastSucceededAt": "2026-12-01T02:02:27.692Z",
+        "coverage": "full",
+        "loadDurationSamples": 3
+      }
+    ],
+    "modelSuccessRate": {
+      "empty": {
+        "value": null,
+        "coverage": "full"
+      },
+      "failed": {
+        "value": 0,
+        "coverage": "full"
+      },
+      "final": {
+        "value": 0.3333333333333333,
+        "coverage": "full"
+      }
+    },
+    "views": [
+      {
+        "viewId": "1fbf0453-98e3-45f5-92ee-fa9a494502f9",
+        "productSlug": "corrugated-boxes",
+        "start": "baa9a616-338e-40e7-9de6-5be6a3f60fa4",
+        "terminal": "model_load_failure",
+        "failureReason": "LOAD_ERROR",
+        "durationMs": 474
+      },
+      {
+        "viewId": "a3420625-07a4-4d7a-905b-7908042a81ee",
+        "productSlug": "color-boxes",
+        "start": "8b104a17-ab4e-419f-ac14-de9e15d5c76b",
+        "terminal": "model_load_failure",
+        "failureReason": "LOAD_ERROR",
+        "durationMs": 474
+      },
+      {
+        "viewId": "803a0611-f9ed-4412-872b-4bb9549a9609",
+        "productSlug": "gift-boxes",
+        "start": "d2b580e8-f159-4ea2-8e0d-695b5a8cbd56",
+        "terminal": "model_load_failure",
+        "failureReason": "LOAD_ERROR",
+        "durationMs": 474
+      },
+      {
+        "viewId": "8603c1ca-c680-41f8-a17c-a35ab8814a9c",
+        "productSlug": "pulp-molding",
+        "start": "8d6459a6-bd57-49c7-899c-d87e7ef8e616",
+        "terminal": "model_load_failure",
+        "failureReason": "LOAD_ERROR",
+        "durationMs": 478
+      },
+      {
+        "viewId": "76215010-2eea-4dae-ac67-dc05f32d04f1",
+        "productSlug": "corrugated-boxes",
+        "start": "11ef369e-87ec-40cb-b260-46f714938ceb",
+        "terminal": "model_load_failure",
+        "failureReason": "TIMEOUT",
+        "durationMs": 30001
+      },
+      {
+        "viewId": "c2ad4974-5014-456b-980c-6ee263eacb2b",
+        "productSlug": "color-boxes",
+        "start": "adb43ed6-3c5c-44d9-980f-79890a89477e",
+        "terminal": "model_load_failure",
+        "failureReason": "TIMEOUT",
+        "durationMs": 30018
+      },
+      {
+        "viewId": "b75a5337-8c22-4574-b4fb-b5d987feeb07",
+        "productSlug": "gift-boxes",
+        "start": "bb3f23ac-fb9e-42ef-85ae-02309845780f",
+        "terminal": "model_load_failure",
+        "failureReason": "TIMEOUT",
+        "durationMs": 30019
+      },
+      {
+        "viewId": "13bfaf16-19f5-4854-bd37-ae8bd22dd07c",
+        "productSlug": "pulp-molding",
+        "start": "f3950fd9-098d-4f0e-9b63-6f598ea5e9a4",
+        "terminal": "model_load_failure",
+        "failureReason": "TIMEOUT",
+        "durationMs": 30018
+      },
+      {
+        "viewId": "48dcd428-4c40-4b9e-af2a-0f0fa41062b8",
+        "productSlug": "corrugated-boxes",
+        "start": "c3ebc7d9-cf20-478e-8695-31ba18906457",
+        "terminal": "model_load_success",
+        "failureReason": null,
+        "durationMs": 677
+      },
+      {
+        "viewId": "6fbb33a4-a771-4184-9045-56e78e047374",
+        "productSlug": "gift-cards",
+        "start": "e582177e-b435-43b1-ace0-3f73673fc450",
+        "terminal": "model_load_success",
+        "failureReason": null,
+        "durationMs": 553
+      },
+      {
+        "viewId": "43651432-92e6-4092-b0bd-0c9caf2271d0",
+        "productSlug": "christmas-merchandise",
+        "start": "ac7403cf-1ee8-4299-ab69-0ef43d2bad45",
+        "terminal": "model_load_success",
+        "failureReason": null,
+        "durationMs": 555
+      }
+    ]
+  },
+  "density": {
+    "density-1920x1080.json": {
+      "density": {
+        "probe": "density",
+        "version": 2,
+        "url": "http://localhost:3136/admin/stats",
+        "type": "work",
+        "contract": {
+          "density": 7,
+          "gutter": 16,
+          "gap": 16,
+          "pad": 16
+        },
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "mobile": false,
+        "main": "html.__variable_f8ec6e > body > div.adm > main.adm-main",
+        "rail": {
+          "path": "nav#adm-nav",
+          "width": 200
+        },
+        "avail": {
+          "left": 200,
+          "right": 1920,
+          "width": 1720
+        },
+        "contentFound": true,
+        "fill": 0.979,
+        "leftGap": 18,
+        "rightGap": 18,
+        "interiorBand": {
+          "px": 0,
+          "ratio": 0
+        },
+        "overflowX": 0,
+        "bars": 25,
+        "growth": [],
+        "emptyTracks": [],
+        "gapOffenders": [],
+        "padOffenders": [],
+        "sparseBlocks": [],
+        "centeredCaps": [],
+        "counts": {
+          "growth": 0,
+          "emptyTracks": 0,
+          "gapOffenders": 0,
+          "padOffenders": 0,
+          "sparseBlocks": 0,
+          "centeredCaps": 0
+        },
+        "verdict": {
+          "D1": "pass",
+          "D2": "pass",
+          "D3": "pass",
+          "D4": "pass",
+          "D5": "pass",
+          "D6": "pass",
+          "overflow": "pass",
+          "pass": true
+        }
+      },
+      "controlHeight": 36,
+      "controlFont": "16px",
+      "overflowX": 0
+    },
+    "density-1440x900.json": {
+      "density": {
+        "probe": "density",
+        "version": 2,
+        "url": "http://localhost:3136/admin/stats",
+        "type": "work",
+        "contract": {
+          "density": 7,
+          "gutter": 16,
+          "gap": 16,
+          "pad": 16
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "mobile": false,
+        "main": "html.__variable_f8ec6e > body > div.adm > main.adm-main",
+        "rail": {
+          "path": "nav#adm-nav",
+          "width": 200
+        },
+        "avail": {
+          "left": 200,
+          "right": 1440,
+          "width": 1240
+        },
+        "contentFound": true,
+        "fill": 0.971,
+        "leftGap": 18,
+        "rightGap": 18,
+        "interiorBand": {
+          "px": 0,
+          "ratio": 0
+        },
+        "overflowX": 0,
+        "bars": 24,
+        "growth": [],
+        "emptyTracks": [],
+        "gapOffenders": [],
+        "padOffenders": [],
+        "sparseBlocks": [],
+        "centeredCaps": [],
+        "counts": {
+          "growth": 0,
+          "emptyTracks": 0,
+          "gapOffenders": 0,
+          "padOffenders": 0,
+          "sparseBlocks": 0,
+          "centeredCaps": 0
+        },
+        "verdict": {
+          "D1": "pass",
+          "D2": "pass",
+          "D3": "pass",
+          "D4": "pass",
+          "D5": "pass",
+          "D6": "pass",
+          "overflow": "pass",
+          "pass": true
+        }
+      },
+      "controlHeight": 36,
+      "controlFont": "16px",
+      "overflowX": 0
+    },
+    "density-390x844.json": {
+      "density": {
+        "probe": "density",
+        "version": 2,
+        "url": "http://localhost:3136/admin/stats",
+        "type": "work",
+        "contract": {
+          "density": 7,
+          "gutter": 16,
+          "gap": 16,
+          "pad": 16
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "mobile": true,
+        "main": "html.__variable_f8ec6e > body > div.adm > main.adm-main",
+        "rail": null,
+        "avail": {
+          "left": 0,
+          "right": 390,
+          "width": 390
+        },
+        "contentFound": true,
+        "fill": 0.908,
+        "leftGap": 18,
+        "rightGap": 18,
+        "interiorBand": {
+          "px": 0,
+          "ratio": 0
+        },
+        "overflowX": 0,
+        "bars": 27,
+        "growth": [],
+        "emptyTracks": [],
+        "gapOffenders": [],
+        "padOffenders": [],
+        "sparseBlocks": [],
+        "centeredCaps": [],
+        "counts": {
+          "growth": 0,
+          "emptyTracks": 0,
+          "gapOffenders": 0,
+          "padOffenders": 0,
+          "sparseBlocks": 0,
+          "centeredCaps": 0
+        },
+        "verdict": {
+          "D1": "n/a",
+          "D2": "n/a",
+          "D3": "pass",
+          "D4": "n/a",
+          "D5": "n/a",
+          "D6": "n/a",
+          "overflow": "pass",
+          "pass": true
+        }
+      },
+      "controlHeight": 44,
+      "controlFont": "16px",
+      "overflowX": 0
+    }
+  },
+  "gifSha256": "e4669a74500d739bf09ee20c68a2072d43ba27d88a705101e9e26a1453889234"
+}
