@@ -17,6 +17,7 @@ import { createRetentionCandidateRepo } from '../src/lib/server/analytics/retent
 import { createAnalyticsSettingsService, handlePatchAnalyticsSettings } from '../src/lib/server/analytics/settings';
 import { createJobServices } from '../src/lib/server/composition';
 import { loadServerConfig } from '../src/lib/server/config';
+import type { FinalResponse } from '../src/lib/server/http/metrics';
 import { createJobLeaseRepo } from '../src/lib/server/jobs/lease-repo';
 import { ANALYTICS_AGGREGATE_KEY, createOperationsHandler } from '../src/lib/server/jobs/registry';
 import { createStatsService, handleGetStats } from '../src/lib/server/ops/stats-service';
@@ -57,7 +58,7 @@ const config = loadServerConfig(env);
 const gate = { user: { id: 'm7t3-analytics-admin', role: 'ADMIN' as const } };
 const statsSources = 'page_views,visitors,product_views,model_starts,model_successes,model_failures,mean_load_duration_ms';
 const counter = {
-  async recordFinalResponse(response: { status: number; body: unknown }) {
+  async recordFinalResponse<T>(response: FinalResponse<T>) {
     return { ...response, recorded: false };
   },
 };
