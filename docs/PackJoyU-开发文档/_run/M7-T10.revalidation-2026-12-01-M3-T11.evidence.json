@@ -1,0 +1,14 @@
+{
+  "scope": "task-contract",
+  "tasks": {
+    "M7-T10": {
+      "contractHash": "c483a6b40b2da18cbd3badf3fa3e45b07445d4417244df7b5542f01b15294b7a",
+      "verdict": "pass",
+      "evidence": [
+        "M3-T11-review-support、M3-T11-review-a3-static 两份补丁的 M7-T10 前后 context 和有效路径逐项相同，待复验字段仅 providers。M3-T11 补列的支持文件承载登录和 A3 分区回归。",
+        "tests/contracts-foundation.test.ts 在原 M3-T11 生产树通过 36/36，含严格 DTO 以及独立 TypeScript 消费者编译。同步上游 #591 后全量 tsc --noEmit 通过。",
+        "原 M3-T11 head 3b5fe55b 的 CI 46639065755 四项全绿，A3 279/248 完整且不重叠，恢复 UI 五项在 Chromium 全部具名通过。"
+      ]
+    }
+  }
+}

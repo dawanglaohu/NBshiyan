@@ -554,9 +554,10 @@
       "GitHub Actions 46618023196 的 PostgreSQL 17 前置 start/enroll/confirm 6/8/15 项无失败无跳过。旧登录单测本机先失败，替换断言后与 OS-owner、首次绑定回归一起 54/54 通过；A3 补五个用例的精确计数，保留分区完整和不重叠断言。",
       "三个三尺寸 GIF blob 与原始 PR head 的现有本地证据相符。密度记录的入口、设置、结果面板符合卡片密度、样式和 overflow 要求，PR 代码验收仍须等本次支持门禁更新后的 CI。",
       "GitHub Actions 46637316026 的 Unit tests 确认旧登录断言已消解，剩下两条静态 A3 旧计数断言。定向复现二红，修正精确数量后同命令二绿，相关 ESLint 通过。",
-      "第二补丁支持路径只添 tests/stats-route.test.ts 和 tests/stats-reliability.test.ts。两文件 diff 仅同步 274/243 为 279/248，对隔离库、具名执行、分区去重及完整性断言无变更。"
+      "第二补丁支持路径只添 tests/stats-route.test.ts 和 tests/stats-reliability.test.ts。两文件 diff 仅同步 274/243 为 279/248，对隔离库、具名执行、分区去重及完整性断言无变更。",
+      "第二轮 R1：上游 PR #591 的 9d5471c8 将测试替身改为 recordFinalResponse<T>(response: FinalResponse<T>)。已确认修复进入 main、同步至本分支，全量 tsc --noEmit 退出 0，原两处 TS2322 消失。"
     ],
-    "reviewed": "2026-12-01T11:40:45.049350+00:00",
+    "reviewed": "2026-12-01T13:26:23.738572+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
@@ -1264,17 +1265,13 @@
   },
   "M7-T10": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "a0bc7effceeb0c480b27fa326a64ab2dbc0160487f75477a924d9244b0a881ad",
+    "contractHash": "c483a6b40b2da18cbd3badf3fa3e45b07445d4417244df7b5542f01b15294b7a",
     "evidence": [
-      "相对 main 核对 Zod 声明补丁、package.json、锁文件和空豁免列表，无实现差异。M7-T10 的独立补丁上下文不变，供应者哈希随其他任务变更传播，保留 #589 的全量 CI 证据。",
-      "19 节 M7-T10 的输入是主干已有的 Zod 3.25.76、已过期的唯一 GHSA 豁免和共享契约。按本次授权提前单开迁移 PR；M7-T9 保留在原排期，本次实现不消费它的未落地交付产物。",
-      "有效路径增加 patches/zod@4.6.7.patch 一项，sync 只影响 M7-T10。4.6.6 和 4.6.7 上游的 URL 声明均令纯 ES2022 消费者报 TS2304。补丁只涉及 ESM/CJS 声明；strict=true、types=[]、skipLibCheck=false 的既有测试保持有效。",
-      "真实基线生产扫描报告 Zod high 和 cross-spawn critical；依赖分别锁到 4.6.7 和 7.1.2，豁免清单为空。审计门禁测试用当前配置在历史截止日同样拒绝高危报告。",
-      "当前 56 个契约、配置与审计测试全部通过并且零跳过。13/17 节及 E-47 所需的未知字段、限制、公开标识边界和独立消费者检查仍在原入口执行。",
-      "合并基线 cbacf83a 已包含独立 PR #589 的任务定义、全部支持路径和实现。同步提示的 definition、effectivePaths 是相对 M7-T7 历史补丁基线的差异；逐项对照当前主干和合并树，M7-T10 自身定义完全相同，M7-T7 仅保留已核准的统计重试测试支持路径。",
-      "900ef19e 的 GitHub 四项检查通过，生产依赖审计 high=0、critical=0、豁免为 0。完整 Linux 单测 2163 通过、0 失败、31 条条件跳过；E-47 契约与 Unicode 密码长度定向复验 86/86。合并树的运行时代码与测试组合另经 M7-T7 的四项隔离集成验证。保留主干已落地状态。"
+      "M3-T11-review-support、M3-T11-review-a3-static 两份补丁的 M7-T10 前后 context 和有效路径逐项相同，待复验字段仅 providers。M3-T11 补列的支持文件承载登录和 A3 分区回归。",
+      "tests/contracts-foundation.test.ts 在原 M3-T11 生产树通过 36/36，含严格 DTO 以及独立 TypeScript 消费者编译。同步上游 #591 后全量 tsc --noEmit 通过。",
+      "原 M3-T11 head 3b5fe55b 的 CI 46639065755 四项全绿，A3 279/248 完整且不重叠，恢复 UI 五项在 Chromium 全部具名通过。"
     ],
-    "reviewed": "2026-12-01T07:37:35.339143+00:00",
+    "reviewed": "2026-12-01T13:26:23.738572+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
