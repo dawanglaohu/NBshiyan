@@ -1203,7 +1203,14 @@
         "src/lib/navigation/routes.ts",
         "messages/en.json",
         "messages/ru.json",
-        "e2e/admin-enrollment-ui.spec.ts"
+        "e2e/admin-enrollment-ui.spec.ts",
+        "src/lib/admin/enroll.ts",
+        "tests/admin-enroll-p1.test.ts",
+        "tests/admin-enroll-347-fe.test.ts",
+        "e2e/admin-enroll.spec.ts",
+        ".github/workflows/ci.yml",
+        "tests/stats-route.test.ts",
+        "tests/stats-reliability.test.ts"
       ],
       "outputPaths": [
         "src/app/admin-enroll/",

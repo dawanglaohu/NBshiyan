@@ -16,7 +16,7 @@ const CODES = Array.from({ length: 10 }, (_, i) => `abcdef012${i}`);
 
 test('P1 enroll: every backend error code maps to the UX spec §6 copy', () => {
   for (const c of ['bad_credentials', 'bad_totp', 'invalid', 'rate_limited', 'forbidden_origin']) assert.ok(ERROR_TEXT[c], c);
-  assert.equal(errorText('bad_credentials'), '链接无效或已过期、邮箱或密码不正确，或尝试次数过多。请稍后重试；仍然不行的话，请联系管理员重新发送绑定链接。');
+  assert.equal(errorText('bad_credentials'), '绑定令牌无效或已过期、邮箱或密码不正确，或尝试次数过多。请核对后重试，或联系管理员重新发送绑定凭据。');
   assert.equal(errorText('bad_totp'), '验证码不正确或已过期');
   assert.equal(errorText('rate_limited'), '尝试过多，请稍后再试');
   assert.equal(errorText('invalid'), '请求无效，请刷新页面重试');
@@ -152,15 +152,29 @@ test('P1 enroll: no storage / logging / innerHTML / external URLs; download revo
     assert.doesNotMatch(src.replace(/http:\/\/www\.w3\.org\/2000\/svg/g, ''), /https?:\/\//, 'no absolute URLs (no external QR service)');
   }
   assert.equal(SIGNIN_HREF, '/admin-login?callbackUrl=%2Fadmin');
-  const dl = ui.slice(ui.indexOf('const download'), ui.indexOf('const goto'));
+  const dl = ui.slice(ui.indexOf('const download ='), ui.indexOf('const restart ='));
   assert.ok(dl.indexOf('new Blob(') > 0 && dl.indexOf('a.click()') > dl.indexOf('createObjectURL') && dl.indexOf('revokeObjectURL(url)') > dl.indexOf('a.click()'), dl);
-  assert.match(dl, /setTimeout\(\(\) => URL\.revokeObjectURL\(url\), 10_000\)/, 'revoke must be deferred (#353 P2)');
-  // 敏感数据清理：完成、pagehide、卸载
-  assert.match(ui, /addEventListener\('pagehide', wipe\)/);
-  assert.match(ui, /return \(\) => \{ window\.removeEventListener\('pagehide', wipe\); wipe\(\); \}/);
+  const timerStart = dl.indexOf('setTimeout(');
+  const timerEnd = dl.indexOf('10_000)', timerStart);
+  assert.ok(timerStart > dl.indexOf('a.click()') && timerEnd > timerStart, 'release ten seconds after the click');
+  const timer = dl.slice(timerStart, timerEnd);
+  assert.match(timer, /URL\.revokeObjectURL\(url\)/, 'the download URL must survive the click until the deferred release');
+  assert.match(timer, /if \(downloadUrl\.current !== url\) return;/);
+  const release = ui.slice(ui.indexOf('const discardTransientResources ='), ui.indexOf('const endEnrollment ='));
+  assert.match(release, /activeRequest\.current\?\.abort\(\)/);
+  assert.match(release, /activeRequest\.current = null/);
+  assert.match(release, /URL\.revokeObjectURL\(downloadUrl\.current\)/);
+  assert.match(ui, /if \(activeRequest\.current !== controller\) return null/);
+  const end = ui.slice(ui.indexOf('const endEnrollment ='), ui.indexOf('[discardTransientResources, wipe]'));
+  for (const action of ['discardTransientResources()', "setEnrollToken('')", "setEmail('')", 'wipe()']) {
+    assert.ok(end.includes(action), action);
+  }
+  assert.match(ui, /onPageHide = \(\) => flushSync\(endEnrollment\)/);
+  assert.match(ui, /addEventListener\('pagehide', onPageHide\)/);
+  assert.match(ui, /removeEventListener\('pagehide', onPageHide\);\s*discardTransientResources\(\)/);
   const go = ui.slice(ui.indexOf('const goSignin'), ui.indexOf('const topErr'));
   assert.match(go, /if \(!ready\) \{ e\.preventDefault\(\); return; \}/);
-  assert.match(go, /wipe\(\); setEmail\(''\);/);
+  assert.match(go, /endEnrollment\(\)/);
   assert.match(ui, /const wipe = useCallback\(\(\) => \{ setPassword\(''\); setCode\(''\); setS\(INITIAL\); \}/);
   assert.match(ui, /href=\{SIGNIN_HREF\}/);
   // 「请等待下一个验证码」常驻在「去登录」正上方
@@ -227,7 +241,7 @@ test('#350 enroll_reset（401）：绑定作废 → 清掉二维码 / 密钥，�
   for (const c of ['bad_credentials', 'bad_totp', 'rate_limited', 'invalid', 'forbidden_origin', undefined, null, ''])
     assert.equal(m.isVoidCode(c as string), false, String(c));
   // 其他码保持原文案
-  assert.equal(m.errorText('bad_credentials'), '链接无效或已过期、邮箱或密码不正确，或尝试次数过多。请稍后重试；仍然不行的话，请联系管理员重新发送绑定链接。');
+  assert.equal(m.errorText('bad_credentials'), '绑定令牌无效或已过期、邮箱或密码不正确，或尝试次数过多。请核对后重试，或联系管理员重新发送绑定凭据。');
   assert.equal(m.errorText('bad_totp'), '验证码不正确或已过期');
   assert.equal(m.errorText('rate_limited'), '尝试过多，请稍后再试');
   // 作废：只在第 2 步发生，丢掉 otpauth URI，离开不再提醒，不能再确认

@@ -1,0 +1,16 @@
+{
+  "scope": "task-contract",
+  "tasks": {
+    "M7-T7": {
+      "contractHash": "ccbfb1a16ea659423236e05476d40c301978c303c03e51f03f126cf4a954aef4",
+      "evidence": [
+        "核对 main 合并提交 52e6cd75 与 #586 的运维测试和 stats 重试支持路径。源定义及有效路径与 M7-T7 原补丁完全一致，三处运维/通知测试文件相对 main 无差异；该 PR 的所有必过检查为 success。",
+        "第 19 节第 93 行的四个前置能力、两个终验与第 13/17 节一致。部署每分钟登记见 deploy/cron.nbshiyan:22，作业组合见 src/lib/server/composition.ts:347。M7-T7 交付 tests/chat-notification-restart.integration.test.ts、e2e/operations-sources-integration.spec.ts 与 docs/acceptance/operations/；原支持补丁另列 e2e/stats-source-states.spec.ts。",
+        "修复 PR #589 已在 cbacf83a 合入 main。Zod 4.6.7、cross-spawn 7.1.2、空审计豁免及生产代码与已审 900ef19e 一致，本分支相对该生产树仅有 3 个已经逐文件比对的测试变化。原 high/critical 门禁无豁免运行通过。第 2 轮 R1 的依赖前提已满足。",
+        "隔离 PostgreSQL 17.5、Chromium、standalone 与真实分钟 crond/TLS SMTP 复跑两项终验及两项回归，4/4 通过。e2e/operations-sources-integration.spec.ts:153 保留 2048 字节及 2026-12-01T06:28:23.251Z，备份 partial，询盘 1，HTTP 分母 +3、5xx +1。tests/chat-notification-restart.integration.test.ts:242、258、292 对账 06:29:00.807Z 的 HTTP 200、三次真实尝试、sent/failed/unknown 各 1 与匿名/EDITOR 401/403。",
+        "e2e/stats-source-states.spec.ts:214、241、246 与 e2e/stats-reliability-api.spec.ts:27 在升级依赖后均首次通过。R2 对正常后台轮询按同源、GET、固定路径及参数精确归属；重试仅一次统计 GET、原值和原成功时间保留。额外统计 GET 和收件箱 POST 两个负控曾在相应断言失败。"
+      ],
+      "verdict": "pass"
+    }
+  }
+}

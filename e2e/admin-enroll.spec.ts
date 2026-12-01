@@ -40,15 +40,15 @@ test('/admin-enroll：页面上走完 账号验证 → 扫码并确认 → 保�
   await page.getByLabel('初始密码').fill('wrong-password-123');
   await page.getByRole('button', { name: '显示密码' }).click();
   await expect(page.getByLabel('初始密码')).toHaveAttribute('type', 'text');
-  await page.getByRole('button', { name: '下一步' }).click();
+  await page.getByRole('button', { name: '继续', exact: true }).click();
   // #347 UX v1.0.4：401 统一文案；保留邮箱、清空密码并聚焦，不标红单个字段
-  await expect(page.getByRole('main').getByRole('alert')).toHaveText('链接无效或已过期、邮箱或密码不正确，或尝试次数过多。请稍后重试；仍然不行的话，请联系管理员重新发送绑定链接。');
+  await expect(page.getByRole('main').getByRole('alert')).toHaveText('绑定令牌无效或已过期、邮箱或密码不正确，或尝试次数过多。请核对后重试，或联系管理员重新发送绑定凭据。');
   await expect(page.getByLabel('邮箱')).toHaveValue(email);
   await expect(page.getByLabel('初始密码')).toHaveValue('');
   await expect(page.getByLabel('初始密码')).toBeFocused();
   await expect(page.locator('[aria-invalid="true"]')).toHaveCount(0);
   await page.getByLabel('初始密码').fill(PASSWORD);
-  await page.getByRole('button', { name: '下一步' }).click();
+  await page.getByRole('button', { name: '继续', exact: true }).click();
 
   // 第 2 步：本地二维码 + 手动密钥 + 验证码
   await expect(page.getByRole('heading', { name: '扫码并确认' })).toBeFocused();
@@ -137,27 +137,32 @@ test('/admin-enroll：页面上走完 账号验证 → 扫码并确认 → 保�
   expect(landed.searchParams.get('callbackUrl')).toBe('/admin');
 });
 
-test('#347 没有 #t= 令牌（直接打开或刷新后）→「需要绑定链接」页，不显示表单，不发任何请求', async ({ page, external }) => {
+test('#347 直接打开时可输入令牌，空令牌无法提交', async ({ page, external }) => {
   const calls: string[] = [];
   page.on('request', (r) => { if (r.url().includes('/api/auth-admin/')) calls.push(r.url()); });
   await page.goto('/admin-enroll');
-  await expect(page.getByRole('heading', { level: 1, name: '需要绑定链接' })).toBeVisible();
-  await expect(page.getByText('这个页面只能从管理员发给你的绑定链接打开。如果你刚刚刷新了页面，请重新点开那个链接；链接失效的话请联系管理员重新发送。')).toBeVisible();
+  const tokenInput = page.getByLabel('绑定令牌', { exact: true });
+  await expect(tokenInput).toBeEmpty();
+  await page.getByLabel('邮箱').fill('no-token@example.test');
+  await page.getByLabel('初始密码').fill(PASSWORD);
+  await page.getByRole('button', { name: '继续', exact: true }).click();
+  await expect(tokenInput).toBeFocused();
   await expect(page.getByRole('link', { name: '去登录' })).toHaveAttribute('href', '/admin-login?callbackUrl=%2Fadmin');
-  await expect(page.getByLabel('初始密码')).toHaveCount(0);
   expect(calls).toEqual([]);
   expect(external.urls).toEqual([]);
 });
 
-test('#347 新文档从绑定链接进入后刷新 → 令牌已清除，显示需要绑定链接', async ({ page, external }) => {
+test('#347 新文档从绑定链接进入后刷新 → 令牌已清除，可以重新输入', async ({ page, external }) => {
   const calls: string[] = [];
   page.on('request', (r) => { if (r.url().includes('/api/auth-admin/')) calls.push(r.url()); });
   // 新页面模拟从外部绑定链接打开；同文档 hash 导航不会重新挂载向导。
   await page.goto('/admin-enroll#t=' + 'A'.repeat(43));
-  await expect(page.getByLabel('初始密码')).toBeVisible();
+  const tokenInput = page.getByLabel('绑定令牌', { exact: true });
+  await expect(tokenInput).toBeVisible();
+  expect((await tokenInput.inputValue()) === 'A'.repeat(43)).toBe(true);
   await expect.poll(() => new URL(page.url()).hash).toBe('');
   await page.reload();
-  await expect(page.getByRole('heading', { level: 1, name: '需要绑定链接' })).toBeVisible();
+  await expect(tokenInput).toBeEmpty();
   expect(calls).toEqual([]);
   expect(external.urls).toEqual([]);
 });

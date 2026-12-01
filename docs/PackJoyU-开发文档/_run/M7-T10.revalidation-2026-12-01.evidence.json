@@ -1,0 +1,17 @@
+{
+  "scope": "task-contract",
+  "tasks": {
+    "M7-T10": {
+      "contractHash": "9c01dd41253ac297115260647e329281b09bcb0ee97d0d2c40b9f02e70b2b63f",
+      "evidence": [
+        "相对已合入 main 的 M7-T10，M3-T10 的文档补丁只沿前置链传播供应者哈希；逐字段比较 M7-T10-portable-zod 与合并后的契约上下文完全一致。保留 patches/zod@4.6.7.patch 的支持路径和已落地任务记录。",
+        "真实生产链由 PR #589 在 Linux 冻结安装，Zod 4.6.7、cross-spawn 7.1.2 和零豁免配置通过完整 CI。复核 strict ES2022 DTO、账号密码 UTF-16 和 E-47 现有边界；M3-T10 只接入既有接口，本补丁不改依赖或 schema。",
+        "19 节 M7-T10 的输入是主干已有的 Zod 3.25.76、已过期的唯一 GHSA 豁免和共享契约。按本次授权提前单开迁移 PR；M7-T9 保留在原排期，本次实现不消费它的未落地交付产物。",
+        "有效路径增加 patches/zod@4.6.7.patch 一项，sync 只影响 M7-T10。4.6.6 和 4.6.7 上游的 URL 声明均令纯 ES2022 消费者报 TS2304。补丁只涉及 ESM/CJS 声明；strict=true、types=[]、skipLibCheck=false 的既有测试保持有效。",
+        "真实基线生产扫描报告 Zod high 和 cross-spawn critical；依赖分别锁到 4.6.7 和 7.1.2，豁免清单为空。审计门禁测试用当前配置在历史截止日同样拒绝高危报告。",
+        "当前 56 个契约、配置与审计测试全部通过并且零跳过。13/17 节及 E-47 所需的未知字段、限制、公开标识边界和独立消费者检查仍在原入口执行。"
+      ],
+      "verdict": "pass"
+    }
+  }
+}
