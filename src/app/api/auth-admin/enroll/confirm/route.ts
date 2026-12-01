@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
+import { BoundedPasswordSchema } from '@/lib/contracts/common';
 import { clientIp, readBody } from '@/lib/server/security';
 import { LOGIN_WINDOW_MS, checkPassword, checkSecondFactor, hashCodes, newRecoveryCodes, refundLoginRate } from '@/lib/server/admin/login';
 import { audit } from '@/lib/server/admin/audit';
@@ -9,7 +10,7 @@ import { commitEnrollConfirmation, enrollConfirmRateOk, enrollIpRateOk, enrollWi
 import { checkEnrollToken, rejectEnrollToken } from '@/lib/server/admin/enroll-token';
 
 export const runtime = 'nodejs';
-const Body = z.object({ email: z.string().trim().toLowerCase().email().max(200), password: z.string().min(1).max(200), totp: z.string().regex(/^\d{6}$/), token: z.string().max(200).optional() });
+const Body = z.object({ email: z.string().trim().toLowerCase().email().max(200), password: BoundedPasswordSchema.min(1), totp: z.string().regex(/^\d{6}$/), token: z.string().max(200).optional() });
 
 /**
  * 第二步：提交验证器上的 6 位码确认绑定，开启 2FA，返回 10 个恢复码（只显示这一次）。
