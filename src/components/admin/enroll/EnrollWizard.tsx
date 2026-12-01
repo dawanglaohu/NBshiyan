@@ -1,24 +1,17 @@
 'use client';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { commitAndReveal } from '@/components/admin/reveal-error';
 import {
   afterConfirm, afterEnroll, afterVoid, canFinish, codeCheck, CONFIRM_PATH, ENROLL_PATH, ENROLL_RESTART, ENROLL_VOID_FOOT, ENROLL_VOID_HINT, ENROLL_VOID_TEXT, errorText, isVoidCode, groupSecret, inProgress, INITIAL, isCompleteCode,
   KEEP_PAGE_HINT, NO_TOKEN_BODY, NO_TOKEN_SIGNIN, NO_TOKEN_TITLE, normalizeCode, parseSecret, postEnroll, recoveryFilename, recoveryTxt, SIGNIN_HREF, STEPS, stepStatus,
-  takeEnrollToken, tokenStateOf, waitLeft, type EnrollState, type Step, type TokenState,
+  takeEnrollToken, tokenStateOf, waitLeft, type EnrollResult, type EnrollState, type Step, type TokenState,
 } from '@/lib/admin/enroll';
 import { qrSvgDataUrl } from '@/lib/admin/enroll-qr';
 
 const LEAVE_WARNING = '尚未完成绑定';
 const TITLES: Record<Step, string> = { 1: '绑定两步验证', 2: '扫码并确认', 3: '保存恢复码' };
 
-/**
- * P1：新管理员首次绑定 2FA（UX 稿 spec §6：账号验证 → 扫码并确认 → 保存恢复码）。
- * 密码、otpauth URI、恢复码只放在 React state 里：不写 URL、不写浏览器本地存储、不打日志；
- * 去登录、页面隐藏（pagehide）、卸载时都清掉。
- * #347 方案 A：打开时从 #t= 读一次性绑定令牌，立即 history.replaceState 去掉，令牌只放在内存（ref）里，随 enroll / confirm 一起提交；
- * 确认成功或去登录时清掉。UX spec v1.0–v1.0.4：hash 里没有 t →「需要绑定链接」页；有 t → 表单上方灰色「不要刷新或关闭」提示；
- * 401 bad_credentials 统一文案（不区分令牌 / 密码 / 锁定），保留邮箱、清空密码并聚焦，不标红单个字段。
- */
 export default function EnrollWizard() {
   const [s, setS] = useState<EnrollState>(INITIAL);
   const [email, setEmail] = useState('');
@@ -34,6 +27,8 @@ export default function EnrollWizard() {
   const leaving = useRef(false);
   const enrollToken = useRef<string | null>(null);
   const tokenRead = useRef(false);
+  const activeRequest = useRef<AbortController | null>(null);
+  const downloadUrl = useRef<string | null>(null);
   const pwInput = useRef<HTMLInputElement>(null);
   const topRef = useRef<HTMLDivElement>(null);
   const codeRef = useRef<HTMLParagraphElement>(null);
@@ -43,9 +38,8 @@ export default function EnrollWizard() {
   const focusPw = useRef(false);
   const [tok, setTok] = useState<TokenState>('unknown');
 
-  // #347：读出地址栏里的令牌后马上去掉（不进历史记录、Referer、截图），StrictMode 下第二次执行时地址栏已经没有 t，不覆盖
-  // 只读一次（ref 标记）：StrictMode 第二次执行时地址栏已经没有 t，不能因此切成「需要绑定链接」
-  useEffect(() => {
+  // Strict Mode 会重跑 effect。每个文档只导入一次，避免用已清理的地址覆盖内存令牌。
+  useLayoutEffect(() => {
     if (tokenRead.current) return;
     tokenRead.current = true;
     const { token, cleanUrl } = takeEnrollToken(window.location);
@@ -56,11 +50,41 @@ export default function EnrollWizard() {
     setTok(tokenStateOf(cleanUrl));
   }, []);
   const withToken = (body: Record<string, string>) => (enrollToken.current ? { ...body, token: enrollToken.current } : body);
+  const submit = async <T,>(send: (request: typeof fetch) => Promise<EnrollResult<T>>) => {
+    if (activeRequest.current || tok !== 'present') return null;
+    const controller = new AbortController();
+    activeRequest.current = controller;
+    setBusy(true);
+    setError(null);
+    const result = await send((url, init) => fetch(url, { ...init, signal: controller.signal }));
+    if (activeRequest.current !== controller) return null;
+    activeRequest.current = null;
+    setBusy(false);
+    return result;
+  };
 
   const secret = useMemo(() => parseSecret(s.otpauthUri), [s.otpauthUri]);
   const qr = useMemo(() => (s.otpauthUri ? qrSvgDataUrl(s.otpauthUri) : null), [s.otpauthUri]);
 
   const wipe = useCallback(() => { setPassword(''); setCode(''); setS(INITIAL); }, []);
+  const discardTransientResources = useCallback(() => {
+    activeRequest.current?.abort();
+    activeRequest.current = null;
+    if (downloadUrl.current) URL.revokeObjectURL(downloadUrl.current);
+    downloadUrl.current = null;
+  }, []);
+  const endEnrollment = useCallback(() => {
+    discardTransientResources();
+    enrollToken.current = null;
+    focusPw.current = false;
+    setTok('none');
+    setEmail('');
+    setShowPw(false);
+    setError(null);
+    setStatus('');
+    setBusy(false);
+    wipe();
+  }, [discardTransientResources, wipe]);
 
   // 每一步切换后焦点移到该步标题（首次进入页面不抢焦点）
   useEffect(() => {
@@ -68,7 +92,7 @@ export default function EnrollWizard() {
     heading.current?.focus();
   }, [s.step]);
 
-  // 绑定进行中离开页面要提醒（点「去登录」除外）；页面隐藏 / 卸载时清掉所有敏感数据
+  // 绑定进行中离开页面要提醒（点「去登录」除外）。
   const enrolling = inProgress(s);
   useEffect(() => {
     if (!enrolling) return;
@@ -79,10 +103,15 @@ export default function EnrollWizard() {
     window.addEventListener('beforeunload', onBeforeUnload);
     return () => window.removeEventListener('beforeunload', onBeforeUnload);
   }, [enrolling]);
-  useEffect(() => {
-    window.addEventListener('pagehide', wipe);
-    return () => { window.removeEventListener('pagehide', wipe); wipe(); };
-  }, [wipe]);
+  useLayoutEffect(() => {
+    // 返回/前进缓存可能保留整个文档。冻结前同步移除秘密及其 DOM。
+    const onPageHide = () => flushSync(endEnrollment);
+    window.addEventListener('pagehide', onPageHide);
+    return () => {
+      window.removeEventListener('pagehide', onPageHide);
+      discardTransientResources();
+    };
+  }, [discardTransientResources, endEnrollment]);
 
   // 密码已清空、不再明文之后，焦点回到密码框（错误条的聚焦不能留在那里）。
   useEffect(() => {
@@ -109,10 +138,10 @@ export default function EnrollWizard() {
 
   const start = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (busy) return;
-    setBusy(true); setError(null);
-    const r = await postEnroll<{ otpauthUri: string }>(ENROLL_PATH, withToken({ email: email.trim(), password }));
-    setBusy(false);
+    const r = await submit((request) =>
+      postEnroll<{ otpauthUri: string }>(ENROLL_PATH, withToken({ email: email.trim(), password }), request),
+    );
+    if (!r) return;
     if (!r.ok) {
       // 401 统一文案：保留邮箱、清空密码，焦点回到密码框。错误条会先聚焦，所以随后再放回密码框。
       if (r.code === 'bad_credentials') { setPassword(''); setShowPw(false); focusPw.current = true; }
@@ -127,12 +156,12 @@ export default function EnrollWizard() {
 
   const confirm = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (busy) return;
     // 不是正好 6 位数字就不发请求（按钮已禁用；这里再挡一次回车提交）
     if (codeCheck(code) !== 'ok' || !isCompleteCode(code)) return;
-    setBusy(true); setError(null);
-    const r = await postEnroll<{ recoveryCodes: string[] }>(CONFIRM_PATH, withToken({ email: email.trim(), password, totp: code }));
-    setBusy(false);
+    const r = await submit((request) =>
+      postEnroll<{ recoveryCodes: string[] }>(CONFIRM_PATH, withToken({ email: email.trim(), password, totp: code }), request),
+    );
+    if (!r) return;
     // 出错不清空输入框；验证码类错误显示在输入框下方，其他在顶部
     // #350 失败过多、绑定作废：清掉验证码和二维码，只留「重新开始绑定」（错误码待后端定，见 ENROLL_VOID_CODES）
     if (!r.ok && isVoidCode(r.code)) { setCode(''); setS((p) => afterVoid(p)); return; }
@@ -150,12 +179,18 @@ export default function EnrollWizard() {
 
   const download = () => {
     if (!s.recoveryCodes) return;
+    if (downloadUrl.current) URL.revokeObjectURL(downloadUrl.current);
     const url = URL.createObjectURL(new Blob([recoveryTxt(s.recoveryCodes)], { type: 'text/plain;charset=utf-8' }));
+    downloadUrl.current = url;
     const a = document.createElement('a');
     a.href = url; a.download = recoveryFilename; a.rel = 'noopener';
     document.body.appendChild(a); a.click(); a.remove();
     // 延后释放：同步 revoke 在个别浏览器里会让下载失败（与 MailParts 一致）
-    setTimeout(() => URL.revokeObjectURL(url), 10_000);
+    setTimeout(() => {
+      if (downloadUrl.current !== url) return;
+      URL.revokeObjectURL(url);
+      downloadUrl.current = null;
+    }, 10_000);
     say('已下载恢复码文件');
   };
 
@@ -166,8 +201,7 @@ export default function EnrollWizard() {
   const goSignin = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (!ready) { e.preventDefault(); return; }
     leaving.current = true;
-    enrollToken.current = null;
-    wipe(); setEmail('');
+    endEnrollment();
   };
 
   const topErr = error?.at === 'top' ? <div ref={topRef} tabIndex={-1} className="en-err" role="alert">{errorText(error.code)}</div> : null;
@@ -263,13 +297,13 @@ export default function EnrollWizard() {
               <p className="en-hint" id="en-otp-h">每个验证码只能用一次。刚用过或刚报错，请等 App 换下一个码（约 30 秒）再输入。</p>
             </div>
             <button className="en-btn" type="submit" disabled={busy || codeLen !== 'ok'}>{busy ? '确认中…' : '确认绑定'}</button>
-            <p className="en-foot">二维码只在本页显示一次，请勿截图分享。离开本页需要重新从第 1 步开始，原二维码作废。</p>
+            <p className="en-foot">二维码只在本页显示，请勿截图分享。离开后请重新打开原绑定链接，等待本次绑定窗口结束后再试。</p>
           </form>
         )}
 
         {s.step === 3 && s.recoveryCodes && (
           <div>
-            <p className="en-lead">两步验证已开启。手机丢失时，每个恢复码可代替验证码登录一次。<b>这些码只显示这一次</b>，请保存到安全的地方。</p>
+            <p className="en-lead">两步验证已开启。无法使用验证器时，恢复码用于账号恢复。<b>这些码只显示这一次</b>，请保存到安全的地方。</p>
             <ol className="en-codes" aria-label="10 个恢复码">{s.recoveryCodes.map((c) => <li key={c}><code>{c}</code></li>)}</ol>
             <div className="en-row">
               <button className="en-btn ghost" type="button" onClick={() => copy(s.recoveryCodes!.join('\n'), '已复制全部恢复码')}>复制全部</button>
@@ -278,10 +312,10 @@ export default function EnrollWizard() {
             <label className="en-chk"><input type="checkbox" checked={s.saved} onChange={(e) => { const saved = e.target.checked; setS((p) => ({ ...p, saved })); }} /> 我已保存恢复码</label>
             <p className="en-wait" id="en-wait">
               <b>请等待下一个验证码（约 30 秒）再登录。</b>
-              刚才确认绑定用掉的验证码不能再用来登录，重复使用会登录失败并计入账号锁定次数。
-              {left > 0 && <> 还需等待 <span className="en-count">{left}</span> 秒。</>}
+              <span>刚才确认绑定用掉的验证码不能再用来登录，重复使用会登录失败并计入账号锁定次数。</span>
+              {left > 0 && <span className="en-count">还需等待 {left} 秒。</span>}
             </p>
-            <a className="en-btn" href={SIGNIN_HREF} aria-disabled={ready ? undefined : true} aria-describedby="en-wait en-go-h" onClick={goSignin}>去登录</a>
+            <a className="en-btn" href={SIGNIN_HREF} aria-disabled={ready ? undefined : true} aria-describedby={ready ? 'en-wait' : 'en-wait en-go-h'} onClick={goSignin}>去登录</a>
             {!ready && <p className="en-hint en-center" id="en-go-h">{!s.saved ? '勾选「我已保存恢复码」后才能继续' : `${left} 秒后可以去登录`}</p>}
           </div>
         )}
