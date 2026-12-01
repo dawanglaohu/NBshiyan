@@ -1268,7 +1268,9 @@
         "e2e/admin-recovery-ui.spec.ts",
         "tests/admin-login-form.test.ts",
         "e2e/admin-login-ui.spec.ts",
-        ".github/workflows/ci.yml"
+        ".github/workflows/ci.yml",
+        "tests/stats-route.test.ts",
+        "tests/stats-reliability.test.ts"
       ],
       "outputPaths": [
         "src/app/admin-recovery/",

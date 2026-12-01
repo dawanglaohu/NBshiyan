@@ -546,15 +546,17 @@
   },
   "M3-T11": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "5c0ba28d369fc561e62c6e28bee34153d762cad40c8be8cd1ea465d5ebd7f0dd",
+    "contractHash": "3337e0aac046b0694bd9abb6f84b997c2869fde9351bfd64acecf5c63ec898f6",
     "evidence": [
       "核对 M3-T6／T5／T18／T20 的已落地任务笔记和生产入口。独立登录、受限 enroll/confirm、OS-owner CLI、SELF_REAUTH 能力与本任务输入一致。",
       "按 07、10、11、12、17、19 节核对独立路由、前置调用、共享 DTO 和阶段。routes.ts:58、SiteFooter.tsx:42、LoginForm.tsx:483、admin-recovery/page.tsx:5 连成可见入口；recovery.ts:16 EXPLICIT POST 使用三个共享 DTO。",
       "核对生效路径与 PR #590 初始 head cfff30e8，无开放下游 PR，已落地 M7-T3 的改动与补列的三处支持文件无冲突。仅增补英俄登录回归和 A3 CI 路径，验收与边界不变。",
       "GitHub Actions 46618023196 的 PostgreSQL 17 前置 start/enroll/confirm 6/8/15 项无失败无跳过。旧登录单测本机先失败，替换断言后与 OS-owner、首次绑定回归一起 54/54 通过；A3 补五个用例的精确计数，保留分区完整和不重叠断言。",
-      "三个三尺寸 GIF blob 与原始 PR head 的现有本地证据相符。密度记录的入口、设置、结果面板符合卡片密度、样式和 overflow 要求，PR 代码验收仍须等本次支持门禁更新后的 CI。"
+      "三个三尺寸 GIF blob 与原始 PR head 的现有本地证据相符。密度记录的入口、设置、结果面板符合卡片密度、样式和 overflow 要求，PR 代码验收仍须等本次支持门禁更新后的 CI。",
+      "GitHub Actions 46637316026 的 Unit tests 确认旧登录断言已消解，剩下两条静态 A3 旧计数断言。定向复现二红，修正精确数量后同命令二绿，相关 ESLint 通过。",
+      "第二补丁支持路径只添 tests/stats-route.test.ts 和 tests/stats-reliability.test.ts。两文件 diff 仅同步 274/243 为 279/248，对隔离库、具名执行、分区去重及完整性断言无变更。"
     ],
-    "reviewed": "2026-12-01T11:26:28.226994+00:00",
+    "reviewed": "2026-12-01T11:40:45.049350+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
