@@ -46,7 +46,7 @@ const Body = z.object({
     return { ...rest, designId: id };
   })).max(CART_MAX_ITEMS).default([]),
   shippingAddress: ShippingAddress.optional(), // 仅样品申请，PII
-  attribution: z.record(z.unknown()).optional(),
+  attribution: z.record(z.string(), z.unknown()).optional(),
   website: z.string().max(500).optional(), // 诱饵字段，有值则静默丢弃
   turnstileToken: z.string().optional(),
   logoUploadId: z.string().regex(LOGO_ID_RE).optional(), // 来自 POST /api/uploads/logo

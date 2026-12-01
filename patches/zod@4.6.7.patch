@@ -1,0 +1,26 @@
+diff --git a/v4/core/schemas.d.cts b/v4/core/schemas.d.cts
+index 4cfc93fd329bcde3eb8f8b905bbbff5bf7cb74f3..5b4aabae365a3f6289558eba42435149de9765c2 100644
+--- a/v4/core/schemas.d.cts
++++ b/v4/core/schemas.d.cts
+@@ -190,6 +190,8 @@ export interface $ZodURL extends $ZodType {
+ export declare const URL_BAD_FORMAT = 1;
+ /** The URL parser rejected the input. */
+ export declare const URL_UNPARSEABLE = 2;
++/** Use native URL types when present without requiring DOM declarations for other schemas. */
++type URL = typeof globalThis extends { URL: { prototype: infer T } } ? T : { href: string; hostname: string; protocol: string };
+ export declare function canParseURL(input: string): boolean;
+ export declare function validateURL(trimmed: string, def: Pick<$ZodURLDef, "protocol" | "hostname" | "normalize">): URL | true | typeof URL_BAD_FORMAT | typeof URL_UNPARSEABLE;
+ /** Parses a URL while preserving the non-normalizing HTTP guard. */
+diff --git a/v4/core/schemas.d.ts b/v4/core/schemas.d.ts
+index 818c97bb3065ca2b9458376615cb2da682e9032f..05f6e409a707a7690f05e80c94442d85ef8363fb 100644
+--- a/v4/core/schemas.d.ts
++++ b/v4/core/schemas.d.ts
+@@ -190,6 +190,8 @@ export interface $ZodURL extends $ZodType {
+ export declare const URL_BAD_FORMAT = 1;
+ /** The URL parser rejected the input. */
+ export declare const URL_UNPARSEABLE = 2;
++/** Use native URL types when present without requiring DOM declarations for other schemas. */
++type URL = typeof globalThis extends { URL: { prototype: infer T } } ? T : { href: string; hostname: string; protocol: string };
+ export declare function canParseURL(input: string): boolean;
+ export declare function validateURL(trimmed: string, def: Pick<$ZodURLDef, "protocol" | "hostname" | "normalize">): URL | true | typeof URL_BAD_FORMAT | typeof URL_UNPARSEABLE;
+ /** Parses a URL while preserving the non-normalizing HTTP guard. */

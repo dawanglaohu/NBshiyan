@@ -1255,12 +1255,16 @@
   },
   "M7-T10": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "27dc52ce7a9ff1b0ae89b0c1a30b127146f67ff2d8cc633e80c8a0a4a58f4244",
+    "contractHash": "7e50b8de33a08cb48338c1ec2bd30bc37a4fc2cdbdd925ecd4f29b2a0384c834",
     "evidence": [
-      "M7-T10 经 M7-T9、M7-T8 间接依赖 M7-T7。任务笔记第 5、21、28 行保留 Zod 迁移、删除例外和完整质量检查要求，当前审计失败须由依赖维护处理。",
-      "对照补丁前后 task-contracts.json：仅 M7-T7.supportPaths 新增 e2e/stats-source-states.spec.ts；本任务定义、输出与范围未改。此处只登记上游契约哈希复核，不改变本任务 todo 状态。"
+      "19 节 M7-T10 的输入是主干已有的 Zod 3.25.76、已过期的唯一 GHSA 豁免和共享契约。按本次授权提前单开迁移 PR；M7-T9 保留在原排期，本次实现不消费它的未落地交付产物。",
+      "有效路径增加 patches/zod@4.6.7.patch 一项，sync 只影响 M7-T10。4.6.6 和 4.6.7 上游的 URL 声明均令纯 ES2022 消费者报 TS2304。补丁只涉及 ESM/CJS 声明；strict=true、types=[]、skipLibCheck=false 的既有测试保持有效。",
+      "真实基线生产扫描报告 Zod high 和 cross-spawn critical；依赖分别锁到 4.6.7 和 7.1.2，豁免清单为空。审计门禁测试用当前配置在历史截止日同样拒绝高危报告。",
+      "当前 56 个契约、配置与审计测试全部通过并且零跳过。13/17 节及 E-47 所需的未知字段、限制、公开标识边界和独立消费者检查仍在原入口执行。",
+      "合并基线 cbacf83a 已包含独立 PR #589 的任务定义、全部支持路径和实现。同步提示的 definition、effectivePaths 是相对 M7-T7 历史补丁基线的差异；逐项对照当前主干和合并树，M7-T10 自身定义完全相同，M7-T7 仅保留已核准的统计重试测试支持路径。",
+      "900ef19e 的 GitHub 四项检查通过，生产依赖审计 high=0、critical=0、豁免为 0。完整 Linux 单测 2163 通过、0 失败、31 条条件跳过；E-47 契约与 Unicode 密码长度定向复验 86/86。合并树的运行时代码与测试组合另经 M7-T7 的四项隔离集成验证。保留主干已落地状态。"
     ],
-    "reviewed": "2026-12-01T02:44:04.009428+00:00",
+    "reviewed": "2026-12-01T06:50:55.783745+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
@@ -1328,14 +1332,12 @@
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
     "contractHash": "ccbfb1a16ea659423236e05476d40c301978c303c03e51f03f126cf4a954aef4",
     "evidence": [
-      "19-模块任务拆分.md:93 与任务笔记第 5、23–31 行一致。M6-T7、M4-T4、M5-T1、M5-T8 的任务笔记均为 done；src/lib/server/composition.ts:347 与 deploy/cron.nbshiyan:22 提供已注册的真实通知作业，本任务只作集成验收。",
-      "13-边界问题与异常处理.md:70、71、73、100 和 17-测试策略.md:14、16 指定运维逐源读数、授权、重启与真实持久化。原产出路径内的两个测试及 docs/acceptance/operations/README.md 是 operations-acceptance 的交付物，任务笔记两段均已回填。PR 的四个改动路径符合该分工。",
-      "e2e/operations-sources-integration.spec.ts:31、62、126、153–167 通过真实 GET、报告器、逐源时间和浏览器验证计数覆盖、备份未验证与旧值。src/lib/contracts/ops.ts:188、204 和同一 schema 约束错误率与通知投影。",
-      "tests/chat-notification-restart.integration.test.ts:184、196、221、227、242、258、292 验证真实接收、角色/cron 拒绝、进程重启、每分钟 crond 消费，以及同一出箱、SMTP 和统计投影。src/lib/server/chat/notification-mailer.ts:145–150 发出稳定 Message-ID。diff 没有生产层、接口、环境配置或事务修改。",
-      "唯一新增支持路径 e2e/stats-source-states.spec.ts:196-202，当前断言实测误计后台 GET /api/admin/chat/conversations。修正须保留一次统计 GET、重复 GET 与意外写入的检测，其他角色授权及原生产行为不变。",
-      "dd7d015 的隔离 PG17.5、Chromium、crond 与 TLS SMTP 复跑：触发 02:34:00.421Z、HTTP 200、3 次尝试，sent/failed/unknown 各 1；存储 2048 字节与 02:33:19.001Z 原成功时间保留，HTTP 分母 +3/5xx +1，未验证备份 partial。项目依赖审计与关联浏览器断言仍红，任务未落地。"
+      "第 19 节第 93 行的四个前置能力、两个终验与第 13/17 节一致。部署每分钟登记见 deploy/cron.nbshiyan:22，作业组合见 src/lib/server/composition.ts:347。M7-T7 交付 tests/chat-notification-restart.integration.test.ts、e2e/operations-sources-integration.spec.ts 与 docs/acceptance/operations/；原支持补丁另列 e2e/stats-source-states.spec.ts。",
+      "修复 PR #589 已在 cbacf83a 合入 main。Zod 4.6.7、cross-spawn 7.1.2、空审计豁免及生产代码与已审 900ef19e 一致，本分支相对该生产树仅有 3 个已经逐文件比对的测试变化。原 high/critical 门禁无豁免运行通过。第 2 轮 R1 的依赖前提已满足。",
+      "隔离 PostgreSQL 17.5、Chromium、standalone 与真实分钟 crond/TLS SMTP 复跑两项终验及两项回归，4/4 通过。e2e/operations-sources-integration.spec.ts:153 保留 2048 字节及 2026-12-01T06:28:23.251Z，备份 partial，询盘 1，HTTP 分母 +3、5xx +1。tests/chat-notification-restart.integration.test.ts:242、258、292 对账 06:29:00.807Z 的 HTTP 200、三次真实尝试、sent/failed/unknown 各 1 与匿名/EDITOR 401/403。",
+      "e2e/stats-source-states.spec.ts:214、241、246 与 e2e/stats-reliability-api.spec.ts:27 在升级依赖后均首次通过。R2 对正常后台轮询按同源、GET、固定路径及参数精确归属；重试仅一次统计 GET、原值和原成功时间保留。额外统计 GET 和收件箱 POST 两个负控曾在相应断言失败。"
     ],
-    "reviewed": "2026-12-01T02:44:40.028722+00:00",
+    "reviewed": "2026-12-01T06:49:48.774010+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
@@ -1343,10 +1345,10 @@
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
     "contractHash": "4d22036b617a7a90d6a76ab4eabdb0fb81d7e338cc9b6b5d4669376ce8668938",
     "evidence": [
-      "M7-T8 直接消费 M7-T7 提供的 operations-acceptance，任务笔记第 5、21、28 行保持原有的已审 PR、来源和批准核对。",
-      "对照补丁前后 task-contracts.json：仅 M7-T7.supportPaths 新增 e2e/stats-source-states.spec.ts；本任务定义、输出与范围未改。此处只登记上游契约哈希复核，不改变本任务 todo 状态。"
+      "M7-T8 任务笔记第 5、21、28 行：直接消费 M7-T7 的 operations-acceptance，保留原 PR、来源和安全批准追溯要求。",
+      "逐字段对照 main@cbacf83a：任务自身定义、生产责任、输出和支持路径一致。本次只复核来自 M7-T7 支持测试路径的传递影响，原任务状态按主干保留。"
     ],
-    "reviewed": "2026-12-01T02:42:29.925728+00:00",
+    "reviewed": "2026-12-01T06:48:48.697978+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
@@ -1354,10 +1356,10 @@
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
     "contractHash": "138bd198a0523d86cd84e06dfcaff1c8ec768d115c00f5ab36b5b166021a17da",
     "evidence": [
-      "M7-T9 经 M7-T8 的 provenance-acceptance 间接依赖 M7-T7。任务笔记第 5、21、28 行的隔离分发、恢复验证与可追溯来源要求均保留。",
-      "对照补丁前后 task-contracts.json：仅 M7-T7.supportPaths 新增 e2e/stats-source-states.spec.ts；本任务定义、输出与范围未改。此处只登记上游契约哈希复核，不改变本任务 todo 状态。"
+      "M7-T9 任务笔记第 5、21、28 行：经 M7-T8 间接消费 M7-T7；隔离分发验证和交付证据仍按原契约。",
+      "逐字段对照 main@cbacf83a：任务自身定义、生产责任、输出和支持路径一致。本次只复核来自 M7-T7 支持测试路径的传递影响，原任务状态按主干保留。"
     ],
-    "reviewed": "2026-12-01T02:43:28.460055+00:00",
+    "reviewed": "2026-12-01T06:49:09.378084+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },

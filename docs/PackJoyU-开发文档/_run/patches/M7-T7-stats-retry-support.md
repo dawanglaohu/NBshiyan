@@ -7,7 +7,7 @@
 
 ## 差异与复验范围
 
-- M7-T10：上游契约变化或本次审查目标
+- M7-T10：definition、effectivePaths
 - M7-T7：definition、effectivePaths
 - M7-T8：上游契约变化或本次审查目标
 - M7-T9：上游契约变化或本次审查目标
@@ -28,6 +28,17 @@
        "outputPaths": [
          "e2e/operations-sources-integration.spec.ts",
          "tests/chat-notification-restart.integration.test.ts",
+@@ -3782,7 +3784,9 @@
+         "buildPipeline",
+         "sharedTypes"
+       ],
+-      "supportPaths": [],
++      "supportPaths": [
++        "patches/zod@4.6.7.patch"
++      ],
+       "outputPaths": [
+         "package.json",
+         "pnpm-lock.yaml",
 ````
 
 新旧任务契约在同名 JSON 的 changes、源条款在 sourceChanges。只复验变化及其影响，不重新初始化分支。

@@ -1,12 +1,12 @@
 import { z } from 'zod';
-import { EmailSchema, EmptyRequestSchema, IdSchema, TokenSchema, TotpSchema, UtcDateTimeSchema } from './common';
+import { BoundedPasswordSchema, EmailSchema, EmptyRequestSchema, IdSchema, TokenSchema, TotpSchema, UtcDateTimeSchema } from './common';
 
 export const RecoveryCodeSchema = z.string().regex(/^[a-f0-9]{10}$/);
 const OtpauthUriSchema = z.string().max(2048).url().startsWith('otpauth://totp/');
 // Initial enrollment retains its existing fields; restricted recovery adds a separate expiry/state protocol.
 export const LegacyEnrollRequestSchema = z.object({
   email: EmailSchema.pipe(z.string().max(200)).transform((value) => value.toLowerCase()),
-  password: z.string().min(1).max(200), token: z.string().max(200).optional(),
+  password: BoundedPasswordSchema.min(1), token: z.string().max(200).optional(),
 }).strict();
 export type LegacyEnrollRequest = z.infer<typeof LegacyEnrollRequestSchema>;
 export const LegacyEnrollConfirmRequestSchema = LegacyEnrollRequestSchema.extend({ totp: TotpSchema }).strict();

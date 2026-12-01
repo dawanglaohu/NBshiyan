@@ -1,5 +1,6 @@
 import { randomBytes } from 'node:crypto';
 import { z } from 'zod';
+import { BoundedPasswordSchema } from '../../contracts/common';
 import type { PrismaClient } from '@prisma/client';
 import { ADMIN_GRANT_POLICY, ADMIN_SESSION_POLICY } from '@/lib/server/config';
 import { prisma } from '@/lib/server/db';
@@ -20,7 +21,7 @@ const TOTP_RE = /^\d{6}$/;
  */
 export const SelfResetBodySchema = z.object({
   actionGrant: z.string().min(20).max(200).optional(),
-  currentPassword: z.string().min(1).max(200).optional(),
+  currentPassword: BoundedPasswordSchema.min(1).optional(),
   totp: z.string().regex(TOTP_RE).optional(),
   recoveryCode: z.string().max(40).optional(),
 }).strict();
