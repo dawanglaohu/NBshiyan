@@ -83,6 +83,11 @@ test('account mutations require explicit fresh credentials and preserve named se
   assert.deepEqual(contracts.AccountModeDTOSchema.parse({ passwordlessEnabled: false, changedAt: at }), { passwordlessEnabled: false, changedAt: at });
   const passwordChange = { newPassword: 'New password 123!', actionGrant: token };
   assert.deepEqual(contracts.PasswordChangeRequestSchema.parse(passwordChange), passwordChange);
+  const shortestAstralPassword = '😀'.repeat(6);
+  assert.equal(contracts.PasswordChangeRequestSchema.safeParse({ ...passwordChange, newPassword: shortestAstralPassword }).success, true);
+  const overPasswordLimit = '😀'.repeat(100) + 'x';
+  rejects(contracts.PasswordChangeRequestSchema, [{ ...passwordChange, newPassword: overPasswordLimit }]);
+  rejects(contracts.LegacyEnrollRequestSchema, [{ email: 'ops@example.com', password: overPasswordLimit }]);
   const legacyPasswordChange = { newPassword: passwordChange.newPassword, currentPassword: 'old password', totp: '001234', recoveryCode: '' };
   assert.deepEqual(contracts.PasswordChangeRequestSchema.parse(legacyPasswordChange), legacyPasswordChange);
   rejects(contracts.PasswordChangeRequestSchema, [

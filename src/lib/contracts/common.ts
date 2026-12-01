@@ -37,6 +37,8 @@ export const BodyTextSchema = z.string().refine((value) => !/[\p{Cc}\p{Cf}]/u.te
     const length = Array.from(value).length;
     return length >= 1 && length <= 4_000 && !/<\/?[a-z!][^>]*>/i.test(value);
   });
+/** Password limits use UTF-16 code units, matching the admin CLI and native maxlength. */
+export const BoundedPasswordSchema = z.string().refine(value => value.length <= 200);
 export const TokenSchema = z.string().regex(/^[A-Za-z0-9_-]{43}$/);
 export const TotpSchema = z.string().regex(/^[0-9]{6}$/);
 export const EmptyRequestSchema = z.object({}).strict();

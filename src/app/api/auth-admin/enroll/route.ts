@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
+import { BoundedPasswordSchema } from '@/lib/contracts/common';
 import { authenticator } from 'otplib';
 import { clientIp, readBody } from '@/lib/server/security';
 import { LOGIN_WINDOW_MS, checkPassword, refundLoginRate } from '@/lib/server/admin/login';
@@ -11,7 +12,7 @@ import { commitPendingSecret, enrollCoolingDown, enrollIpRateOk, enrollWindowOpe
 import { checkEnrollToken, rejectEnrollToken } from '@/lib/server/admin/enroll-token';
 
 export const runtime = 'nodejs';
-const Body = z.object({ email: z.string().trim().toLowerCase().email().max(200), password: z.string().min(1).max(200), token: z.string().max(200).optional() });
+const Body = z.object({ email: z.string().trim().toLowerCase().email().max(200), password: BoundedPasswordSchema.min(1), token: z.string().max(200).optional() });
 
 /**
  * 第一步：用邮箱+密码换取 otpauth URI。仅限尚未开启 2FA、且还在绑定窗口内的账号（#347）。
