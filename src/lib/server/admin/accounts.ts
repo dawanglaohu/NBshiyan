@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { NewPasswordSchema } from '../../contracts/account';
 import type { Prisma, Role, User } from '@prisma/client';
 import { prisma } from '../db';
 import { verifySecret, hashSecret } from './crypto';
@@ -9,7 +9,7 @@ import { checkUserChange, removesActiveAdmin, type UserChange } from './user-pol
 import { assertNotLastActiveAdmin } from './last-admin'; // 由后端提交提供（待 merge）
 
 /** 密码策略：12–200 位，不能等于邮箱 */
-export const Password = z.string().min(12, 'min_12').max(200);
+export const Password = NewPasswordSchema;
 export function passwordPolicyError(pw: string, email: string) {
   const r = Password.safeParse(pw);
   if (!r.success) return 'weak_password';

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { EmailSchema, EmptyRequestSchema, IdSchema, NonNegativeIntSchema, TokenSchema, TotpSchema, UtcDateTimeSchema, makeCursorSchema, queryIntSchema } from './common';
+import { BoundedPasswordSchema, EmailSchema, EmptyRequestSchema, IdSchema, NonNegativeIntSchema, TokenSchema, TotpSchema, UtcDateTimeSchema, makeCursorSchema, queryIntSchema } from './common';
 
 export const LoginModeSchema = z.enum(['password', 'totp']);
 export type LoginMode = z.infer<typeof LoginModeSchema>;
@@ -8,8 +8,8 @@ export type AccountRole = z.infer<typeof RoleSchema>;
 // Auth.js carries strings; accepting boolean true here would exceed its explicit field protocol (E-95).
 export const RememberDeviceSchema = z.union([z.literal('true'), z.literal('false'), z.literal(false)])
   .optional().transform((value) => value === 'true');
-const PasswordSchema = z.string().min(1).max(200);
-export const NewPasswordSchema = z.string().min(12).max(200);
+const PasswordSchema = BoundedPasswordSchema.min(1);
+export const NewPasswordSchema = BoundedPasswordSchema.refine(value => value.length >= 12, 'min_12');
 
 function emptyToAbsent(value: unknown): unknown {
   if (typeof value !== 'string') return value;
