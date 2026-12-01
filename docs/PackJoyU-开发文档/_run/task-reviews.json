@@ -1255,15 +1255,14 @@
   },
   "M7-T10": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "4bb7e85c7b1568bd2d58992709944e7efb73f8e34a75076581e8578423bbea17",
+    "contractHash": "e95161c5c6b35abea74f7fe3e2aa96538303737aa900b9f318c0d30a798081c5",
     "evidence": [
-      "固定对象：N 35b748a5496e1fb9168f33bd7f088dd611de7a5d / tree 2b8dd7f715e13087b255cac6d4d06d5520321116 / 两父 M 4a9dcdd8b28752f66da7d109670a502f262c4dfa + main 7dd1ad76b766f7e031686c65aa48254e3012cba0；task/M5-T4 工作树 status --untracked-files=all 0 行；compiler 419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68；本条只登记联合契约语义，不改源码、任务状态、其他键或派生物。",
-      "契约对象与 M 侧逐字节相同（context 摘要 07af441451b5d720cc4b13c0511f126ae23a4c463f4e45445d5648c639170e5e；definition/stage/supportPaths/outputPaths/wiring 全为原值）；联合后 hash 由 M 2a5256dedca156c67532cf64e48f57e0d179ebcd05853d4368f3ec804c7dde12 与 main/H2 aca31dbc064659cfc7f4d6cd785b31526a292cc4db97592bc737ad426283838d 合成为 4bb7e85c7b1568bd2d58992709944e7efb73f8e34a75076581e8578423bbea17，变化仅来自提供方传播：闭包 85 个祖先在 M 与 main 两侧 hash 全部不同（含 M5-T4、M2-T5），条款未新增。",
-      "新增联合范围核验：requires 逐条能力唯一提供方且等于所引任务、且都在依赖闭包内——M7-T9/delivery-acceptance；自身 provides zod-4-migration 唯一归属本任务（True）；闭包 85 个祖先含 M5-T4=True 与 M2-T5=True；联合未新增能力/前置，无「联合新增范围无主或缺失」，与 review.json block=0 相符。",
-      "既有证据继承：M 侧记录 hash 2a5256dedca156c67532cf64e48f57e0d179ebcd05853d4368f3ec804c7dde12、reviewed 2026-11-11T05:34:58.660575+00:00、pass、evidence 3 条；main/H2 侧记录 hash aca31dbc064659cfc7f4d6cd785b31526a292cc4db97592bc737ad426283838d、reviewed 2026-11-10T16:59:58.469709+00:00、pass、evidence 3 条；两侧记录针对的契约对象与本条逐字节相同，故沿用其条款级结论，仅补联合传播后的重新绑定，不重做未来整任务验收。",
-      "范围限定：本记录只证「联合契约语义与支持域可登记」，不证明 M7-T10 的业务验收已实现；任务状态未由本记录改动（契约载荷不含 status 字段；M5-T4 仍 todo，本三条不因本条变 done），有效产出路径均已在树中存在；未重跑任何测试/CI/旧套件，未清理既有 19 条 stale，未把 hash 变化本身当通过依据。"
+      "19 节 M7-T10 的输入是主干已有的 Zod 3.25.76、已过期的唯一 GHSA 豁免和共享契约。按本次授权提前单开迁移 PR；M7-T9 保留在原排期，本次实现不消费它的未落地交付产物。",
+      "有效路径增加 patches/zod@4.6.7.patch 一项，sync 只影响 M7-T10。4.6.6 和 4.6.7 上游的 URL 声明均令纯 ES2022 消费者报 TS2304。补丁只涉及 ESM/CJS 声明；strict=true、types=[]、skipLibCheck=false 的既有测试保持有效。",
+      "真实基线生产扫描报告 Zod high 和 cross-spawn critical；依赖分别锁到 4.6.7 和 7.1.2，豁免清单为空。审计门禁测试用当前配置在历史截止日同样拒绝高危报告。",
+      "当前 56 个契约、配置与审计测试全部通过并且零跳过。13/17 节及 E-47 所需的未知字段、限制、公开标识边界和独立消费者检查仍在原入口执行。"
     ],
-    "reviewed": "2026-11-11T09:56:25.565756+00:00",
+    "reviewed": "2026-12-01T06:00:32.377585+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },

@@ -27,7 +27,7 @@ const Patch = z.object({
   category: z.string().trim().min(1).max(60).optional(),
   sortOrder: z.number().int().min(0).max(10_000).optional(),
   animated: z.boolean().optional(), // 改了会重新检查（体积上限、Open 动画）
-  customizable: z.record(z.unknown()).nullable().optional(),
+  customizable: z.record(z.string(), z.unknown()).nullable().optional(),
 }).strict();
 
 export async function PATCH(req: Request, { params }: P) {

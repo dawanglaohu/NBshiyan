@@ -4,7 +4,8 @@ import { isPublishedLocale, PUBLISHED_LOCALES } from '../../i18n/published-local
 export const NonNegativeIntSchema = z.number().int().min(0).max(2_147_483_647);
 export const PositiveIntSchema = NonNegativeIntSchema.refine((value) => value > 0);
 export const IdSchema = z.string().min(1).max(128).regex(/^[A-Za-z0-9_-]+$/);
-export const UuidSchema = z.string().uuid();
+/** Existing client and request IDs accept all hexadecimal 8-4-4-4-12 identifiers. */
+export const UuidSchema = z.guid();
 /** 公开契约里的语言：只接受已发布清单，不接受数据库里预留但未发布的值。 */
 export const LocaleSchema = z.enum(PUBLISHED_LOCALES);
 export const UtcDateTimeSchema = z.string().datetime().refine((value) => Number.isFinite(Date.parse(value)));

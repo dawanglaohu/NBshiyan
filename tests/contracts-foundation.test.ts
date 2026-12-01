@@ -211,6 +211,7 @@ test('shared scalar boundaries preserve Unicode, reject control characters and n
 
 test('shared identifiers, integers, UTC timestamps, dates and timezones reject invalid wire values', () => {
   assert.equal(contracts.UuidSchema.parse(uuid), uuid);
+  assert.equal(contracts.UuidSchema.parse('11111111-1111-1111-1111-111111111111'), '11111111-1111-1111-1111-111111111111');
   rejects(contracts.UuidSchema, ['1', 'cm_example', '', null]);
   assert.equal(contracts.NonNegativeIntSchema.parse(2147483647), 2147483647);
   rejects(contracts.NonNegativeIntSchema, [-1, 0.5, 2147483648, '1', Infinity, NaN]);

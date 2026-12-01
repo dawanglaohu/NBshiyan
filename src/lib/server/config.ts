@@ -74,7 +74,7 @@ export class ServerConfigError extends Error {
 function issueText(issue: z.ZodIssue): string {
   const path = issue.path.filter((part) => typeof part === 'string' || typeof part === 'number').join('.');
   const name = path || 'server config';
-  if (issue.code === 'invalid_type' && issue.received === 'undefined') return `${name} 未设置`;
+  if (issue.code === 'invalid_type' && 'input' in issue && issue.input === undefined) return `${name} 未设置`;
   return `${name} 无效`;
 }
 
@@ -86,7 +86,7 @@ function problemsFromUnknown(error: unknown): string[] {
 /** 校验调用方给出的策略对象。缺字段或非法期限拒绝，错误文本不含原始异常和输入值。 */
 export function parseServerPolicy(input: unknown): ServerPolicy {
   try {
-    const parsed = ServerPolicySchema.safeParse(input);
+    const parsed = ServerPolicySchema.safeParse(input, { reportInput: true });
     if (!parsed.success) throw new ServerConfigError(problemsFromUnknown(parsed.error));
     return deepFreeze(parsed.data);
   } catch (error) {
@@ -96,7 +96,7 @@ export function parseServerPolicy(input: unknown): ServerPolicy {
 }
 
 export function policyConfigProblems(): string[] {
-  const parsed = ServerPolicySchema.safeParse(DEFAULT_POLICY);
+  const parsed = ServerPolicySchema.safeParse(DEFAULT_POLICY, { reportInput: true });
   return parsed.success ? [] : problemsFromUnknown(parsed.error);
 }
 
