@@ -25,6 +25,9 @@ const PASSWORD = 'm4t14-example-Passw0rd!';
 const VIEWPORTS = [{ width: 1920, height: 1080 }, { width: 1440, height: 900 }, { width: 390, height: 844 }];
 const EVIDENCE = process.env.M4T14_EVIDENCE_DIR;
 let db: PrismaClient;
+const conversations = new Set<string>();
+const visitorSessions = new Set<string>();
+const operatorIds = new Set<string>();
 
 test.beforeAll(() => {
   const database = process.env.DATABASE_URL && new URL(process.env.DATABASE_URL);
@@ -33,6 +36,17 @@ test.beforeAll(() => {
     throw new Error('M4-T14 requires an isolated loopback E2E database');
   }
   db = new PrismaClient();
+});
+test.afterEach(async () => {
+  if (!db) return;
+  await db.$transaction([
+    db.chatConversation.deleteMany({ where: { id: { in: [...conversations] } } }),
+    db.chatVisitorSession.deleteMany({ where: { id: { in: [...visitorSessions] } } }),
+    db.user.deleteMany({ where: { id: { in: [...operatorIds] } } }),
+  ]);
+  conversations.clear();
+  visitorSessions.clear();
+  operatorIds.clear();
 });
 test.afterAll(async () => { await db?.$disconnect(); });
 
@@ -72,6 +86,7 @@ async function login(page: Page, role: Role) {
     stdio: 'ignore',
   });
   const { id } = await db.user.findUniqueOrThrow({ where: { email }, select: { id: true } });
+  operatorIds.add(id);
   await home(page);
   await page.getByTestId('footer-admin-login').click();
   await page.getByTestId('login-mode-password').click();
@@ -108,7 +123,11 @@ async function visitorReceipt(visitor: Page, response: Response) {
   await expect(receipt).toHaveAttribute('data-seq', '1');
   const conversationId = IdSchema.parse(await visitor.getByTestId('chat-panel').getAttribute('data-conversation-id'));
   const id = IdSchema.parse(await receipt.getAttribute('data-message-id'));
-  const saved = await db.chatMessage.findUniqueOrThrow({ where: { id } });
+  conversations.add(conversationId);
+  const saved = await db.chatMessage.findUniqueOrThrow({
+    where: { id }, include: { conversation: { select: { visitorSessionId: true } } },
+  });
+  visitorSessions.add(saved.conversation.visitorSessionId);
   expect(saved).toMatchObject({
     id, conversationId, clientMessageId: requestBody.clientMessageId,
     seq: 1, sender: 'VISITOR', bodyText: requestBody.bodyText,
