@@ -546,13 +546,15 @@
   },
   "M3-T11": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "d5e32c6dd4b039f8ff88bcffe1cbd5998fe282f269f691c44582ad7fbd159073",
+    "contractHash": "5c0ba28d369fc561e62c6e28bee34153d762cad40c8be8cd1ea465d5ebd7f0dd",
     "evidence": [
-      "固定对象：L bed4436b7bb26d67583373c24777eb2953f19cc3 / tree ace1e3fc305c882758b406ffb2cd00d5012aea0c / 唯一父 K 81cdb260224d359bb04bb6d35306c2e944a6958f；task/M5-T4 工作树 clean；本登记只写本补丁证据、task-reviews 与正常派生，不改 task-contracts.json、任务状态、源码/测试/CI/包锁/schema 与生成器。",
-      "本键为传播变更：契约对象在 K→L 逐字节相同（对象摘要 a0d0b8af3f5979b4 = a0d0b8af3f5979b4）；provides=1/requires=4/sections=14/supportPaths=6/outputPaths=3 全为原值；当前契约 hash d5e32c6dd4b039f8ff88bcffe1cbd5998fe282f269f691c44582ad7fbd159073 变化仅因依赖闭包含 M5-T4（经 M3-T6 → M6-T4 → M6-T6 → M5-T4），能力与接口未变。",
-      "范围限定：本记录只是 L 当前契约语义复核，不证明该任务已实现、不改变其 todo/status；M5-T4 亦不证明真实 PG 用例 15./16. 通过、不证明新 CI 转绿；未重验 P2/O1 或旧 43，未顺手清理既有 stale。"
+      "核对 M3-T6／T5／T18／T20 的已落地任务笔记和生产入口。独立登录、受限 enroll/confirm、OS-owner CLI、SELF_REAUTH 能力与本任务输入一致。",
+      "按 07、10、11、12、17、19 节核对独立路由、前置调用、共享 DTO 和阶段。routes.ts:58、SiteFooter.tsx:42、LoginForm.tsx:483、admin-recovery/page.tsx:5 连成可见入口；recovery.ts:16 EXPLICIT POST 使用三个共享 DTO。",
+      "核对生效路径与 PR #590 初始 head cfff30e8，无开放下游 PR，已落地 M7-T3 的改动与补列的三处支持文件无冲突。仅增补英俄登录回归和 A3 CI 路径，验收与边界不变。",
+      "GitHub Actions 46618023196 的 PostgreSQL 17 前置 start/enroll/confirm 6/8/15 项无失败无跳过。旧登录单测本机先失败，替换断言后与 OS-owner、首次绑定回归一起 54/54 通过；A3 补五个用例的精确计数，保留分区完整和不重叠断言。",
+      "三个三尺寸 GIF blob 与原始 PR head 的现有本地证据相符。密度记录的入口、设置、结果面板符合卡片密度、样式和 overflow 要求，PR 代码验收仍须等本次支持门禁更新后的 CI。"
     ],
-    "reviewed": "2026-11-11T05:34:58.660575+00:00",
+    "reviewed": "2026-12-01T11:26:28.226994+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },

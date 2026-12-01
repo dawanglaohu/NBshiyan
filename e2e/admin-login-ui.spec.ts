@@ -294,11 +294,9 @@ test.describe('M3-T6 唯一后台登录页、明确登录方式字段、E-09/E-9
       await ruFooterLink.click();
       await expect(page).toHaveURL(/\/admin-login$/);
       await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
-      // R3：俄语版本同样不含 /admin-recovery 链接，展示不可交互恢复说明并保留首次绑定入口
-      await expect(page.locator('a[href="/admin-recovery"]')).toHaveCount(0);
-      await expect(page.getByTestId('login-recovery')).toHaveCount(0);
+      await expect(page.getByRole('link', { name: 'Нет доступа к аутентификатору?', exact: true })).toHaveAttribute('href', '/admin-recovery');
       await expect(page.getByTestId('login-enroll')).toHaveAttribute('href', '/admin-enroll');
-      await expect(page.getByTestId('login-recovery-note')).toContainText('Самостоятельное восстановление');
+      await expect(page.getByTestId('login-recovery-note')).toContainText('Используйте неиспользованный код');
 
       // 访问 /admin 默认入口再跳回 /admin-login?callbackUrl=%2Fadmin，验证默认 /admin 回跳归一
       await page.goto('/admin');
@@ -784,9 +782,7 @@ test.describe('M3-T6 唯一后台登录页、明确登录方式字段、E-09/E-9
         await expect(page.getByTestId('login-password')).toBeVisible();
         await saveFrame('03-password');
 
-        // R3：恢复链接已改为不可交互说明，不含 /admin-recovery 链接，保留 /admin-enroll 首次绑定入口
-        await expect(page.locator('a[href="/admin-recovery"]')).toHaveCount(0);
-        await expect(page.getByTestId('login-recovery')).toHaveCount(0);
+        await expect(page.getByRole('link', { name: 'Cannot use your authenticator?', exact: true })).toHaveAttribute('href', '/admin-recovery');
         await expect(page.getByTestId('login-enroll')).toHaveAttribute('href', '/admin-enroll');
 
         const styles = await page.evaluate(() => {
@@ -837,6 +833,7 @@ test.describe('M3-T6 唯一后台登录页、明确登录方式字段、E-09/E-9
             rememberLabel: boxOf('[data-testid="login-remember-label"]'),
             submitBtn: boxOf('[data-testid="login-submit"]'),
             enrollLink: boxOf('[data-testid="login-enroll"]'),
+            recoveryLink: boxOf('[data-testid="login-recovery"]'),
             recoveryNote: boxOf('[data-testid="login-recovery-note"]'),
           };
         });
@@ -850,7 +847,7 @@ test.describe('M3-T6 唯一后台登录页、明确登录方式字段、E-09/E-9
         expect(styles.recoveryNoteMeta.hasHref).toBe(false);
         expect(styles.recoveryNoteMeta.hasTabIndex).toBe(false);
         expect(styles.recoveryNoteMeta.interactiveChildren).toBe(0);
-        expect(styles.recoveryNoteMeta.text).toContain('Self-service recovery is not yet available');
+        expect(styles.recoveryNoteMeta.text).toContain('Use an unused recovery code or a one-time recovery permit.');
         expect(styles.card.pad).toEqual(['16px', '16px', '16px', '16px']);
         expect(styles.card.w).toBeLessThanOrEqual(520);
 
@@ -865,6 +862,7 @@ test.describe('M3-T6 唯一后台登录页、明确登录方式字段、E-09/E-9
           ['rememberLabel', styles.rememberLabel],
           ['submitBtn', styles.submitBtn],
           ['enrollLink', styles.enrollLink],
+          ['recoveryLink', styles.recoveryLink],
           ['recoveryNote', styles.recoveryNote],
         ] as const) {
           expect(box.borders, `${vp.label} ${name} 2px border`).toEqual(['2px', '2px', '2px', '2px']);
@@ -885,6 +883,7 @@ test.describe('M3-T6 唯一后台登录页、明确登录方式字段、E-09/E-9
           ['rememberLabel', styles.rememberLabel],
           ['submitBtn', styles.submitBtn],
           ['enrollLink', styles.enrollLink],
+          ['recoveryLink', styles.recoveryLink],
         ] as const;
         for (const [name, box] of interactiveControls) {
           expect(box.h, `${vp.label} ${name} height`).toBeGreaterThanOrEqual(minControlHeight);
@@ -920,6 +919,7 @@ test.describe('M3-T6 唯一后台登录页、明确登录方式字段、E-09/E-9
           'login-remember-device',
           'login-submit',
           'login-enroll',
+          'login-recovery',
         ]) {
           await page.keyboard.press('Tab');
           await expect(page.getByTestId(expectedTestId)).toBeFocused();

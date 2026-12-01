@@ -1,1 +1,15 @@
-{}
+{
+  "M7-T10": {
+    "contractHash": "ee7613b1655ee8a25c64521b41efbe5bec7162d07b969b06a1ba32f432366788",
+    "patches": [
+      {
+        "changedFields": [
+          "providers"
+        ],
+        "patch": "M3-T11-review-support",
+        "sourceVersion": "279dc234e99cb2a1c7fd8ea4e0a0514b78c8516e4e24cb0b46617c855ba7c866"
+      }
+    ],
+    "previousStatus": "done"
+  }
+}

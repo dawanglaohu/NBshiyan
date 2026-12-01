@@ -1265,7 +1265,10 @@
         "src/lib/navigation/routes.ts",
         "messages/en.json",
         "messages/ru.json",
-        "e2e/admin-recovery-ui.spec.ts"
+        "e2e/admin-recovery-ui.spec.ts",
+        "tests/admin-login-form.test.ts",
+        "e2e/admin-login-ui.spec.ts",
+        ".github/workflows/ci.yml"
       ],
       "outputPaths": [
         "src/app/admin-recovery/",
