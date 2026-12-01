@@ -4,6 +4,7 @@
     "M3-T10": {
       "contractHash": "1dc7eb5812144d86b845b8e6fc0c17af50e1fcd616526fda00bd0cefc0202cdd",
       "evidence": [
+        "与上一已验证提交 c1796de4 比较 M3-T10 的任务定义、有效路径、接口和阶段逐字段一致。#586 更新的是运维测试；首次绑定生产代码和浏览器用例仍来自 #588。",
         "07/10/13/17/19 节与当前任务契约复核：第07节的可见登录入口和手动令牌字段在 EnrollWizard.tsx 实现，历史 fragment 导入清 URL。沿既有 enroll/confirm 契约，错误凭据不启用无密码方式。E-05、E-08、E-10 的后端行为由 PostgreSQL 与浏览器验证。",
         "第2轮复验提交 47bccd7f 在 GitHub 的 E2E 全部通过。普通首次绑定、迟到响应清理两条用例独立运行，主组243、总计274，完整并集无重复和缺项。三尺寸脱敏 GIF、真实登录/受保护 GET 已随 PR #588 留档。",
         "合入独立依赖迁移后对照任务条款、接口和有效路径，均与已复核契约相同。令牌、邮箱、密码的在途只读保护继续由 e2e/admin-enrollment-ui.spec.ts 覆盖，密码边界沿 M7-T10 的 UTF-16 约定。",
@@ -15,20 +16,22 @@
       "verdict": "pass"
     },
     "M7-T10": {
-      "contractHash": "9c01dd41253ac297115260647e329281b09bcb0ee97d0d2c40b9f02e70b2b63f",
+      "contractHash": "a0bc7effceeb0c480b27fa326a64ab2dbc0160487f75477a924d9244b0a881ad",
       "evidence": [
-        "相对已合入 main 的 M7-T10，M3-T10 的文档补丁只沿前置链传播供应者哈希；逐字段比较 M7-T10-portable-zod 与合并后的契约上下文完全一致。保留 patches/zod@4.6.7.patch 的支持路径和已落地任务记录。",
-        "真实生产链由 PR #589 在 Linux 冻结安装，Zod 4.6.7、cross-spawn 7.1.2 和零豁免配置通过完整 CI。复核 strict ES2022 DTO、账号密码 UTF-16 和 E-47 现有边界；M3-T10 只接入既有接口，本补丁不改依赖或 schema。",
+        "相对 main 核对 Zod 声明补丁、package.json、锁文件和空豁免列表，无实现差异。M7-T10 的独立补丁上下文不变，供应者哈希随其他任务变更传播，保留 #589 的全量 CI 证据。",
         "19 节 M7-T10 的输入是主干已有的 Zod 3.25.76、已过期的唯一 GHSA 豁免和共享契约。按本次授权提前单开迁移 PR；M7-T9 保留在原排期，本次实现不消费它的未落地交付产物。",
         "有效路径增加 patches/zod@4.6.7.patch 一项，sync 只影响 M7-T10。4.6.6 和 4.6.7 上游的 URL 声明均令纯 ES2022 消费者报 TS2304。补丁只涉及 ESM/CJS 声明；strict=true、types=[]、skipLibCheck=false 的既有测试保持有效。",
         "真实基线生产扫描报告 Zod high 和 cross-spawn critical；依赖分别锁到 4.6.7 和 7.1.2，豁免清单为空。审计门禁测试用当前配置在历史截止日同样拒绝高危报告。",
-        "当前 56 个契约、配置与审计测试全部通过并且零跳过。13/17 节及 E-47 所需的未知字段、限制、公开标识边界和独立消费者检查仍在原入口执行。"
+        "当前 56 个契约、配置与审计测试全部通过并且零跳过。13/17 节及 E-47 所需的未知字段、限制、公开标识边界和独立消费者检查仍在原入口执行。",
+        "合并基线 cbacf83a 已包含独立 PR #589 的任务定义、全部支持路径和实现。同步提示的 definition、effectivePaths 是相对 M7-T7 历史补丁基线的差异；逐项对照当前主干和合并树，M7-T10 自身定义完全相同，M7-T7 仅保留已核准的统计重试测试支持路径。",
+        "900ef19e 的 GitHub 四项检查通过，生产依赖审计 high=0、critical=0、豁免为 0。完整 Linux 单测 2163 通过、0 失败、31 条条件跳过；E-47 契约与 Unicode 密码长度定向复验 86/86。合并树的运行时代码与测试组合另经 M7-T7 的四项隔离集成验证。保留主干已落地状态。"
       ],
       "verdict": "pass"
     },
     "M7-T2": {
       "contractHash": "daa86dcf3323f7ed43c5d50389f5076cde73472fb167a56b0b6ea9edad1850c9",
       "evidence": [
+        "M7-T2 前置哈希传播；与先前已复核的任务上下文逐字段一致，验收内容和有效路径均相同。",
         "M7-T2 合并前后逐字段比较任务定义、阶段、接口、有效路径及验收约定相同。变更仅来自 M3-T10 前置契约哈希传播，保留原有任务进度；此项是契约复核。",
         "M7-T2 的补丁前后契约上下文逐字段一致，包括19节任务、13节边界、17节验收阶段及接线与有效路径。新哈希只沿 M3-T10 → M7-T2 → M7-T8 → M7-T9 → M7-T10 传播；回查对应任务笔记和 dispatch 后仍是未落地任务，本次没有验证其产品实现。",
         "固定对象：L bed4436b7bb26d67583373c24777eb2953f19cc3 / tree ace1e3fc305c882758b406ffb2cd00d5012aea0c / 唯一父 K 81cdb260224d359bb04bb6d35306c2e944a6958f；task/M5-T4 工作树 clean；本登记只写本补丁证据、task-reviews 与正常派生，不改 task-contracts.json、任务状态、源码/测试/CI/包锁/schema 与生成器。",
@@ -37,9 +40,21 @@
       ],
       "verdict": "pass"
     },
-    "M7-T8": {
-      "contractHash": "ff19953469a3d4076490ce9bd83fe7d48b3807f644ddba47cd6ac77d5f45f9ba",
+    "M7-T7": {
+      "contractHash": "ccbfb1a16ea659423236e05476d40c301978c303c03e51f03f126cf4a954aef4",
       "evidence": [
+        "核对 main 合并提交 52e6cd75 与 #586 的运维测试和 stats 重试支持路径。源定义及有效路径与 M7-T7 原补丁完全一致，三处运维/通知测试文件相对 main 无差异；该 PR 的所有必过检查为 success。",
+        "第 19 节第 93 行的四个前置能力、两个终验与第 13/17 节一致。部署每分钟登记见 deploy/cron.nbshiyan:22，作业组合见 src/lib/server/composition.ts:347。M7-T7 交付 tests/chat-notification-restart.integration.test.ts、e2e/operations-sources-integration.spec.ts 与 docs/acceptance/operations/；原支持补丁另列 e2e/stats-source-states.spec.ts。",
+        "修复 PR #589 已在 cbacf83a 合入 main。Zod 4.6.7、cross-spawn 7.1.2、空审计豁免及生产代码与已审 900ef19e 一致，本分支相对该生产树仅有 3 个已经逐文件比对的测试变化。原 high/critical 门禁无豁免运行通过。第 2 轮 R1 的依赖前提已满足。",
+        "隔离 PostgreSQL 17.5、Chromium、standalone 与真实分钟 crond/TLS SMTP 复跑两项终验及两项回归，4/4 通过。e2e/operations-sources-integration.spec.ts:153 保留 2048 字节及 2026-12-01T06:28:23.251Z，备份 partial，询盘 1，HTTP 分母 +3、5xx +1。tests/chat-notification-restart.integration.test.ts:242、258、292 对账 06:29:00.807Z 的 HTTP 200、三次真实尝试、sent/failed/unknown 各 1 与匿名/EDITOR 401/403。",
+        "e2e/stats-source-states.spec.ts:214、241、246 与 e2e/stats-reliability-api.spec.ts:27 在升级依赖后均首次通过。R2 对正常后台轮询按同源、GET、固定路径及参数精确归属；重试仅一次统计 GET、原值和原成功时间保留。额外统计 GET 和收件箱 POST 两个负控曾在相应断言失败。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T8": {
+      "contractHash": "c3ff0440ae912d5747629e2e88a52614c3e796f635a33d2b2171b6b9a93bbe9a",
+      "evidence": [
+        "M7-T8 前置哈希传播；与先前已复核的任务上下文逐字段一致，验收内容和有效路径均相同。",
         "M7-T8 合并前后逐字段比较任务定义、阶段、接口、有效路径及验收约定相同。变更仅来自 M3-T10 前置契约哈希传播，保留原有任务进度；此项是契约复核。",
         "M7-T8 的补丁前后契约上下文逐字段一致，包括19节任务、13节边界、17节验收阶段及接线与有效路径。新哈希只沿 M3-T10 → M7-T2 → M7-T8 → M7-T9 → M7-T10 传播；回查对应任务笔记和 dispatch 后仍是未落地任务，本次没有验证其产品实现。",
         "固定对象：N 35b748a5496e1fb9168f33bd7f088dd611de7a5d / tree 2b8dd7f715e13087b255cac6d4d06d5520321116 / 两父 M 4a9dcdd8b28752f66da7d109670a502f262c4dfa + main 7dd1ad76b766f7e031686c65aa48254e3012cba0；task/M5-T4 工作树 status --untracked-files=all 0 行；compiler 419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68；本条只登记联合契约语义，不改源码、任务状态、其他键或派生物。",
@@ -51,8 +66,9 @@
       "verdict": "pass"
     },
     "M7-T9": {
-      "contractHash": "f5065ee96e8af068bd33f542de798b837f915419ac9d8f143906aafa6a0e1923",
+      "contractHash": "4326d02d12166c304f7aed72058d5a10b3ac19e8afdeae28b8bf810d44621478",
       "evidence": [
+        "M7-T9 前置哈希传播；与先前已复核的任务上下文逐字段一致，验收内容和有效路径均相同。",
         "M7-T9 合并前后逐字段比较任务定义、阶段、接口、有效路径及验收约定相同。变更仅来自 M3-T10 前置契约哈希传播，保留原有任务进度；此项是契约复核。",
         "M7-T9 的补丁前后契约上下文逐字段一致，包括19节任务、13节边界、17节验收阶段及接线与有效路径。新哈希只沿 M3-T10 → M7-T2 → M7-T8 → M7-T9 → M7-T10 传播；回查对应任务笔记和 dispatch 后仍是未落地任务，本次没有验证其产品实现。",
         "固定对象：N 35b748a5496e1fb9168f33bd7f088dd611de7a5d / tree 2b8dd7f715e13087b255cac6d4d06d5520321116 / 两父 M 4a9dcdd8b28752f66da7d109670a502f262c4dfa + main 7dd1ad76b766f7e031686c65aa48254e3012cba0；task/M5-T4 工作树 status --untracked-files=all 0 行；compiler 419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68；本条只登记联合契约语义，不改源码、任务状态、其他键或派生物。",

@@ -1,0 +1,19 @@
+{
+  "scope": "task-contract",
+  "tasks": {
+    "M3-T10": {
+      "contractHash": "1dc7eb5812144d86b845b8e6fc0c17af50e1fcd616526fda00bd0cefc0202cdd",
+      "evidence": [
+        "与上一已验证提交 c1796de4 比较 M3-T10 的任务定义、有效路径、接口和阶段逐字段一致。#586 更新的是运维测试；首次绑定生产代码和浏览器用例仍来自 #588。",
+        "07/10/13/17/19 节与当前任务契约复核：第07节的可见登录入口和手动令牌字段在 EnrollWizard.tsx 实现，历史 fragment 导入清 URL。沿既有 enroll/confirm 契约，错误凭据不启用无密码方式。E-05、E-08、E-10 的后端行为由 PostgreSQL 与浏览器验证。",
+        "第2轮复验提交 47bccd7f 在 GitHub 的 E2E 全部通过。普通首次绑定、迟到响应清理两条用例独立运行，主组243、总计274，完整并集无重复和缺项。三尺寸脱敏 GIF、真实登录/受保护 GET 已随 PR #588 留档。",
+        "合入独立依赖迁移后对照任务条款、接口和有效路径，均与已复核契约相同。令牌、邮箱、密码的在途只读保护继续由 e2e/admin-enrollment-ui.spec.ts 覆盖，密码边界沿 M7-T10 的 UTF-16 约定。",
+        "19节 M3-T10 与 07节第113行要求从登录页接入既有一次性令牌。M3-T6 提供 admin-auth-ui，M3-T2 提供 first-enrollment；integration 阶段使用 10 节的 enroll/confirm 既有字段和响应。E-05/E-08/E-10 与 13、17 节核对。当前界面从普通入口缺少既有令牌输入，相关实现仍待返工。",
+        "本补丁仅给 M3-T10 增加 7 个支持路径。src/lib/admin/enroll.ts、tests/admin-enroll-347-fe.test.ts、e2e/admin-enroll.spec.ts 分别拥有链接说明和旧断言。tests/admin-enroll-p1.test.ts 拥有离页、下载与固定回跳检查。其余三个文件拥有 CI 分区和精确计数。原有接口、任务产出、阶段和边界不变。",
+        "第17节定向复核：PostgreSQL 17.5 上 enroll-current-state、login-mode、account-mode-password 共 25 项通过，0 跳过。当前浏览器收集为总组 274、主组 243，ci.yml:941 的 272/241 属本轮返工。2026-11-30 对照原 PR #588 与其他开放 PR 的实际路径，#563 同改 ci.yml，更新分区时须保留其独立变更。",
+        "第11节三尺寸脱敏 GIF 和样式来自 ea54aabd，三份 SHA-256 匹配，18 个页面状态的适用密度项/overflow 通过。第07节首次绑定正常点击入口的令牌输入覆盖仍欠缺。此处登记契约，产品与 CI 验收见 PR #588。"
+      ],
+      "verdict": "pass"
+    }
+  }
+}
