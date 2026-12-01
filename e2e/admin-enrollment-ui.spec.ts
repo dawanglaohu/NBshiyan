@@ -63,7 +63,7 @@ async function fillCredentials(page: Page, email: string) {
   await page.getByLabel('初始密码', { exact: true }).fill(PASSWORD);
 }
 
-test('visible setup entry requires an invitation, then binds and signs in with the next code', async ({ page }) => {
+test('visible setup entry accepts an enrollment token and signs in with the next code', async ({ page }) => {
   test.setTimeout(100_000);
   const { email, token } = provisionAdmin();
   await page.goto('/en');
@@ -83,8 +83,10 @@ test('visible setup entry requires an invitation, then binds and signs in with t
   await entry.click();
   expect((await loadingEnroll).status()).toBe(200);
   await expect(page).toHaveURL(/\/admin-enroll$/);
-  await expect(page.getByRole('heading', { name: '需要绑定链接' })).toBeVisible();
-  await expect(page.getByLabel('邮箱', { exact: true })).toHaveCount(0);
+  const tokenInput = page.getByLabel('绑定令牌', { exact: true });
+  await expect(tokenInput).toBeVisible();
+  await expect(tokenInput).toBeEmpty();
+  const continueSetup = page.getByRole('button', { name: '继续', exact: true });
   const before = await securityState(email);
   const noInvite = await page.request.post(ENROLL, {
     headers: { Origin: new URL(page.url()).origin },
@@ -93,14 +95,25 @@ test('visible setup entry requires an invitation, then binds and signs in with t
   expect(noInvite.ok()).toBe(false);
   expect(await securityState(email)).toEqual(before);
 
-  // An invitation is opened from outside the wizard in a new document.
-  await page.goto('about:blank');
-  await openInvite(page, token);
   await fillCredentials(page, email);
+  await continueSetup.click();
+  await expect(tokenInput).toBeFocused();
+  expect(await securityState(email)).toEqual(before);
+
+  await tokenInput.fill('A'.repeat(43));
+  const invalidToken = posted(page, ENROLL);
+  await continueSetup.click();
+  expect((await invalidToken).status()).toBe(401);
+  await expect(page.getByRole('main').getByRole('alert')).toContainText('绑定令牌无效或已过期');
+  expect(await securityState(email)).toEqual(before);
+
+  await tokenInput.fill(token);
+  await page.getByLabel('初始密码', { exact: true }).fill(PASSWORD);
   const starting = posted(page, ENROLL);
-  await page.getByRole('button', { name: '下一步' }).click();
+  await continueSetup.click();
   const start = await starting;
   expect(start.status()).toBe(200);
+  await expect(page).toHaveURL(/\/admin-enroll$/);
   await expect(page.getByRole('heading', { name: '扫码并确认' })).toBeFocused();
   const secret = new URL((await start.json()).otpauthUri).searchParams.get('secret');
   if (!secret) throw new Error('Enrollment did not return authenticator material');
@@ -137,7 +150,7 @@ test('visible setup entry requires an invitation, then binds and signs in with t
   await go.click();
   await expect(page).toHaveURL(/\/admin-login\?/);
   await page.goBack({ waitUntil: 'commit' });
-  await expect(page.getByRole('heading', { name: '需要绑定链接' })).toBeVisible();
+  await expect(tokenInput).toBeEmpty();
   await expect(page.getByRole('list', { name: '10 个恢复码' })).toHaveCount(0);
   await page.getByRole('link', { name: '去登录' }).click();
   const signin = page.getByRole('button', { name: 'Sign in', exact: true });
@@ -151,15 +164,22 @@ test('visible setup entry requires an invitation, then binds and signs in with t
   expect(freshCode === enrolledCode).toBe(false);
   await loginCode.fill(freshCode);
   const loggingIn = posted(page, '/api/auth/callback/credentials');
+  const dashboardRead = page.waitForResponse((response) =>
+    new URL(response.url()).pathname === '/api/admin/stats' && response.request().method() === 'GET',
+  );
   await signin.click();
   expect((await loggingIn).ok()).toBe(true);
+  expect((await dashboardRead).status()).toBe(200);
   await expect(page).toHaveURL(/\/admin\/stats(?:\?|$)/);
+  await expect(page.getByRole('heading', { name: '数据看板', exact: true })).toBeVisible();
   expect((await page.request.get('/api/admin/inquiries')).status()).toBe(200);
 });
 
 test('pagehide clears enrollment material and a late real response cannot reopen setup', async ({ page }) => {
   const { email, token } = provisionAdmin();
   await openInvite(page, token);
+  const tokenInput = page.getByLabel('绑定令牌', { exact: true });
+  expect((await tokenInput.inputValue()) === token).toBe(true);
   await fillCredentials(page, email);
 
   // Hold the real response at the browser boundary so the lifetime race is deterministic.
@@ -175,16 +195,16 @@ test('pagehide clears enrollment material and a late real response cannot reopen
   });
 
   try {
-    await page.getByRole('button', { name: '下一步' }).click();
+    await page.getByRole('button', { name: '继续', exact: true }).click();
     expect(await received).toBe(200);
     await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })));
-    await expect(page.getByRole('heading', { name: '需要绑定链接' })).toBeVisible();
-    await expect(page.getByLabel('初始密码')).toHaveCount(0);
+    await expect(tokenInput).toBeEmpty();
+    await expect(page.getByLabel('初始密码')).toBeEmpty();
   } finally {
     releaseResponse();
     await page.unrouteAll({ behavior: 'wait' });
   }
-  await expect(page.getByRole('heading', { name: '需要绑定链接' })).toBeVisible();
+  await expect(tokenInput).toBeEmpty();
   await expect(page.getByRole('img', { name: /绑定用二维码/ })).toHaveCount(0);
   expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0);
 });

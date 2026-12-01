@@ -4,8 +4,8 @@ import { flushSync } from 'react-dom';
 import { commitAndReveal } from '@/components/admin/reveal-error';
 import {
   afterConfirm, afterEnroll, afterVoid, canFinish, codeCheck, CONFIRM_PATH, ENROLL_PATH, ENROLL_RESTART, ENROLL_VOID_FOOT, ENROLL_VOID_HINT, ENROLL_VOID_TEXT, errorText, isVoidCode, groupSecret, inProgress, INITIAL, isCompleteCode,
-  KEEP_PAGE_HINT, NO_TOKEN_BODY, NO_TOKEN_SIGNIN, NO_TOKEN_TITLE, normalizeCode, parseSecret, postEnroll, recoveryFilename, recoveryTxt, SIGNIN_HREF, STEPS, stepStatus,
-  takeEnrollToken, tokenStateOf, waitLeft, type EnrollResult, type EnrollState, type Step, type TokenState,
+  KEEP_PAGE_HINT, ENROLL_CREDENTIALS_HINT, normalizeCode, parseSecret, postEnroll, recoveryFilename, recoveryTxt, SIGNIN_HREF, STEPS, stepStatus,
+  takeEnrollToken, waitLeft, type EnrollResult, type EnrollState, type Step,
 } from '@/lib/admin/enroll';
 import { qrSvgDataUrl } from '@/lib/admin/enroll-qr';
 
@@ -14,6 +14,8 @@ const TITLES: Record<Step, string> = { 1: '绑定两步验证', 2: '扫码并确
 
 export default function EnrollWizard() {
   const [s, setS] = useState<EnrollState>(INITIAL);
+  const [enrollToken, setEnrollToken] = useState('');
+  const [tokenReady, setTokenReady] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPw, setShowPw] = useState(false);
@@ -25,7 +27,6 @@ export default function EnrollWizard() {
   const heading = useRef<HTMLHeadingElement>(null);
   const first = useRef(true);
   const leaving = useRef(false);
-  const enrollToken = useRef<string | null>(null);
   const tokenRead = useRef(false);
   const activeRequest = useRef<AbortController | null>(null);
   const downloadUrl = useRef<string | null>(null);
@@ -36,22 +37,19 @@ export default function EnrollWizard() {
     commitAndReveal(at === 'code' ? codeRef : topRef, () => setError({ code, at }));
   };
   const focusPw = useRef(false);
-  const [tok, setTok] = useState<TokenState>('unknown');
 
   // Strict Mode 会重跑 effect。每个文档只导入一次，避免用已清理的地址覆盖内存令牌。
   useLayoutEffect(() => {
     if (tokenRead.current) return;
     tokenRead.current = true;
     const { token, cleanUrl } = takeEnrollToken(window.location);
-    if (cleanUrl !== null) {
-      enrollToken.current = token;
-      window.history.replaceState(window.history.state, '', cleanUrl);
-    }
-    setTok(tokenStateOf(cleanUrl));
+    if (cleanUrl !== null) window.history.replaceState(window.history.state, '', cleanUrl);
+    if (token !== null) setEnrollToken(token);
+    setTokenReady(true);
   }, []);
-  const withToken = (body: Record<string, string>) => (enrollToken.current ? { ...body, token: enrollToken.current } : body);
+  const withToken = (body: Record<string, string>) => ({ ...body, token: enrollToken.trim() });
   const submit = async <T,>(send: (request: typeof fetch) => Promise<EnrollResult<T>>) => {
-    if (activeRequest.current || tok !== 'present') return null;
+    if (activeRequest.current || !enrollToken.trim()) return null;
     const controller = new AbortController();
     activeRequest.current = controller;
     setBusy(true);
@@ -75,9 +73,8 @@ export default function EnrollWizard() {
   }, []);
   const endEnrollment = useCallback(() => {
     discardTransientResources();
-    enrollToken.current = null;
+    setEnrollToken('');
     focusPw.current = false;
-    setTok('none');
     setEmail('');
     setShowPw(false);
     setError(null);
@@ -169,7 +166,7 @@ export default function EnrollWizard() {
     if (!Array.isArray(r.data.recoveryCodes) || r.data.recoveryCodes.length === 0) { showError('unknown', 'top'); return; }
     const t = Date.now();
     setPassword(''); setCode(''); setNow(t);
-    enrollToken.current = null; // 令牌已被后端消耗
+    setEnrollToken('');
     setS((p) => afterConfirm(p, r.data.recoveryCodes, t));
   };
 
@@ -205,20 +202,8 @@ export default function EnrollWizard() {
   };
 
   const topErr = error?.at === 'top' ? <div ref={topRef} tabIndex={-1} className="en-err" role="alert">{errorText(error.code)}</div> : null;
-  // 首帧（服务端渲染、还没读地址栏）只渲染空卡片，避免先闪一下「需要绑定链接」或表单
-  if (tok === 'unknown') return <main className="en-wrap"><div className="en-card" aria-busy="true" /></main>;
-  if (tok === 'none' && s.step === 1) {
-    return (
-      <main className="en-wrap">
-        <div className="en-card" data-testid="enroll-no-token">
-          <h1 ref={heading} tabIndex={-1}>{NO_TOKEN_TITLE}</h1>
-          <p className="en-lead">{NO_TOKEN_BODY}</p>
-          <a className="en-btn ghost" href={SIGNIN_HREF}>{NO_TOKEN_SIGNIN}</a>
-        </div>
-      </main>
-    );
-  }
-  const keepHint = s.step < 3 && !s.voided ? <p className="en-keep" data-testid="enroll-keep-hint">{KEEP_PAGE_HINT}</p> : null;
+  if (!tokenReady) return <main className="en-wrap"><div className="en-card" aria-busy="true" /></main>;
+  const keepHint = enrollToken && s.step < 3 && !s.voided ? <p className="en-keep" data-testid="enroll-keep-hint">{KEEP_PAGE_HINT}</p> : null;
   return (
     <main className="en-wrap">
       <div className="en-card">
@@ -240,8 +225,12 @@ export default function EnrollWizard() {
         {s.step === 1 && (
           <form onSubmit={start}>
             {keepHint}
-            <p className="en-lead">第一次登录后台前需要完成绑定。请输入管理员发给你的邮箱和初始密码。</p>
+            <p className="en-lead">{ENROLL_CREDENTIALS_HINT}</p>
             {topErr}
+            <div className="en-f">
+              <label htmlFor="en-token">绑定令牌</label>
+              <input id="en-token" type="password" required maxLength={200} autoComplete="off" value={enrollToken} onChange={(e) => setEnrollToken(e.target.value)} />
+            </div>
             <div className="en-f">
               <label htmlFor="en-email">邮箱</label>
               <input id="en-email" type="email" name="username" required maxLength={200} autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} />
@@ -253,7 +242,7 @@ export default function EnrollWizard() {
                 <button type="button" className="en-link" aria-pressed={showPw} aria-controls="en-pw" aria-label={showPw ? '隐藏密码' : '显示密码'} onClick={() => setShowPw((v) => !v)}>{showPw ? '隐藏' : '显示'}</button>
               </div>
             </div>
-            <button className="en-btn" type="submit" disabled={busy}>{busy ? '验证中…' : '下一步'}</button>
+            <button className="en-btn" type="submit" disabled={busy}>{busy ? '验证中…' : '继续'}</button>
             <p className="en-foot">已经绑定过？<a href={SIGNIN_HREF}>去登录</a></p>
           </form>
         )}
@@ -297,7 +286,7 @@ export default function EnrollWizard() {
               <p className="en-hint" id="en-otp-h">每个验证码只能用一次。刚用过或刚报错，请等 App 换下一个码（约 30 秒）再输入。</p>
             </div>
             <button className="en-btn" type="submit" disabled={busy || codeLen !== 'ok'}>{busy ? '确认中…' : '确认绑定'}</button>
-            <p className="en-foot">二维码只在本页显示，请勿截图分享。离开后请重新打开原绑定链接，等待本次绑定窗口结束后再试。</p>
+            <p className="en-foot">二维码只在本页显示，请勿截图分享。离开后，请等待本次绑定窗口结束，再输入令牌或重新打开绑定链接。</p>
           </form>
         )}
 

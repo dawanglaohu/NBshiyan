@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  errorText, KEEP_PAGE_HINT, NO_TOKEN_BODY, NO_TOKEN_SIGNIN, NO_TOKEN_TITLE, RESET_2FA_CONFIRM, SIGNIN_HREF, takeEnrollToken, tokenStateOf,
+  ENROLL_CREDENTIALS_HINT, errorText, KEEP_PAGE_HINT, RESET_2FA_CONFIRM, SIGNIN_HREF, takeEnrollToken,
 } from '../src/lib/admin/enroll';
 
 const read = (f: string) => readFileSync(f, 'utf8');
@@ -13,37 +13,32 @@ const USERS = 'src/components/admin/users/UsersAdmin.tsx';
 const PANEL = 'src/components/admin/users/EnrollLinkPanel.tsx';
 const TOKEN = 'FAKE_tok3n-000000000000000000000000000000000'.slice(0, 43);
 
-test('绑定页文案按 spec：需要绑定链接 / 灰色提示 / 401 统一文案；429、invalid 沿用现有', () => {
-  assert.equal(NO_TOKEN_TITLE, '需要绑定链接');
-  assert.equal(NO_TOKEN_BODY, '这个页面只能从管理员发给你的绑定链接打开。如果你刚刚刷新了页面，请重新点开那个链接；链接失效的话请联系管理员重新发送。');
-  assert.equal(NO_TOKEN_SIGNIN, '去登录');
+test('绑定页文案说明手动令牌及统一的凭据错误', () => {
+  assert.equal(ENROLL_CREDENTIALS_HINT, '请输入管理员发给你的绑定令牌、邮箱和初始密码。');
   assert.equal(KEEP_PAGE_HINT, '请在这个页面完成绑定，不要刷新或关闭');
-  assert.equal(errorText('bad_credentials'), '链接无效或已过期、邮箱或密码不正确，或尝试次数过多。请稍后重试；仍然不行的话，请联系管理员重新发送绑定链接。');
+  assert.equal(errorText('bad_credentials'), '绑定令牌无效或已过期、邮箱或密码不正确，或尝试次数过多。请核对后重试，或联系管理员重新发送绑定凭据。');
   assert.equal(errorText('rate_limited'), '尝试过多，请稍后再试');
   assert.equal(errorText('invalid'), '请求无效，请刷新页面重试');
   assert.ok(!/锁定/.test(errorText('bad_credentials')), '不单独说锁定（v1.0.4）');
 });
 
-test('令牌状态：hash 里没有 t → none；有 t（格式不对也算）→ present；query 里的 t 不读', () => {
-  const none = takeEnrollToken({ pathname: '/admin-enroll', search: '', hash: '' });
-  assert.equal(tokenStateOf(none.cleanUrl), 'none');
-  const ok = takeEnrollToken({ pathname: '/admin-enroll', search: '', hash: `#t=${TOKEN}` });
-  assert.deepEqual(ok, { token: TOKEN, cleanUrl: '/admin-enroll' });
-  assert.equal(tokenStateOf(ok.cleanUrl), 'present');
-  const bad = takeEnrollToken({ pathname: '/admin-enroll', search: '', hash: '#t=short' });
-  assert.equal(bad.token, null); assert.equal(tokenStateOf(bad.cleanUrl), 'present');
-  assert.equal(tokenStateOf(takeEnrollToken({ pathname: '/admin-enroll', search: `?t=${TOKEN}`, hash: '' }).cleanUrl), 'none');
+test('历史片段只导入格式正确的令牌，查询参数保持原样', () => {
+  const readToken = (hash: string, search = '') => takeEnrollToken({ pathname: '/admin-enroll', search, hash });
+  assert.deepEqual(readToken(''), { token: null, cleanUrl: null });
+  assert.deepEqual(readToken(`#t=${TOKEN}`), { token: TOKEN, cleanUrl: '/admin-enroll' });
+  assert.deepEqual(readToken('#t=short'), { token: null, cleanUrl: '/admin-enroll' });
+  assert.deepEqual(readToken('', `?t=${TOKEN}`), { token: null, cleanUrl: null });
 });
 
-test('EnrollWizard：读一次令牌（ref 防 StrictMode 二次执行误判）→ replaceState；首帧不闪；无令牌页；灰色提示', () => {
+test('EnrollWizard：历史令牌只导入一次，普通入口有带标签的令牌输入和继续按钮', () => {
   const src = code(WIZ);
   assert.match(src, /if \(tokenRead\.current\) return;\s*tokenRead\.current = true;/);
   assert.match(src, /window\.history\.replaceState\(window\.history\.state, '', cleanUrl\)/);
-  assert.match(src, /setTok\(tokenStateOf\(cleanUrl\)\)/);
-  assert.match(src, /if \(tok === 'unknown'\) return <main className="en-wrap"><div className="en-card" aria-busy="true" \/><\/main>;/);
-  assert.match(src, /if \(tok === 'none' && s\.step === 1\)/);
-  assert.match(src, /<h1 ref=\{heading\} tabIndex=\{-1\}>\{NO_TOKEN_TITLE\}<\/h1>/);
-  assert.match(src, /<a className="en-btn ghost" href=\{SIGNIN_HREF\}>\{NO_TOKEN_SIGNIN\}<\/a>/, '次要按钮「去登录」');
+  assert.match(src, /if \(token !== null\) setEnrollToken\(token\)/);
+  assert.match(src, /if \(!tokenReady\) return <main className="en-wrap"><div className="en-card" aria-busy="true" \/><\/main>;/);
+  assert.match(src, /<label htmlFor="en-token">绑定令牌<\/label>/);
+  assert.match(src, /<input id="en-token" type="password" required[^>]*autoComplete="off" value=\{enrollToken\}/);
+  assert.match(src, /<button [^>]*type="submit"[^>]*>\{busy \? '验证中…' : '继续'\}/);
   assert.equal((src.match(/\{keepHint\}/g) ?? []).length, 2, '第 1、2 步的表单上方');
   assert.equal(SIGNIN_HREF, '/admin-login?callbackUrl=%2Fadmin');
 });
