@@ -89,7 +89,10 @@ async function login(page: Page, role: Role) {
   operatorIds.add(id);
   await home(page);
   await page.getByTestId('footer-admin-login').click();
-  await page.getByTestId('login-mode-password').click();
+  await page.waitForURL(/\/admin-login(?:\?.*)?$/, { waitUntil: 'load' });
+  const passwordMode = page.getByTestId('login-mode-password');
+  await passwordMode.click();
+  await expect(passwordMode).toHaveAttribute('aria-pressed', 'true');
   await page.getByTestId('login-email').fill(email);
   await page.getByTestId('login-password').fill(PASSWORD);
   await page.getByTestId('login-totp').fill(authenticator.generate(RUN_AUTH_TOTP));
@@ -253,14 +256,15 @@ for (const [index, viewport] of VIEWPORTS.entries()) {
       });
       expect(await db.chatNotification.count({ where: { conversationId: id } })).toBe(1);
 
-      const actors = await Promise.all([login(admin, 'ADMIN'), login(sales, 'SALES')]);
-      await Promise.all([openInbox(admin), openInbox(sales)]);
+      const actors = [await login(admin, 'ADMIN'), await login(sales, 'SALES')];
+      await openInbox(admin);
+      await openInbox(sales);
       const row = admin.getByTestId('chat-thread-link-' + id);
       await expect(row).toBeVisible();
       await expect(row.locator('.operator-chat-unread')).toHaveText('Unread');
       await density(admin, folder, 'inbox');
       await capture(admin, folder, '01-operator-inbox');
-      const initial = await Promise.all([openThread(admin, id), openThread(sales, id)]);
+      const initial = [await openThread(admin, id), await openThread(sales, id)];
       expect(initial.map((dto) => dto.messages)).toEqual([[received.message], [received.message]]);
       expect(initial[0].notifications).toEqual([{ messageId: received.message.id, status: 'QUEUED' }]);
 
