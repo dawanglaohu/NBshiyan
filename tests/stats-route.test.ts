@@ -391,7 +391,7 @@ describe('M6-T6 GET /api/admin/stats pure rules & HTTP contract', () => {
     }
   });
 
-  test('R3 PG17 CI workflow enforces 272/241 E2E partition, named stats execution, and dedicated schema=m6t6 gate', () => {
+  test('R3 PG17 CI workflow enforces 274/243 E2E partition, named stats execution, and dedicated schema=m6t6 gate', () => {
     const workflow = readFileSync(path.resolve(process.cwd(), '.github/workflows/ci.yml'), 'utf8');
     assert.ok(workflow.includes('CREATE DATABASE "m6t6_route_test"'), 'CI must provision dedicated m6t6_route_test DB');
 
@@ -423,20 +423,20 @@ describe('M6-T6 GET /api/admin/stats pure rules & HTTP contract', () => {
       ?.split('- name: Playwright A3 主段')[0];
     assert.ok(e2ePartition, 'e2e_partition step must exist');
     assert.ok(
-      e2ePartition.includes('{ all: 272, main: 241, model: 14, consent: 14, errors: 2, flow: 1 }'),
-      'e2e_partition must require all=272 and main=241',
+      e2ePartition.includes('{ all: 274, main: 243, model: 14, consent: 14, errors: 2, flow: 1 }'),
+      'e2e_partition must require all=274 and main=243',
     );
     assert.ok(
-      e2ePartition.includes('assert.equal(new Set(parts).size, 272'),
-      'e2e_partition must preserve 272 disjointness assertion',
+      e2ePartition.includes('assert.equal(new Set(parts).size, 274'),
+      'e2e_partition must preserve 274 disjointness assertion',
     );
     assert.ok(
       e2ePartition.includes('stats-core-api.spec.ts'),
       'e2e_partition must explicitly check stats-core-api.spec.ts collection',
     );
     assert.ok(
-      workflow.includes('Playwright A3 主段（241例，含同次 RUM 检查）'),
-      'main partition title must reflect 241 tests',
+      workflow.includes('Playwright A3 主段（243例，含同次 RUM 检查）'),
+      'main partition title must reflect 243 tests',
     );
     assert.ok(
       workflow.includes('stats-core-api.txt'),
@@ -454,6 +454,13 @@ describe('M6-T6 GET /api/admin/stats pure rules & HTTP contract', () => {
     assert.match(runner, /main-chat-inbox\) args=\(e2e\/chat-operator-inbox\.spec\.ts --reporter=list,json\)/);
     assert.match(workflow, /M4T6_CHAT_INBOX_PASSED=3/);
     assert.match(runner, /main-stats-source-states\) args=\(e2e\/stats-source-states\.spec\.ts --reporter=list,json\)/);
+    assert.match(runner, /mapfile -t main_files[^\n]*admin-enrollment-ui/);
+    assert.match(runner, /main-enrollment-entry\|main-enrollment-lifecycle\)\s+args=\(e2e\/admin-enrollment-ui\.spec\.ts --grep "\$\{enrollment_title\}\$" --reporter=list,json\)/);
+    for (const segment of ['entry', 'lifecycle']) {
+      assert.ok(workflow.includes(`run: bash "$A3_DRIVER_DIR/run.sh" main-enrollment-${segment}`));
+    }
+    assert.match(workflow, /ENROLLMENT_ENTRY ENROLLMENT_LIFECYCLE SOURCE_STATES/);
+    assert.ok(workflow.includes('M3T10_ENROLLMENT_PASSED=1'));
     const sourceStep = workflow.split('id: e2e_source_states')[1]?.split('id: e2e_model')[0];
     assert.ok(sourceStep);
     assert.match(sourceStep, /CREATE DATABASE "m6t7_source_states_e2e"/);
