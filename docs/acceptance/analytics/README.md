@@ -19,7 +19,13 @@ pnpm build
 M7T3_E2E=1 pnpm test:e2e e2e/analytics-integration.spec.ts
 ```
 
-`M7T3_GIF_FRAMES` 指定可选录制目录。每次录制使用空的专用库和独立应用进程。Playwright 结果包含链路 JSON 和三个视口的密度探针 JSON。浏览器测试由 `M7T3_E2E=1` 注册，供专用运行器收集。这两个套件的具名 CI 执行归属 `.github/workflows/ci.yml`。
+`M7T3_GIF_FRAMES` 指定可选录制目录。每次录制使用空的专用库和独立应用进程。Playwright 结果包含链路 JSON 和三个视口的密度探针 JSON。浏览器测试由 `M7T3_E2E=1` 注册。
+
+## CI 验收
+
+- **M7-T3 PostgreSQL 17 分析链验收** 使用独立的 `m7t3_analytics_db`，要求 `analytics-time-integration.db.test.ts` 通过 6 条，失败、跳过、取消和 TODO 均为 0。
+- **M7-T3 Chromium 分析链验收** 使用空的 `m7t3_analytics_e2e` 与新启动的 standalone 应用，启用 `M7T3_E2E=1`。Playwright JSON 必须记录 `analytics-integration.spec.ts` 在 Chromium 首次运行通过 1 条，跳过、失败和不稳定用例均为 0。
+- 默认 A3 清点为全量 272、主段 241。M7-T3 的原始 TAP、Playwright JSON、应用日志与端口检查归档在 `playwright-report` 的 `e2e-evidence` 下。[PR #587 当前提交的 CI 检查](https://github.com/dawanglaohu/NBshiyan/pull/587/checks)
 
 ## 证据对应
 
