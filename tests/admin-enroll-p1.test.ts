@@ -152,15 +152,29 @@ test('P1 enroll: no storage / logging / innerHTML / external URLs; download revo
     assert.doesNotMatch(src.replace(/http:\/\/www\.w3\.org\/2000\/svg/g, ''), /https?:\/\//, 'no absolute URLs (no external QR service)');
   }
   assert.equal(SIGNIN_HREF, '/admin-login?callbackUrl=%2Fadmin');
-  const dl = ui.slice(ui.indexOf('const download'), ui.indexOf('const goto'));
+  const dl = ui.slice(ui.indexOf('const download ='), ui.indexOf('const restart ='));
   assert.ok(dl.indexOf('new Blob(') > 0 && dl.indexOf('a.click()') > dl.indexOf('createObjectURL') && dl.indexOf('revokeObjectURL(url)') > dl.indexOf('a.click()'), dl);
-  assert.match(dl, /setTimeout\(\(\) => URL\.revokeObjectURL\(url\), 10_000\)/, 'revoke must be deferred (#353 P2)');
-  // 敏感数据清理：完成、pagehide、卸载
-  assert.match(ui, /addEventListener\('pagehide', wipe\)/);
-  assert.match(ui, /return \(\) => \{ window\.removeEventListener\('pagehide', wipe\); wipe\(\); \}/);
+  const timerStart = dl.indexOf('setTimeout(');
+  const timerEnd = dl.indexOf('10_000)', timerStart);
+  assert.ok(timerStart > dl.indexOf('a.click()') && timerEnd > timerStart, 'release ten seconds after the click');
+  const timer = dl.slice(timerStart, timerEnd);
+  assert.match(timer, /URL\.revokeObjectURL\(url\)/, 'the download URL must survive the click until the deferred release');
+  assert.match(timer, /if \(downloadUrl\.current !== url\) return;/);
+  const release = ui.slice(ui.indexOf('const discardTransientResources ='), ui.indexOf('const endEnrollment ='));
+  assert.match(release, /activeRequest\.current\?\.abort\(\)/);
+  assert.match(release, /activeRequest\.current = null/);
+  assert.match(release, /URL\.revokeObjectURL\(downloadUrl\.current\)/);
+  assert.match(ui, /if \(activeRequest\.current !== controller\) return null/);
+  const end = ui.slice(ui.indexOf('const endEnrollment ='), ui.indexOf('[discardTransientResources, wipe]'));
+  for (const action of ['discardTransientResources()', 'enrollToken.current = null', "setEmail('')", 'wipe()']) {
+    assert.ok(end.includes(action), action);
+  }
+  assert.match(ui, /onPageHide = \(\) => flushSync\(endEnrollment\)/);
+  assert.match(ui, /addEventListener\('pagehide', onPageHide\)/);
+  assert.match(ui, /removeEventListener\('pagehide', onPageHide\);\s*discardTransientResources\(\)/);
   const go = ui.slice(ui.indexOf('const goSignin'), ui.indexOf('const topErr'));
   assert.match(go, /if \(!ready\) \{ e\.preventDefault\(\); return; \}/);
-  assert.match(go, /wipe\(\); setEmail\(''\);/);
+  assert.match(go, /endEnrollment\(\)/);
   assert.match(ui, /const wipe = useCallback\(\(\) => \{ setPassword\(''\); setCode\(''\); setS\(INITIAL\); \}/);
   assert.match(ui, /href=\{SIGNIN_HREF\}/);
   // 「请等待下一个验证码」常驻在「去登录」正上方
