@@ -19,7 +19,7 @@ pnpm build
 M7T3_E2E=1 pnpm test:e2e e2e/analytics-integration.spec.ts
 ```
 
-`M7T3_GIF_FRAMES` 指定可选录制目录。每次录制使用空的专用库和独立应用进程。Playwright 结果包含链路 JSON 和三个视口的密度探针 JSON。浏览器测试由 `M7T3_E2E=1` 注册，供专用运行器收集。具名 CI 接线需要将 `.github/workflows/ci.yml` 加入这一任务的支持路径。
+`M7T3_GIF_FRAMES` 指定可选录制目录。每次录制使用空的专用库和独立应用进程。Playwright 结果包含链路 JSON 和三个视口的密度探针 JSON。浏览器测试由 `M7T3_E2E=1` 注册，供专用运行器收集。这两个套件的具名 CI 执行归属 `.github/workflows/ci.yml`。
 
 ## 证据对应
 
@@ -54,7 +54,7 @@ M7T3_E2E=1 pnpm test:e2e e2e/analytics-integration.spec.ts
 - 新增 PostgreSQL/HTTP 套件 6/6 通过。旧 revision 的 UTC marker 在行内纽约时区下判定覆盖。新作业在旧 GET 读取日行之后提交，旧请求保持完整的旧快照，随后请求读取完整的新快照。过期租约回写被拒绝。
 - 保留候选包含 2 条原始事件和 2 条现代日聚合。默认 dry-run 删除 0，`dryRun:false` 在隔离库返回 `FAILED/forbidden` 且删除 0。浏览器运行使用实际生产形态的 cron 路由，未授权请求同样返回 `FAILED`、删除 0。
 - M2-T7 浏览器回归 5/5，M6-T6 统计 HTTP 浏览器回归 1/1，前置 PostgreSQL 与规则回归 129/129。上述测试均无跳过。Linux `pnpm build`、`pnpm lint`、两套新增用例的 ESLint 和知识库校验通过。
-- Playwright 默认清点 272，A3 主段 241，显式启用后单独清点 M7-T3 1 条。具名远端运行依赖 CI 支持路径补丁。
+- Playwright 默认清点 272，A3 主段 241，显式启用后单独清点 M7-T3 1 条。以上清点来自本地 Playwright `--list`。
 
 前置回归命令使用各用例已有的专用 PostgreSQL URL，并显式启用必需数据库门禁。
 

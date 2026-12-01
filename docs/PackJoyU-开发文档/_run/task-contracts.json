@@ -3484,7 +3484,9 @@
       ],
       "stage": "integration",
       "wiring": [],
-      "supportPaths": [],
+      "supportPaths": [
+        ".github/workflows/ci.yml"
+      ],
       "outputPaths": [
         "e2e/analytics-integration.spec.ts",
         "tests/analytics-time-integration.db.test.ts",

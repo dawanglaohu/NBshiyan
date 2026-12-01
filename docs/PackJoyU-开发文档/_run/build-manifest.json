@@ -37,16 +37,16 @@
     "_run/batches/batch-7-20261107.md": "aeacf1ad0959c2e9195f2ef4ff08581957cf544e3fbb5de907a3e8f07f5da260",
     "_run/batches/batch-9-20261111.md": "2c49c97e3546df3017a2829c7737c4d47f2b3a31e9869ecdba25f5cf52ec9012",
     "_run/presentation.json": "3714e330d7f61b22eed90eae41da9a4a88fb8d0bf6c80033b0fb51769cfa9610",
-    "_run/task-contracts.json": "0bab646eeef2f9dd2b4a2d0be748415e2d7661574b6c41921ab0255abdd4bbe4"
+    "_run/task-contracts.json": "13309baac001a7b00a2e47b0711a86d87207fe3e99d177874a8d89d76a2df548"
   },
   "products": {
     "_MOC.md": "cd9eb07a3d5c30768fdd33a531ecf77c0636ec2f05e42a5469773284765e998f",
-    "_run/dispatch.json": "e9c2c1a29fe7c6d09450b454e11028300fcbbbeac0afa1353f2f3bddfac22836",
-    "_run/review.json": "f5afaa28d3c7f1fdc55474cff6f976149572cbbeef160d83e71b56356859be94",
-    "_run/task-reviews.json": "ebe748ace18994f0807561584da3b6ce24243c588883ac7c42ce559435911f86",
-    "docs-data.js": "0df781090e36b7f54ec06cc8c54263ca02a3a4a9090eb3309cc24809d7d07c97",
+    "_run/dispatch.json": "44aa033d60beebf6237ca5d19592efe636ed8ebf635e7a7bd8f33b1aa545f303",
+    "_run/review.json": "52f2c116d3ea3eb7fd688d415656fef23dc1645d29b17368d34a65e18feed239",
+    "_run/task-reviews.json": "0973a715cdbc46b21512214369ca6bf72ecdfd2d370c9c28935df41190f41fc8",
+    "docs-data.js": "eaa2190d37d4d77fc93aba6e4b96a92667b2df8daf4d0fe5adfeadbe3112e592",
     "index.html": "7fda3113b97fe22e225ace0a0558f6cd83712da9c6d043765516a883b3136276"
   },
   "schemaVersion": 1,
-  "sourceVersion": "dc93cc0fd948ca5eed316d767f60b5c2b8d97f8fd2c9831808d351814ed3c590"
+  "sourceVersion": "29c422ed567ed6cf99e7cced4ba137fe6f8a1f2f29f6ee22fb4cb8f361fb7762"
 }
