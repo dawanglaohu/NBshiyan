@@ -14,6 +14,8 @@ import {
   ChatReadRequestSchema,
   ChatSessionDTOSchema,
   ChatSessionRequestSchema,
+  ChatStatusDTOSchema,
+  ChatStatusRequestSchema,
   ChatSyncDTOSchema,
   ConversationCreateRequestSchema,
   ConversationReceivedDTOSchema,
@@ -24,6 +26,7 @@ import {
   type ChatAuthorReferenceDTO,
   type ChatConversationDTO,
   type ChatMessageDTO,
+  type ChatMessageRequest,
   type ChatSessionDTO,
   type ChatSyncDTO,
   type ConversationReceivedDTO,
@@ -502,31 +505,42 @@ export function fetchAdminChatInbox(query: Partial<ChatSummaryQuery>, signal: Ab
   });
 }
 
+export async function fetchAdminChatSyncPage(
+  id: string,
+  query: { afterSeq: number; limit?: number },
+  signal: AbortSignal,
+): Promise<ClientApiResult<AdminChatSyncDTO>> {
+  const safeId = IdSchema.parse(id);
+  const { afterSeq, limit } = ChatMessagesQuerySchema.parse(query);
+  const search = new URLSearchParams({ afterSeq: String(afterSeq), limit: String(limit) });
+  const result = await requestApi({
+    path: `${ADMIN_CHAT_CONVERSATIONS}/${safeId}?${search}`,
+    method: 'GET',
+    schema: AdminChatSyncDTOSchema,
+    audience: 'admin',
+    locale: 'en',
+    signal,
+  });
+  if (signal.aborted) return adaptApiError({ kind: 'cancelled', locale: 'en', audience: 'admin', attempts: result.attempts });
+  if (!result.ok) return result;
+  const data = result.data;
+  if (data.conversation.id !== safeId || data.nextAfterSeq < afterSeq ||
+      (data.messages[0] && data.messages[0].seq !== afterSeq + 1)) {
+    return adaptApiError({ kind: 'http', status: 502, locale: 'en', audience: 'admin', attempts: result.attempts });
+  }
+  return result;
+}
+
 export async function fetchAdminChatUpdates(id: string, afterSeq: number, signal: AbortSignal):
 Promise<ClientApiResult<AdminChatSyncDTO>> {
-  const safeId = IdSchema.parse(id);
   let cursor = afterSeq;
-  const { limit } = ChatMessagesQuerySchema.parse({});
   const messages: AdminChatSyncDTO['messages'] = [];
   const authors: AdminChatSyncDTO['authors'] = [];
   const notifications: AdminChatSyncDTO['notifications'] = [];
   for (let page = 1; ; page += 1) {
-    const search = new URLSearchParams({ afterSeq: String(cursor), limit: String(limit) });
-    const result = await requestApi({
-      path: `${ADMIN_CHAT_CONVERSATIONS}/${safeId}?${search}`,
-      method: 'GET',
-      schema: AdminChatSyncDTOSchema,
-      audience: 'admin',
-      locale: 'en',
-      signal,
-    });
-    if (signal.aborted) return adaptApiError({ kind: 'cancelled', locale: 'en', audience: 'admin', attempts: page });
+    const result = await fetchAdminChatSyncPage(id, { afterSeq: cursor }, signal);
     if (!result.ok) return result;
     const data = result.data;
-    if (data.conversation.id !== safeId || data.nextAfterSeq < cursor ||
-        (data.messages[0] && data.messages[0].seq !== cursor + 1)) {
-      return adaptApiError({ kind: 'http', status: 502, locale: 'en', audience: 'admin', attempts: page });
-    }
     messages.push(...data.messages);
     authors.push(...data.authors);
     notifications.push(...data.notifications);
@@ -543,6 +557,30 @@ export function markAdminChatRead(id: string, lastReadSeq: number, signal: Abort
     method: 'POST',
     body: ChatReadRequestSchema.parse({ lastReadSeq }),
     schema: ReadDTOSchema,
+    audience: 'admin',
+    locale: 'en',
+    signal,
+  });
+}
+
+export function sendOperatorChatReply(id: string, payload: ChatMessageRequest, signal: AbortSignal) {
+  return requestApi({
+    path: `${ADMIN_CHAT_CONVERSATIONS}/${IdSchema.parse(id)}/messages`,
+    method: 'POST',
+    body: ChatMessageRequestSchema.parse(payload),
+    schema: MessageReceivedDTOSchema,
+    audience: 'admin',
+    locale: 'en',
+    signal,
+  });
+}
+
+export function closeOperatorChatConversation(id: string, expectedVersion: number, signal: AbortSignal) {
+  return requestApi({
+    path: `${ADMIN_CHAT_CONVERSATIONS}/${IdSchema.parse(id)}`,
+    method: 'PATCH',
+    body: ChatStatusRequestSchema.parse({ status: 'CLOSED', expectedVersion }),
+    schema: ChatStatusDTOSchema,
     audience: 'admin',
     locale: 'en',
     signal,
