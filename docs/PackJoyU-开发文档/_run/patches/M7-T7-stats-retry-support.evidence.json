@@ -1,0 +1,41 @@
+{
+  "scope": "task-contract",
+  "tasks": {
+    "M7-T10": {
+      "contractHash": "27dc52ce7a9ff1b0ae89b0c1a30b127146f67ff2d8cc633e80c8a0a4a58f4244",
+      "evidence": [
+        "M7-T10 经 M7-T9、M7-T8 间接依赖 M7-T7。任务笔记第 5、21、28 行保留 Zod 迁移、删除例外和完整质量检查要求，当前审计失败须由依赖维护处理。",
+        "对照补丁前后 task-contracts.json：仅 M7-T7.supportPaths 新增 e2e/stats-source-states.spec.ts；本任务定义、输出与范围未改。此处只登记上游契约哈希复核，不改变本任务 todo 状态。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T7": {
+      "contractHash": "ccbfb1a16ea659423236e05476d40c301978c303c03e51f03f126cf4a954aef4",
+      "evidence": [
+        "19-模块任务拆分.md:93 与任务笔记第 5、23–31 行一致。M6-T7、M4-T4、M5-T1、M5-T8 的任务笔记均为 done；src/lib/server/composition.ts:347 与 deploy/cron.nbshiyan:22 提供已注册的真实通知作业，本任务只作集成验收。",
+        "13-边界问题与异常处理.md:70、71、73、100 和 17-测试策略.md:14、16 指定运维逐源读数、授权、重启与真实持久化。原产出路径内的两个测试及 docs/acceptance/operations/README.md 是 operations-acceptance 的交付物，任务笔记两段均已回填。PR 的四个改动路径符合该分工。",
+        "e2e/operations-sources-integration.spec.ts:31、62、126、153–167 通过真实 GET、报告器、逐源时间和浏览器验证计数覆盖、备份未验证与旧值。src/lib/contracts/ops.ts:188、204 和同一 schema 约束错误率与通知投影。",
+        "tests/chat-notification-restart.integration.test.ts:184、196、221、227、242、258、292 验证真实接收、角色/cron 拒绝、进程重启、每分钟 crond 消费，以及同一出箱、SMTP 和统计投影。src/lib/server/chat/notification-mailer.ts:145–150 发出稳定 Message-ID。diff 没有生产层、接口、环境配置或事务修改。",
+        "唯一新增支持路径 e2e/stats-source-states.spec.ts:196-202，当前断言实测误计后台 GET /api/admin/chat/conversations。修正须保留一次统计 GET、重复 GET 与意外写入的检测，其他角色授权及原生产行为不变。",
+        "dd7d015 的隔离 PG17.5、Chromium、crond 与 TLS SMTP 复跑：触发 02:34:00.421Z、HTTP 200、3 次尝试，sent/failed/unknown 各 1；存储 2048 字节与 02:33:19.001Z 原成功时间保留，HTTP 分母 +3/5xx +1，未验证备份 partial。项目依赖审计与关联浏览器断言仍红，任务未落地。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T8": {
+      "contractHash": "4d22036b617a7a90d6a76ab4eabdb0fb81d7e338cc9b6b5d4669376ce8668938",
+      "evidence": [
+        "M7-T8 直接消费 M7-T7 提供的 operations-acceptance，任务笔记第 5、21、28 行保持原有的已审 PR、来源和批准核对。",
+        "对照补丁前后 task-contracts.json：仅 M7-T7.supportPaths 新增 e2e/stats-source-states.spec.ts；本任务定义、输出与范围未改。此处只登记上游契约哈希复核，不改变本任务 todo 状态。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T9": {
+      "contractHash": "138bd198a0523d86cd84e06dfcaff1c8ec768d115c00f5ab36b5b166021a17da",
+      "evidence": [
+        "M7-T9 经 M7-T8 的 provenance-acceptance 间接依赖 M7-T7。任务笔记第 5、21、28 行的隔离分发、恢复验证与可追溯来源要求均保留。",
+        "对照补丁前后 task-contracts.json：仅 M7-T7.supportPaths 新增 e2e/stats-source-states.spec.ts；本任务定义、输出与范围未改。此处只登记上游契约哈希复核，不改变本任务 todo 状态。"
+      ],
+      "verdict": "pass"
+    }
+  }
+}
