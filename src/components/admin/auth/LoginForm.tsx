@@ -480,12 +480,15 @@ export default function LoginForm({
           >
             {t.enrollLink}
           </NextLink>
-          <p
-            id="admin-login-recovery-note"
-            data-testid="login-recovery-note"
-            className="lg-recovery-note"
+          <a
+            className="lg-link"
+            data-testid={AUTH_ROUTES.recovery.entryId}
+            href={AUTH_ROUTES.recovery.path}
+            aria-describedby="admin-login-recovery-note"
           >
-            <strong className="lg-recovery-note-prefix">{t.recoveryNotePrefix}</strong>{' '}
+            {t.recoveryNotePrefix}
+          </a>
+          <p id="admin-login-recovery-note" data-testid="login-recovery-note" className="lg-recovery-note">
             {t.recoveryNote}
           </p>
         </div>

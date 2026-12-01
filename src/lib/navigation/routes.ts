@@ -43,7 +43,7 @@ export const DELIVERED_ADMIN_ROUTE_ROLES: Readonly<Record<string, readonly Accou
   '/admin/users': ['ADMIN'],
 };
 
-/** Public-to-admin auth entry routes delivered by M3-T6; recovery route stays unregistered until M3-T11 ships /admin-recovery. */
+/** Independent authentication routes linked from the public site and sign-in form. */
 export const AUTH_ROUTES = {
   login: {
     id: 'admin-login',
@@ -54,6 +54,11 @@ export const AUTH_ROUTES = {
     id: 'admin-enroll',
     path: '/admin-enroll',
     entryId: 'login-enroll',
+  },
+  recovery: {
+    id: 'admin-recovery',
+    path: '/admin-recovery',
+    entryId: 'login-recovery',
   },
 } as const;
 

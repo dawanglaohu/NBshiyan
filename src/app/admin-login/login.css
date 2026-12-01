@@ -320,7 +320,7 @@
 .lg-recovery-note {
   flex: 1 1 100%;
   margin: 0;
-  padding: calc(var(--pj-space-unit) * 3);
+  padding: var(--pj-admin-card-pad);
   border: var(--pj-border-width) solid var(--pj-border);
   border-radius: var(--pj-radius);
   box-shadow: var(--pj-shadow);
@@ -331,9 +331,6 @@
   overflow-wrap: anywhere;
 }
 
-.lg-recovery-note-prefix {
-  font-weight: var(--pj-weight-control);
-}
 
 @media (max-width: 520px) {
   .lg-modes {

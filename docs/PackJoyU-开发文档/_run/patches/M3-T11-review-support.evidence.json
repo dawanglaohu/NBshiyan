@@ -1,0 +1,65 @@
+{
+  "scope": "task-contract",
+  "tasks": {
+    "M3-T11": {
+      "contractHash": "5c0ba28d369fc561e62c6e28bee34153d762cad40c8be8cd1ea465d5ebd7f0dd",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M3-T12": {
+      "contractHash": "02587e2bf87ff15e407f3ca056ec21e3fedf26e58ee68f4a089b2638cdf6b299",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M3-T13": {
+      "contractHash": "afcdf753d42b322838f5be5e30bc0b547643be5586d6dee56ca3678ee7a78f08",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M3-T25": {
+      "contractHash": "6ddfcf36650a05deed982616a7616128ac1c60edfc65520a4988f290854eb57e",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M3-T8": {
+      "contractHash": "b7745e54a7f5e4d30e63e58b0bf7cf3c6a4c527ad3164894c7284da1e5faceb2",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M3-T9": {
+      "contractHash": "63bd7ae7e8010de4413ead318a273425d0b3242395216462d0a7859297fd0157",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M7-T10": {
+      "contractHash": "ee7613b1655ee8a25c64521b41efbe5bec7162d07b969b06a1ba32f432366788",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M7-T2": {
+      "contractHash": "5bd1ab0d3309b68e0d2f64bdd4c017f7ead3c987d93b6ce4e51cb98018f5caac",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M7-T5": {
+      "contractHash": "54a4c8886764894f969166ab1ce3f2e2ae8d0e3b5856740920b99aa9e82488d3",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M7-T6": {
+      "contractHash": "4c8f44b3bf193c75bb0f5f56e7793eb1fda7512eb19a3ea3e92d23d4d610a029",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M7-T8": {
+      "contractHash": "7e5f085f18ad044ba797c6578d4f0a694ea5776154ab7246f998d75a4c34c4d0",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M7-T9": {
+      "contractHash": "c785626f2c941787da08aee8718641775c3ee760664aa7558b0fd327b1441bd5",
+      "evidence": [],
+      "verdict": "pending"
+    }
+  }
+}

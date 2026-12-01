@@ -70,8 +70,8 @@ test('default totp mode renders account + 6-digit code, rememberDevice, E-09 not
     assert.match(html, /<p(?=[^>]*\bid="admin-login-recovery-note")(?=[^>]*\bdata-testid="login-recovery-note")/);
     assert.ok(html.includes(copy.recoveryNotePrefix));
     assert.ok(html.includes(copy.recoveryNote));
-    assert.doesNotMatch(html, /href="\/admin-recovery"|data-testid="login-recovery"/);
-    assert.equal('recovery' in AUTH_ROUTES, false);
+    assert.match(html, /<a(?=[^>]*\bdata-testid="login-recovery")(?=[^>]*\bhref="\/admin-recovery")(?=[^>]*\baria-describedby="admin-login-recovery-note")/);
+    assert.equal(AUTH_ROUTES.recovery.path, '/admin-recovery');
     assert.doesNotMatch(html, /id="admin-login-password"|name="password"|type="password"/);
     assert.doesNotMatch(html, /name="recoveryCode"|recoveryCode/i);
   }
