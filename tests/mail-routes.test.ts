@@ -170,7 +170,10 @@ test('webhook：签名正确 → 200 入库到询盘（按 raw 解析、净化�
   assert.equal(mem.mails.length, 1);
 });
 
-test('webhook：缺头 / 签名错 / 密钥错 / 时间差 > 5 分钟 / 头和体 id 不一致 → 一律 401；没配密钥 → 404；超体积 → 413', async () => {
+test('webhook：缺头 / 签名错 / 密钥错 / 时间差 > 5 分钟 / 头和体 id 不一致 → 一律 401；没配密钥 → 404；超体积 → 413', async (t) => {
+  // Keep the 301-second fixtures outside the window throughout the async checks.
+  const now = Date.now();
+  t.mock.method(Date, 'now', () => now);
   const bad = [
     signed('w-2', RAW, { secret: 'x'.repeat(40) }),
     signed('w-2', RAW, { ts: Math.floor(Date.now() / 1000) - 301 }),

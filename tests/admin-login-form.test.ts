@@ -52,8 +52,8 @@ test('default totp mode renders account + 6-digit code, rememberDevice, E-09 not
     const copy = adminLoginCopy(lang);
     assert.match(html, /data-mode="totp"/);
     assert.match(html, /data-callback="\/admin\/stats"/);
-    assert.match(html, /data-testid="login-mode-totp"[^>]*aria-pressed="true"/);
-    assert.match(html, /data-testid="login-mode-password"[^>]*aria-pressed="false"/);
+    assert.match(html, /data-testid="login-mode-totp"[^>]*aria-current="page"/);
+    assert.doesNotMatch(html, /data-testid="login-mode-password"[^>]*aria-current=/);
     assert.ok(html.includes(copy.modeTotp));
     assert.ok(html.includes(copy.modePassword));
     assert.ok(html.includes(copy.securityNote));
@@ -77,12 +77,23 @@ test('default totp mode renders account + 6-digit code, rememberDevice, E-09 not
   }
 });
 
+test('before hydration the selected mode link renders its form on the server and preserves the callback', async () => {
+  const first = markup({ callbackUrl: '/admin/chat' });
+  const link = first.match(/<a\b(?=[^>]*data-testid="login-mode-password")(?=[^>]*href="([^"]+)")[^>]*>/);
+  assert.ok(link, 'password mode must work before React installs its click handler');
+  const url = new URL(link[1].replaceAll('&amp;', '&'), 'http://localhost');
+  assert.equal(url.pathname, '/admin-login');
+  assert.equal(url.searchParams.get('callbackUrl'), '/admin/chat');
+  const page = await AdminLoginPage({ searchParams: Promise.resolve(Object.fromEntries(url.searchParams)) });
+  assert.match(renderToStaticMarkup(page), /data-mode="password"/);
+});
+
 test('password mode adds the password input and show/hide button while still omitting recoveryCode', () => {
   for (const lang of ['en', 'ru'] as const) {
     const html = markup({ initialMode: 'password', initialLang: lang });
     const copy = adminLoginCopy(lang);
     assert.match(html, /data-mode="password"/);
-    assert.match(html, /data-testid="login-mode-password"[^>]*aria-pressed="true"/);
+    assert.match(html, /data-testid="login-mode-password"[^>]*aria-current="page"/);
     assert.match(html, /for="admin-login-password"/);
     assert.match(html, /id="admin-login-password"[^>]*name="password"/);
     assert.match(html, /id="admin-login-password"[^>]*type="password"/);

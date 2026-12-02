@@ -16,6 +16,7 @@ export default function EnrollWizard() {
   const [s, setS] = useState<EnrollState>(INITIAL);
   const [enrollToken, setEnrollToken] = useState('');
   const [tokenReady, setTokenReady] = useState(false);
+  const [confirmationUnknown, setConfirmationUnknown] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPw, setShowPw] = useState(false);
@@ -73,6 +74,7 @@ export default function EnrollWizard() {
   }, []);
   const endEnrollment = useCallback(() => {
     discardTransientResources();
+    setConfirmationUnknown(false);
     setEnrollToken('');
     focusPw.current = false;
     setEmail('');
@@ -87,7 +89,7 @@ export default function EnrollWizard() {
   useEffect(() => {
     if (first.current) { first.current = false; return; }
     heading.current?.focus();
-  }, [s.step]);
+  }, [s.step, confirmationUnknown]);
 
   // 绑定进行中离开页面要提醒（点「去登录」除外）。
   const enrolling = inProgress(s);
@@ -159,11 +161,17 @@ export default function EnrollWizard() {
       postEnroll<{ recoveryCodes: string[] }>(CONFIRM_PATH, withToken({ email: email.trim(), password, totp: code }), request),
     );
     if (!r) return;
+    if ((!r.ok && r.code === 'confirm_unconfirmed') ||
+        (r.ok && (!Array.isArray(r.data.recoveryCodes) || !r.data.recoveryCodes.length ||
+          !r.data.recoveryCodes.every((value) => typeof value === 'string' && value.trim())))) {
+      endEnrollment();
+      setConfirmationUnknown(true);
+      return;
+    }
     // 出错不清空输入框；验证码类错误显示在输入框下方，其他在顶部
     // #350 失败过多、绑定作废：清掉验证码和二维码，只留「重新开始绑定」（错误码待后端定，见 ENROLL_VOID_CODES）
     if (!r.ok && isVoidCode(r.code)) { setCode(''); setS((p) => afterVoid(p)); return; }
     if (!r.ok) { showError(r.code, r.code === 'bad_totp' || r.code === 'invalid' ? 'code' : 'top'); return; }
-    if (!Array.isArray(r.data.recoveryCodes) || r.data.recoveryCodes.length === 0) { showError('unknown', 'top'); return; }
     const t = Date.now();
     setPassword(''); setCode(''); setNow(t);
     setEnrollToken('');
@@ -203,6 +211,16 @@ export default function EnrollWizard() {
 
   const topErr = error?.at === 'top' ? <div ref={topRef} tabIndex={-1} className="en-err" role="alert">{errorText(error.code)}</div> : null;
   if (!tokenReady) return <main className="en-wrap"><div className="en-card" aria-busy="true" /></main>;
+  if (confirmationUnknown) return (
+    <main className="en-wrap">
+      <div className="en-card">
+        <h1 ref={heading} tabIndex={-1}>绑定结果待核实</h1>
+        <p>请等待身份验证器显示下一个验证码，再用邮箱、密码和新验证码登录，核实绑定结果。</p>
+        <p>登录成功后，如需新的恢复码，请重新验证本人身份并更换验证器。</p>
+        <a className="en-btn" href={SIGNIN_HREF}>去登录核实绑定</a>
+      </div>
+    </main>
+  );
   const keepHint = enrollToken && s.step < 3 && !s.voided ? <p className="en-keep" data-testid="enroll-keep-hint">{KEEP_PAGE_HINT}</p> : null;
   return (
     <main className="en-wrap">

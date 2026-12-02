@@ -80,10 +80,14 @@ export async function postEnroll<T>(path: string, body: Record<string, string>, 
       method: 'POST', credentials: 'same-origin', cache: 'no-store', referrerPolicy: 'no-referrer',
       headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
     });
-  } catch { return { ok: false, code: 'network' }; }
+  } catch { return { ok: false, code: path === CONFIRM_PATH ? 'confirm_unconfirmed' : 'network' }; }
+  // Confirmation can commit before the connection or the response body is lost.
+  if (path === CONFIRM_PATH && (res.status === 408 || res.status >= 500)) {
+    return { ok: false, code: 'confirm_unconfirmed' };
+  }
   const json = (await res.json().catch(() => null)) as (T & { error?: string }) | null;
   if (!res.ok) return { ok: false, code: json?.error || (res.status === 429 ? 'rate_limited' : res.status === 403 ? 'forbidden_origin' : `http_${res.status}`) };
-  if (!json) return { ok: false, code: 'unknown' };
+  if (!json) return { ok: false, code: path === CONFIRM_PATH ? 'confirm_unconfirmed' : 'unknown' };
   return { ok: true, data: json };
 }
 

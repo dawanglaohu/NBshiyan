@@ -469,7 +469,18 @@ test('M4-T14 role revocation rejects the next UI reply and clears the thread', a
     const received = await createThread(visitor, 'Can I collect the packaging samples in person?');
     const userId = await login(operator, 'SALES');
     await openInbox(operator);
-    await openThread(operator, received.conversationId);
+    // A denied read clears the thread and cancels its in-flight reply. Finish
+    // the initial read before revoking the role so this case observes the send.
+    const [read] = await Promise.all([
+      waitResponse(operator, 'POST', INBOX_API + '/' + received.conversationId + '/read'),
+      openThread(operator, received.conversationId),
+    ]);
+    expect(read.status()).toBe(200);
+    expect(read.request().postDataJSON()).toEqual({ lastReadSeq: 1 });
+    const cursor = await db.chatReadCursor.findUniqueOrThrow({
+      where: { conversationId_userId: { conversationId: received.conversationId, userId } },
+    });
+    expect(cursor.lastReadSeq).toBe(1);
     await operator.getByLabel('Reply message', { exact: true }).fill('This reply must be rejected.');
     const endpoint = INBOX_API + '/' + received.conversationId + '/messages';
     const denied = waitResponse(operator, 'POST', endpoint);

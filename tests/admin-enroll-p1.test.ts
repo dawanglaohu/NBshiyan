@@ -129,6 +129,9 @@ test('P1 enroll: server error codes and network failures surface as codes', asyn
   assert.deepEqual(await postEnroll(ENROLL_PATH, {}, reply(403, undefined)), { ok: false, code: 'forbidden_origin' });
   assert.deepEqual(await postEnroll(ENROLL_PATH, {}, reply(502, undefined)), { ok: false, code: 'http_502' });
   assert.deepEqual(await postEnroll(ENROLL_PATH, {}, async () => { throw new TypeError('fail'); }), { ok: false, code: 'network' });
+  for (const response of [reply(408, undefined), reply(503, { error: 'internal_error' }), reply(200, undefined)]) {
+    assert.deepEqual(await postEnroll(CONFIRM_PATH, {}, response), { ok: false, code: 'confirm_unconfirmed' });
+  }
 });
 
 test('P1 enroll: QR is a locally built SVG data URL with only our own markup', () => {
