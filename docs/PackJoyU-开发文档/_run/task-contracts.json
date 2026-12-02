@@ -2395,6 +2395,7 @@
         "frontendRoutes"
       ],
       "supportPaths": [
+        ".github/workflows/ci.yml",
         "src/components/admin/chat/ThreadContainer.tsx",
         "src/lib/client/chat.ts",
         "messages/en.json",

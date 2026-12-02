@@ -1,0 +1,13 @@
+{
+  "scope": "task-contract",
+  "tasks": {
+    "M7-T10": {
+      "contractHash": "ecfa74ab4cb48fd3c728e17c97fc37b9565839bdc9fcbb678b647839efb97a31",
+      "evidence": [
+        "第19节第96行经 M7-T9 承接上游哈希。对比 origin/main 与本层，package.json:43、pnpm-lock.yaml:2819 和 scripts/audit-exceptions.json:2 相同（Zod 4.6.7、豁免为空）；tests/contracts-foundation.test.ts:219、537 的严格对象与独立消费者契约相同。当前 PR 的 build-and-audit 已通过。",
+        "本次复验仅涉及 providers。已逐字段比对补丁 M4-T14-ci-support 的 before/after，M7-T10 本身的验收、路径、边界和前置能力名不变。独立测试结果见本 PR 第1轮验收记录。"
+      ],
+      "verdict": "pass"
+    }
+  }
+}
