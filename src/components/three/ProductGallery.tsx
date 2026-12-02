@@ -8,6 +8,7 @@ import SceneErrorBoundary from './SceneErrorBoundary';
 import { hintText, COARSE_QUERY } from './hint';
 import AddToQuoteButton from '@/components/quote/AddToQuoteButton';
 import InquireProductLink from '@/components/quote/InquireProductLink';
+import ProductChatEntry from '@/components/chat/ProductChatEntry';
 import { Link } from '@/i18n/navigation';
 import { controlCopy, createModelPointerState, reduceModelPointer, shouldAutoRotate, wheelAdmission } from '@/lib/three/model-pointer';
 import { accessibilityCopy, keyToCameraCommand, TOUCH_TARGET_PX } from '@/lib/three/model-accessibility';
@@ -61,7 +62,12 @@ function CatalogLink({ href, className, testId, children }: { href: string; clas
 
 type Labels = { learnMore: string; specsLabel: string; tap: string; drag: string; loading: string; add: string; inquire?: string; details: string; done: string; views: Record<BoxView, string>; viewsLabel: string };
 
-export default function ProductGallery({ items, labels, onModelResult }: { items: Item[]; labels: Labels; onModelResult?: (result: ModelLoadResult) => void }) {
+export default function ProductGallery({ items, labels, enableProductChat = false, onModelResult }: {
+  items: Item[];
+  labels: Labels;
+  enableProductChat?: boolean;
+  onModelResult?: (result: ModelLoadResult) => void;
+}) {
   const locale = useLocale();
   const copy = controlCopy(locale);
   const keys = accessibilityCopy(locale);
@@ -111,6 +117,7 @@ export default function ProductGallery({ items, labels, onModelResult }: { items
   const [webgl, setWebgl] = useState<'unknown' | 'ok' | 'unavailable'>('unknown');
   const [contextLost, setContextLost] = useState(false);
   const [active, setActive] = useState<string | null>(null);
+  const [chatProductSlug, setChatProductSlug] = useState<string | null>(null);
   const [views, setViews] = useState<Record<string, BoxView>>({});
   const [pointer, dispatch] = useReducer(reduceModelPointer, false, createModelPointerState);
   const pointerRef = useRef(pointer);
@@ -465,6 +472,9 @@ export default function ProductGallery({ items, labels, onModelResult }: { items
                 <InquireProductLink slug={p.slug} name={p.name} label={labels.inquire ?? labels.add} />
                 {linked && <CatalogLink href={catalogHref} className="category-link" testId="category-link">{labels.learnMore}<span className="sr-only"> {p.name}</span></CatalogLink>}
               </div>
+              {enableProductChat && (
+                <ProductChatEntry slug={p.slug} name={p.name} open={chatProductSlug === p.slug} onOpenChange={setChatProductSlug} />
+              )}
             </div>
           </article>
           );

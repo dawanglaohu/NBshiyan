@@ -4,6 +4,7 @@ import {
   useCallback,
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
   type CSSProperties,
@@ -63,6 +64,16 @@ export type PersistedChatThreadState = {
   terminalReason: ChatTerminalReason | null;
 };
 
+export type ChatDraft = {
+  email: string;
+  bodyText: string;
+  clientConversationId: string;
+  clientMessageId: string;
+  pendingRetry: MessageSubmission | null;
+  retryNotice: ChatRetryNoticeKind | null;
+  submitError: string | null;
+};
+
 type ThreadSnapshot = {
   conversation: ChatConversationDTO | null;
   messages: ChatMessageDTO[];
@@ -83,6 +94,9 @@ type ChatContainerProps = {
   onThreadChange: (next: PersistedChatThreadState | null) => void;
   onClose: () => void;
   entryButtonRef: RefObject<HTMLButtonElement | null>;
+  draftRef?: RefObject<ChatDraft | null>;
+  productName?: string;
+  onInquiryFallback?: () => void;
 };
 
 type SessionPhase = 'checking' | 'ready' | 'unavailable';
@@ -149,6 +163,9 @@ export default function ChatContainer({
   onThreadChange,
   onClose,
   entryButtonRef,
+  draftRef,
+  productName,
+  onInquiryFallback,
 }: ChatContainerProps) {
   const t = useTranslations('Chat');
   const titleId = useId();
@@ -160,6 +177,7 @@ export default function ChatContainer({
   const epochRef = useRef(0);
   const sessionAbortRef = useRef<AbortController | null>(null);
   const sendAbortRef = useRef<AbortController | null>(null);
+  const inFlightSubmissionRef = useRef<MessageSubmission | null>(null);
   const readSyncAbortRef = useRef<AbortController | null>(null);
   const readSyncRafRef = useRef<number | null>(null);
   const pollerRef = useRef<ChatPoller | null>(null);
@@ -185,12 +203,12 @@ export default function ChatContainer({
   const [sessionError, setSessionError] = useState<string | null>(null);
   const [vvVars, setVvVars] = useState<{ height?: string; offsetBottom?: string }>({});
 
-  const [email, setEmail] = useState('');
-  const [bodyText, setBodyText] = useState('');
+  const [email, setEmail] = useState(() => draftRef?.current?.email ?? '');
+  const [bodyText, setBodyText] = useState(() => draftRef?.current?.bodyText ?? '');
   const [fieldErrors, setFieldErrors] = useState<{ bodyText?: string; email?: string }>({});
-  const [submitError, setSubmitError] = useState<string | null>(null);
-  const [pendingRetry, setPendingRetry] = useState<MessageSubmission | null>(null);
-  const [retryNotice, setRetryNotice] = useState<ChatRetryNoticeKind | null>(null);
+  const [submitError, setSubmitError] = useState(() => draftRef?.current?.submitError ?? null);
+  const [pendingRetry, setPendingRetry] = useState(() => draftRef?.current?.pendingRetry ?? null);
+  const [retryNotice, setRetryNotice] = useState(() => draftRef?.current?.retryNotice ?? null);
   const [refreshError, setRefreshError] = useState<string | null>(null);
   const [syncNotice, setSyncNotice] = useState<string | null>(null);
   const [syncFailures, setSyncFailures] = useState(0);
@@ -199,8 +217,23 @@ export default function ChatContainer({
   const [refreshing, setRefreshing] = useState(false);
   const [startingNew, setStartingNew] = useState(false);
 
-  const [clientConversationId, setClientConversationId] = useState(() => randomChatUuid());
-  const [clientMessageId, setClientMessageId] = useState(() => randomChatUuid());
+  const [clientConversationId, setClientConversationId] = useState(() => draftRef?.current?.clientConversationId ?? randomChatUuid());
+  const [clientMessageId, setClientMessageId] = useState(() => draftRef?.current?.clientMessageId ?? randomChatUuid());
+
+  useLayoutEffect(() => {
+    if (!draftRef) return;
+    const inFlight = inFlightSubmissionRef.current;
+    // Closing the panel aborts the transport, so a write in flight still needs its original payload.
+    draftRef.current = {
+      email,
+      bodyText,
+      clientConversationId,
+      clientMessageId,
+      pendingRetry: inFlight ?? pendingRetry,
+      retryNotice: inFlight ? 'unconfirmed' : retryNotice,
+      submitError: inFlight ? t('sendUnconfirmed') : submitError,
+    };
+  }, [draftRef, email, bodyText, clientConversationId, clientMessageId, pendingRetry, retryNotice, submitError, submitting, t]);
 
   const commitThread = useCallback(
     (updater: (prev: ThreadSnapshot) => ThreadSnapshot): ThreadSnapshot => {
@@ -237,6 +270,7 @@ export default function ChatContainer({
     (reason: ChatTerminalReason) => {
       pollerRef.current?.markTerminal(reason);
       sendAbortRef.current?.abort();
+      inFlightSubmissionRef.current = null;
       readSyncAbortRef.current?.abort();
       submittingRef.current = false;
       refreshingRef.current = false;
@@ -633,7 +667,8 @@ export default function ChatContainer({
 
   const handleFallbackEmail = () => {
     onClose();
-    window.dispatchEvent(new Event(INQUIRY_EMAIL_EVENT));
+    if (onInquiryFallback) onInquiryFallback();
+    else window.dispatchEvent(new Event(INQUIRY_EMAIL_EVENT));
   };
 
   const handleBodyScroll = () => {
@@ -831,6 +866,7 @@ export default function ChatContainer({
       return;
     }
 
+    inFlightSubmissionRef.current = submission;
     if ('clientConversationId' in submission) {
       const attemptConversationId = submission.clientConversationId;
       const analyticsContext = chatStartTracker.bindAttemptContext(attemptConversationId);
@@ -839,6 +875,7 @@ export default function ChatContainer({
       if (!mountedRef.current || controller.signal.aborted || attemptEpoch !== epochRef.current) {
         return;
       }
+      inFlightSubmissionRef.current = null;
       submittingRef.current = false;
       setSubmitting(false);
 
@@ -910,6 +947,7 @@ export default function ChatContainer({
     if (!mountedRef.current || controller.signal.aborted || attemptEpoch !== epochRef.current) {
       return;
     }
+    inFlightSubmissionRef.current = null;
     submittingRef.current = false;
     setSubmitting(false);
 
@@ -1015,6 +1053,7 @@ export default function ChatContainer({
         <div className="pj-chat-header-title-group">
           <h2 id={titleId} className="pj-chat-title">
             {t('panelTitle')}
+            {productName && <> · {productName}</>}
           </h2>
           {sessionPhase === 'ready' && terminalReason === null && (
             <span className="pj-chat-badge" data-testid="chat-availability-status">

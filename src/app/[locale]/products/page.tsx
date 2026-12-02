@@ -10,6 +10,7 @@ import { listPublishedModels } from '@/lib/server/published-models';
 import { catalogItemList, decorateCatalogProducts, loadCatalog, withPublishedReady, type Locale } from '@/lib/catalog/catalog';
 import { categoryHref } from '@/lib/seo/categoryPages';
 import { categoryPagesLive, connectWhenSeoMock } from '@/lib/seo/mock';
+import '../contact/contact-chat.css';
 
 // 模型列表直接在服务端读数据库（与 /api/models 同一函数），60 秒重新生成
 export const revalidate = 60;
@@ -58,7 +59,7 @@ export default async function ProductsPage({ params }: { params: Promise<{ local
       <p>{t('hint')}</p>
       {items.length === 0 ? <p role="status" className="empty">{t('empty')}</p> : <>
       <CategoryBar items={items.map(({ slug, name }) => ({ slug, name }))} label={t('categories')} />
-      <ProductGallery items={items} labels={{ learnMore: t('learnMore'), specsLabel: t('specsLabel'), tap: t('tapToRotate'), drag: t('dragToRotate'), loading: t('loading'), add: t('addToQuote'), inquire: nav('quote'), details: t('details'), done: t('done'), viewsLabel: v('label'), views: { closed: v('closed'), open: v('open'), dieline: v('dieline') } }} />
+      <ProductGallery items={items} enableProductChat labels={{ learnMore: t('learnMore'), specsLabel: t('specsLabel'), tap: t('tapToRotate'), drag: t('dragToRotate'), loading: t('loading'), add: t('addToQuote'), inquire: nav('quote'), details: t('details'), done: t('done'), viewsLabel: v('label'), views: { closed: v('closed'), open: v('open'), dieline: v('dieline') } }} />
       </>}
     </main>
   );
