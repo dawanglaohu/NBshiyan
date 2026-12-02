@@ -4,7 +4,7 @@
     "00-概览/01-概述与目标.md": "0822f8521094114259136e03afc1269da171eb60d901677d326397f4e80cea25",
     "00-概览/02-非目标.md": "42c036affaed3af2e45aa6b7a8a3bdfe124b9fcb3f9f4ee8bf9c1ce38c3538a8",
     "00-概览/03-术语表.md": "a023990be05d1a19a1f6006875da02f4b102812be88d334a0e39dc7b654edbaa",
-    "01-约束/04-开发条件.md": "ffaf77a16b15bf13361e848d7ae46ed461e17a69247a15672e2979ffd844c8bb",
+    "01-约束/04-开发条件.md": "6b89fb7fee518254ce65e0fa72689b035c3cc56cb02f5175d44c3f9b0f3705a8",
     "01-约束/05-技术栈.md": "fe2167b138db835e8c1afb339c57c8549630d0e856245a81af3e61e603992f92",
     "02-设计/06-系统架构与模块划分.md": "9abc025993a37242a78f700c223a7427c8132c602975d08f9d0d99c2f6a060a3",
     "02-设计/07-前端架构.md": "b8f216a72556d03da3e131f8daf2c68f9d93b9fafe56e4664fd2f2256ffe36c4",
@@ -17,9 +17,9 @@
     "03-质量/14-安全与权限.md": "236bd6455958db631f8f2eea06ca94b98eeab803c4f97025a5100602976f3017",
     "03-质量/15-性能与容量假设.md": "c1eaa4bde824e310affaa808cb2c060c17380ae9d26c69dd6a67ffe6c6a6812b",
     "03-质量/16-可观测性.md": "29ccdf00887dfe7397c73ad1eb8a14d73c7aea0011888f58587ba09efd561333",
-    "03-质量/17-测试策略.md": "a847b502aab295aab64aa33a9a2e19bee77d5c822d41b4faee1c258a494ce94e",
+    "03-质量/17-测试策略.md": "01bb54ab33b4ddeb8f9ad99506bd962a47762f42597a52e19acac650376d8f2a",
     "04-执行/18-部署与运维.md": "e111e5f0c3769b499b36f077f209c4e2eb4cd9b119e4b34b025fefe0933a06b2",
-    "04-执行/19-模块任务拆分.md": "5bcbc944b28332ca6f0b20fdbeeb5d5de87c877c3e2b768cedf7cfb2b2f39089",
+    "04-执行/19-模块任务拆分.md": "15da564cd328f9ab9e644d994e65bc2e77d754b0fd7e756a999c908ed6aed622",
     "04-执行/20-里程碑与交付顺序.md": "90bd0b9730dce571fbfb5597d9bc12f0362c187e308f677b15f0b4d85b16fb77",
     "04-执行/21-风险与未决事项.md": "1145375447465c85e857e6586a6a9bc26997bb8fbf077e615b4cff77fe168ad7",
     "04-执行/遗留issue-20261024.md": "e3745bb229fb119316a089f0467f13b09b26a7fce74d88de35cd6a2ec5e7ded9",
@@ -37,16 +37,16 @@
     "_run/batches/batch-7-20261107.md": "aeacf1ad0959c2e9195f2ef4ff08581957cf544e3fbb5de907a3e8f07f5da260",
     "_run/batches/batch-9-20261111.md": "2c49c97e3546df3017a2829c7737c4d47f2b3a31e9869ecdba25f5cf52ec9012",
     "_run/presentation.json": "3714e330d7f61b22eed90eae41da9a4a88fb8d0bf6c80033b0fb51769cfa9610",
-    "_run/task-contracts.json": "bbe4fb5da51dc9a42afae720f98f606e91b326ff52375c1c83e17717856d7b0e"
+    "_run/task-contracts.json": "88e2712552afe102fdabb7f1de63f40ad597a3b24874beabd77f59de18963675"
   },
   "products": {
     "_MOC.md": "cd9eb07a3d5c30768fdd33a531ecf77c0636ec2f05e42a5469773284765e998f",
-    "_run/dispatch.json": "b410e7e3ae905f0060f3c18c2e97b5c9e8a398d825a684b0f6591f96795652ad",
-    "_run/review.json": "de22bdd02a966f0b0c8a9b7e9f3d337049a3cea3ccb20766c7504c54c0fe7926",
-    "_run/task-reviews.json": "3fea81ad760a658fdb732103d79052109d128575d50277e327d3fcb9027e8b4c",
-    "docs-data.js": "b4670dcc8a848dc9add70a5df412aee472c6871a3a6745d5f1f147671eca6907",
+    "_run/dispatch.json": "433a89c1e6a8bbbd4f57ec1cb125acddb87fc53cadef1e87c91757fe16ede01c",
+    "_run/review.json": "16fb473a94187261c121051580b3d5f0f4c0fb9fc09f263cf8e649454d985b3c",
+    "_run/task-reviews.json": "08b3250e0508978a9ab4b31f1fc25ea5592cc63c6ed179d250b8904609f40ed9",
+    "docs-data.js": "42bbf498cc8d834302abd8280829bb08f67852c8a0d7f7dffb17a92ecf42e389",
     "index.html": "7fda3113b97fe22e225ace0a0558f6cd83712da9c6d043765516a883b3136276"
   },
   "schemaVersion": 1,
-  "sourceVersion": "70da015c660da697c459b52e00bcee37ee94ee0a3f7f63f4d9ff0695008086ff"
+  "sourceVersion": "e8dc8c5debfdc81bf222d941fb974fb7f714e59b10146e3a618bf6a2bda0b665"
 }

@@ -1,1 +1,41 @@
-{}
+{
+  "M1-T3": {
+    "contractHash": "3bc8dfb051988be9bc1b46017511973ca196447fd88309241a6ed2681f84aceb",
+    "patches": [
+      {
+        "changedFields": [
+          "sections:01-约束/04-开发条件.md,03-质量/17-测试策略.md"
+        ],
+        "patch": "m7t1-published-media-ci",
+        "sourceVersion": "e8dc8c5debfdc81bf222d941fb974fb7f714e59b10146e3a618bf6a2bda0b665"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M1-T6": {
+    "contractHash": "3fd4f6e208d18629e0c2fd000e2be47f438db3235b713adb0b3229f2d39ec089",
+    "patches": [
+      {
+        "changedFields": [
+          "sections:01-约束/04-开发条件.md,03-质量/17-测试策略.md"
+        ],
+        "patch": "m7t1-published-media-ci",
+        "sourceVersion": "e8dc8c5debfdc81bf222d941fb974fb7f714e59b10146e3a618bf6a2bda0b665"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M1-T9": {
+    "contractHash": "56afbd19260fd9f9978975a372940cb473774420af36905813986c89ce50e51f",
+    "patches": [
+      {
+        "changedFields": [
+          "sections:01-约束/04-开发条件.md,03-质量/17-测试策略.md"
+        ],
+        "patch": "m7t1-published-media-ci",
+        "sourceVersion": "e8dc8c5debfdc81bf222d941fb974fb7f714e59b10146e3a618bf6a2bda0b665"
+      }
+    ],
+    "previousStatus": "done"
+  }
+}
