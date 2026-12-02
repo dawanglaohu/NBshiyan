@@ -17,10 +17,10 @@ async function currentLoginLocale() {
 export default async function AdminLoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ callbackUrl?: string; error?: string; code?: string }>;
+  searchParams: Promise<{ callbackUrl?: string; mode?: string | string[]; error?: string; code?: string }>;
 }) {
   const [params, initialLang] = await Promise.all([searchParams, currentLoginLocale()]);
   const callbackUrl = loginCallbackPath(params.callbackUrl);
   const urlError = Boolean(params.error || params.code);
-  return <LoginForm callbackUrl={callbackUrl} urlError={urlError} initialLang={initialLang} />;
+  return <LoginForm callbackUrl={callbackUrl} urlError={urlError} initialLang={initialLang} initialMode={params.mode === 'password' ? 'password' : 'totp'} />;
 }

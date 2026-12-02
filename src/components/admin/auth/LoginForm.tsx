@@ -304,30 +304,27 @@ export default function LoginForm({
         </div>
 
         <div className="lg-modes" role="group" aria-label={t.modeGroupLabel}>
-          <button
-            id="admin-login-mode-totp"
-            data-testid="login-mode-totp"
-            type="button"
-            className="lg-mode-btn"
-            aria-pressed={mode === 'totp'}
-            disabled={busy}
-            onClick={() => switchMode('totp')}
-          >
-            <span className="lg-mode-indicator" aria-hidden="true" />
-            <span>{t.modeTotp}</span>
-          </button>
-          <button
-            id="admin-login-mode-password"
-            data-testid="login-mode-password"
-            type="button"
-            className="lg-mode-btn"
-            aria-pressed={mode === 'password'}
-            disabled={busy}
-            onClick={() => switchMode('password')}
-          >
-            <span className="lg-mode-indicator" aria-hidden="true" />
-            <span>{t.modePassword}</span>
-          </button>
+          {(['totp', 'password'] as const).map((choice) => {
+            const props = {
+              id: `admin-login-mode-${choice}`,
+              'data-testid': `login-mode-${choice}`,
+              className: 'lg-mode-btn',
+            };
+            const label = <>
+              <span className="lg-mode-indicator" aria-hidden="true" />
+              <span>{choice === 'totp' ? t.modeTotp : t.modePassword}</span>
+            </>;
+            if (!ready) {
+              const query = new URLSearchParams({ mode: choice, callbackUrl: safeCallback });
+              return <a key={choice} {...props} href={`${AUTH_ROUTES.login.path}?${query}`} aria-current={mode === choice ? 'page' : undefined}>{label}</a>;
+            }
+            return (
+              <button key={choice} {...props} type="button" aria-pressed={mode === choice}
+                disabled={busy} onClick={() => switchMode(choice)}>
+                {label}
+              </button>
+            );
+          })}
         </div>
 
         <p id="admin-login-e09-note" data-testid="login-e09-note" className="lg-e09">
