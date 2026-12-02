@@ -3424,6 +3424,8 @@
       "wiring": [],
       "supportPaths": [
         ".github/workflows/ci.yml",
+        "tests/stats-route.test.ts",
+        "tests/stats-reliability.test.ts",
         "docs/brand-media/static/verify-static-media.py",
         "docs/brand-media/static/selected_release_checks.py",
         "docs/brand-media/static/test_static_media.py",
