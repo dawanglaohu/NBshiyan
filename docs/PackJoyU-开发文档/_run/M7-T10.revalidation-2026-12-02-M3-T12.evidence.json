@@ -1,0 +1,18 @@
+{
+  "scope": "task-contract",
+  "tasks": {
+    "M7-T10": {
+      "contractHash": "55efc02f4fa6dc38cb41191ed5d380086ef1fa2829035f9e2cd291bccef36038",
+      "verdict": "pass",
+      "evidence": [
+        "第19节第96行经 M7-T9 承接上游哈希。对比 origin/main 与本层，package.json:43、pnpm-lock.yaml:2819 和 scripts/audit-exceptions.json:2 相同（Zod 4.6.7、豁免为空）；tests/contracts-foundation.test.ts:219、537 的严格对象与独立消费者契约相同。当前 PR 的 build-and-audit 已通过。",
+        "M4-T14-a3-count-tests 的 before/after 显示本任务各契约字段一致，哈希变化仅由上游两份 A3 计数回归的支持路径传播。",
+        "M7-T10 的包版本、锁文件、契约与审计文件在 origin/main 和 987a9ab9 上一致，66 项回归包含 contracts-foundation 与 audit-high-prod 两套测试，失败与跳过均为 0。",
+        "第19节第96行。补丁 m2t8-product-contact-ci 的前后对照中，本任务的验收、前置、接口、阶段、接线、边界与有效路径逐字段相同。哈希变化来自上游 M2-T8 增加三个 A3 支持文件。",
+        "核对 25f99ea7 主干与本工作树的包、锁、审计豁免、共享契约及对应测试内容一致。本轮 WSL 重跑 contracts-foundation 和 audit-high-prod，所在 76 项用例全部通过且零跳过。",
+        "M3-T12-review-scope 仅沿上游 providers 传播哈希。逐字段比对本任务的前后 context 相同，既定输出、有效路径、边界及验收阶段均相同。",
+        "相对 main，Zod 补丁、锁文件、账号契约、审计例外及各自回归文件零差异。在本次补丁上复跑 contracts-foundation 与 audit-high-prod 共 52/52，通过且无跳过。"
+      ]
+    }
+  }
+}
