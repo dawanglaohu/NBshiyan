@@ -505,11 +505,12 @@
   },
   "M2-T8": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "807ecc0400dce19979ee66a5d05398ba30db2d99b963c9aaa18fb7fcced8d0bf",
+    "contractHash": "bce1532e980a73d59ca69bca383ba6171443d4cc9f6b4cf2926cf11a41931f13",
     "evidence": [
-      "第19节第27行消费 M4-T14 的 chat-human-roundtrip-ui，接通带 productSlug 的产品咨询。核对补丁 changes 与当前任务条目，只有上游哈希变化；使用的产品入口、消息 ID、作者、POST 与双方 GET 约定相同。"
+      "第19节第27行消费 M4-T14 的 chat-human-roundtrip-ui，接通带 productSlug 的产品咨询。核对补丁 changes 与当前任务条目，只有上游哈希变化；使用的产品入口、消息 ID、作者、POST 与双方 GET 约定相同。",
+      "M4-T14-a3-count-tests 的 before/after 显示本任务各契约字段一致，哈希变化仅由上游两份 A3 计数回归的支持路径传播。"
     ],
-    "reviewed": "2026-12-02T00:29:34.602156+00:00",
+    "reviewed": "2026-12-02T01:59:42.858639+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
@@ -890,13 +891,13 @@
   },
   "M4-T14": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "33a14a3b86a3dbb27ff53655c2c036c6706c08ba35e95f25b29238f0732a0a53",
+    "contractHash": "0bf02f03b159919f85f07257e37a0661f5ddbdfd681c0c889474edc03f20a422",
     "evidence": [
-      "第19节第66行定义访客、两名运营、关单及通知的集成验收，13节第22、37、39、41、47、84行与17节第14、44行给出边界和浏览器证据。M4-T6、M4-T11、M4-T4 提供收件箱、写事务及通知作业。src/components/admin/chat/ThreadContainer.tsx:342 挂载两个控件；src/lib/client/chat.ts:566、578 复用共享请求与响应类型。",
-      "e2e/chat-human-roundtrip.spec.ts:227、395、463 定义三个视口及两条失败/失权路径；操作入口、DB/HTTP 和独立作者能逐条核对。分支 be4279ff 的 GitHub Actions 46696525863 收集到 284/253，.github/workflows/ci.yml:943、945 仍断言 279/248。契约已复核，必过 CI 的 R1 仍需实施。",
-      "工作流是承载同一批五条浏览器回归的必要支持文件。补丁仅在本卡 supportPaths 增加其完整路径。现有草稿 PR #563 同改这个文件，负责批次10的数据库和部署检查；本卡修改限于 A3。Jev jev-1.14.0 的第1180行选择 A（低置信 0.44），实施需在独立 PG/应用主分段运行五条并验证聚合。"
+      "第19节第66行、13节六项边界与17节真实双端验收沿用第1轮证据。补丁将两个直接断言 A3 收集和子段的现有回归文件纳入有效路径。除 M4-T14 外，当前开放 PR 无这两个文件的改动。",
+      "987a9ab9 的 .github/workflows/ci.yml:943、1004、1275、1370 将五条用例纳入完整收集并独立运行。tests/stats-route.test.ts:426 与 tests/stats-reliability.test.ts:874 保留统计子段及完整性检查。本轮与独立契约、生产审计回归共同复跑，66/66 通过，跳过 0。",
+      "GitHub Actions 46785323883 的 e2e 作业 143133666183 实测 284 条，main 253，其他分区 14/14/2/1。M4T14_CHAT_ROUNDTRIP_EXECUTED passed=5 skipped=0 retry=0 flaky=0 unexpected=0；A3_SUMMARY segments=12 released=12 chat_roundtrip_passed=5。四项作业成功，R1 已修。"
     ],
-    "reviewed": "2026-12-02T00:29:14.787209+00:00",
+    "reviewed": "2026-12-02T01:59:24.761221+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
@@ -1250,22 +1251,24 @@
   },
   "M7-T1": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "953dadaae886b133ae0b5c7cb9ac14db4bca356d97fbbc73d71354b871982887",
+    "contractHash": "2ab3645a027d457a6445724471c23fa4c2d6c0dbcee92306f0f77810f13d00b1",
     "evidence": [
-      "第19节第87行经 M2-T8 消费产品聊天入口。补丁 changes 中本卡上游哈希变化，三尺寸媒体、可见入口、来源核验与产品浏览验收条款相同。"
+      "第19节第87行经 M2-T8 消费产品聊天入口。补丁 changes 中本卡上游哈希变化，三尺寸媒体、可见入口、来源核验与产品浏览验收条款相同。",
+      "M4-T14-a3-count-tests 的 before/after 显示本任务各契约字段一致，哈希变化仅由上游两份 A3 计数回归的支持路径传播。"
     ],
-    "reviewed": "2026-12-02T00:29:34.602156+00:00",
+    "reviewed": "2026-12-02T01:59:42.858639+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M7-T10": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "ecfa74ab4cb48fd3c728e17c97fc37b9565839bdc9fcbb678b647839efb97a31",
+    "contractHash": "80e7a2d04569dc821ab254e4ea4c370729265dec00f9763d7d9cd011cc76c50a",
     "evidence": [
       "第19节第96行经 M7-T9 承接上游哈希。对比 origin/main 与本层，package.json:43、pnpm-lock.yaml:2819 和 scripts/audit-exceptions.json:2 相同（Zod 4.6.7、豁免为空）；tests/contracts-foundation.test.ts:219、537 的严格对象与独立消费者契约相同。当前 PR 的 build-and-audit 已通过。",
-      "本次复验仅涉及 providers。已逐字段比对补丁 M4-T14-ci-support 的 before/after，M7-T10 本身的验收、路径、边界和前置能力名不变。独立测试结果见本 PR 第1轮验收记录。"
+      "M4-T14-a3-count-tests 的 before/after 显示本任务各契约字段一致，哈希变化仅由上游两份 A3 计数回归的支持路径传播。",
+      "M7-T10 的包版本、锁文件、契约与审计文件在 origin/main 和 987a9ab9 上一致，66 项回归包含 contracts-foundation 与 audit-high-prod 两套测试，失败与跳过均为 0。"
     ],
-    "reviewed": "2026-12-02T00:29:56.559299+00:00",
+    "reviewed": "2026-12-02T02:00:01.038906+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
@@ -1298,11 +1301,12 @@
   },
   "M7-T4": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "85d19c32d11f8069ecc731fb7c1143729a626abde5abf15e567e462c42436530",
+    "contractHash": "e8fe00f5e7617f35c3ff777ff1ac0ecb5e2c7be1e54a07179d79bd886a733b9b",
     "evidence": [
-      "第19节第90行直接依赖 M4-T14，并消费 M2-T8 和 M7-T1。补丁变化限于上游 CI 路径，产品上下文、同键重试、容量降级和隔离目标的边界条款相同。"
+      "第19节第90行直接依赖 M4-T14，并消费 M2-T8 和 M7-T1。补丁变化限于上游 CI 路径，产品上下文、同键重试、容量降级和隔离目标的边界条款相同。",
+      "M4-T14-a3-count-tests 的 before/after 显示本任务各契约字段一致，哈希变化仅由上游两份 A3 计数回归的支持路径传播。"
     ],
-    "reviewed": "2026-12-02T00:29:34.602156+00:00",
+    "reviewed": "2026-12-02T01:59:42.858639+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
@@ -1346,21 +1350,23 @@
   },
   "M7-T8": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "45cc55f6c33dfcda0571c776cee9004f9ea29e018eed3d697deb5d598f1452ee",
+    "contractHash": "1fe4aaeb28e7da23692ac03a148659070357428ad622108f4bf2a845c01f7456",
     "evidence": [
-      "第19节第94行经 M7-T4 核对候选分发物的真实 head、检查和批准情况。本卡只有上游哈希变化；来源核查及失败时保留未满足项的要求相同。"
+      "第19节第94行经 M7-T4 核对候选分发物的真实 head、检查和批准情况。本卡只有上游哈希变化；来源核查及失败时保留未满足项的要求相同。",
+      "M4-T14-a3-count-tests 的 before/after 显示本任务各契约字段一致，哈希变化仅由上游两份 A3 计数回归的支持路径传播。"
     ],
-    "reviewed": "2026-12-02T00:29:34.602156+00:00",
+    "reviewed": "2026-12-02T01:59:42.858639+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M7-T9": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "756338d8cbbbc18aee530b94b8d2c509dfb0c0c6068fbb74ca3932b2a4aa83ed",
+    "contractHash": "1360c55544a2c3f73e88e49aaf87f444063652f94d5d5d83b234e122e6b7b06f",
     "evidence": [
-      "第19节第95行以上游 M7-T8 的来源核验为前置。补丁传递哈希变化，恢复脚本、隔离目标、校验和与恢复结果的契约相同。"
+      "第19节第95行以上游 M7-T8 的来源核验为前置。补丁传递哈希变化，恢复脚本、隔离目标、校验和与恢复结果的契约相同。",
+      "M4-T14-a3-count-tests 的 before/after 显示本任务各契约字段一致，哈希变化仅由上游两份 A3 计数回归的支持路径传播。"
     ],
-    "reviewed": "2026-12-02T00:29:34.602156+00:00",
+    "reviewed": "2026-12-02T01:59:42.858639+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },

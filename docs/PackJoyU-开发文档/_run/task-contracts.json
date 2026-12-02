@@ -2395,6 +2395,8 @@
         "frontendRoutes"
       ],
       "supportPaths": [
+        "tests/stats-route.test.ts",
+        "tests/stats-reliability.test.ts",
         ".github/workflows/ci.yml",
         "src/components/admin/chat/ThreadContainer.tsx",
         "src/lib/client/chat.ts",
