@@ -167,13 +167,34 @@ test('#347 新文档从绑定链接进入后刷新 → 令牌已清除，可以�
   expect(external.urls).toEqual([]);
 });
 
-test('已绑定的账号再调 enroll → 401 bad_credentials（#347：确认成功后令牌已用掉）', async ({ request }) => {
+test('确认响应中断后转到登录核实，已消费的令牌仍不能再次绑定', async ({ page, request }) => {
   const { email, token } = freshAccount('enrolled');
-  const en = await request.post('/api/auth-admin/enroll', { headers: origin, data: { email, password: PASSWORD, token } });
+  await page.goto('/admin-enroll');
+  await page.getByLabel('绑定令牌', { exact: true }).fill(token);
+  await page.getByLabel('邮箱').fill(email);
+  await page.getByLabel('初始密码').fill(PASSWORD);
+  const starting = page.waitForResponse((res) => new URL(res.url()).pathname === '/api/auth-admin/enroll');
+  await page.getByRole('button', { name: '继续', exact: true }).click();
+  const en = await starting;
   expect(en.status()).toBe(200);
   const secret = secretOf((await en.json()).otpauthUri);
-  const c = await request.post('/api/auth-admin/enroll/confirm', { headers: origin, data: { email, password: PASSWORD, totp: authenticator.generate(secret), token } });
-  expect(c.status()).toBe(200);
+  const confirmations: number[] = [];
+  await page.route('**/api/auth-admin/enroll/confirm', async (route) => {
+    const committed = await route.fetch({ maxRetries: 0 });
+    confirmations.push(committed.status());
+    await route.abort('connectionreset');
+  });
+  await page.getByLabel('6 位验证码').fill(authenticator.generate(secret));
+  await page.getByRole('button', { name: '确认绑定' }).click();
+  await expect.poll(() => confirmations).toEqual([200]);
+  await expect(page.getByRole('heading', { name: '绑定结果待核实' })).toBeFocused();
+  await expect(page.getByText(/下一个验证码/)).toBeVisible();
+  await expect(page.getByRole('button', { name: '确认绑定' })).toHaveCount(0);
+  await expect(page.getByRole('img', { name: /绑定用二维码/ })).toHaveCount(0);
+  await expect(page.getByRole('list', { name: '10 个恢复码' })).toHaveCount(0);
+  await page.getByRole('link', { name: '去登录' }).click();
+  await expect(page).toHaveURL(/\/admin-login\?/);
+  expect(confirmations).toEqual([200]);
   const again = await request.post('/api/auth-admin/enroll', { headers: origin, data: { email, password: PASSWORD, token } });
   expect(again.status()).toBe(401);
   expect((await again.json()).error).toBe('bad_credentials');
