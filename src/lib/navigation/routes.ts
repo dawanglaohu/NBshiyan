@@ -13,6 +13,12 @@ export type PublicRouteId = keyof typeof PUBLIC_ROUTES;
 
 /** Admin routes registered by this layer; display hint only, never authorization. */
 export const ADMIN_ROUTES = {
+  account: {
+    id: 'admin-account',
+    path: '/admin/account',
+    entryId: 'admin-account-link',
+    roles: ['ADMIN', 'SALES', 'EDITOR'] as const,
+  },
   chat: {
     id: 'admin-chat',
     path: '/admin/chat',
@@ -34,6 +40,7 @@ export type AdminRouteId = keyof typeof ADMIN_ROUTES;
  * 仅用于登录后跳转目标筛选，不替代服务端页面与 API 的独立鉴权。
  */
 export const DELIVERED_ADMIN_ROUTE_ROLES: Readonly<Record<string, readonly AccountRole[]>> = {
+  [ADMIN_ROUTES.account.path]: ADMIN_ROUTES.account.roles,
   [ADMIN_ROUTES.chat.path]: ADMIN_ROUTES.chat.roles,
   '/admin/stats': ['ADMIN', 'EDITOR', 'SALES'],
   '/admin/inquiries': ['ADMIN', 'SALES'],

@@ -558,7 +558,7 @@ test.describe('M3-T6 唯一后台登录页、明确登录方式字段、E-09/E-9
       expect(refreshedStandard.recoveryCodes).toHaveLength(1);
       expect(refreshedStandard.totpLastStep).toBeNull();
 
-      // 3. R2 & E-96：实测未上线路由（EDITOR->/admin/account）、非站内与无权路由（EDITOR->/admin/inquiries）均回到可见看板，
+      // 未上线的个人页子路径、非站内与无权路由（EDITOR->/admin/inquiries）均回到可见看板，
       //    同时实测有权限的已上线深链接（EDITOR->/admin/specs/corrugated-boxes、SALES->/admin/inquiries?status=NEW）仍可达。
       const redirectResults: Array<Record<string, unknown>> = [];
 
@@ -619,7 +619,7 @@ test.describe('M3-T6 唯一后台登录页、明确登录方式字段、E-09/E-9
         await externalCheck.context.close();
       }
 
-      await verifyFallbackToStats('EDITOR->/admin/account', editorAccountUser, '/admin/account', '/admin/stats');
+      await verifyFallbackToStats('EDITOR->/admin/account/unpublished', editorAccountUser, '/admin/account/unpublished', '/admin/stats');
       await verifyFallbackToStats('EDITOR->/admin/inquiries', editorDeniedUser, '/admin/inquiries', '/admin/inquiries');
 
       const salesChat = await openCleanBrowserPage(browser, { width: 1440, height: 900 });

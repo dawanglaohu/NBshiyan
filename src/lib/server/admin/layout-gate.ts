@@ -11,6 +11,7 @@ export const ADMIN_AREA_ROLES = ['ADMIN', 'EDITOR', 'SALES'] as const;
  */
 export const ADMIN_ROUTE_ROLES: Readonly<Record<string, readonly AdminRole[]>> = {
   '/admin': ['ADMIN', 'EDITOR', 'SALES'], // 仅精确匹配：首页只做跳转
+  '/admin/account': ADMIN_AREA_ROLES,
   '/admin/inquiries': ['ADMIN', 'SALES'],
   '/admin/samples': ['ADMIN', 'SALES'],
   '/admin/models': ['ADMIN', 'EDITOR'],
@@ -22,7 +23,7 @@ export const ADMIN_ROUTE_ROLES: Readonly<Record<string, readonly AdminRole[]>> =
   '/admin/chat': ['ADMIN', 'SALES'],
   '/admin/stats': ['ADMIN', 'EDITOR', 'SALES'],
 };
-const EXACT_ONLY = new Set(['/admin']);
+const EXACT_ONLY = new Set(['/admin', '/admin/account']);
 const DEFAULT_ROLES: readonly AdminRole[] = ['ADMIN'];
 
 /** 只取路径部分并规范化：去掉查询串、合并多余的尾部斜杠 */
