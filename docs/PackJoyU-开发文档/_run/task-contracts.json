@@ -1330,7 +1330,14 @@
         "src/lib/navigation/routes.ts",
         "messages/en.json",
         "messages/ru.json",
-        "e2e/admin-personal-security.spec.ts"
+        "e2e/admin-personal-security.spec.ts",
+        "src/lib/server/admin/layout-gate.ts",
+        "tests/admin-login-form.test.ts",
+        "e2e/admin-login-ui.spec.ts",
+        "tests/admin-page-outage.test.ts",
+        ".github/workflows/ci.yml",
+        "tests/stats-route.test.ts",
+        "tests/stats-reliability.test.ts"
       ],
       "outputPaths": [
         "src/app/admin/account/page.tsx",

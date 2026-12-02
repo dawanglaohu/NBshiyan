@@ -59,7 +59,7 @@ pnpm test:e2e e2e/visitor-media-integration.spec.ts
 - standalone 构建、类型检查、站点 lint、目标 spec ESLint、36 条媒体/公司/模型单测和 14 条公司制作测试通过。
 - 新增 Playwright 4/4，上游 `home-media`、`model-accessibility`、`company-content` 28/28，均零跳过。真实标签页和本地原件核验通过。公司六档 WebP 按发布脚本复导字节相同。
 - 静态媒体验证回归 42/42，公司制作回归 14/14。静态入口使用 `--originals-root <原件目录> --require-release`，从固定提交 `d5f87f45` 读取字标来源并校验原登记 SHA，两份归档 GIF 和十份网页发布副本均通过。动画入口使用 `--original-gif <原始 GIF>`，公司入口使用 `--verify-originals`。两者与 M7 来源脚本都能在保留归档目录结构的检出中复跑。
-- A3 收集 293 条，主分区 262 条，普通主段执行 240 条。四条访客用例在 Chromium 均一次通过，零跳过和重试。分区并集与全量清单一致。[required E2E，提交 61958f6f32](https://github.com/dawanglaohu/NBshiyan/actions/runs/46885596517/job/143475793663)
+- 与 PR #595 合并后的 A3 收集 300 条，主分区 269 条，其中个人安全 7 条单独执行，普通主段执行 240 条。下列运行记录对应合并前的 293/262 分区。四条访客用例在 Chromium 均一次通过，零跳过和重试。分区并集与全量清单一致。[required E2E，提交 61958f6f32](https://github.com/dawanglaohu/NBshiyan/actions/runs/46885596517/job/143475793663)
 
 ## 自行裁决
 

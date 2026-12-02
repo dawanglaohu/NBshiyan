@@ -1208,8 +1208,8 @@
       "collectionGate": "blocked: workflow scope outside implementation"
     },
     "verifiedCounts": {
-      "all": 293,
-      "main": 262,
+      "all": 300,
+      "main": 269,
       "model": 14,
       "consent": 14,
       "errors": 2,
@@ -1230,7 +1230,9 @@
         "M7-T1 selected media to real GLB and inquiry ru 1440",
         "M7-T1 selected media to real GLB and inquiry ru 390"
       ]
-    }
+    },
+    "integratedBase": "54ed5fe47489566603f299bf6156918698e27011",
+    "visitorExecutionSegmentCount": 240
   },
   "decisions": [
     {

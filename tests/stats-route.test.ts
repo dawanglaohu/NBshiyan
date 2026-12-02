@@ -391,7 +391,7 @@ describe('M6-T6 GET /api/admin/stats pure rules & HTTP contract', () => {
     }
   });
 
-  test('R3 PG17 CI workflow enforces 293/262 E2E partition, named stats execution, and dedicated schema=m6t6 gate', () => {
+  test('R3 PG17 CI workflow enforces 300/269 E2E partition, named stats execution, and dedicated schema=m6t6 gate', () => {
     const workflow = readFileSync(path.resolve(process.cwd(), '.github/workflows/ci.yml'), 'utf8');
     assert.ok(workflow.includes('CREATE DATABASE "m6t6_route_test"'), 'CI must provision dedicated m6t6_route_test DB');
 
@@ -423,20 +423,20 @@ describe('M6-T6 GET /api/admin/stats pure rules & HTTP contract', () => {
       ?.split('- name: Playwright A3 主段')[0];
     assert.ok(e2ePartition, 'e2e_partition step must exist');
     assert.ok(
-      e2ePartition.includes('{ all: 293, main: 262, model: 14, consent: 14, errors: 2, flow: 1 }'),
-      'e2e_partition must require all=293 and main=262',
+      e2ePartition.includes('{ all: 300, main: 269, model: 14, consent: 14, errors: 2, flow: 1 }'),
+      'e2e_partition must require all=300 and main=269',
     );
     assert.ok(
-      e2ePartition.includes('assert.equal(new Set(parts).size, 293'),
-      'e2e_partition must preserve 293 disjointness assertion',
+      e2ePartition.includes('assert.equal(new Set(parts).size, 300'),
+      'e2e_partition must preserve 300 disjointness assertion',
     );
     assert.ok(
       e2ePartition.includes('stats-core-api.spec.ts'),
       'e2e_partition must explicitly check stats-core-api.spec.ts collection',
     );
     assert.ok(
-      workflow.includes('Playwright A3 主段（240/262，含同次 RUM 检查）'),
-      'ordinary main segment must reflect 240 of 262 tests',
+      workflow.includes('Playwright A3 主段（240/269，含同次 RUM 检查）'),
+      'ordinary main segment must reflect 240 of 269 tests',
     );
     assert.ok(
       workflow.includes('stats-core-api.txt'),
@@ -458,6 +458,10 @@ describe('M6-T6 GET /api/admin/stats pure rules & HTTP contract', () => {
     assert.match(collection, /groups\.main\.filter\(row => row\.file === 'product-contact\.spec\.ts'\)/);
     assert.match(runner, /mapfile -t main_files[^\n]*product-contact/);
     assert.match(runner, /main-product-contact\) args=\(e2e\/product-contact\.spec\.ts --reporter=list,json\)/);
+    assert.doesNotMatch(collection, /mapfile -t main_files[^\n]*admin-personal-security/);
+    assert.match(runner, /mapfile -t main_files[^\n]*admin-personal-security/);
+    assert.match(runner, /main-personal-security\) args=\(e2e\/admin-personal-security\.spec\.ts --reporter=list,json\)/);
+    assert.ok(workflow.includes("grep -Fxq 'M3T12_PERSONAL_SECURITY_PASSED=7'"));
     const productStep = workflow.split('id: e2e_product_contact')[1]?.split('id: e2e_main')[0];
     assert.ok(productStep);
     assert.match(productStep, /CREATE DATABASE "m2t8_e2e_product_contact"/);

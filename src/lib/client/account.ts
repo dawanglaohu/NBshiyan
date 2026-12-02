@@ -3,6 +3,14 @@
 import { requestApi, type ClientApiResult } from './api';
 import {
   AccountDTOSchema,
+  AccountModeDTOSchema,
+  ActionGrantDTOSchema,
+  PasswordChangeDTOSchema,
+  TotpResetDTOSchema,
+  type AccountModeRequest,
+  type PasswordChangeRequest,
+  type ReauthRequest,
+  type TotpResetRequest,
   SessionActivityDTOSchema,
   type AccountDTO,
   type SessionActivityDTO,
@@ -52,5 +60,39 @@ export function postSessionActivity(options: { signal?: AbortSignal; locale?: 'e
     audience: 'admin',
     signal: options.signal,
     locale: options.locale,
+  });
+}
+
+type AccountRequestOptions = Parameters<typeof getAccount>[0];
+
+export function postReauth(body: ReauthRequest, options: AccountRequestOptions = {}) {
+  return requestApi({
+    ...options, path: '/api/admin/account/reauth', method: 'POST', body,
+    schema: ActionGrantDTOSchema, audience: 'admin',
+  });
+}
+
+export function changeAccountLoginMode(body: AccountModeRequest, options: AccountRequestOptions = {}) {
+  return requestApi({
+    ...options, path: '/api/admin/account/login-mode', method: 'PATCH', body,
+    schema: AccountModeDTOSchema, audience: 'admin',
+  });
+}
+
+export function changeAccountPassword(
+  body: Extract<PasswordChangeRequest, { actionGrant: string }>, options: AccountRequestOptions = {},
+) {
+  return requestApi({
+    ...options, path: '/api/admin/account/password', method: 'POST', body,
+    schema: PasswordChangeDTOSchema, audience: 'admin',
+  });
+}
+
+export function resetAccountTotp(
+  body: Extract<TotpResetRequest, { actionGrant: string }>, options: AccountRequestOptions = {},
+) {
+  return requestApi({
+    ...options, path: '/api/admin/account/2fa/reset', method: 'POST', body,
+    schema: TotpResetDTOSchema, audience: 'admin',
   });
 }

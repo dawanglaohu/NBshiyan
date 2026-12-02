@@ -1,0 +1,83 @@
+{
+  "scope": "task-contract",
+  "tasks": {
+    "M3-T12": {
+      "contractHash": "a6b7e5ca2c55cccdd54e05be0c32b24d45fc9e93d4610c88174ee5cfac569b99",
+      "evidence": [
+        "07/11/13/17/19 与现有接口一致。前置 M3-T7/T16/T20/T11 提供账号读取、本人敏感写、受限重绑和恢复向导。补丁仅为 M3-T12 登记七个直接支持文件，未改输出、角色、验收标准或依赖。",
+        "src/components/admin/AdminShell.tsx:148、src/app/admin/account/page.tsx:9 和 src/lib/server/admin/layout-gate.ts:14 连接所有后台角色的本人页面。登录回跳只登记精确页面。三种敏感写均复用 src/lib/client/account.ts 的统一请求适配和账号 DTO。",
+        "e2e/admin-personal-security.spec.ts:248、:348、:378、:407、:445 分别对应正常写入、409、授权失效、双因素验证与离页清理、未知回执后只读核实。共享协议由 T3/T16/T20 的服务及 PostgreSQL 用例负责。三尺寸实际服务与样式证据属于本集成任务。",
+        "CI 收集 296/265，独立进程执行本任务七例；tests/stats-route.test.ts 和 tests/stats-reliability.test.ts 保留分区完整性及互斥断言。tests/admin-page-outage.test.ts 同时覆盖静态清单和真实 500/503 渲染。"
+      ],
+      "verdict": "pass"
+    },
+    "M3-T13": {
+      "contractHash": "c8e38a8e2a95c9dbc5b4dabf906aea66b8a7bf7df627e5c2f7cab29e5c7dac51",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M3-T25": {
+      "contractHash": "5ac754b8a7d2f0bc0dc491e789608622937dbaeba69b5af7a9a35124ee5e893c",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M3-T8": {
+      "contractHash": "210d2b765b20e0460eeff15218644cf43749bd134a71e9040385ab29a18c6a15",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M3-T9": {
+      "contractHash": "fef8a29752e6c1d0612ee88696af0cb12e50c2ad12a8cad72eb3eeb293cd17b0",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M7-T10": {
+      "contractHash": "55efc02f4fa6dc38cb41191ed5d380086ef1fa2829035f9e2cd291bccef36038",
+      "verdict": "pass",
+      "evidence": [
+        "第19节第96行经 M7-T9 承接上游哈希。对比 origin/main 与本层，package.json:43、pnpm-lock.yaml:2819 和 scripts/audit-exceptions.json:2 相同（Zod 4.6.7、豁免为空）；tests/contracts-foundation.test.ts:219、537 的严格对象与独立消费者契约相同。当前 PR 的 build-and-audit 已通过。",
+        "M4-T14-a3-count-tests 的 before/after 显示本任务各契约字段一致，哈希变化仅由上游两份 A3 计数回归的支持路径传播。",
+        "M7-T10 的包版本、锁文件、契约与审计文件在 origin/main 和 987a9ab9 上一致，66 项回归包含 contracts-foundation 与 audit-high-prod 两套测试，失败与跳过均为 0。",
+        "第19节第96行。补丁 m2t8-product-contact-ci 的前后对照中，本任务的验收、前置、接口、阶段、接线、边界与有效路径逐字段相同。哈希变化来自上游 M2-T8 增加三个 A3 支持文件。",
+        "核对 25f99ea7 主干与本工作树的包、锁、审计豁免、共享契约及对应测试内容一致。本轮 WSL 重跑 contracts-foundation 和 audit-high-prod，所在 76 项用例全部通过且零跳过。",
+        "M3-T12-review-scope 仅沿上游 providers 传播哈希。逐字段比对本任务的前后 context 相同，既定输出、有效路径、边界及验收阶段均相同。",
+        "相对 main，Zod 补丁、锁文件、账号契约、审计例外及各自回归文件零差异。在本次补丁上复跑 contracts-foundation 与 audit-high-prod 共 52/52，通过且无跳过。"
+      ]
+    },
+    "M7-T2": {
+      "contractHash": "9b2317c5ff2d657e8f7442b489f3700e0b4e9e05a3fee3bc795955b7244e10e5",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M7-T5": {
+      "contractHash": "d69cf0edbc08d83e85173202b41de3bc0ea25d06e5a1e0eed8352a0a8901fee7",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M7-T6": {
+      "contractHash": "47bb74552e65cd1f16020a4d47a69ee69ff443a5f36e4ab4116f7617e0ae4656",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M7-T8": {
+      "contractHash": "e9684a107df59ad2fcf83c7b15794627820707998c2bad49c7867ced3f12ffc2",
+      "verdict": "pass",
+      "evidence": [
+        "第19节第94行经 M7-T4 核对候选分发物的真实 head、检查和批准情况。本卡只有上游哈希变化；来源核查及失败时保留未满足项的要求相同。",
+        "M4-T14-a3-count-tests 的 before/after 显示本任务各契约字段一致，哈希变化仅由上游两份 A3 计数回归的支持路径传播。",
+        "第19节第94行。补丁 m2t8-product-contact-ci 的前后对照中，本任务的验收、前置、接口、阶段、接线、边界与有效路径逐字段相同。哈希变化来自上游 M2-T8 增加三个 A3 支持文件。",
+        "M3-T12-review-scope 仅沿上游 providers 传播哈希。逐字段比对本任务的前后 context 相同，既定输出、有效路径、边界及验收阶段均相同。"
+      ]
+    },
+    "M7-T9": {
+      "contractHash": "b9c2c086d0b3ee2c3bed3236a7ebede99ddb048cb3a9e848d829f279575b8408",
+      "verdict": "pass",
+      "evidence": [
+        "第19节第95行以上游 M7-T8 的来源核验为前置。补丁传递哈希变化，恢复脚本、隔离目标、校验和与恢复结果的契约相同。",
+        "M4-T14-a3-count-tests 的 before/after 显示本任务各契约字段一致，哈希变化仅由上游两份 A3 计数回归的支持路径传播。",
+        "第19节第95行。补丁 m2t8-product-contact-ci 的前后对照中，本任务的验收、前置、接口、阶段、接线、边界与有效路径逐字段相同。哈希变化来自上游 M2-T8 增加三个 A3 支持文件。",
+        "M3-T12-review-scope 仅沿上游 providers 传播哈希。逐字段比对本任务的前后 context 相同，既定输出、有效路径、边界及验收阶段均相同。"
+      ]
+    }
+  }
+}

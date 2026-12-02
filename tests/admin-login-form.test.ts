@@ -306,8 +306,8 @@ test('locale resolution, loginCallbackPath, role-filtered redirects, and authRed
     '/admin/%2Fsecret',
     '/admin/%5Csecret',
     '/admin/mail/unassigned',
-    '/admin/account',
-    '/admin/account?tab=devices',
+    '/admin/account/unpublished',
+    '/admin/account/unpublished?tab=devices',
     '/admin/chat/thread-1/extra',
     '/admin/chat/thread-1//',
     '/admin/chat/unrelated/../thread-1',
@@ -346,8 +346,11 @@ test('locale resolution, loginCallbackPath, role-filtered redirects, and authRed
   }
 
   // R2: undelivered routes and unauthorized roles fall back to /admin/stats while authorized deep links stay reachable
-  assert.equal(resolveLoginRedirectPath('/admin/account', 'EDITOR'), '/admin/stats');
-  assert.equal(resolveLoginRedirectPath('/admin/account', 'ADMIN'), '/admin/stats');
+  for (const role of ['ADMIN', 'EDITOR', 'SALES']) {
+    assert.equal(resolveLoginRedirectPath('/admin/account', role), '/admin/account');
+    assert.equal(resolveLoginRedirectPath('/admin/account?tab=security', role), '/admin/account?tab=security');
+  }
+  assert.deepEqual(rolesForAdminPath('/admin/account/unpublished'), ['ADMIN']);
   assert.equal(resolveLoginRedirectPath('/admin/chat', 'SALES'), '/admin/chat');
   assert.equal(resolveLoginRedirectPath('/admin/chat', 'ADMIN'), '/admin/chat');
   assert.equal(resolveLoginRedirectPath('/admin/chat', 'EDITOR'), '/admin/stats');
@@ -379,7 +382,7 @@ test('locale resolution, loginCallbackPath, role-filtered redirects, and authRed
   assert.equal(authRedirectUrl('/admin-login', base), `${base}/admin-login`);
   assert.equal(authRedirectUrl(`${base}/admin-enroll`, base), `${base}/admin-enroll`);
   assert.equal(authRedirectUrl(`${base}/admin-recovery`, base), `${base}/admin/stats`);
-  assert.equal(authRedirectUrl(`${base}/admin/account`, base), `${base}/admin/stats`);
+  assert.equal(authRedirectUrl(`${base}/admin/account`, base), `${base}/admin/account`);
   assert.equal(authRedirectUrl(`${base}/admin/chat`, base), `${base}/admin/chat`);
   assert.equal(authRedirectUrl(`${base}${chatThread}`, base), `${base}${chatThread}`);
   assert.equal(authRedirectUrl(`${base}/admin/chat/unrelated/../thread-1`, base), `${base}/admin/stats`);
