@@ -6,7 +6,7 @@ import { PrismaClient } from '@prisma/client';
 import { authenticator } from 'otplib';
 import {
   AccountDTOSchema, AccountModeDTOSchema, ActionGrantDTOSchema, PasswordChangeDTOSchema, TotpResetDTOSchema,
-  type ActionPurpose,
+  type AccountRole, type ActionPurpose,
 } from '../src/lib/contracts/account';
 import { encrypt, hashSecret, verifySecret } from '../src/lib/server/admin/crypto';
 
@@ -20,13 +20,13 @@ const probeSource = readFileSync('docs/PackJoyU-开发文档/_run/density_probe.
 test.use({ trace: 'off', screenshot: 'off', video: 'off' });
 test.afterAll(() => db.$disconnect());
 
-async function fixture(passwordlessEnabled = false) {
+async function fixture(passwordlessEnabled = false, role: AccountRole = 'ADMIN') {
   const secret = authenticator.generateSecret();
   const user = await db.user.create({
     data: {
       email: 'security-' + randomUUID() + '@example.test',
       name: 'Test administrator',
-      role: 'ADMIN',
+      role,
       passwordHash: await hashSecret(PASSWORD),
       passwordlessEnabled,
       totpEnabled: true,
@@ -237,9 +237,9 @@ async function assertNotStored(page: Page, ...values: string[]) {
 }
 
 for (const flow of [
-  { name: 'mode', width: 1920, height: 1080, control: 'login-mode-toggle', purpose: 'LOGIN_MODE' },
-  { name: 'password', width: 1440, height: 900, control: 'change-password', purpose: 'PASSWORD' },
-  { name: 'authenticator', width: 390, height: 844, control: 'change-authenticator', purpose: 'TOTP_RESET' },
+  { name: 'mode', role: 'ADMIN', width: 1920, height: 1080, control: 'login-mode-toggle', purpose: 'LOGIN_MODE' },
+  { name: 'password', role: 'SALES', width: 1440, height: 900, control: 'change-password', purpose: 'PASSWORD' },
+  { name: 'authenticator', role: 'EDITOR', width: 390, height: 844, control: 'change-authenticator', purpose: 'TOTP_RESET' },
 ] as const) {
   test.describe('M3-T12 ' + flow.name, () => {
     const touch = flow.width === 390;
@@ -247,7 +247,7 @@ for (const flow of [
 
     test('visible entry, purpose-bound change and persisted result at ' + flow.width, async ({ page }, testInfo) => {
       test.setTimeout(95_000);
-      const actor = await fixture();
+      const actor = await fixture(false, flow.role);
       await openAccount(page, actor, touch, true);
       const oldCookie = await currentSession(page);
       const writes = observeWrites(page);

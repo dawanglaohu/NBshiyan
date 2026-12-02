@@ -2,7 +2,7 @@
   "scope": "task-contract",
   "tasks": {
     "M3-T12": {
-      "contractHash": "9e3176e800fa748938d9ecb71f58083f1eaa7553bcdfcd5be4ad7a34828be4cb",
+      "contractHash": "a6b7e5ca2c55cccdd54e05be0c32b24d45fc9e93d4610c88174ee5cfac569b99",
       "evidence": [],
       "verdict": "pending"
     }
