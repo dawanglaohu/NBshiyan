@@ -1217,6 +1217,24 @@
     },
     "completeDisjointPartition": true,
     "requiredCi": {
+      "head": "d910fa0862a77c637ed1ade2a96df8d34ef2a7cd",
+      "job": "https://github.com/dawanglaohu/NBshiyan/actions/runs/46895804923/job/143511735473",
+      "check": "e2e",
+      "result": "success",
+      "collection": "A3_COLLECTION all=300 main=269 model=14 consent=14 errors=2 flow=1 disjoint=true complete=true",
+      "mainStep": "Playwright A3 主段（240/269，含同次 RUM 检查）",
+      "visitorMarker": "M7T1_VISITOR_MEDIA_EXECUTED passed=4 skipped=0 retry=0 flaky=0 unexpected=0",
+      "passed": [
+        "M7-T1 city pauses outside the viewport and preserves manual pause after returning",
+        "M7-T1 selected media to real GLB and inquiry en 1920",
+        "M7-T1 selected media to real GLB and inquiry ru 1440",
+        "M7-T1 selected media to real GLB and inquiry ru 390"
+      ],
+      "summary": "A3_SUMMARY segments=14 released=14 personal_security_passed=7 chat_roundtrip_passed=5 product_contact_passed=5 visitor_media_passed=4 visitor_media_skipped=0"
+    },
+    "integratedBase": "54ed5fe47489566603f299bf6156918698e27011",
+    "visitorExecutionSegmentCount": 240,
+    "beforeIntegrationCi": {
       "head": "61958f6f3261cdfca8f91f97c89ff7e219536fc9",
       "job": "https://github.com/dawanglaohu/NBshiyan/actions/runs/46885596517/job/143475793663",
       "check": "e2e",
@@ -1230,9 +1248,7 @@
         "M7-T1 selected media to real GLB and inquiry ru 1440",
         "M7-T1 selected media to real GLB and inquiry ru 390"
       ]
-    },
-    "integratedBase": "54ed5fe47489566603f299bf6156918698e27011",
-    "visitorExecutionSegmentCount": 240
+    }
   },
   "decisions": [
     {

@@ -1,0 +1,47 @@
+{
+  "scope": "task-contract",
+  "mainCommit": "83844b683859073d974a047d74aedfecaf603cd3",
+  "mergedPullRequest": 596,
+  "tasks": {
+    "M1-T3": {
+      "contractHash": "3bc8dfb051988be9bc1b46017511973ca196447fd88309241a6ed2681f84aceb",
+      "verdict": "pass",
+      "evidence": [
+        "在 main 83844b683859073d974a047d74aedfecaf603cd3 根据 m7t1-published-media-ci 的 04/17 变更复核该任务的归档及网页发布口径。",
+        "静态媒体测试 42/42。verify-static-media.py --originals-root --require-release 从 d5f87f45fe2c1f5456d627f3144501b57f19e1d2 重读字标源，四个原件及两份封存 GIF 已复核，十个现行文件哈希一致，releaseAllowed=true，releaseBlockers 为空。"
+      ]
+    },
+    "M1-T6": {
+      "contractHash": "3fd4f6e208d18629e0c2fd000e2be47f438db3235b713adb0b3229f2d39ec089",
+      "verdict": "pass",
+      "evidence": [
+        "在 main 83844b683859073d974a047d74aedfecaf603cd3 根据 m7t1-published-media-ci 的 04/17 变更复核该任务的归档及网页发布口径。",
+        "verify-media-integrity.py --original-gif 复核原件 SHA adfe45adb830d6c5073805790b038e127c4c0361af02a68d276385d4025b516d。封存主版和预览各 361 帧、30080 毫秒、无限循环；有序解码摘要与 M7 的来源脚本一致。"
+      ]
+    },
+    "M1-T9": {
+      "contractHash": "56afbd19260fd9f9978975a372940cb473774420af36905813986c89ce50e51f",
+      "verdict": "pass",
+      "evidence": [
+        "在 main 83844b683859073d974a047d74aedfecaf603cd3 根据 m7t1-published-media-ci 的 04/17 变更复核该任务的归档及网页发布口径。",
+        "公司源工程测试 14/14；verify_company_visuals.py --verify-originals 报告 1 件图稿与 desktop-originals=verified。M7 来源检查复核八张软件操作图、可编辑工程及发布字节。"
+      ]
+    }
+  },
+  "visitorAcceptanceCi": {
+    "head": "d910fa0862a77c637ed1ade2a96df8d34ef2a7cd",
+    "job": "https://github.com/dawanglaohu/NBshiyan/actions/runs/46895804923/job/143511735473",
+    "check": "e2e",
+    "result": "success",
+    "collection": "A3_COLLECTION all=300 main=269 model=14 consent=14 errors=2 flow=1 disjoint=true complete=true",
+    "mainStep": "Playwright A3 主段（240/269，含同次 RUM 检查）",
+    "visitorMarker": "M7T1_VISITOR_MEDIA_EXECUTED passed=4 skipped=0 retry=0 flaky=0 unexpected=0",
+    "passed": [
+      "M7-T1 city pauses outside the viewport and preserves manual pause after returning",
+      "M7-T1 selected media to real GLB and inquiry en 1920",
+      "M7-T1 selected media to real GLB and inquiry ru 1440",
+      "M7-T1 selected media to real GLB and inquiry ru 390"
+    ],
+    "summary": "A3_SUMMARY segments=14 released=14 personal_security_passed=7 chat_roundtrip_passed=5 product_contact_passed=5 visitor_media_passed=4 visitor_media_skipped=0"
+  }
+}

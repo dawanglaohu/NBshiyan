@@ -311,11 +311,10 @@
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
     "contractHash": "3bc8dfb051988be9bc1b46017511973ca196447fd88309241a6ed2681f84aceb",
     "evidence": [
-      "任务「制作JPG换标及视频海报发布副本」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 public/brand/packjoyu-logo-master.svg @5e0ec2023829, docs/brand-media/static/brand-static-media.json @7717bd376243, docs/brand-media/static/selected_release_checks.py @831c95e8862e。",
-      "静态媒体命令拒绝历史 SiteHeader 哈希；42 项回归报告 32 failures、4 errors。",
-      "契约继续要求制作来源及真实材料核验。文档复核通过；对应旧核验入口实跑失败，保留代码待复验标记，修复经主干确认后再清除。"
+      "在 main 83844b683859073d974a047d74aedfecaf603cd3 根据 m7t1-published-media-ci 的 04/17 变更复核该任务的归档及网页发布口径。",
+      "静态媒体测试 42/42。verify-static-media.py --originals-root --require-release 从 d5f87f45fe2c1f5456d627f3144501b57f19e1d2 重读字标源，四个原件及两份封存 GIF 已复核，十个现行文件哈希一致，releaseAllowed=true，releaseBlockers 为空。"
     ],
-    "reviewed": "2026-12-02T11:31:08.270655+00:00",
+    "reviewed": "2026-12-02T14:44:03.118884+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
@@ -345,11 +344,10 @@
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
     "contractHash": "3fd4f6e208d18629e0c2fd000e2be47f438db3235b713adb0b3229f2d39ec089",
     "evidence": [
-      "任务「核验已确认GIF及发布媒体集合」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 docs/brand-media/static/held/packjoyu-industrial-city-v3-loop-poster.png @9454a41563cb, public/brand/packjoyu-industrial-city-v3-loop-poster.png @9454a41563cb, public/brand/packjoyu-industrial-city-v3.png @3efae2cd2b39。",
-      "动画核验命令读取已撤下的公开 GIF，退出 FileNotFoundError。",
-      "契约继续要求制作来源及真实材料核验。文档复核通过；对应旧核验入口实跑失败，保留代码待复验标记，修复经主干确认后再清除。"
+      "在 main 83844b683859073d974a047d74aedfecaf603cd3 根据 m7t1-published-media-ci 的 04/17 变更复核该任务的归档及网页发布口径。",
+      "verify-media-integrity.py --original-gif 复核原件 SHA adfe45adb830d6c5073805790b038e127c4c0361af02a68d276385d4025b516d。封存主版和预览各 361 帧、30080 毫秒、无限循环；有序解码摘要与 M7 的来源脚本一致。"
     ],
-    "reviewed": "2026-12-02T11:31:08.270655+00:00",
+    "reviewed": "2026-12-02T14:44:03.118884+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
@@ -379,11 +377,10 @@
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
     "contractHash": "56afbd19260fd9f9978975a372940cb473774420af36905813986c89ce50e51f",
     "evidence": [
-      "任务「复用已确认素材交付公司图稿工程」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 docs/brand-content/company-visuals.json @75acf56c27b3。",
-      "公司核验 --verify-originals 退出，找不到已撤下的公开预览 GIF。",
-      "契约继续要求制作来源及真实材料核验。文档复核通过；对应旧核验入口实跑失败，保留代码待复验标记，修复经主干确认后再清除。"
+      "在 main 83844b683859073d974a047d74aedfecaf603cd3 根据 m7t1-published-media-ci 的 04/17 变更复核该任务的归档及网页发布口径。",
+      "公司源工程测试 14/14；verify_company_visuals.py --verify-originals 报告 1 件图稿与 desktop-originals=verified。M7 来源检查复核八张软件操作图、可编辑工程及发布字节。"
     ],
-    "reviewed": "2026-12-02T11:31:08.270655+00:00",
+    "reviewed": "2026-12-02T14:44:03.118884+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
