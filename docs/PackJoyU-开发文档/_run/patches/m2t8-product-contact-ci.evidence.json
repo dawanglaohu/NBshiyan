@@ -1,0 +1,61 @@
+{
+  "scope": "task-contract",
+  "tasks": {
+    "M2-T8": {
+      "contractHash": "52a35e7528046f7217aa34789cdc32ffcd8e60691ef6196cdadf446c1fcc284e",
+      "evidence": [
+        "第19节第27行的六项前置均已落地。产品卡沿用 M2-T5 的目录 slug、M2-T7 的同意门控以及 M4-T5、T6、T9、T14 的双端收件、轮询和回复。第13节 E-16/E-31/E-37/E-40、第10节 POST /api/chat/conversations 的请求与回执、integration 阶段与 frontendRoutes 接线保持原义。",
+        "第17节第40–44行要求在真实构建与 PostgreSQL 上验收。ci.yml:943–946、tests/stats-route.test.ts:426–438 和 tests/stats-reliability.test.ts:874–875 同时固定 A3 总数及分区。三个文件都进入 supportPaths，既有 e2e/product-contact.spec.ts 输出路径保留。PR #563 也编辑工作流，尚处于草稿状态。合入前须采用当时主干的 A3 基线。",
+        "PR #594 的实现提交 568d4ec5 在独立任务实例的 PostgreSQL 17 和 Chromium 上通过三尺寸人工往返、丢回执跨卡同键重试、真实写入拒绝共五项。PR 尚缺常驻用例及 A3 执行接线，本次登记只确认契约可执行。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T1": {
+      "contractHash": "11b9a57f54d4d61ffb53eb3cd87f27336aee17086a5d5d4c763dba14cbe4863e",
+      "evidence": [
+        "第19节第87行经 M2-T8 消费产品聊天入口。补丁 changes 中本卡上游哈希变化，三尺寸媒体、可见入口、来源核验与产品浏览验收条款相同。",
+        "M4-T14-a3-count-tests 的 before/after 显示本任务各契约字段一致，哈希变化仅由上游两份 A3 计数回归的支持路径传播。",
+        "第19节第87行。补丁 m2t8-product-contact-ci 的前后对照中，本任务的验收、前置、接口、阶段、接线、边界与有效路径逐字段相同。哈希变化来自上游 M2-T8 增加三个 A3 支持文件。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T10": {
+      "contractHash": "b1491477d4fbd3a3f2b53b8a0815e4f31e70f8f004ad96c597080e3bf047c5be",
+      "evidence": [
+        "第19节第96行经 M7-T9 承接上游哈希。对比 origin/main 与本层，package.json:43、pnpm-lock.yaml:2819 和 scripts/audit-exceptions.json:2 相同（Zod 4.6.7、豁免为空）；tests/contracts-foundation.test.ts:219、537 的严格对象与独立消费者契约相同。当前 PR 的 build-and-audit 已通过。",
+        "M4-T14-a3-count-tests 的 before/after 显示本任务各契约字段一致，哈希变化仅由上游两份 A3 计数回归的支持路径传播。",
+        "M7-T10 的包版本、锁文件、契约与审计文件在 origin/main 和 987a9ab9 上一致，66 项回归包含 contracts-foundation 与 audit-high-prod 两套测试，失败与跳过均为 0。",
+        "第19节第96行。补丁 m2t8-product-contact-ci 的前后对照中，本任务的验收、前置、接口、阶段、接线、边界与有效路径逐字段相同。哈希变化来自上游 M2-T8 增加三个 A3 支持文件。",
+        "核对 25f99ea7 主干与本工作树的包、锁、审计豁免、共享契约及对应测试内容一致。本轮 WSL 重跑 contracts-foundation 和 audit-high-prod，所在 76 项用例全部通过且零跳过。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T4": {
+      "contractHash": "ea789ed5cbe658379073bfdae3023209bf5f084e7b8afbc5f542a1e4fe63205d",
+      "evidence": [
+        "第19节第90行直接依赖 M4-T14，并消费 M2-T8 和 M7-T1。补丁变化限于上游 CI 路径，产品上下文、同键重试、容量降级和隔离目标的边界条款相同。",
+        "M4-T14-a3-count-tests 的 before/after 显示本任务各契约字段一致，哈希变化仅由上游两份 A3 计数回归的支持路径传播。",
+        "第19节第90行。补丁 m2t8-product-contact-ci 的前后对照中，本任务的验收、前置、接口、阶段、接线、边界与有效路径逐字段相同。哈希变化来自上游 M2-T8 增加三个 A3 支持文件。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T8": {
+      "contractHash": "195e2a36c494645b31e2b8de344d62022144d14a80b41d9cfd960bb6ac964c07",
+      "evidence": [
+        "第19节第94行经 M7-T4 核对候选分发物的真实 head、检查和批准情况。本卡只有上游哈希变化；来源核查及失败时保留未满足项的要求相同。",
+        "M4-T14-a3-count-tests 的 before/after 显示本任务各契约字段一致，哈希变化仅由上游两份 A3 计数回归的支持路径传播。",
+        "第19节第94行。补丁 m2t8-product-contact-ci 的前后对照中，本任务的验收、前置、接口、阶段、接线、边界与有效路径逐字段相同。哈希变化来自上游 M2-T8 增加三个 A3 支持文件。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T9": {
+      "contractHash": "ddfdbd29466572210dac7a79a2b8363f34f513bfe972dbfaf6a391570680b0b3",
+      "evidence": [
+        "第19节第95行以上游 M7-T8 的来源核验为前置。补丁传递哈希变化，恢复脚本、隔离目标、校验和与恢复结果的契约相同。",
+        "M4-T14-a3-count-tests 的 before/after 显示本任务各契约字段一致，哈希变化仅由上游两份 A3 计数回归的支持路径传播。",
+        "第19节第95行。补丁 m2t8-product-contact-ci 的前后对照中，本任务的验收、前置、接口、阶段、接线、边界与有效路径逐字段相同。哈希变化来自上游 M2-T8 增加三个 A3 支持文件。"
+      ],
+      "verdict": "pass"
+    }
+  }
+}
