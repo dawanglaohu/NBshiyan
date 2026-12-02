@@ -1,6 +1,6 @@
 import { randomBytes, randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { PrismaClient } from '@prisma/client';
 import { authenticator } from 'otplib';
 import { encrypt, hashSecret } from '../src/lib/server/admin/crypto';
@@ -37,6 +37,38 @@ function postResponse(page: Page, operation: string) {
   );
 }
 
+// Read a clone of the original POST response while the page still owns it.
+async function readRecoveryPost(page: Page, operation: string, button: Locator) {
+  const capture = await page.evaluateHandle((path) => {
+    const original = window.fetch;
+    let restore = () => {};
+    const payload = new Promise<unknown>((resolve, reject) => {
+      const observe: typeof fetch = (input, init) => {
+        const pending = original.call(window, input, init);
+        const request = input instanceof Request ? input : undefined;
+        const url = new URL(request?.url ?? String(input), document.baseURI);
+        if (url.origin === location.origin && url.pathname === path && (init?.method ?? request?.method) === 'POST') {
+          restore();
+          pending.then((response) => response.clone().json()).then(resolve, reject);
+        }
+        return pending;
+      };
+      restore = () => { if (window.fetch === observe) window.fetch = original; };
+      window.fetch = observe;
+    });
+    return { payload, restore };
+  }, `${API}/${operation}`);
+  try {
+    const [response, payload] = await Promise.all([
+      postResponse(page, operation), capture.evaluate((value) => value.payload), button.click(),
+    ]);
+    return { response, payload };
+  } finally {
+    if (!page.isClosed()) await capture.evaluate((value) => value.restore());
+    await capture.dispose();
+  }
+}
+
 function observeRecoveryRequests(page: Page) {
   const requests: string[] = [];
   page.on('request', (request) => {
@@ -62,25 +94,21 @@ async function openFromHome(page: Page) {
 async function start(page: Page, email: string, credential: string) {
   await page.getByLabel('Account (email)').fill(email);
   await page.getByLabel('Recovery code', { exact: true }).fill(credential);
-  const pending = postResponse(page, 'start');
-  await page.getByTestId('recovery-start').click();
-  const response = await pending;
+  const { response, payload } = await readRecoveryPost(page, 'start', page.getByTestId('recovery-start'));
   expect(response.status()).toBe(200);
   const body = response.request().postDataJSON();
   expect(Object.keys(body).sort()).toEqual(['credential', 'credentialKind', 'email']);
   expect(body.email === email && body.credential === credential && body.credentialKind === 'RECOVERY_CODE').toBe(true);
-  const data = RecoveryStateDTOSchema.parse(await response.json());
+  const data = RecoveryStateDTOSchema.parse(payload);
   await expect(page.getByTestId('recovery-expiry')).toHaveAttribute('datetime', data.expiresAt);
   return data;
 }
 
 async function enroll(page: Page) {
-  const pending = postResponse(page, 'enroll');
-  await page.getByRole('button', { name: 'Continue setup', exact: true }).click();
-  const response = await pending;
+  const { response, payload } = await readRecoveryPost(page, 'enroll', page.getByRole('button', { name: 'Continue setup', exact: true }));
   expect(response.status()).toBe(200);
   expect(response.request().postDataJSON()).toEqual({});
-  const data = RecoveryEnrollDTOSchema.parse(await response.json());
+  const data = RecoveryEnrollDTOSchema.parse(payload);
   await expect(page.getByRole('heading', { name: 'Set up your new authenticator' })).toBeFocused();
   await expect(page.getByTestId('recovery-expiry')).toHaveAttribute('datetime', data.expiresAt);
   await page.getByText('Show manual setup URI', { exact: true }).click();
@@ -150,14 +178,12 @@ test('visible recovery link, restricted resume, one-time codes and fresh login',
 
     const code = authenticator.generate(resumed.secret);
     await page.getByLabel('New authenticator code').fill(code);
-    const confirming = postResponse(page, 'confirm');
-    await page.getByTestId('recovery-confirm').click();
-    const response = await confirming;
+    const { response, payload } = await readRecoveryPost(page, 'confirm', page.getByTestId('recovery-confirm'));
     expect(response.status()).toBe(200);
     const body = response.request().postDataJSON();
     expect(Object.keys(body)).toEqual(['totp']);
     expect(body.totp === code).toBe(true);
-    const { recoveryCodes } = RecoveryCompleteDTOSchema.parse(await response.json());
+    const { recoveryCodes } = RecoveryCompleteDTOSchema.parse(payload);
     const panel = page.getByTestId('recovery-result');
     await expect(panel.getByRole('listitem')).toHaveCount(10);
     expect((await panel.getByRole('listitem').allTextContents()).every((value, index) => value === recoveryCodes[index])).toBe(true);
@@ -214,11 +240,9 @@ test('server expiry removes pending material and preserves the original factors'
   const pending = await enroll(page);
   await db.adminRecoverySession.updateMany({ where: { userId: user.id }, data: { pendingUntil: new Date() } });
   await page.getByLabel('New authenticator code').fill(authenticator.generate(pending.secret));
-  const confirming = postResponse(page, 'confirm');
-  await page.getByTestId('recovery-confirm').click();
-  const response = await confirming;
+  const { response, payload } = await readRecoveryPost(page, 'confirm', page.getByTestId('recovery-confirm'));
   expect(response.status()).toBe(401);
-  expect((await response.json()).error).toBe('recovery_expired');
+  expect(payload).toMatchObject({ error: 'recovery_expired' });
   await expect(page.getByTestId('recovery-uri')).toHaveCount(0);
   await expect(page.getByLabel('New authenticator code')).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Recovery authorization has expired' })).toBeFocused();
