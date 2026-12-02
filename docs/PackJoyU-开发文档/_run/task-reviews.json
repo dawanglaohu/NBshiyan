@@ -509,9 +509,10 @@
     "evidence": [
       "第19节第27行的六项前置均已落地。产品卡沿用 M2-T5 的目录 slug、M2-T7 的同意门控以及 M4-T5、T6、T9、T14 的双端收件、轮询和回复。第13节 E-16/E-31/E-37/E-40、第10节 POST /api/chat/conversations 的请求与回执、integration 阶段与 frontendRoutes 接线保持原义。",
       "第17节第40–44行要求在真实构建与 PostgreSQL 上验收。ci.yml:943–946、tests/stats-route.test.ts:426–438 和 tests/stats-reliability.test.ts:874–875 同时固定 A3 总数及分区。三个文件都进入 supportPaths，既有 e2e/product-contact.spec.ts 输出路径保留。PR #563 也编辑工作流，尚处于草稿状态。合入前须采用当时主干的 A3 基线。",
-      "PR #594 的实现提交 568d4ec5 在独立任务实例的 PostgreSQL 17 和 Chromium 上通过三尺寸人工往返、丢回执跨卡同键重试、真实写入拒绝共五项。PR 尚缺常驻用例及 A3 执行接线，本次登记只确认契约可执行。"
+      "PR #594 第 2 轮 R1。cb7e5c41 的 e2e/product-contact.spec.ts:171、271、335 覆盖三尺寸人工往返、丢回执同键重试与真实拒写。GitHub run 46837249255、job 143308655315、artifact 15586215290：A3 全量 289，主分区 258，其余 14/14/2/1，分区互斥且并集完整。五条各有一个 retry=0 / passed 的 Chromium 结果，主段没有重复执行。",
+      "ci.yml:1307 的专用数据库承载产品专段，ci.yml:1409 核对执行证据；stats-route.test.ts:394 和 stats-reliability.test.ts:864 同步固定计数。四项托管检查均成功。同一提交的 bot 审查完成，无发现。"
     ],
-    "reviewed": "2026-12-02T07:32:09.531542+00:00",
+    "reviewed": "2026-12-02T08:45:59.913925+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
