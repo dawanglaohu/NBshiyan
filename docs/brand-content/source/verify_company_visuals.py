@@ -204,8 +204,17 @@ def verify(root: Path, *, verify_originals: bool = False) -> dict:
 
     originals = manifest.get("originalMedia")
     require(isinstance(originals, list) and originals, "protected original media list missing")
+    retired_gifs = {
+        "public/brand/packjoyu-industrial-city-v3-loop.gif",
+        "public/brand/packjoyu-industrial-city-v3-loop-preview.gif",
+    }
     for item in originals:
-        checked_file(root, item, "protected original media")
+        value = item.get("path")
+        if value in retired_gifs and not (root / value).exists() and not (root / value).is_symlink():
+            archived = "docs/brand-media/static/held/" + Path(value).name
+            checked_file(root, {**item, "path": archived}, "protected archived GIF")
+        else:
+            checked_file(root, item, "protected original media")
     if verify_originals:
         verify_desktop_originals(manifest)
     return {"artworks": len(artworks), "sessionId": session_id, "desktopOriginalsVerified": verify_originals}

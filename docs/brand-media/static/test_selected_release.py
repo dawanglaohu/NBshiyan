@@ -1,8 +1,8 @@
 """Selected output acceptance and tamper cases, backed by the real registered files."""
 import copy
 import importlib.util
-import unittest
 import tempfile
+import unittest
 from pathlib import Path
 from unittest.mock import patch
 
@@ -70,10 +70,8 @@ class SelectedReleaseChecks(unittest.TestCase):
 
     def test_missing_or_changed_actual_selected_file_is_rejected(self):
         row = self.manifest['selectedDeliverables'][0]
-        planning = CHECK.ROOT.parent / '.codex-plans/NBshiyan-m1-t3'
-        with tempfile.TemporaryDirectory(dir=planning, prefix='selected-file-negative-') as directory:
+        with tempfile.TemporaryDirectory(prefix='selected-file-negative-') as directory:
             root = Path(directory).resolve()
-            self.assertTrue(root.is_relative_to(planning.resolve()))
             records = CHECK.selected_checks.Records(root, {'files': [row]})
             with self.assertRaisesRegex(ValueError, 'Missing evidence'):
                 records.file(row, registered=True)
@@ -82,6 +80,24 @@ class SelectedReleaseChecks(unittest.TestCase):
             path.write_bytes(b'changed bytes are not an approved PNG')
             with self.assertRaisesRegex(ValueError, 'Hash mismatch'):
                 records.file(row, registered=True)
+
+        for released, sealed in CHECK.selected_checks.RETIRED_GIF_COPIES.items():
+            with self.subTest(archive=sealed), tempfile.TemporaryDirectory(prefix='selected-gif-negative-') as directory:
+                root = Path(directory).resolve()
+                row = next(item for item in self.manifest['selectedDeliverables'] if item['path'] == released)
+                records = CHECK.selected_checks.Records(root, {'files': [row]})
+                archive = root / sealed
+                archive.parent.mkdir(parents=True)
+                archive.write_bytes(b'changed archive')
+                with self.assertRaisesRegex(ValueError, 'Hash mismatch'):
+                    records.file(row, registered=True, release_record=True)
+                archive.write_bytes((CHECK.ROOT / sealed).read_bytes())
+                self.assertEqual(records.file(row, registered=True, release_record=True), archive)
+                public = root / released
+                public.parent.mkdir(parents=True)
+                public.write_bytes(archive.read_bytes())
+                with self.assertRaisesRegex(ValueError, 'Retired public GIF returned'):
+                    records.file(row, registered=True, release_record=True)
 
     def test_missing_actual_frame_file_is_rejected(self):
         self.identity['selectedFinalReview']['outputs'][0]['evidence'][0]['path'] = 'docs/brand-media/static/evidence/missing-final-frame.png'

@@ -30,13 +30,18 @@ def verify(original_gif=None):
     result = {'scope': 'read-only selected media integrity and full GIF decode; not new human visual review',
               'deliverables': [], 'gifs': []}
     for item in selected['deliverables']:
-        path = ROOT / item['path']
-        digest = sha(path)
-        require(digest == item['sha256'], 'Selected SHA differs: ' + item['path'])
-        require(sha(ROOT / item['source']['path']) == digest, 'Held SHA differs: ' + item['path'])
-        result['deliverables'].append({'path': item['path'], 'sha256': digest, 'publicMatchesSelectedAndHeld': True})
+        public = ROOT / item['path']
+        archive = ROOT / item['source']['path']
+        digest = sha(archive)
+        require(digest == item['sha256'] == item['source']['sha256'], 'Held SHA differs: ' + item['path'])
         if item['role'] not in ('animated_gif', 'gif_preview'):
+            require(sha(public) == digest, 'Selected SHA differs: ' + item['path'])
+            result['deliverables'].append({'path': item['path'], 'sha256': digest, 'publicMatchesSelectedAndHeld': True})
             continue
+        require(not public.exists() and not public.is_symlink(), 'Retired public GIF returned: ' + item['path'])
+        result['deliverables'].append({'path': item['path'], 'sha256': digest,
+                                       'archivedPath': item['source']['path'], 'publicCopyRetired': True})
+        path = archive
         durations, sequence = [], hashlib.sha256()
         with Image.open(path) as image:
             size, loop = image.size, image.info.get('loop')
@@ -47,7 +52,7 @@ def verify(original_gif=None):
         require(len(durations) == item['frameCount'], 'GIF frame count differs: ' + item['path'])
         require(sum(durations) == item['durationMs'] and loop == item['loop'], 'GIF timing/loop differs: ' + item['path'])
         require(durations == animation['output']['durationsMs'], 'GIF frame timeline differs: ' + item['path'])
-        result['gifs'].append({'path': item['path'], 'dimensions': size, 'decodedFrames': len(durations),
+        result['gifs'].append({'path': item['source']['path'], 'dimensions': size, 'decodedFrames': len(durations),
                                'durationMs': sum(durations), 'loop': loop, 'allFrameDurationsMatchAnimationRecord': True,
                                'allDecodedRgbSequenceSha256': sequence.hexdigest()})
     pause = animation['pauseFrame']

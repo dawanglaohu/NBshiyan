@@ -9,6 +9,13 @@ from PIL import Image
 
 REQUIRED_ROLES = {'static_image', 'animated_gif', 'gif_pause_still', 'gif_preview', 'video_1080p', 'video_720p', 'video_poster'}
 VIDEO_ROLES = {'video_1080p', 'video_720p'}
+RETIRED_GIF_COPIES = {
+    'public/brand/packjoyu-industrial-city-v3-loop.gif':
+        'docs/brand-media/static/held/packjoyu-industrial-city-v3-loop.gif',
+    'public/brand/packjoyu-industrial-city-v3-loop-preview.gif':
+        'docs/brand-media/static/held/packjoyu-industrial-city-v3-loop-preview.gif',
+}
+RUNTIME_MEDIA = 'docs/acceptance/visitor-media/runtime-media.json'
 VERIFIED_PRODUCTION = {'complete', 'executed_verified', 'executed_verified_animation',
                        'executed_verified_local_media', 'executed_verified_release', 'user_accepted_saved'}
 OBSERVATION_ROLES = {'opening', 'ending', 'watermark', 'product_print', 'product_brand', 'equipment'}
@@ -21,6 +28,15 @@ def require(condition, message):
 
 def read_json(path):
     return json.loads(path.read_text(encoding='utf-8'))
+
+
+def release_evidence_path(root, value):
+    archive = RETIRED_GIF_COPIES.get(value)
+    if archive is None:
+        return value
+    public_copy = root / value
+    require(not public_copy.exists() and not public_copy.is_symlink(), f'Retired public GIF returned: {value}')
+    return archive
 
 
 @lru_cache(maxsize=96)
@@ -51,8 +67,9 @@ class Records:
         require(target.is_file(), f'Missing evidence: {value}')
         return target
 
-    def file(self, row, registered=False):
-        target = self.path(row['path'])
+    def file(self, row, registered=False, *, release_record=False):
+        value = release_evidence_path(self.root, row['path']) if release_record else row['path']
+        target = self.path(value)
         require(hashlib.sha256(target.read_bytes()).hexdigest() == row['sha256'],
                 f'Hash mismatch: {row["path"]}')
         if registered:
@@ -98,9 +115,14 @@ def verify_deliverables(records, manifest, selection):
             'Release set differs from selected deliverables')
     for row in rows:
         require(row['path'].startswith('public/brand/'), 'Selected release must use public brand assets')
-        public_file = records.file(row, registered=True)
-        require(public_file.is_relative_to((records.root / 'public/brand').resolve()),
-                'Selected release resolves outside public brand assets')
+        archive = RETIRED_GIF_COPIES.get(row['path'])
+        release_file = records.file(row, registered=True, release_record=True)
+        if archive:
+            require(row['role'] in {'animated_gif', 'gif_preview'} and row['source']['path'] == archive,
+                    'Retired GIF source differs from selected archive')
+        else:
+            require(release_file.is_relative_to((records.root / 'public/brand').resolve()),
+                    'Selected release resolves outside public brand assets')
         records.file(row['source'], registered=True)
         require(row['sha256'] == row['source']['sha256'], 'Published copy differs from selected source')
         require(records.registered[row['path']].get('releaseAllowed') is True, 'Selected public file is not releasable')
@@ -260,6 +282,19 @@ def verify_production(production, by_role, records):
                 records.path(operation[field])
     require(all(row['path'] in outputs or row['source']['path'] in outputs for row in by_role.values()),
             'Selected deliverable lacks an actual production operation')
+
+
+def verify_runtime_media(root):
+    records = Records(root, {'files': []})
+    rows = read_json(records.path(RUNTIME_MEDIA))['files']
+    paths = [row['path'] for row in rows]
+    require(paths and len(paths) == len(set(paths)), 'Invalid runtime media registry')
+    for row in rows:
+        path = records.file(row)
+        require(row['path'].startswith('public/brand/') and path.is_relative_to((records.root / 'public/brand').resolve()),
+                'Runtime media resolves outside public brand assets')
+        require(row['path'] not in RETIRED_GIF_COPIES, 'Retired GIF in runtime media')
+    return sorted(paths)
 
 
 def verify_selected_release(manifest, identity, production, root):
