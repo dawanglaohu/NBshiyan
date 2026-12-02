@@ -2,9 +2,11 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import type { AdminChatSyncDTO, ChatNotificationSummaryDTO } from '@/lib/contracts/chat';
+import type { AdminChatSyncDTO, ChatNotificationSummaryDTO, ChatStatusDTO } from '@/lib/contracts/chat';
+import type { ClientApiFailure, ClientApiResult } from '@/lib/client/api';
 import {
   classifyChatFailureTerminal,
+  fetchAdminChatSyncPage,
   fetchAdminChatUpdates,
   markAdminChatRead,
   mergeChatAuthors,
@@ -12,9 +14,11 @@ import {
   selectMaxVisibleContiguousSeq,
   type ChatTerminalReason,
 } from '@/lib/client/chat';
-import { createChatPoller } from '@/lib/client/chat-poller';
+import { CHAT_POLL_INTERVAL_MS, createChatPoller } from '@/lib/client/chat-poller';
 import { ADMIN_ROUTES } from '@/lib/navigation/routes';
+import CloseConversation from './CloseConversation';
 import { formatChatTime, useOperatorInbox } from './InboxContainer';
+import OperatorReplyComposer from './OperatorReplyComposer';
 
 const NOTIFICATION_STATUS: Record<ChatNotificationSummaryDTO['status'], string> = {
   QUEUED: 'Queued',
@@ -44,9 +48,11 @@ function ThreadMessages({ id, deny, refreshInbox }: { id: string; deny: () => vo
   const [failed, setFailed] = useState(false);
   const [readFailed, setReadFailed] = useState(false);
   const [terminal, setTerminal] = useState(false);
+  const [rechecking, setRechecking] = useState(false);
   const listRef = useRef<HTMLOListElement>(null);
   const sampleRef = useRef<() => void>(null);
-  const refreshRef = useRef<() => void>(null);
+  const refreshRef = useRef<(fromWrite?: boolean) => void>(null);
+  const stopRef = useRef<(reason: ChatTerminalReason) => void>(null);
 
   useEffect(() => {
     let afterSeq = 0;
@@ -57,6 +63,9 @@ function ThreadMessages({ id, deny, refreshInbox }: { id: string; deny: () => vo
     let stopped = false;
     let frame = 0;
     const seen = new Set<number>();
+    const pendingNotifications = new Map<string, number>();
+    let notificationCursor = 0;
+    let nextNotificationCheck = 0;
     const shell = document.querySelector<HTMLElement>('.adm');
     const topBar = shell?.querySelector<HTMLElement>('.adm-top');
     const drawer = shell?.querySelector<HTMLElement>('.adm-side');
@@ -151,33 +160,88 @@ function ThreadMessages({ id, deny, refreshInbox }: { id: string; deny: () => vo
       else sample();
     });
 
+    async function fetchUpdates(cursor: number, signal: AbortSignal): Promise<ClientApiResult<{
+      update: AdminChatSyncDTO;
+      notificationPage?: AdminChatSyncDTO;
+    }>> {
+      const result = await fetchAdminChatUpdates(id, cursor, signal);
+      if (!result.ok) return result;
+      const update = result.data;
+      const now = performance.now();
+      if (update.hasMore || pendingNotifications.size === 0 || now < nextNotificationCheck) {
+        return { ...result, data: { update } };
+      }
+
+      // Leave room in the shared sync quota for inbox and message requests.
+      nextNotificationCheck = now + 2 * CHAT_POLL_INTERVAL_MS;
+      // Notification state can change while the message and version cursors stay put.
+      const pendingSeqs = [...pendingNotifications.values()];
+      const firstSeq = pendingSeqs.find((seq) => seq > notificationCursor) ?? pendingSeqs[0];
+      const page = await fetchAdminChatSyncPage(id, {
+        afterSeq: firstSeq - 1, limit: Math.min(50, cursor - firstSeq + 1),
+      }, signal);
+      if (!page.ok) {
+        return classifyChatFailureTerminal(page, { audience: 'admin' }) ? page : { ...result, data: { update } };
+      }
+      return { ...result, data: { update, notificationPage: page.data } };
+    }
+
     const poller = createChatPoller({
       audience: 'admin',
       getTarget: () => ({ conversationId: id, afterSeq }),
-      fetchUpdates: (target, signal) => fetchAdminChatUpdates(id, target.afterSeq, signal),
-      onUpdates: (update) => {
+      fetchUpdates: (target, signal) => fetchUpdates(target.afterSeq, signal),
+      onUpdates: ({ update, notificationPage }) => {
         afterSeq = update.nextAfterSeq;
-        confirmRead(update.read.lastReadSeq);
+        const latest = notificationPage ?? update;
+        confirmRead(latest.read.lastReadSeq);
         retryOnPoll = false;
         setFailed(false);
-        setData((previous) => previous && update.messages.length === 0 &&
-          previous.conversation.version === update.conversation.version ? previous : {
-          ...update,
-          messages: mergeChatMessages(previous?.messages ?? [], update.messages),
-          authors: mergeChatAuthors(previous?.authors ?? [], update.authors),
-          notifications: [...(previous?.notifications ?? []), ...update.notifications],
+        setRechecking(false);
+        const notices = [...update.notifications, ...notificationPage?.notifications ?? []];
+        const newMessageSeqs = new Map(update.messages.map(({ id: messageId, seq }) => [messageId, seq]));
+        for (const { messageId, status } of notices) {
+          const seq = newMessageSeqs.get(messageId);
+          if (status === 'QUEUED' || status === 'SENDING' || status === 'UNKNOWN') {
+            if (seq !== undefined) pendingNotifications.set(messageId, seq);
+          } else {
+            pendingNotifications.delete(messageId);
+          }
+        }
+        if (notificationPage) notificationCursor = notificationPage.nextAfterSeq;
+        setData((previous) => {
+          const conversation = previous && previous.conversation.version > latest.conversation.version
+            ? previous.conversation : latest.conversation;
+          const notifications = new Map(previous?.notifications.map((notice) => [notice.messageId, notice]));
+          let changed = false;
+          for (const notice of notices) {
+            if (notifications.get(notice.messageId)?.status === notice.status) continue;
+            notifications.set(notice.messageId, notice);
+            changed = true;
+          }
+          if (previous && !changed && update.messages.length === 0 &&
+              previous.conversation.version === conversation.version) return previous;
+          return {
+            ...update,
+            conversation,
+            messages: mergeChatMessages(previous?.messages ?? [], update.messages),
+            authors: mergeChatAuthors(previous?.authors ?? [], update.authors),
+            notifications: [...notifications.values()],
+          };
         });
         sample();
       },
       onError: () => setFailed(true),
       onTerminal: stop,
     });
-    function refresh() {
+    function refresh(fromWrite = false) {
+      // Invalidate any GET issued before an ambiguous or conflicting write.
+      if (fromWrite) poller.reset();
       if (document.visibilityState === 'visible') void poller.refreshNow();
     }
 
     sampleRef.current = sample;
     refreshRef.current = refresh;
+    stopRef.current = stop;
     if (shell) drawerObserver.observe(shell, { attributes: true, attributeFilter: ['data-nav'] });
     drawer?.addEventListener('transitionend', sample);
     drawer?.addEventListener('transitioncancel', sample);
@@ -192,6 +256,7 @@ function ThreadMessages({ id, deny, refreshInbox }: { id: string; deny: () => vo
       stopped = true;
       sampleRef.current = null;
       refreshRef.current = null;
+      stopRef.current = null;
       pauseRead();
       drawerObserver.disconnect();
       drawer?.removeEventListener('transitionend', sample);
@@ -206,6 +271,30 @@ function ThreadMessages({ id, deny, refreshInbox }: { id: string; deny: () => vo
   }, [deny, id, refreshInbox]);
 
   useEffect(() => { sampleRef.current?.(); }, [data]);
+
+  function refreshAfterWrite() {
+    refreshInbox();
+    refreshRef.current?.();
+  }
+
+  function applyClosure(status: ChatStatusDTO) {
+    setData((current) => current && current.conversation.version < status.version
+      ? { ...current, conversation: { ...current.conversation, ...status } } : current);
+    refreshAfterWrite();
+  }
+
+  function handleWriteFailure(failure: ClientApiFailure, closing: boolean) {
+    const reason = classifyChatFailureTerminal(failure, { audience: 'admin' });
+    if (reason && reason !== 'closed') {
+      stopRef.current?.(reason);
+      return;
+    }
+    if (reason === 'closed' || (closing && (failure.code === 'version_conflict' ||
+        failure.action === 'unconfirmed' || (failure.status ?? 0) >= 500))) {
+      setRechecking(true);
+      refreshRef.current?.(true);
+    }
+  }
 
   if (terminal) return <p className="operator-chat-panel" role="status">This conversation is unavailable.</p>;
 
@@ -250,6 +339,22 @@ function ThreadMessages({ id, deny, refreshInbox }: { id: string; deny: () => vo
               })}
             </ol>
           ) : <p className="operator-chat-panel" role="status">No messages in this conversation.</p>}
+          {data.conversation.status === 'OPEN' && (
+            <OperatorReplyComposer
+              id={id}
+              disabled={rechecking}
+              onSaved={refreshAfterWrite}
+              onFailure={(failure) => handleWriteFailure(failure, false)}
+            />
+          )}
+          <CloseConversation
+            id={id}
+            version={data.conversation.version}
+            open={data.conversation.status === 'OPEN'}
+            rechecking={rechecking}
+            onClosed={applyClosure}
+            onFailure={(failure) => handleWriteFailure(failure, true)}
+          />
         </>
       )}
     </>

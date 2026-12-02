@@ -25,6 +25,7 @@
 .operator-chat-filter label { font-weight: 600; }
 
 .operator-chat .operator-chat-filter select,
+.operator-chat .operator-chat-composer textarea,
 .operator-chat :where(button, .operator-chat-button, .operator-chat-panel, .operator-chat-list a) {
   border: var(--pj-border-width) solid var(--pj-border);
   border-radius: var(--pj-radius);
@@ -32,7 +33,7 @@
   background: var(--pj-bg);
   color: var(--pj-fg);
 }
-.operator-chat :where(button, select, .operator-chat-button) {
+.operator-chat :where(button, select, textarea, .operator-chat-button) {
   min-width: var(--pj-admin-control-height);
   min-height: var(--pj-admin-control-height);
   padding-inline: 12px;
@@ -41,7 +42,7 @@
 .operator-chat :where(button, select):enabled { cursor: pointer; }
 .operator-chat button:disabled { border-style: dashed; }
 .operator-chat .operator-chat-button { display: inline-flex; align-items: center; text-decoration: none; }
-.operator-chat :where(a, button, select):focus-visible {
+.operator-chat :where(a, button, select, textarea):focus-visible {
   outline: var(--pj-focus-width) solid var(--pj-accent);
   outline-offset: var(--pj-focus-offset);
 }
@@ -49,6 +50,28 @@
   background: var(--pj-inverse);
   color: var(--pj-on-inverse);
 }
+.operator-chat .operator-chat-primary:enabled {
+  background: var(--pj-inverse);
+  color: var(--pj-on-inverse);
+}
+.operator-chat .operator-chat-primary:enabled:hover {
+  color: var(--pj-fg);
+  background: var(--pj-bg);
+}
+.operator-chat-composer, .operator-chat-close {
+  display: grid;
+  gap: var(--pj-admin-block-gap);
+}
+.operator-chat-composer label { font-weight: 600; }
+.operator-chat-composer textarea {
+  width: 100%;
+  padding-block: 8px;
+  resize: vertical;
+}
+.operator-chat-composer button, .operator-chat-close button { justify-self: start; }
+.operator-chat-composer p:empty, .operator-chat-close p:empty { position: absolute; }
+.operator-chat-error { color: var(--pj-accent); }
+
 .operator-chat-panel,
 .operator-chat-list a {
   min-width: 0;
@@ -88,7 +111,7 @@
 .operator-chat-messages footer { justify-content: flex-start; }
 
 @media (max-width: 767px), (pointer: coarse) {
-  .operator-chat :where(button, select, .operator-chat-button, .operator-chat-list a) {
+  .operator-chat :where(button, select, textarea, .operator-chat-button, .operator-chat-list a) {
     min-width: var(--pj-touch-target);
     min-height: var(--pj-touch-target);
   }

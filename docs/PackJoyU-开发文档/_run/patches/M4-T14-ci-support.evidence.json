@@ -1,0 +1,56 @@
+{
+  "scope": "task-contract",
+  "tasks": {
+    "M2-T8": {
+      "contractHash": "807ecc0400dce19979ee66a5d05398ba30db2d99b963c9aaa18fb7fcced8d0bf",
+      "evidence": [
+        "第19节第27行消费 M4-T14 的 chat-human-roundtrip-ui，接通带 productSlug 的产品咨询。核对补丁 changes 与当前任务条目，只有上游哈希变化；使用的产品入口、消息 ID、作者、POST 与双方 GET 约定相同。"
+      ],
+      "verdict": "pass"
+    },
+    "M4-T14": {
+      "contractHash": "33a14a3b86a3dbb27ff53655c2c036c6706c08ba35e95f25b29238f0732a0a53",
+      "evidence": [
+        "第19节第66行定义访客、两名运营、关单及通知的集成验收，13节第22、37、39、41、47、84行与17节第14、44行给出边界和浏览器证据。M4-T6、M4-T11、M4-T4 提供收件箱、写事务及通知作业。src/components/admin/chat/ThreadContainer.tsx:342 挂载两个控件；src/lib/client/chat.ts:566、578 复用共享请求与响应类型。",
+        "e2e/chat-human-roundtrip.spec.ts:227、395、463 定义三个视口及两条失败/失权路径；操作入口、DB/HTTP 和独立作者能逐条核对。分支 be4279ff 的 GitHub Actions 46696525863 收集到 284/253，.github/workflows/ci.yml:943、945 仍断言 279/248。契约已复核，必过 CI 的 R1 仍需实施。",
+        "工作流是承载同一批五条浏览器回归的必要支持文件。补丁仅在本卡 supportPaths 增加其完整路径。现有草稿 PR #563 同改这个文件，负责批次10的数据库和部署检查；本卡修改限于 A3。Jev jev-1.14.0 的第1180行选择 A（低置信 0.44），实施需在独立 PG/应用主分段运行五条并验证聚合。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T1": {
+      "contractHash": "953dadaae886b133ae0b5c7cb9ac14db4bca356d97fbbc73d71354b871982887",
+      "evidence": [
+        "第19节第87行经 M2-T8 消费产品聊天入口。补丁 changes 中本卡上游哈希变化，三尺寸媒体、可见入口、来源核验与产品浏览验收条款相同。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T10": {
+      "contractHash": "ecfa74ab4cb48fd3c728e17c97fc37b9565839bdc9fcbb678b647839efb97a31",
+      "evidence": [
+        "第19节第96行经 M7-T9 承接上游哈希。对比 origin/main 与本层，package.json:43、pnpm-lock.yaml:2819 和 scripts/audit-exceptions.json:2 相同（Zod 4.6.7、豁免为空）；tests/contracts-foundation.test.ts:219、537 的严格对象与独立消费者契约相同。当前 PR 的 build-and-audit 已通过。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T4": {
+      "contractHash": "85d19c32d11f8069ecc731fb7c1143729a626abde5abf15e567e462c42436530",
+      "evidence": [
+        "第19节第90行直接依赖 M4-T14，并消费 M2-T8 和 M7-T1。补丁变化限于上游 CI 路径，产品上下文、同键重试、容量降级和隔离目标的边界条款相同。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T8": {
+      "contractHash": "45cc55f6c33dfcda0571c776cee9004f9ea29e018eed3d697deb5d598f1452ee",
+      "evidence": [
+        "第19节第94行经 M7-T4 核对候选分发物的真实 head、检查和批准情况。本卡只有上游哈希变化；来源核查及失败时保留未满足项的要求相同。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T9": {
+      "contractHash": "756338d8cbbbc18aee530b94b8d2c509dfb0c0c6068fbb74ca3932b2a4aa83ed",
+      "evidence": [
+        "第19节第95行以上游 M7-T8 的来源核验为前置。补丁传递哈希变化，恢复脚本、隔离目标、校验和与恢复结果的契约相同。"
+      ],
+      "verdict": "pass"
+    }
+  }
+}
