@@ -1,0 +1,1212 @@
+{
+  "task": "M7-T1",
+  "appCommit": "1eba7544732dae820ef188209cee92f32c2373bd",
+  "server": {
+    "origin": "http://localhost:3152",
+    "runtime": "Next.js 15.5.28 standalone, isolated PostgreSQL 17.5",
+    "visitorPlaywright": "1.64.0 Chromium, 1 worker, 0 retries, fresh contexts, reduced motion, native mouse and emulated touch",
+    "visitorTestFixtures": "None in demonstrated media, model and inquiry path. No inquiry submitted.",
+    "sourceTree": "Production app source and assets at appCommit. M7-T1 changes only add tests and acceptance documents."
+  },
+  "sources": {
+    "selectedFiles": 7,
+    "historicalAttachments": [
+      {
+        "path": "catalog 2024-Mingkai&Kyson(1).pdf",
+        "sha256": "f90310c0c3bd4b2f0bf9ff4941352a48aa982b41a4631f605453629c7870201d"
+      },
+      {
+        "path": "banner1_1654824049643.jpg",
+        "sha256": "fc3ae2e8186a1d5ca4ed377635eaee1d47d8bf66b7faac3a43fe548404049468"
+      },
+      {
+        "path": "video2.mp4",
+        "sha256": "4fb4b5b362fc3fde5cf0245b3d736eed517d8d9b0ffee838a9d1e2545343960f"
+      },
+      {
+        "path": "video_1654824102804.gif",
+        "sha256": "adfe45adb830d6c5073805790b038e127c4c0361af02a68d276385d4025b516d"
+      }
+    ],
+    "gifs": [
+      {
+        "path": "docs/brand-media/static/held/packjoyu-industrial-city-v3-loop.gif",
+        "size": [
+          1384,
+          720
+        ],
+        "frames": 361,
+        "durationMs": 30080,
+        "loop": 0,
+        "orderedRgbSha256": "3dc1b48d99d830c515fe563893378751f5458e25b36828c0bdc28b82efa2171b"
+      },
+      {
+        "path": "docs/brand-media/static/held/packjoyu-industrial-city-v3-loop-preview.gif",
+        "size": [
+          960,
+          500
+        ],
+        "frames": 361,
+        "durationMs": 30080,
+        "loop": 0,
+        "orderedRgbSha256": "db265f90853b32da1511a4b4d98bcb55eb231cb37f5518e793c7f3cb5db967b5"
+      }
+    ],
+    "sameDimensionsPauseFrame": {
+      "path": "docs/brand-media/static/held/packjoyu-industrial-city-v3-loop-poster.png",
+      "sha256": "e5f6000a5ca44246c52f05eb41b9c28b546555af02b2f9971b728f494c10230b",
+      "width": 1384,
+      "height": 720
+    },
+    "heroPoster": {
+      "frameIndex": 734,
+      "atMs": 12233.333333333332,
+      "jpegBytesEqual": true
+    },
+    "visualMeasurements": [
+      {
+        "width": 1384,
+        "decodedFrames": 361,
+        "meanAbsoluteRgbErrorMaxAt346px": 4.5532,
+        "firstFrameMeanAbsoluteRgbErrorAt346px": 4.4884,
+        "webpVsMasterMeanAbsoluteRgbErrorAt346px": 3.6224,
+        "endMs": 30080.0,
+        "startTimestampMaxDeltaFromGifMs": 6.648,
+        "timestampsIncreasing": true
+      },
+      {
+        "width": 2000,
+        "decodedFrames": 361,
+        "meanAbsoluteRgbErrorMaxAt346px": 4.4457,
+        "firstFrameMeanAbsoluteRgbErrorAt346px": 4.3972,
+        "webpVsMasterMeanAbsoluteRgbErrorAt346px": 4.4925,
+        "endMs": 30080.0,
+        "startTimestampMaxDeltaFromGifMs": 6.648,
+        "timestampsIncreasing": true
+      },
+      {
+        "fullGifFactoryWordmarkMeanAbsoluteRgbErrorMax": 0.0,
+        "fullGifAirshipWordmarkMinNormalizedCorrelation": 0.962685,
+        "airshipOffsetBoundsXY": [
+          [
+            -23,
+            23
+          ],
+          [
+            -2,
+            2
+          ]
+        ],
+        "airshipMaximumStepX": 1,
+        "airshipSeamXY": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "visualSamples": [
+          0,
+          10,
+          20,
+          45,
+          90,
+          135,
+          180,
+          225,
+          270,
+          315,
+          350,
+          360
+        ]
+      }
+    ],
+    "company": {
+      "assets": [
+        {
+          "id": "company-introduction-v3-en",
+          "reference": {
+            "pdfPage": 2,
+            "theme": "仅参考公司概览、配套视觉与能力信息的组织层级；不移植YUHAO企业事实、照片或数字。"
+          },
+          "factBasis": "用户在当前会话直接确认自有工厂、整合供应链、多品类定制、设计打样、质量把控全部为其提供的真实信息；12个品类名称来自src/data/products.ts。产品插画为概念示意，不代表真实厂房、设备或产品照片。",
+          "selectedInput": {
+            "path": "public/brand/packjoyu-logo-master.svg",
+            "sha256": "7b585370f85ceabd7ff221dfa0c9dbcc36a9c9c7b3480c0aebc99e05e308e099",
+            "use": "现用 PackJoyU 字标 master，导入对象 logo-master-import。八条路径的 d 与 fill 与该文件一致，只做统一缩放。"
+          },
+          "source": {
+            "path": "docs/brand-content/source/dot-v3/PackJoyU-Company-Introduction-v3-EN.svg",
+            "sha256": "d1ae945bcec1e5535838e1438f262252cf7b4d679c84402b57ebd8e54ffa687e"
+          },
+          "web": {
+            "path": "public/brand/company/company-introduction-v3-en.png",
+            "sha256": "5d855fc087eb3fdca500718db6e1a64c00c80c8de2e04dc40e297683bdce611b",
+            "width": 5000,
+            "height": 5800
+          },
+          "alt": {
+            "en": "English PackJoyU company introduction with the official wordmark, conceptual packaging illustrations, company capabilities, a design-to-quality-control sequence, and a twelve-category product portfolio.",
+            "ru": "Англоязычное представление PackJoyU: официальный логотип, условные иллюстрации упаковки, возможности компании, последовательность от дизайна до контроля качества и ассортимент из двенадцати категорий."
+          },
+          "logoImportObject": "logo-master-import",
+          "editedObject": "hero-title-1",
+          "productionRecord": "docs/brand-content/source/dot-v3/receipt.json"
+        }
+      ],
+      "workflow": "docs/brand-content/source/dot-v3/provenance/workflow.json",
+      "software": {
+        "name": "Inkscape",
+        "version": "1.4 (e7c3feb100, 2024-10-09)",
+        "sessionId": "01a1576c-0f7d-72b5-b35f-3cefee4fa0e9",
+        "sessionRecord": "docs/brand-content/source/dot-v3/provenance/workflow.json"
+      },
+      "dotSessionId": "01a1576c-0f7d-72b5-b35f-3cefee4fa0e9",
+      "attestedFields": [
+        "Company.claims.ownFactory",
+        "Company.claims.supplyChain",
+        "Company.claims.customization",
+        "Company.claims.sampling",
+        "Company.claims.quality"
+      ],
+      "softwareEvidenceCount": 8
+    },
+    "production": {
+      "industrialStatic": {
+        "tool": "image_gen.imagegen",
+        "result": "succeeded",
+        "input": {
+          "path": "docs/brand-media/static/held/packjoyu-papercraft-city-v2.png",
+          "sha256": "dfe91a0f9e5d783e982b694023aaa757f0edafa61f138993e86013ebe06ebeaf"
+        },
+        "prompt": {
+          "path": "docs/brand-media/static/evidence/industrial-detail-v3.prompt.txt",
+          "sha256": "a0243816f0a4dab5e7dec7d42e14a10aef111c3c020941f3c9480dc63e7029a5"
+        },
+        "output": {
+          "path": "docs/brand-media/static/held/packjoyu-industrial-city-v3.png",
+          "sha256": "3c9bc089678ef07d5903543174216a4300e2c742b5d92af7afb16d1aba083833",
+          "width": 1737,
+          "height": 905
+        },
+        "toolResultFileName": "exec-e4e53282-4c27-44ed-bd58-0a915ede9e6c.png"
+      },
+      "industrialAnimation": {
+        "tool": "Deterministic layered OpenCV animation and Pillow GIF encoding; no video generation API",
+        "selectedInput": {
+          "path": "docs/brand-media/static/held/packjoyu-industrial-city-v3.png",
+          "sha256": "3c9bc089678ef07d5903543174216a4300e2c742b5d92af7afb16d1aba083833"
+        }
+      },
+      "heroVideo": {
+        "source": {
+          "path": "video2.mp4",
+          "sha256": "4fb4b5b362fc3fde5cf0245b3d736eed517d8d9b0ffee838a9d1e2545343960f"
+        },
+        "outputs": [
+          {
+            "path": "docs/brand-media/static/held/video2-packjoyu-products-v3.mp4",
+            "sha256": "76054d878a9c535d902664761211525b686d48d0401ddb1506670d0cda6ea731",
+            "width": 1920,
+            "height": 1080,
+            "frameCount": 735,
+            "fps": 60
+          },
+          {
+            "path": "docs/brand-media/static/held/video2-packjoyu-products-web-720p60-v3.mp4",
+            "sha256": "756a6eb95af8ed9f329cba9f7f7b4bcf2676e05815fcdc43c26e22675716d8bd",
+            "width": 1280,
+            "height": 720,
+            "frameCount": 735,
+            "fps": 60
+          }
+        ],
+        "master": {
+          "path": "public/brand/packjoyu-logo-master.svg",
+          "sha256": "7b585370f85ceabd7ff221dfa0c9dbcc36a9c9c7b3480c0aebc99e05e308e099"
+        }
+      }
+    }
+  },
+  "visitor": {
+    "stats": {
+      "expected": 4,
+      "unexpected": 0,
+      "flaky": 0,
+      "skipped": 0
+    },
+    "cases": [
+      {
+        "locale": "en",
+        "width": 1920,
+        "height": 1080,
+        "touch": false,
+        "homeMedia": [
+          "/brand/company/company-introduction-v3-en-crop-960.ee4a5713.webp",
+          "/images/posters/custom-corrugated-boxes.5f405542.webp",
+          "/images/posters/custom-color-boxes.8f12372d.webp",
+          "/images/posters/custom-gift-boxes.b8d335bc.webp",
+          "/images/posters/custom-pulp-molding.70fd3582.webp",
+          "/images/posters/custom-paper-cups.541dba14.webp",
+          "/images/posters/custom-party-supplies.90f6ce6d.webp",
+          "/images/posters/custom-wine-boxes.c087d1e2.webp",
+          "/images/posters/custom-color-printing.a7a01e8f.webp",
+          "/images/posters/custom-offset-printing.de01d8f7.webp",
+          "/images/posters/custom-greeting-cards.6c079f1d.webp",
+          "/images/posters/custom-christmas-merchandise.072acd21.webp",
+          "/brand/packjoyu-industrial-city-v3-loop-poster-2000.webp",
+          "/brand/video2-packjoyu-products-v3.mp4",
+          "/brand/packjoyu-industrial-city-v3-loop-2000.mp4"
+        ],
+        "heroPoster": {
+          "src": "/_next/image?url=%2Fbrand%2Fvideo2-packjoyu-products-v3-poster-12233ms.jpg&w=1080&q=75",
+          "status": 200,
+          "contentType": "image/avif",
+          "master": "/brand/video2-packjoyu-products-v3-poster-12233ms.jpg",
+          "masterSha256": "aa0364f31cfda114456c2fbc94a8c0efbe04bbbd5c378744e8330fb11a89bae8",
+          "optimizedSha256": "33545648fe9f0c2e62edb859477567a9123e4841f942cc25777aa236ca7c7eea",
+          "meanAbsoluteRgbDiff": 2.170042438271605
+        },
+        "heroResponse": {
+          "path": "/brand/video2-packjoyu-products-v3.mp4",
+          "status": 206,
+          "range": "bytes 0-10216337/10216338",
+          "type": "video/mp4",
+          "fullBytes": 10216338,
+          "sha256": "76054d878a9c535d902664761211525b686d48d0401ddb1506670d0cda6ea731"
+        },
+        "heroPlaying": {
+          "src": "/brand/video2-packjoyu-products-v3.mp4",
+          "paused": false,
+          "muted": true,
+          "inline": true,
+          "loop": false,
+          "currentTime": 0.3132,
+          "decodedWidth": 1920,
+          "sameOrigin": true,
+          "duration": 12.266
+        },
+        "cityStill": {
+          "path": "/brand/packjoyu-industrial-city-v3-loop-poster-2000.webp",
+          "status": 200,
+          "range": null,
+          "type": "image/webp",
+          "fullBytes": 294336,
+          "sha256": "5c0b8bfa653c142b323e579b6b92e199215db9f234257c30a732f9284c9cfd5d"
+        },
+        "cityResponse": {
+          "path": "/brand/packjoyu-industrial-city-v3-loop-2000.mp4",
+          "status": 206,
+          "range": "bytes 0-1834814/1834815",
+          "type": "video/mp4",
+          "fullBytes": 1834815,
+          "sha256": "844bf7e8238ceb3092c2e36dfecc5d0fd8af951694190a80bdb44f81d7840eb4"
+        },
+        "cityPlaying": {
+          "src": "/brand/packjoyu-industrial-city-v3-loop-2000.mp4",
+          "paused": false,
+          "muted": true,
+          "inline": true,
+          "loop": true,
+          "currentTime": 0.3096,
+          "decodedWidth": 2000,
+          "sameOrigin": true,
+          "duration": 30.08
+        },
+        "frozen": {
+          "src": "/brand/packjoyu-industrial-city-v3-loop-2000.mp4",
+          "paused": true,
+          "muted": true,
+          "inline": true,
+          "loop": true,
+          "currentTime": 1.7326,
+          "decodedWidth": 2000,
+          "sameOrigin": true,
+          "duration": 30.08
+        },
+        "company": {
+          "path": "/brand/company/company-introduction-v3-en-crop-960.ee4a5713.webp",
+          "status": 200,
+          "range": null,
+          "type": "image/webp",
+          "fullBytes": 47992,
+          "sha256": "ee4a571317bd98ade1c17b7ecc87a75ddc649b594314138f0213a4f6800266c8"
+        },
+        "homepage": {
+          "viewport": {
+            "width": 1920,
+            "height": 1080,
+            "devicePixelRatio": 1
+          },
+          "overflowX": 0,
+          "elements": {
+            "header.site": {
+              "x": 0,
+              "y": 0,
+              "width": 1920,
+              "height": 73,
+              "position": "sticky",
+              "pointerEvents": "auto",
+              "objectFit": "fill",
+              "display": "flex"
+            },
+            ".hero-media": {
+              "x": 1059.625,
+              "y": -2564.234375,
+              "width": 840.375,
+              "height": 474.453125,
+              "position": "relative",
+              "pointerEvents": "auto",
+              "objectFit": "fill",
+              "display": "block"
+            },
+            ".brand-scene-media": {
+              "x": 24,
+              "y": -472.25,
+              "width": 1876,
+              "height": 977.859375,
+              "position": "relative",
+              "pointerEvents": "auto",
+              "objectFit": "fill",
+              "display": "block"
+            },
+            "[data-testid=\"company-artwork\"]": {
+              "x": 1043.59375,
+              "y": -1871,
+              "width": 514.40625,
+              "height": 459.75,
+              "position": "static",
+              "pointerEvents": "auto",
+              "objectFit": "contain",
+              "display": "block"
+            }
+          }
+        },
+        "models": [
+          {
+            "path": "/models/corrugated-box.anim.0d57c36a.glb",
+            "status": 200,
+            "range": null,
+            "type": "model/gltf-binary",
+            "fullBytes": 29588,
+            "sha256": "9d9605bffbd02ae0d27d7dfde41379aa7e463b20f70345124144c8765c795ae2"
+          },
+          {
+            "path": "/models/corrugated-box.anim.0d57c36a.lod0.glb",
+            "status": 200,
+            "range": null,
+            "type": "model/gltf-binary",
+            "fullBytes": 291472,
+            "sha256": "e31c778d42cb07a42d56c1ecb8d883cb628ccf26cc89fc24ce947a1f452b29c4"
+          }
+        ],
+        "initial": {
+          "distance": 0.9475,
+          "azimuth": 0.7454,
+          "polar": 1.1461,
+          "min": 0.5685071917085635,
+          "max": 1.8950239723618783
+        },
+        "dragged": {
+          "distance": 0.9475,
+          "azimuth": -0.2827,
+          "polar": 0.8177,
+          "min": 0.5685071917085635,
+          "max": 1.8950239723618783
+        },
+        "zoomed": {
+          "distance": 0.9001,
+          "azimuth": -0.2827,
+          "polar": 0.8177,
+          "min": 0.5685071917085635,
+          "max": 1.8950239723618783
+        },
+        "reset": {
+          "distance": 0.9475,
+          "azimuth": 0.7454,
+          "polar": 1.1461,
+          "min": 0.5685071917085635,
+          "max": 1.8950239723618783
+        },
+        "product": {
+          "viewport": {
+            "width": 1920,
+            "height": 1080,
+            "devicePixelRatio": 1
+          },
+          "overflowX": 0,
+          "elements": {
+            "#corrugated-boxes .stage": {
+              "x": 362,
+              "y": 269.671875,
+              "width": 588,
+              "height": 440,
+              "position": "relative",
+              "pointerEvents": "auto",
+              "objectFit": "fill",
+              "display": "block"
+            },
+            "#corrugated-boxes .views": {
+              "x": 362,
+              "y": 709.671875,
+              "width": 588,
+              "height": 124,
+              "position": "static",
+              "pointerEvents": "auto",
+              "objectFit": "fill",
+              "display": "flex"
+            },
+            "#corrugated-boxes .specs": {
+              "x": 386,
+              "y": 945.671875,
+              "width": 540,
+              "height": 76,
+              "position": "static",
+              "pointerEvents": "auto",
+              "objectFit": "fill",
+              "display": "grid"
+            },
+            "#corrugated-boxes [data-testid=\"inquire-product\"]": {
+              "x": 517,
+              "y": 1031.671875,
+              "width": 110,
+              "height": 40,
+              "position": "static",
+              "pointerEvents": "auto",
+              "objectFit": "fill",
+              "display": "flex"
+            }
+          }
+        },
+        "contact": {
+          "viewport": {
+            "width": 1920,
+            "height": 1080,
+            "devicePixelRatio": 1
+          },
+          "overflowX": 0,
+          "elements": {
+            "[data-testid=\"inquiry-product-context\"]": {
+              "x": 49,
+              "y": 540.796875,
+              "width": 742,
+              "height": 118,
+              "position": "static",
+              "pointerEvents": "auto",
+              "objectFit": "fill",
+              "display": "flex"
+            }
+          }
+        },
+        "productSlug": "corrugated-boxes",
+        "name": "Corrugated Boxes"
+      },
+      {
+        "locale": "ru",
+        "width": 1440,
+        "height": 900,
+        "touch": false,
+        "homeMedia": [
+          "/brand/company/company-introduction-v3-en-crop-960.ee4a5713.webp",
+          "/images/posters/custom-corrugated-boxes.5f405542.webp",
+          "/images/posters/custom-color-boxes.8f12372d.webp",
+          "/images/posters/custom-gift-boxes.b8d335bc.webp",
+          "/images/posters/custom-pulp-molding.70fd3582.webp",
+          "/images/posters/custom-paper-cups.541dba14.webp",
+          "/images/posters/custom-party-supplies.90f6ce6d.webp",
+          "/images/posters/custom-wine-boxes.c087d1e2.webp",
+          "/images/posters/custom-color-printing.a7a01e8f.webp",
+          "/images/posters/custom-offset-printing.de01d8f7.webp",
+          "/images/posters/custom-greeting-cards.6c079f1d.webp",
+          "/images/posters/custom-christmas-merchandise.072acd21.webp",
+          "/brand/packjoyu-industrial-city-v3-loop-poster-1384.webp",
+          "/brand/video2-packjoyu-products-v3.mp4",
+          "/brand/packjoyu-industrial-city-v3-loop-1384.mp4"
+        ],
+        "heroPoster": {
+          "src": "/_next/image?url=%2Fbrand%2Fvideo2-packjoyu-products-v3-poster-12233ms.jpg&w=750&q=75",
+          "status": 200,
+          "contentType": "image/avif",
+          "master": "/brand/video2-packjoyu-products-v3-poster-12233ms.jpg",
+          "masterSha256": "aa0364f31cfda114456c2fbc94a8c0efbe04bbbd5c378744e8330fb11a89bae8",
+          "optimizedSha256": "56870d30677a5e16364cac8b85c18a3ffcb3347700f1033cc1504412544c0530",
+          "meanAbsoluteRgbDiff": 2.568158436213992
+        },
+        "heroResponse": {
+          "path": "/brand/video2-packjoyu-products-v3.mp4",
+          "status": 206,
+          "range": "bytes 0-10216337/10216338",
+          "type": "video/mp4",
+          "fullBytes": 10216338,
+          "sha256": "76054d878a9c535d902664761211525b686d48d0401ddb1506670d0cda6ea731"
+        },
+        "heroPlaying": {
+          "src": "/brand/video2-packjoyu-products-v3.mp4",
+          "paused": false,
+          "muted": true,
+          "inline": true,
+          "loop": false,
+          "currentTime": 0.574605,
+          "decodedWidth": 1920,
+          "sameOrigin": true,
+          "duration": 12.266
+        },
+        "cityStill": {
+          "path": "/brand/packjoyu-industrial-city-v3-loop-poster-1384.webp",
+          "status": 200,
+          "range": null,
+          "type": "image/webp",
+          "fullBytes": 160922,
+          "sha256": "e01e17e62f3c46027f3eb90242fb3a286630b232ab491d3fe806ed798d1013fa"
+        },
+        "cityResponse": {
+          "path": "/brand/packjoyu-industrial-city-v3-loop-1384.mp4",
+          "status": 206,
+          "range": "bytes 0-975217/975218",
+          "type": "video/mp4",
+          "fullBytes": 975218,
+          "sha256": "729e4961a0df639f3f3605f70df388e976d34bf8b9fd1ee6f5a85765222efbd2"
+        },
+        "cityPlaying": {
+          "src": "/brand/packjoyu-industrial-city-v3-loop-1384.mp4",
+          "paused": false,
+          "muted": true,
+          "inline": true,
+          "loop": true,
+          "currentTime": 0.2182,
+          "decodedWidth": 1384,
+          "sameOrigin": true,
+          "duration": 30.08
+        },
+        "frozen": {
+          "src": "/brand/packjoyu-industrial-city-v3-loop-1384.mp4",
+          "paused": true,
+          "muted": true,
+          "inline": true,
+          "loop": true,
+          "currentTime": 0.7515,
+          "decodedWidth": 1384,
+          "sameOrigin": true,
+          "duration": 30.08
+        },
+        "company": {
+          "path": "/brand/company/company-introduction-v3-en-crop-960.ee4a5713.webp",
+          "status": 200,
+          "range": null,
+          "type": "image/webp",
+          "fullBytes": 47992,
+          "sha256": "ee4a571317bd98ade1c17b7ecc87a75ddc649b594314138f0213a4f6800266c8"
+        },
+        "homepage": {
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "devicePixelRatio": 1
+          },
+          "overflowX": 0,
+          "elements": {
+            "header.site": {
+              "x": 0,
+              "y": 0,
+              "width": 1440,
+              "height": 73,
+              "position": "sticky",
+              "pointerEvents": "auto",
+              "objectFit": "fill",
+              "display": "flex"
+            },
+            ".hero-media": {
+              "x": 789.078125,
+              "y": -2113.3125,
+              "width": 534.90625,
+              "height": 302.625,
+              "position": "relative",
+              "pointerEvents": "auto",
+              "objectFit": "fill",
+              "display": "block"
+            },
+            ".brand-scene-media": {
+              "x": 120,
+              "y": -212.25,
+              "width": 1204,
+              "height": 628.265625,
+              "position": "relative",
+              "pointerEvents": "auto",
+              "objectFit": "fill",
+              "display": "block"
+            },
+            "[data-testid=\"company-artwork\"]": {
+              "x": 803.59375,
+              "y": -1515,
+              "width": 514.40625,
+              "height": 459.75,
+              "position": "static",
+              "pointerEvents": "auto",
+              "objectFit": "contain",
+              "display": "block"
+            }
+          }
+        },
+        "models": [
+          {
+            "path": "/models/corrugated-box.anim.0d57c36a.glb",
+            "status": 200,
+            "range": null,
+            "type": "model/gltf-binary",
+            "fullBytes": 29588,
+            "sha256": "9d9605bffbd02ae0d27d7dfde41379aa7e463b20f70345124144c8765c795ae2"
+          }
+        ],
+        "initial": {
+          "distance": 0.9475,
+          "azimuth": 0.7454,
+          "polar": 1.1461,
+          "min": 0.5685071917085635,
+          "max": 1.8950239723618783
+        },
+        "dragged": {
+          "distance": 0.9475,
+          "azimuth": -0.3771,
+          "polar": 0.7875,
+          "min": 0.5685071917085635,
+          "max": 1.8950239723618783
+        },
+        "zoomed": {
+          "distance": 0.9001,
+          "azimuth": -0.3771,
+          "polar": 0.7875,
+          "min": 0.5685071917085635,
+          "max": 1.8950239723618783
+        },
+        "reset": {
+          "distance": 0.9475,
+          "azimuth": 0.7454,
+          "polar": 1.1461,
+          "min": 0.5685071917085635,
+          "max": 1.8950239723618783
+        },
+        "product": {
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "devicePixelRatio": 1
+          },
+          "overflowX": 0,
+          "elements": {
+            "#corrugated-boxes .stage": {
+              "x": 122,
+              "y": 269.671875,
+              "width": 588,
+              "height": 403.1875,
+              "position": "relative",
+              "pointerEvents": "auto",
+              "objectFit": "fill",
+              "display": "block"
+            },
+            "#corrugated-boxes .views": {
+              "x": 122,
+              "y": 672.859375,
+              "width": 588,
+              "height": 176,
+              "position": "static",
+              "pointerEvents": "auto",
+              "objectFit": "fill",
+              "display": "flex"
+            },
+            "#corrugated-boxes .specs": {
+              "x": 146,
+              "y": 960.859375,
+              "width": 540,
+              "height": 76,
+              "position": "static",
+              "pointerEvents": "auto",
+              "objectFit": "fill",
+              "display": "grid"
+            },
+            "#corrugated-boxes [data-testid=\"inquire-product\"]": {
+              "x": 320,
+              "y": 1046.859375,
+              "width": 157,
+              "height": 40,
+              "position": "static",
+              "pointerEvents": "auto",
+              "objectFit": "fill",
+              "display": "flex"
+            }
+          }
+        },
+        "contact": {
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "devicePixelRatio": 1
+          },
+          "overflowX": 0,
+          "elements": {
+            "[data-testid=\"inquiry-product-context\"]": {
+              "x": 49,
+              "y": 592.796875,
+              "width": 742,
+              "height": 118,
+              "position": "static",
+              "pointerEvents": "auto",
+              "objectFit": "fill",
+              "display": "flex"
+            }
+          }
+        },
+        "productSlug": "corrugated-boxes",
+        "name": "Гофрокороба"
+      },
+      {
+        "locale": "ru",
+        "width": 390,
+        "height": 844,
+        "touch": true,
+        "homeMedia": [
+          "/brand/company/company-introduction-v3-en-crop-480.5094aa86.webp",
+          "/images/posters/custom-corrugated-boxes.5f405542.webp",
+          "/images/posters/custom-color-boxes.8f12372d.webp",
+          "/images/posters/custom-gift-boxes.b8d335bc.webp",
+          "/images/posters/custom-pulp-molding.70fd3582.webp",
+          "/images/posters/custom-paper-cups.541dba14.webp",
+          "/images/posters/custom-party-supplies.90f6ce6d.webp",
+          "/images/posters/custom-wine-boxes.c087d1e2.webp",
+          "/images/posters/custom-color-printing.a7a01e8f.webp",
+          "/images/posters/custom-offset-printing.de01d8f7.webp",
+          "/images/posters/custom-greeting-cards.6c079f1d.webp",
+          "/images/posters/custom-christmas-merchandise.072acd21.webp",
+          "/brand/packjoyu-industrial-city-v3-loop-poster-1384.webp",
+          "/brand/video2-packjoyu-products-web-720p60-v3.mp4",
+          "/brand/packjoyu-industrial-city-v3-loop-1384.mp4"
+        ],
+        "heroPoster": {
+          "src": "/_next/image?url=%2Fbrand%2Fvideo2-packjoyu-products-v3-poster-12233ms.jpg&w=384&q=75",
+          "status": 200,
+          "contentType": "image/avif",
+          "master": "/brand/video2-packjoyu-products-v3-poster-12233ms.jpg",
+          "masterSha256": "aa0364f31cfda114456c2fbc94a8c0efbe04bbbd5c378744e8330fb11a89bae8",
+          "optimizedSha256": "0c5f1f816c3e574cca41acbedc569547e8240adb70f331dc1941d1e661b99eb8",
+          "meanAbsoluteRgbDiff": 3.4613072273662553
+        },
+        "heroResponse": {
+          "path": "/brand/video2-packjoyu-products-web-720p60-v3.mp4",
+          "status": 206,
+          "range": "bytes 0-4231723/4231724",
+          "type": "video/mp4",
+          "fullBytes": 4231724,
+          "sha256": "756a6eb95af8ed9f329cba9f7f7b4bcf2676e05815fcdc43c26e22675716d8bd"
+        },
+        "heroPlaying": {
+          "src": "/brand/video2-packjoyu-products-web-720p60-v3.mp4",
+          "paused": false,
+          "muted": true,
+          "inline": true,
+          "loop": false,
+          "currentTime": 0.257512,
+          "decodedWidth": 1280,
+          "sameOrigin": true,
+          "duration": 12.266
+        },
+        "cityStill": {
+          "path": "/brand/packjoyu-industrial-city-v3-loop-poster-1384.webp",
+          "status": 200,
+          "range": null,
+          "type": "image/webp",
+          "fullBytes": 160922,
+          "sha256": "e01e17e62f3c46027f3eb90242fb3a286630b232ab491d3fe806ed798d1013fa"
+        },
+        "cityResponse": {
+          "path": "/brand/packjoyu-industrial-city-v3-loop-1384.mp4",
+          "status": 206,
+          "range": "bytes 0-975217/975218",
+          "type": "video/mp4",
+          "fullBytes": 975218,
+          "sha256": "729e4961a0df639f3f3605f70df388e976d34bf8b9fd1ee6f5a85765222efbd2"
+        },
+        "cityPlaying": {
+          "src": "/brand/packjoyu-industrial-city-v3-loop-1384.mp4",
+          "paused": false,
+          "muted": true,
+          "inline": true,
+          "loop": true,
+          "currentTime": 0.3263,
+          "decodedWidth": 1384,
+          "sameOrigin": true,
+          "duration": 30.08
+        },
+        "frozen": {
+          "src": "/brand/packjoyu-industrial-city-v3-loop-1384.mp4",
+          "paused": true,
+          "muted": true,
+          "inline": true,
+          "loop": true,
+          "currentTime": 0.8254,
+          "decodedWidth": 1384,
+          "sameOrigin": true,
+          "duration": 30.08
+        },
+        "company": {
+          "path": "/brand/company/company-introduction-v3-en-crop-480.5094aa86.webp",
+          "status": 200,
+          "range": null,
+          "type": "image/webp",
+          "fullBytes": 20922,
+          "sha256": "5094aa86070e7c448f9041fb5a6318b04f8fd14f8902786c85ef85acb6414473"
+        },
+        "homepage": {
+          "viewport": {
+            "width": 390,
+            "height": 844,
+            "devicePixelRatio": 1
+          },
+          "overflowX": 0,
+          "elements": {
+            "header.site": {
+              "x": 0,
+              "y": -2818,
+              "width": 390,
+              "height": 65,
+              "position": "static",
+              "pointerEvents": "auto",
+              "objectFit": "fill",
+              "display": "flex"
+            },
+            ".hero-media": {
+              "x": 20,
+              "y": -2342.21875,
+              "width": 354,
+              "height": 200.875,
+              "position": "relative",
+              "pointerEvents": "auto",
+              "objectFit": "fill",
+              "display": "block"
+            },
+            ".brand-scene-media": {
+              "x": 20,
+              "y": 202.15625,
+              "width": 354,
+              "height": 186.078125,
+              "position": "relative",
+              "pointerEvents": "auto",
+              "objectFit": "fill",
+              "display": "block"
+            },
+            "[data-testid=\"company-artwork\"]": {
+              "x": 22,
+              "y": -1506.96875,
+              "width": 346,
+              "height": 309.234375,
+              "position": "static",
+              "pointerEvents": "auto",
+              "objectFit": "contain",
+              "display": "block"
+            }
+          }
+        },
+        "models": [
+          {
+            "path": "/models/corrugated-box.anim.0d57c36a.glb",
+            "status": 200,
+            "range": null,
+            "type": "model/gltf-binary",
+            "fullBytes": 29588,
+            "sha256": "9d9605bffbd02ae0d27d7dfde41379aa7e463b20f70345124144c8765c795ae2"
+          }
+        ],
+        "initial": {
+          "distance": 0.9475,
+          "azimuth": 0.7454,
+          "polar": 1.1461,
+          "min": 0.5685071917085635,
+          "max": 1.8950239723618783
+        },
+        "dragged": {
+          "distance": 0.9475,
+          "azimuth": -0.9462,
+          "polar": 0.6628,
+          "min": 0.5685071917085635,
+          "max": 1.8950239723618783
+        },
+        "zoomed": {
+          "distance": 0.9001,
+          "azimuth": -0.9462,
+          "polar": 0.6628,
+          "min": 0.5685071917085635,
+          "max": 1.8950239723618783
+        },
+        "reset": {
+          "distance": 0.9475,
+          "azimuth": 0.7454,
+          "polar": 1.1461,
+          "min": 0.5685071917085635,
+          "max": 1.8950239723618783
+        },
+        "product": {
+          "viewport": {
+            "width": 390,
+            "height": 844,
+            "devicePixelRatio": 1
+          },
+          "overflowX": 0,
+          "elements": {
+            "#corrugated-boxes .stage": {
+              "x": 22,
+              "y": 309.671875,
+              "width": 346,
+              "height": 259.5,
+              "position": "relative",
+              "pointerEvents": "auto",
+              "objectFit": "fill",
+              "display": "block"
+            },
+            "#corrugated-boxes .views": {
+              "x": 22,
+              "y": 569.171875,
+              "width": 346,
+              "height": 280,
+              "position": "static",
+              "pointerEvents": "auto",
+              "objectFit": "fill",
+              "display": "flex"
+            },
+            "#corrugated-boxes .specs": {
+              "x": 38,
+              "y": 949.171875,
+              "width": 314,
+              "height": 124,
+              "position": "static",
+              "pointerEvents": "auto",
+              "objectFit": "fill",
+              "display": "grid"
+            },
+            "#corrugated-boxes [data-testid=\"inquire-product\"]": {
+              "x": 38,
+              "y": 1139.171875,
+              "width": 157,
+              "height": 44,
+              "position": "static",
+              "pointerEvents": "auto",
+              "objectFit": "fill",
+              "display": "flex"
+            }
+          }
+        },
+        "contact": {
+          "viewport": {
+            "width": 390,
+            "height": 844,
+            "devicePixelRatio": 1
+          },
+          "overflowX": 0,
+          "elements": {
+            "[data-testid=\"inquiry-product-context\"]": {
+              "x": 49,
+              "y": 758.796875,
+              "width": 292,
+              "height": 158,
+              "position": "static",
+              "pointerEvents": "auto",
+              "objectFit": "fill",
+              "display": "flex"
+            }
+          }
+        },
+        "productSlug": "corrugated-boxes",
+        "name": "Гофрокороба"
+      }
+    ],
+    "nativeTabVisibility": {
+      "client": "Headed Windows Chrome, Playwright CDP with noDefaults, isolated browser profiles",
+      "hero": {
+        "started": {
+          "visibility": "visible",
+          "mediaState": "playing",
+          "paused": false,
+          "time": 0.397527,
+          "src": "/brand/video2-packjoyu-products-v3.mp4"
+        },
+        "hidden": {
+          "visibility": "hidden",
+          "mediaState": "playing",
+          "paused": true,
+          "time": 0.410938,
+          "src": "/brand/video2-packjoyu-products-v3.mp4"
+        },
+        "resumed": {
+          "visibility": "visible",
+          "mediaState": "playing",
+          "paused": false,
+          "time": 0.472282,
+          "src": "/brand/video2-packjoyu-products-v3.mp4"
+        },
+        "manuallyPaused": {
+          "visibility": "visible",
+          "mediaState": "paused",
+          "paused": true,
+          "time": 0.552626,
+          "src": "/brand/video2-packjoyu-products-v3.mp4"
+        },
+        "hiddenPaused": {
+          "visibility": "hidden",
+          "mediaState": "paused",
+          "paused": true,
+          "time": 0.552626,
+          "src": "/brand/video2-packjoyu-products-v3.mp4"
+        },
+        "restoredPaused": {
+          "visibility": "visible",
+          "mediaState": "paused",
+          "paused": true,
+          "time": 0.552626,
+          "src": "/brand/video2-packjoyu-products-v3.mp4"
+        },
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+      },
+      "city": {
+        "started": {
+          "visibility": "visible",
+          "inView": "1",
+          "pageVisible": "1",
+          "userPaused": "0",
+          "paused": false,
+          "time": 0.5849,
+          "src": "/brand/packjoyu-industrial-city-v3-loop-1384.mp4"
+        },
+        "hidden": {
+          "visibility": "hidden",
+          "inView": "1",
+          "pageVisible": "0",
+          "userPaused": "0",
+          "paused": true,
+          "time": 0.645,
+          "src": "/brand/packjoyu-industrial-city-v3-loop-1384.mp4"
+        },
+        "resumed": {
+          "visibility": "visible",
+          "inView": "1",
+          "pageVisible": "1",
+          "userPaused": "0",
+          "paused": false,
+          "time": 0.6697,
+          "src": "/brand/packjoyu-industrial-city-v3-loop-1384.mp4"
+        },
+        "manuallyPaused": {
+          "visibility": "visible",
+          "inView": "1",
+          "pageVisible": "1",
+          "userPaused": "1",
+          "paused": true,
+          "time": 0.8467,
+          "src": "/brand/packjoyu-industrial-city-v3-loop-1384.mp4"
+        },
+        "hiddenPaused": {
+          "visibility": "hidden",
+          "inView": "1",
+          "pageVisible": "0",
+          "userPaused": "1",
+          "paused": true,
+          "time": 0.8467,
+          "src": "/brand/packjoyu-industrial-city-v3-loop-1384.mp4"
+        },
+        "restoredPaused": {
+          "visibility": "visible",
+          "inView": "1",
+          "pageVisible": "1",
+          "userPaused": "1",
+          "paused": true,
+          "time": 0.8467,
+          "src": "/brand/packjoyu-industrial-city-v3-loop-1384.mp4"
+        },
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+      }
+    },
+    "gifs": [
+      {
+        "file": "visitor-en-1920.gif",
+        "sha256": "4284b6e1efc8003a5474d3a4e9058d98c3d1a3aaf2a36498c818686894eccf9a",
+        "bytes": 703857,
+        "dimensions": [
+          1200,
+          676
+        ],
+        "frames": 60,
+        "durationMs": 12000
+      },
+      {
+        "file": "visitor-ru-1440.gif",
+        "sha256": "23e67060adca5e46e44d473f48aa0591b74e20741a200d900efa6432d149fc22",
+        "bytes": 550642,
+        "dimensions": [
+          1100,
+          688
+        ],
+        "frames": 60,
+        "durationMs": 12000
+      },
+      {
+        "file": "visitor-ru-390.gif",
+        "sha256": "d91d4d87b628853b8ba145c14253be786eb9badfbb1c4d046b82c84606df65b2",
+        "bytes": 228080,
+        "dimensions": [
+          390,
+          844
+        ],
+        "frames": 60,
+        "durationMs": 12000
+      }
+    ]
+  },
+  "a3": {
+    "verifiedCounts": {
+      "all": 293,
+      "main": 262,
+      "model": 14,
+      "consent": 14,
+      "errors": 2,
+      "flow": 1
+    },
+    "expectedByWorkflow": {
+      "all": 289,
+      "main": 258,
+      "model": 14,
+      "consent": 14,
+      "errors": 2,
+      "flow": 1
+    },
+    "completeDisjointPartition": true,
+    "collectionGate": "blocked: workflow scope outside implementation"
+  },
+  "decisions": [
+    {
+      "label": "M7-T1:impl:media-contract",
+      "model": "jev-1.14.0",
+      "line": "adjudicate: pick=A(low 0.24) spec_change=yes(0.67) outside_stack=no(0.28) needs_owner=no(0.25) reversible=yes(0.77) adopt=take(A)",
+      "options": {
+        "A": "Verify the current published derivatives using landed asset identities and direct media decode/visual comparison; independently verify the exact held masters and check the company provenance; record stale assertions and route task wording/reference cleanup to the review patch, retaining missing evidence explicitly.",
+        "B": "Treat the stated runtime GIF clause as an incomplete release gate, collect factual browser/held checks, and defer deciding whether to restore web GIF delivery or revise the criterion to an authorized review. No runtime change or pretend pass."
+      },
+      "selected": "A"
+    },
+    {
+      "label": "M7-T1:impl:ci-collection",
+      "model": "jev-1.14.0",
+      "line": "adjudicate: pick=A(low 0.44) spec_change=no(0.34) outside_stack=no(0.17) needs_owner=no(0.20) reversible=yes(0.80) adopt=take(A)",
+      "options": {
+        "A": "Retain a normal registered Playwright spec and present a precise CI path scope issue. Run it locally, demonstrate collection impact, and leave ready status blocked until the review scope patch. An explicitly draft PR may carry evidence only if permissible.",
+        "B": "Publish a documented separate manual acceptance config within docs/acceptance/visitor-media, with an explicit opt-in registration flag for the new spec. Report frozen A3 coverage as incomplete and hand CI integration to review. Do not use test.skip or claim task CI coverage.",
+        "C": "Use existing upstream browser tests and an untracked planning probe for the new cross-module evidence. Leave the required tracked spec and CI integration incomplete pending review scope patch."
+      },
+      "selected": "A"
+    }
+  ],
+  "upstream": {
+    "expected": 28,
+    "unexpected": 0,
+    "flaky": 0,
+    "skipped": 0
+  }
+}

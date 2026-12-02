@@ -1,0 +1,54 @@
+{
+  "files": [
+    {
+      "path": "public/brand/company/company-introduction-v3-en-crop-1440.972e7f35.webp",
+      "sha256": "972e7f35bab8c5656efe07362c28b3a4930a16bec380f1c3f1e31b5471328ba8",
+      "sourceCommit": "4da3ff44da9c8111b0baf8fc508b3043a1f01b8d"
+    },
+    {
+      "path": "public/brand/company/company-introduction-v3-en-crop-480.5094aa86.webp",
+      "sha256": "5094aa86070e7c448f9041fb5a6318b04f8fd14f8902786c85ef85acb6414473",
+      "sourceCommit": "4da3ff44da9c8111b0baf8fc508b3043a1f01b8d"
+    },
+    {
+      "path": "public/brand/company/company-introduction-v3-en-crop-960.ee4a5713.webp",
+      "sha256": "ee4a571317bd98ade1c17b7ecc87a75ddc649b594314138f0213a4f6800266c8",
+      "sourceCommit": "4da3ff44da9c8111b0baf8fc508b3043a1f01b8d"
+    },
+    {
+      "path": "public/brand/company/company-introduction-v3-en-w1600.7033e7eb.webp",
+      "sha256": "7033e7eb97af4ff5d58e1570f0670bc23968bd42a754dab146ed62eca8addd76",
+      "sourceCommit": "4da3ff44da9c8111b0baf8fc508b3043a1f01b8d"
+    },
+    {
+      "path": "public/brand/company/company-introduction-v3-en-w2400.fdff20de.webp",
+      "sha256": "fdff20de20efd12d556434d7a434db0d73443f2b4a3ebfa3d07aee1fb762655c",
+      "sourceCommit": "4da3ff44da9c8111b0baf8fc508b3043a1f01b8d"
+    },
+    {
+      "path": "public/brand/company/company-introduction-v3-en-w800.77f0c95d.webp",
+      "sha256": "77f0c95dcfb53a2abb0225cf8241372aee4b3400336f695419cf05c8dddb3e14",
+      "sourceCommit": "4da3ff44da9c8111b0baf8fc508b3043a1f01b8d"
+    },
+    {
+      "path": "public/brand/packjoyu-industrial-city-v3-loop-1384.mp4",
+      "sha256": "729e4961a0df639f3f3605f70df388e976d34bf8b9fd1ee6f5a85765222efbd2",
+      "sourceCommit": "53f8e823f73bf8fc3108fbd4802726a7878b0d7c"
+    },
+    {
+      "path": "public/brand/packjoyu-industrial-city-v3-loop-2000.mp4",
+      "sha256": "844bf7e8238ceb3092c2e36dfecc5d0fd8af951694190a80bdb44f81d7840eb4",
+      "sourceCommit": "53f8e823f73bf8fc3108fbd4802726a7878b0d7c"
+    },
+    {
+      "path": "public/brand/packjoyu-industrial-city-v3-loop-poster-1384.webp",
+      "sha256": "e01e17e62f3c46027f3eb90242fb3a286630b232ab491d3fe806ed798d1013fa",
+      "sourceCommit": "4bf90f61205f25f112cf9d84547f682546116c40"
+    },
+    {
+      "path": "public/brand/packjoyu-industrial-city-v3-loop-poster-2000.webp",
+      "sha256": "5c0b8bfa653c142b323e579b6b92e199215db9f234257c30a732f9284c9cfd5d",
+      "sourceCommit": "4bf90f61205f25f112cf9d84547f682546116c40"
+    }
+  ]
+}
