@@ -903,7 +903,7 @@ jobs:
           grep -Fqx $'tests/admin-self-rebind.db.test.ts\tpass=17\tfail=0\tskip=0\ttodo=0\tcancelled=0' /tmp/m3t20-http-gate.txt
       # 各段使用同一构建产物并独立启动应用，逐源用例另用空白 PG 数据库。
       # 建单源码预算 5/3/3，认证源码预算 29/7/7；不是服务器请求实测计数。
-      - name: 核对 A3 收集分区并准备执行器（253 + 14 + 14 + 2 + 1 = 284）
+      - name: 核对 A3 收集分区并准备执行器（258 + 14 + 14 + 2 + 1 = 289）
         id: e2e_partition
         shell: bash
         run: |
@@ -940,9 +940,9 @@ jobs:
             groups[name] = rows;
             assert.equal(new Set(rows.map(row => row.key)).size, rows.length, `${name}: duplicate tests`);
           }
-          assert.deepEqual(Object.fromEntries(Object.entries(groups).map(([name, rows]) => [name, rows.length])), { all: 284, main: 253, model: 14, consent: 14, errors: 2, flow: 1 });
+          assert.deepEqual(Object.fromEntries(Object.entries(groups).map(([name, rows]) => [name, rows.length])), { all: 289, main: 258, model: 14, consent: 14, errors: 2, flow: 1 });
           const parts = [...groups.main, ...groups.model, ...groups.consent, ...groups.errors, ...groups.flow].map(row => row.key);
-          assert.equal(new Set(parts).size, 284, 'Partitions overlap');
+          assert.equal(new Set(parts).size, 289, 'Partitions overlap');
           assert.deepEqual(parts.sort(), groups.all.map(row => row.key).sort(), 'Partitions omit or change tests');
           const errors = [
             'E1 真实 400：搜索 101 字符 / 备注 5001 字符错误与纠正恢复',
@@ -976,10 +976,18 @@ jobs:
           const chatRoundtrip = groups.main.filter(row => row.file === 'chat-human-roundtrip.spec.ts');
           assert.equal(chatRoundtrip.length, 5, 'Expected five human chat roundtrip tests in main partition');
           assert.ok(chatRoundtrip.every(item => groups.all.some(row => row.key === item.key)), 'Missing human chat roundtrip tests from all collection');
+          const productContact = groups.main.filter(row => row.file === 'product-contact.spec.ts');
+          assert.deepEqual(productContact.map(row => row.title).sort(), [
+            'M2-T8 real product consultation and human reply en 1920',
+            'M2-T8 real product consultation and human reply ru 1440',
+            'M2-T8 real product consultation and human reply ru 390',
+            'M2-T8 lost response reuses the first receipt after closing and changing cards',
+            'M2-T8 real database rejection has no receipt and retains the draft until manual retry',
+          ].sort());
           const enrollment = groups.main.filter(row => row.file === 'admin-enrollment-ui.spec.ts');
           assert.deepEqual(enrollment.map(row => row.title).sort(), [process.env.A3_ENROLLMENT_ENTRY, process.env.A3_ENROLLMENT_LIFECYCLE].sort());
           writeFileSync('e2e-evidence/collection/partition.json', JSON.stringify(groups, null, 2) + '\n');
-          console.log('A3_COLLECTION all=284 main=253 model=14 consent=14 errors=2 flow=1 disjoint=true complete=true');
+          console.log('A3_COLLECTION all=289 main=258 model=14 consent=14 errors=2 flow=1 disjoint=true complete=true');
           console.log('A3_STATS_CORE_API_COLLECTED file=stats-core-api.spec.ts segment=main count=1');
           EOF
           driver_dir=$(mktemp -d "${RUNNER_TEMP:?}/nbshiyan-e2e-a3.XXXXXXXX")
@@ -1001,7 +1009,7 @@ jobs:
           set -Eeuo pipefail
           segment=${1:?SEGMENT_REQUIRED}
           # A3 主分区的独立子段各用一个应用进程，隔离限流和测试数据。
-          mapfile -t main_files < <(ls e2e/*.spec.ts | grep -v -E '/(model-events|analytics-consent|consent-writes|stats-core-api|stats-page|stats-source-states|admin-login-ui|chat-operator-inbox|chat-human-roundtrip|admin-enrollment-ui)\.spec\.ts$')
+          mapfile -t main_files < <(ls e2e/*.spec.ts | grep -v -E '/(model-events|analytics-consent|consent-writes|stats-core-api|stats-page|stats-source-states|admin-login-ui|chat-operator-inbox|chat-human-roundtrip|product-contact|admin-enrollment-ui)\.spec\.ts$')
           enrollment_title=
           case "$segment" in
             main-enrollment-entry) enrollment_title="$A3_ENROLLMENT_ENTRY" ;;
@@ -1016,6 +1024,7 @@ jobs:
               args=(e2e/admin-enrollment-ui.spec.ts --grep "${enrollment_title}$" --reporter=list,json) ;;
             main-chat-inbox) args=(e2e/chat-operator-inbox.spec.ts --reporter=list,json) ;;
             main-chat-roundtrip) args=(e2e/chat-human-roundtrip.spec.ts --reporter=list,json) ;;
+            main-product-contact) args=(e2e/product-contact.spec.ts --reporter=list,json) ;;
             m7t3-analytics) args=(e2e/analytics-integration.spec.ts --reporter=list,json) ;;
             model) args=(e2e/model-events.spec.ts) ;;
             consent) args=(e2e/analytics-consent.spec.ts e2e/consent-writes.spec.ts) ;;
@@ -1043,7 +1052,7 @@ jobs:
           node "$A3_DRIVER_DIR/ports.cjs" > "$evidence/port-before.log" 2>&1
           [[ ! -e .next/standalone-server.log && ! -e "$evidence/standalone-server.log" ]] || { echo 'A3_STALE_SERVER_LOG' >&2; exit 1; }
           export PLAYWRIGHT_HTML_OUTPUT_DIR="playwright-report/$segment"
-          if [[ "$segment" == main-stats-source-states || "$segment" == main-chat-inbox || "$segment" == main-chat-roundtrip || "$segment" == m7t3-analytics || -n "$enrollment_title" ]]; then
+          if [[ "$segment" == main-stats-source-states || "$segment" == main-chat-inbox || "$segment" == main-chat-roundtrip || "$segment" == main-product-contact || "$segment" == m7t3-analytics || -n "$enrollment_title" ]]; then
             export PLAYWRIGHT_JSON_OUTPUT_NAME="$evidence/playwright.json"
           fi
           set +e
@@ -1063,6 +1072,7 @@ jobs:
           stats_source_status=0
           chat_inbox_status=0
           chat_roundtrip_status=0
+          product_contact_status=0
           enrollment_status=0
           if [[ "$segment" == main ]]; then
             if [[ "$log_status" != 0 ]] || ! grep -c '^{"type":"rum"' "$evidence/standalone-server.log" > "$evidence/rum-count.txt"; then
@@ -1125,7 +1135,7 @@ jobs:
               stats_source_status=1
             fi
           fi
-          if [[ "$segment" == main-chat-inbox || "$segment" == main-chat-roundtrip ]]; then
+          if [[ "$segment" == main-chat-inbox || "$segment" == main-chat-roundtrip || "$segment" == main-product-contact ]]; then
             if ! node --input-type=module - "$evidence/playwright.json" "$evidence" "$segment" <<'NODE'
           import assert from 'node:assert/strict';
           import { readFileSync, writeFileSync } from 'node:fs';
@@ -1133,6 +1143,7 @@ jobs:
           const { file, count, marker, proof } = {
             'main-chat-inbox': { file: 'chat-operator-inbox.spec.ts', count: 3, marker: 'M4T6_CHAT_INBOX', proof: 'chat-inbox.txt' },
             'main-chat-roundtrip': { file: 'chat-human-roundtrip.spec.ts', count: 5, marker: 'M4T14_CHAT_ROUNDTRIP', proof: 'chat-roundtrip.txt' },
+            'main-product-contact': { file: 'product-contact.spec.ts', count: 5, marker: 'M2T8_PRODUCT_CONTACT', proof: 'product-contact.txt' },
           }[segment];
           const report = JSON.parse(readFileSync(reportPath, 'utf8'));
           const collection = JSON.parse(readFileSync('e2e-evidence/collection/partition.json', 'utf8'));
@@ -1162,7 +1173,11 @@ jobs:
           console.log(marker + '_EXECUTED passed=' + count + ' skipped=0 retry=0 flaky=0 unexpected=0 file=e2e/' + file);
           NODE
             then
-              if [[ "$segment" == main-chat-inbox ]]; then chat_inbox_status=1; else chat_roundtrip_status=1; fi
+              case "$segment" in
+                main-chat-inbox) chat_inbox_status=1 ;;
+                main-chat-roundtrip) chat_roundtrip_status=1 ;;
+                main-product-contact) product_contact_status=1 ;;
+              esac
             fi
           fi
           if [[ -n "$enrollment_title" ]]; then
@@ -1196,8 +1211,8 @@ jobs:
           release_status=0
           node "$A3_DRIVER_DIR/ports.cjs" > "$evidence/port-after.log" 2>&1 || release_status=$?
           if [[ "$release_status" == 0 ]]; then printf 'released=true\n' >> "$GITHUB_OUTPUT"; fi
-          printf 'test_exit=%s\ncapture_exit=%s\nlog_exit=%s\nrum_exit=%s\nstats_core_exit=%s\nstats_source_exit=%s\nchat_inbox_exit=%s\nchat_roundtrip_exit=%s\nenrollment_exit=%s\nrelease_exit=%s\n' "$test_status" "$capture_status" "$log_status" "$rum_status" "$stats_core_status" "$stats_source_status" "$chat_inbox_status" "$chat_roundtrip_status" "$enrollment_status" "$release_status" > "$evidence/result.txt"
-          if (( test_status != 0 || capture_status != 0 || log_status != 0 || rum_status != 0 || stats_core_status != 0 || stats_source_status != 0 || chat_inbox_status != 0 || chat_roundtrip_status != 0 || enrollment_status != 0 || release_status != 0 )); then exit 1; fi
+          printf 'test_exit=%s\ncapture_exit=%s\nlog_exit=%s\nrum_exit=%s\nstats_core_exit=%s\nstats_source_exit=%s\nchat_inbox_exit=%s\nchat_roundtrip_exit=%s\nproduct_contact_exit=%s\nenrollment_exit=%s\nrelease_exit=%s\n' "$test_status" "$capture_status" "$log_status" "$rum_status" "$stats_core_status" "$stats_source_status" "$chat_inbox_status" "$chat_roundtrip_status" "$product_contact_status" "$enrollment_status" "$release_status" > "$evidence/result.txt"
+          if (( test_status != 0 || capture_status != 0 || log_status != 0 || rum_status != 0 || stats_core_status != 0 || stats_source_status != 0 || chat_inbox_status != 0 || chat_roundtrip_status != 0 || product_contact_status != 0 || enrollment_status != 0 || release_status != 0 )); then exit 1; fi
           EOF
           {
             printf 'A3_DRIVER_DIR=%s\n' "$driver_dir"
@@ -1261,7 +1276,7 @@ jobs:
           assert.deepEqual(test.results.map(({ retry, status }) => ({ retry, status })), [{ retry: 0, status: 'passed' }]);
           console.log('M7T3_CHROMIUM_EXECUTED file=e2e/analytics-integration.spec.ts passed=1 skipped=0');
           NODE
-      - name: Playwright A3 运营收件箱（3/253，独立数据库与应用进程）
+      - name: Playwright A3 运营收件箱（3/258，独立数据库与应用进程）
         id: e2e_chat_inbox
         if: ${{ !cancelled() && steps.e2e_partition.outcome == 'success' }}
         shell: bash
@@ -1271,7 +1286,7 @@ jobs:
           export DATABASE_URL=postgresql://postgres:postgres@localhost:5432/m4t6_chat_inbox_e2e
           pnpm exec prisma db push --skip-generate
           bash "$A3_DRIVER_DIR/run.sh" main-chat-inbox
-      - name: Playwright A3 人工咨询闭环（5/253，独立数据库、应用进程与测试 cron）
+      - name: Playwright A3 人工咨询闭环（5/258，独立数据库、应用进程与测试 cron）
         id: e2e_chat_roundtrip
         if: ${{ !cancelled() && steps.e2e_partition.outcome == 'success' && steps.e2e_chat_inbox.outputs.released == 'true' }}
         shell: bash
@@ -1283,32 +1298,42 @@ jobs:
           export DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5432/m4t14_e2e_roundtrip
           pnpm exec prisma db push --skip-generate
           bash "$A3_DRIVER_DIR/run.sh" main-chat-roundtrip
-      - name: Playwright A3 主段（236/253，含同次 RUM 检查）
-        id: e2e_main
+      - name: Playwright A3 产品咨询闭环（5/258，独立数据库与应用进程）
+        id: e2e_product_contact
         if: ${{ !cancelled() && steps.e2e_partition.outcome == 'success' && steps.e2e_chat_roundtrip.outputs.released == 'true' }}
         shell: bash
+        run: |
+          set -Eeuo pipefail
+          psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -c 'CREATE DATABASE "m2t8_e2e_product_contact"'
+          export DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5432/m2t8_e2e_product_contact
+          pnpm exec prisma db push --skip-generate
+          bash "$A3_DRIVER_DIR/run.sh" main-product-contact
+      - name: Playwright A3 主段（236/258，含同次 RUM 检查）
+        id: e2e_main
+        if: ${{ !cancelled() && steps.e2e_partition.outcome == 'success' && steps.e2e_product_contact.outputs.released == 'true' }}
+        shell: bash
         run: bash "$A3_DRIVER_DIR/run.sh" main
-      - name: Playwright A3 主段统计用例（3/253，独立应用进程）
+      - name: Playwright A3 主段统计用例（3/258，独立应用进程）
         id: e2e_main_stats
         if: ${{ !cancelled() && steps.e2e_partition.outcome == 'success' && steps.e2e_main.outputs.released == 'true' }}
         shell: bash
         run: bash "$A3_DRIVER_DIR/run.sh" main-stats
-      - name: Playwright A3 主段登录界面用例（3/253，独立应用进程）
+      - name: Playwright A3 主段登录界面用例（3/258，独立应用进程）
         id: e2e_main_login
         if: ${{ !cancelled() && steps.e2e_partition.outcome == 'success' && steps.e2e_main_stats.outputs.released == 'true' }}
         shell: bash
         run: bash "$A3_DRIVER_DIR/run.sh" main-login
-      - name: Playwright A3 普通首次绑定（1/253，独立应用进程）
+      - name: Playwright A3 普通首次绑定（1/258，独立应用进程）
         id: e2e_enrollment_entry
         if: ${{ !cancelled() && steps.e2e_partition.outcome == 'success' && steps.e2e_main_login.outputs.released == 'true' }}
         shell: bash
         run: bash "$A3_DRIVER_DIR/run.sh" main-enrollment-entry
-      - name: Playwright A3 历史邀请离页清理（1/253，独立应用进程）
+      - name: Playwright A3 历史邀请离页清理（1/258，独立应用进程）
         id: e2e_enrollment_lifecycle
         if: ${{ !cancelled() && steps.e2e_partition.outcome == 'success' && steps.e2e_enrollment_entry.outputs.released == 'true' }}
         shell: bash
         run: bash "$A3_DRIVER_DIR/run.sh" main-enrollment-lifecycle
-      - name: Playwright A3 逐源状态用例（1/253，独立数据库与应用进程）
+      - name: Playwright A3 逐源状态用例（1/258，独立数据库与应用进程）
         id: e2e_source_states
         if: ${{ !cancelled() && steps.e2e_partition.outcome == 'success' && steps.e2e_enrollment_lifecycle.outputs.released == 'true' }}
         shell: bash
@@ -1350,6 +1375,7 @@ jobs:
           SOURCE_STATES_OUTCOME: ${{ steps.e2e_source_states.outcome }}
           CHAT_INBOX_OUTCOME: ${{ steps.e2e_chat_inbox.outcome }}
           CHAT_ROUNDTRIP_OUTCOME: ${{ steps.e2e_chat_roundtrip.outcome }}
+          PRODUCT_CONTACT_OUTCOME: ${{ steps.e2e_product_contact.outcome }}
           MODEL_OUTCOME: ${{ steps.e2e_model.outcome }}
           CONSENT_OUTCOME: ${{ steps.e2e_consent.outcome }}
           ERRORS_OUTCOME: ${{ steps.e2e_errors.outcome }}
@@ -1362,12 +1388,13 @@ jobs:
           SOURCE_STATES_RELEASED: ${{ steps.e2e_source_states.outputs.released }}
           CHAT_INBOX_RELEASED: ${{ steps.e2e_chat_inbox.outputs.released }}
           CHAT_ROUNDTRIP_RELEASED: ${{ steps.e2e_chat_roundtrip.outputs.released }}
+          PRODUCT_CONTACT_RELEASED: ${{ steps.e2e_product_contact.outputs.released }}
           MODEL_RELEASED: ${{ steps.e2e_model.outputs.released }}
           CONSENT_RELEASED: ${{ steps.e2e_consent.outputs.released }}
           ERRORS_RELEASED: ${{ steps.e2e_errors.outputs.released }}
           FLOW_RELEASED: ${{ steps.e2e_flow.outputs.released }}
         run: |
-          for segment in MAIN STATS LOGIN ENROLLMENT_ENTRY ENROLLMENT_LIFECYCLE SOURCE_STATES CHAT_INBOX CHAT_ROUNDTRIP MODEL CONSENT ERRORS FLOW; do
+          for segment in MAIN STATS LOGIN ENROLLMENT_ENTRY ENROLLMENT_LIFECYCLE SOURCE_STATES CHAT_INBOX CHAT_ROUNDTRIP PRODUCT_CONTACT MODEL CONSENT ERRORS FLOW; do
             outcome="${segment}_OUTCOME"
             released="${segment}_RELEASED"
             [[ ${!outcome} == success && ${!released} == true ]] || { echo "A3_SEGMENT_FAILED_OR_MISSING:$segment" >&2; exit 1; }
@@ -1379,7 +1406,8 @@ jobs:
           grep -Fxq 'M6T7_SOURCE_STATES_PASSED=1' e2e-evidence/main-stats-source-states/stats-source-states.txt || { echo 'A3_M6T7_SOURCE_STATES_EVIDENCE_MISSING' >&2; exit 1; }
           grep -Fxq 'M4T6_CHAT_INBOX_PASSED=3' e2e-evidence/main-chat-inbox/chat-inbox.txt || { echo 'A3_M4T6_CHAT_INBOX_EVIDENCE_MISSING' >&2; exit 1; }
           grep -Fxq 'M4T14_CHAT_ROUNDTRIP_PASSED=5' e2e-evidence/main-chat-roundtrip/chat-roundtrip.txt || { echo 'A3_M4T14_CHAT_ROUNDTRIP_EVIDENCE_MISSING' >&2; exit 1; }
-          echo 'A3_SUMMARY segments=12 released=12 chat_roundtrip_passed=5'
+          grep -Fxq 'M2T8_PRODUCT_CONTACT_PASSED=5' e2e-evidence/main-product-contact/product-contact.txt || { echo 'A3_M2T8_PRODUCT_CONTACT_EVIDENCE_MISSING' >&2; exit 1; }
+          echo 'A3_SUMMARY segments=13 released=13 chat_roundtrip_passed=5 product_contact_passed=5'
       - if: always()
         uses: actions/upload-artifact@v4
         with:
