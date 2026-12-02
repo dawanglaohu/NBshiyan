@@ -13,6 +13,12 @@ export type PublicRouteId = keyof typeof PUBLIC_ROUTES;
 
 /** Admin routes registered by this layer; display hint only, never authorization. */
 export const ADMIN_ROUTES = {
+  account: {
+    id: 'admin-account',
+    path: '/admin/account',
+    entryId: 'admin-account-link',
+    roles: ['ADMIN', 'SALES', 'EDITOR'] as const,
+  },
   chat: {
     id: 'admin-chat',
     path: '/admin/chat',

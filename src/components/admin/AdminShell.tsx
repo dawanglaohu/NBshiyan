@@ -145,6 +145,8 @@ export default function AdminShell({ children, role }: { children: React.ReactNo
             <>
               <span className="adm-account-name">{account.name ?? account.email}</span>
               <span className="adm-account-role" data-testid="admin-account-role">{account.role}</span>
+              <Link href={ADMIN_ROUTES.account.path} prefetch={false} data-testid={ADMIN_ROUTES.account.entryId}
+                aria-current={path === ADMIN_ROUTES.account.path ? 'page' : undefined} lang="en">Personal information</Link>
             </>
           ) : (
             <span className="adm-account-loading" aria-live="polite">正在读取账号…</span>
