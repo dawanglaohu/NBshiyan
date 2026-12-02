@@ -345,8 +345,31 @@ for (const flow of [
   });
 }
 
+async function waitForRateLimitCheck(page: Page, code: string) {
+  await page.route('**' + API + '/reauth', (route) => route.fulfill({
+    status: 429,
+    headers: { 'Retry-After': '10' },
+    json: { error: 'rate_limited', requestId: randomUUID() },
+  }), { times: 1 });
+  const { response, payload } = await reauth(page, code, 'LOGIN_MODE');
+  expect(response.status()).toBe(429);
+  expect(response.headers()['retry-after']).toBe('10');
+  expect(payload).not.toHaveProperty('token');
+
+  const dialog = page.getByTestId('reauth-dialog');
+  await expect(dialog.getByRole('alert')).toContainText('Wait before trying again.');
+  await expect(dialog.getByTestId('reauth-password')).toHaveCount(0);
+  await expect(dialog.getByTestId('reauth-totp')).toHaveCount(0);
+  const check = dialog.getByTestId('account-check-result');
+  await page.clock.fastForward(5_000);
+  await expect(check).toBeDisabled();
+  await page.clock.fastForward(5_000);
+  await expect(check).toBeEnabled();
+  await expect(dialog.getByTestId('reauth-submit')).toHaveCount(0);
+}
+
 test('M3-T12 rejected credentials, used time step and real 409 preserve the current mode', async ({ page }) => {
-  test.setTimeout(90_000);
+  test.setTimeout(115_000);
   const actor = await fixture();
   const usedCode = await openAccount(page, actor);
   const writes = observeWrites(page);
@@ -363,7 +386,33 @@ test('M3-T12 rejected credentials, used time step and real 409 preserve the curr
   await expect(dialog.getByRole('alert')).toContainText('Wait for the next authenticator code.');
   expect(writes).toEqual(['POST ' + API + '/reauth', 'POST ' + API + '/reauth']);
 
-  await validGrant(page, await freshCode(actor), 'LOGIN_MODE');
+  const requests: string[] = [];
+  page.on('request', (request) => {
+    const pathname = new URL(request.url()).pathname;
+    if ([API, API + '/reauth', API + '/login-mode'].includes(pathname)) {
+      requests.push(request.method() + ' ' + pathname);
+    }
+  });
+  await page.clock.install();
+
+  await test.step('R2 waits before GET 200 and requires a manual verification', async () => {
+    await waitForRateLimitCheck(page, usedCode);
+    expect(requests).toEqual(['POST ' + API + '/reauth']);
+    await dialog.getByRole('button', { name: 'Close', exact: true }).click();
+    await page.getByTestId('login-mode-toggle').click();
+    await expect(dialog.getByTestId('reauth-submit')).toHaveCount(0);
+
+    const { response, payload } = await submitAndRead(page, '', 'GET', () => dialog.getByTestId('account-check-result').click());
+    expect(response.status()).toBe(200);
+    expect(AccountDTOSchema.parse(payload).currentDevice.current).toBe(true);
+    await expect(dialog.getByTestId('reauth-password')).toHaveValue('');
+    await expect(dialog.getByTestId('reauth-totp')).toHaveValue('');
+    await expect(dialog.getByTestId('reauth-submit')).toBeEnabled();
+    expect(requests).toEqual(['POST ' + API + '/reauth', 'GET ' + API]);
+
+    await validGrant(page, await freshCode(actor), 'LOGIN_MODE');
+    expect(requests).toEqual(['POST ' + API + '/reauth', 'GET ' + API, 'POST ' + API + '/reauth']);
+  });
   // Isolate the existing conflict branch after grant issuance while the device remains valid.
   await db.user.update({ where: { id: actor.user.id }, data: { totpSecret: null } });
   const { response, payload } = await submitAndRead(page, '/login-mode', 'PATCH', () => page.getByTestId('reauth-confirm').click());
@@ -373,6 +422,22 @@ test('M3-T12 rejected credentials, used time step and real 409 preserve the curr
   await dialog.getByRole('button', { name: 'Close', exact: true }).click();
   await expect(page.getByTestId('login-mode-toggle')).not.toBeChecked();
   expect(AccountDTOSchema.parse(await (await page.request.get(API)).json()).passwordlessEnabled).toBe(false);
+
+  await test.step('R2 sends an invalid device to sign-in after GET 401', async () => {
+    await enterVerification(page, 'login-mode-toggle');
+    requests.length = 0;
+    await waitForRateLimitCheck(page, usedCode);
+    expect(requests).toEqual(['POST ' + API + '/reauth']);
+    await db.user.update({ where: { id: actor.user.id }, data: { sessionVersion: { increment: 1 } } });
+    const [read] = await Promise.all([
+      accountResponse(page, '', 'GET'),
+      dialog.getByTestId('account-check-result').click(),
+    ]);
+    expect(read.status()).toBe(401);
+    await expect(page).toHaveURL(/\/admin-login$/);
+    await expect(page.getByTestId('login-submit')).toBeVisible();
+    expect(requests).toEqual(['POST ' + API + '/reauth', 'GET ' + API]);
+  });
 });
 
 test('M3-T12 expired and wrong-purpose grants require a new verification', async ({ page }) => {
@@ -442,32 +507,48 @@ test('M3-T12 passwordless sign-in has no sensitive fallback and closing clears c
   expect(AccountDTOSchema.parse(await (await page.request.get(API)).json()).passwordlessEnabled).toBe(true);
 });
 
-test('M3-T12 missing write response never replays and offers a safe settings read', async ({ page }) => {
-  test.setTimeout(85_000);
-  const actor = await fixture();
-  await openAccount(page, actor);
-  const writes = observeWrites(page);
-  await enterVerification(page, 'login-mode-toggle');
-  await validGrant(page, await freshCode(actor), 'LOGIN_MODE');
-  const oldCookie = await currentSession(page);
-  let receivedStatus: number | undefined;
-  await page.route('**' + API + '/login-mode', async (route) => {
-    const response = await route.fetch({ maxRetries: 0 });
-    receivedStatus = response.status();
-    await route.abort('connectionreset');
-  });
-  await page.getByTestId('reauth-confirm').click();
-  const dialog = page.getByTestId('reauth-dialog');
-  await expect(dialog.getByRole('alert')).toHaveText('The change could not be confirmed. Check your current settings before trying again.');
-  expect(receivedStatus).toBe(200);
-  await page.waitForTimeout(15_000);
-  const [read] = await Promise.all([
-    page.waitForResponse((response) => new URL(response.url()).pathname === API && response.request().method() === 'GET'),
-    page.getByTestId('account-check-result').click(),
-  ]);
-  expect(read.status()).toBe(401);
-  await expect(dialog.getByRole('link', { name: 'Sign in again' })).toBeVisible();
-  expect(writes).toEqual(['POST ' + API + '/reauth', 'PATCH ' + API + '/login-mode']);
-  expect((await page.request.get(API, { headers: { cookie: oldCookie } })).status()).toBe(401);
-  expect((await db.user.findUniqueOrThrow({ where: { id: actor.user.id } })).passwordlessEnabled).toBe(true);
+test('M3-T12 missing write response never replays and offers a safe settings read', async ({ browser, baseURL }) => {
+  test.setTimeout(145_000);
+  for (const dismissal of ['Escape', 'Close'] as const) {
+    await test.step('R1 sign in again after ' + dismissal, async () => {
+      const context = await browser.newContext({ baseURL, locale: 'en-US' });
+      try {
+        const page = await context.newPage();
+        const actor = await fixture();
+        await openAccount(page, actor);
+        const writes = observeWrites(page);
+        await enterVerification(page, 'login-mode-toggle');
+        await validGrant(page, await freshCode(actor), 'LOGIN_MODE');
+        const oldCookie = await currentSession(page);
+        let receivedStatus: number | undefined;
+        await page.route('**' + API + '/login-mode', async (route) => {
+          const response = await route.fetch({ maxRetries: 0 });
+          receivedStatus = response.status();
+          await route.abort('connectionreset');
+        });
+        await page.getByTestId('reauth-confirm').click();
+        const dialog = page.getByTestId('reauth-dialog');
+        await expect(dialog.getByRole('alert')).toHaveText('The change could not be confirmed. Check your current settings before trying again.');
+        expect(receivedStatus).toBe(200);
+        await page.waitForTimeout(15_000);
+        expect(writes).toEqual(['POST ' + API + '/reauth', 'PATCH ' + API + '/login-mode']);
+        const [read] = await Promise.all([
+          accountResponse(page, '', 'GET'),
+          page.getByTestId('account-check-result').click(),
+        ]);
+        expect(read.status()).toBe(401);
+        await expect(dialog.getByRole('link', { name: 'Sign in again' })).toBeVisible();
+        if (dismissal === 'Escape') await page.keyboard.press('Escape');
+        else await dialog.getByRole('button', { name: 'Close', exact: true }).click();
+        await expect(page).toHaveURL(/\/admin-login$/);
+        await expect(page.getByTestId('login-submit')).toBeVisible();
+        expect((await page.request.get(API, { headers: { cookie: oldCookie } })).status()).toBe(401);
+        expect((await db.user.findUniqueOrThrow({ where: { id: actor.user.id } })).passwordlessEnabled).toBe(true);
+        await visibleSignIn(page, actor, 'totp');
+        expect(writes).toEqual(['POST ' + API + '/reauth', 'PATCH ' + API + '/login-mode']);
+      } finally {
+        await context.close();
+      }
+    });
+  }
 });

@@ -11,6 +11,8 @@ import { ReauthRequestSchema, type ActionGrantDTO, type ActionPurpose, type Acco
 import { AUTH_ROUTES } from '@/lib/navigation/routes';
 import styles from '@/app/admin/account/account.module.css';
 
+export type ReauthRateLimit = { retryAt: number; message: string };
+
 type Props = {
   locale: ClientLocale;
   purpose: ActionPurpose;
@@ -19,6 +21,8 @@ type Props = {
   fields?: ReactNode;
   onClose: () => void;
   onSessionLost: () => void;
+  rateLimit: ReauthRateLimit | null;
+  onRateLimitChange: (limit: ReauthRateLimit | null) => void;
   onAccountRead?: (account: AccountDTO | undefined) => void;
   onConfirm: (actionGrant: string, signal: AbortSignal, form: FormData) => Promise<ClientApiFailure | undefined>;
 };
@@ -33,14 +37,14 @@ function outcomeUnknown(failure: ClientApiFailure): boolean {
 
 /** Each opening owns one immutable purpose and target. Mount a new dialog for a new action. */
 export default function ReauthDialog({
-  locale, purpose, targetId, description, fields, onClose, onSessionLost, onAccountRead, onConfirm,
+  locale, purpose, targetId, description, fields, onClose, onSessionLost, rateLimit, onRateLimitChange, onAccountRead, onConfirm,
 }: Props) {
   const copy = (locale === 'ru' ? ruMessages : enMessages).AdminAccount;
-  const [step, setStep] = useState<Step>('verify');
-  const [error, setError] = useState('');
+  const [step, setStep] = useState<Step>(rateLimit ? 'check-verification' : 'verify');
+  const [error, setError] = useState(rateLimit?.message ?? '');
   const [codeUsed, setCodeUsed] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [retryAt, setRetryAt] = useState(0);
+  const [retryAt, setRetryAt] = useState(rateLimit?.retryAt ?? 0);
   const formRef = useRef<HTMLFormElement>(null);
   const errorRef = useRef<HTMLParagraphElement>(null);
   const confirmRef = useRef<HTMLButtonElement>(null);
@@ -100,7 +104,8 @@ export default function ReauthDialog({
   function close() {
     if (active.current && step === 'confirm') return;
     discard();
-    onClose();
+    if (step === 'signed-out') onSessionLost();
+    else onClose();
   }
 
   async function run(work: (signal: AbortSignal) => Promise<void>) {
@@ -154,7 +159,15 @@ export default function ReauthDialog({
       const result = await postReauth(request.data, { locale, signal });
       if (signal.aborted) return;
       if (!result.ok) {
-        showFailure(result, 'check-verification');
+        if (result.status === 429) {
+          const limit = { retryAt: Date.now() + (result.retryAfterMs ?? 0), message: result.text };
+          onRateLimitChange(limit);
+          setRetryAt(limit.retryAt);
+          setStep('check-verification');
+          setError(limit.message);
+        } else {
+          showFailure(result, 'check-verification');
+        }
         return;
       }
       if (result.data.purpose !== purpose || Date.parse(result.data.expiresAt) <= Date.now()) {
@@ -190,10 +203,15 @@ export default function ReauthDialog({
       if (signal.aborted) return;
       if (result.ok) {
         onAccountRead?.(result.data);
+        if (rateLimit) onRateLimitChange(null);
         const checkingVerification = step === 'check-verification';
         setStep(checkingVerification ? 'verify' : 'checked');
         setError(checkingVerification ? copy.nextCode : copy.checked);
-      } else if (result.action === 'login') {
+      } else if (result.action === 'login' || result.status === 401) {
+        if (rateLimit) {
+          onSessionLost();
+          return;
+        }
         onAccountRead?.(undefined);
         setStep('signed-out');
         setError(copy.checkedSignedOut);
@@ -231,7 +249,8 @@ export default function ReauthDialog({
         </form>
       )}
       {(step === 'check-verification' || step === 'check-change') && (
-        <Button busy={busy} busyLabel={copy.loading} onClick={checkAccount} data-testid="account-check-result">
+        <Button busy={busy} busyLabel={copy.loading} disabled={retryAt > 0}
+          onClick={checkAccount} data-testid="account-check-result">
           {copy.checkSettings}
         </Button>
       )}

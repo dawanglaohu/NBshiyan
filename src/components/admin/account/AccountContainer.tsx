@@ -9,7 +9,7 @@ import { adaptApiError, type ClientLocale } from '@/lib/client/api-errors';
 import type { AccountDTO } from '@/lib/contracts/account';
 import { AUTH_ROUTES } from '@/lib/navigation/routes';
 import styles from '@/app/admin/account/account.module.css';
-import ReauthDialog from './ReauthDialog';
+import ReauthDialog, { type ReauthRateLimit } from './ReauthDialog';
 
 type Intent =
   | { purpose: 'LOGIN_MODE'; passwordlessEnabled: boolean }
@@ -29,6 +29,7 @@ export default function AccountContainer({ locale }: { locale: ClientLocale }) {
   const copy = (locale === 'ru' ? ruMessages : enMessages).AdminAccount;
   const [account, setAccount] = useState<AccountDTO>();
   const [intent, setIntent] = useState<Intent>();
+  const [reauthRateLimit, setReauthRateLimit] = useState<ReauthRateLimit | null>(null);
   const [error, setError] = useState('');
   const [recovery, setRecovery] = useState<string>();
   const [readVersion, setReadVersion] = useState(0);
@@ -142,6 +143,7 @@ export default function AccountContainer({ locale }: { locale: ClientLocale }) {
       {intent && (
         <ReauthDialog locale={locale} purpose={intent.purpose} description={description} onClose={closeDialog}
           onSessionLost={goToLogin} onAccountRead={setAccount}
+          rateLimit={reauthRateLimit} onRateLimitChange={setReauthRateLimit}
           fields={intent.purpose === 'PASSWORD' && (
             <Input name="newPassword" label={copy.newPassword} description={copy.passwordHint} type="password"
               autoComplete="new-password" minLength={12} maxLength={200} required data-testid="account-new-password" />
