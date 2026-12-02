@@ -179,6 +179,8 @@ if (enabled) test('M7-T3 E-42/E-61/E-63: browser consent and real GLB through sc
       await setConsent(collect, banner.getByRole('button', { name: 'Reject all' }), false);
       const rejectedModel = await catalog(collect);
       await expect(rejectedModel).toHaveAttribute('data-framed', '1', { timeout: 60_000 });
+      const slug = await rejectedModel.getAttribute('data-slug');
+      if (!slug) throw new Error('The operated product viewport must identify its product');
       const rotate = collect.locator('article.card').first().getByTestId('model-rotate-right');
       const azimuth = await rejectedModel.getAttribute('data-azimuth');
       await rotate.click();
@@ -217,8 +219,9 @@ if (enabled) test('M7-T3 E-42/E-61/E-63: browser consent and real GLB through sc
       await expect(collect.locator('html')).toHaveAttribute('data-analytics-collecting', 'true');
       await collect.route(modelAsset, (route) => route.abort('failed'));
       const failedModel = await catalog(collect);
+      await expect(failedModel).toHaveAttribute('data-slug', slug);
       await expect(failedModel.getByTestId('model-fallback')).toHaveAttribute('data-reason', 'LOAD_ERROR', { timeout: 45_000 });
-      await expect.poll(() => db.analyticsEvent.count({ where: { failureReason: 'LOAD_ERROR' } })).toBeGreaterThan(0);
+      await expect.poll(() => db.analyticsEvent.count({ where: { productSlug: slug, failureReason: 'LOAD_ERROR' } })).toBeGreaterThan(0);
       await waitForFlush();
       const firstRound = await rollup();
       const failed = await statsAfter(page, () => page.getByTestId('stats-refresh').click());
@@ -237,15 +240,16 @@ if (enabled) test('M7-T3 E-42/E-61/E-63: browser consent and real GLB through sc
         await route.abort('failed').catch(() => {});
       });
       const timedModel = await catalog(collect);
+      await expect(timedModel).toHaveAttribute('data-slug', slug);
       await expect(timedModel.getByTestId('model-fallback')).toHaveAttribute('data-reason', 'TIMEOUT', { timeout: 60_000 });
-      await expect.poll(() => db.analyticsEvent.count({ where: { failureReason: 'TIMEOUT' } })).toBeGreaterThan(0);
+      await expect.poll(() => db.analyticsEvent.count({ where: { productSlug: slug, failureReason: 'TIMEOUT' } })).toBeGreaterThan(0);
       releaseAsset();
       await collect.unroute(modelAsset);
       const modelResponse = collect.waitForResponse((res) => modelAsset.test(res.url()) && res.ok());
       await timedModel.getByTestId('model-retry').click();
       await modelResponse;
       await expect(timedModel).toHaveAttribute('data-framed', '1', { timeout: 60_000 });
-      await expect.poll(() => db.analyticsEvent.count({ where: { kind: 'model_load_success' } })).toBeGreaterThan(0);
+      await expect.poll(() => db.analyticsEvent.count({ where: { productSlug: slug, kind: 'model_load_success' } })).toBeGreaterThan(0);
       await waitForFlush();
       await capture(collect, '04-real-glb');
 
@@ -273,8 +277,6 @@ if (enabled) test('M7-T3 E-42/E-61/E-63: browser consent and real GLB through sc
           && row.navigationId === start?.navigationId)).toBe(true);
         expect(terminal.durationMs).toBeGreaterThanOrEqual(0);
       }
-      const slug = terminals.find((row) => row.kind === 'model_load_success')?.productSlug;
-      if (!slug) throw new Error('A real GLB success must identify its product');
       expect(terminals.filter((row) => row.productSlug === slug).map((row) => row.failureReason))
         .toEqual(expect.arrayContaining(['LOAD_ERROR', 'TIMEOUT', null]));
 
