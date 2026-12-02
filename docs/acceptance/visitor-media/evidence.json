@@ -229,6 +229,31 @@
           "sha256": "7b585370f85ceabd7ff221dfa0c9dbcc36a9c9c7b3480c0aebc99e05e308e099"
         }
       }
+    },
+    "releaseVerification": {
+      "mediaVerifierCommit": "d0d12ab4a924fb6e676775fde675878279c24a38",
+      "staticTestsPassed": 42,
+      "companyTestsPassed": 14,
+      "logoSourceCommit": "d5f87f45fe2c1f5456d627f3144501b57f19e1d2",
+      "archivedGifCopies": [
+        "public/brand/packjoyu-industrial-city-v3-loop-preview.gif",
+        "public/brand/packjoyu-industrial-city-v3-loop.gif"
+      ],
+      "runtimeFiles": [
+        "public/brand/company/company-introduction-v3-en-crop-1440.972e7f35.webp",
+        "public/brand/company/company-introduction-v3-en-crop-480.5094aa86.webp",
+        "public/brand/company/company-introduction-v3-en-crop-960.ee4a5713.webp",
+        "public/brand/company/company-introduction-v3-en-w1600.7033e7eb.webp",
+        "public/brand/company/company-introduction-v3-en-w2400.fdff20de.webp",
+        "public/brand/company/company-introduction-v3-en-w800.77f0c95d.webp",
+        "public/brand/packjoyu-industrial-city-v3-loop-1384.mp4",
+        "public/brand/packjoyu-industrial-city-v3-loop-2000.mp4",
+        "public/brand/packjoyu-industrial-city-v3-loop-poster-1384.webp",
+        "public/brand/packjoyu-industrial-city-v3-loop-poster-2000.webp"
+      ],
+      "desktopOriginalsReRead": true,
+      "releaseAllowed": true,
+      "releaseBlockers": []
     }
   },
   "visitor": {
@@ -1161,6 +1186,27 @@
     ]
   },
   "a3": {
+    "implementationCheck": {
+      "head": "04117a8b0efb07ff793c2edcec770bb36b280b54",
+      "verifiedCounts": {
+        "all": 293,
+        "main": 262,
+        "model": 14,
+        "consent": 14,
+        "errors": 2,
+        "flow": 1
+      },
+      "expectedByWorkflow": {
+        "all": 289,
+        "main": 258,
+        "model": 14,
+        "consent": 14,
+        "errors": 2,
+        "flow": 1
+      },
+      "completeDisjointPartition": true,
+      "collectionGate": "blocked: workflow scope outside implementation"
+    },
     "verifiedCounts": {
       "all": 293,
       "main": 262,
@@ -1169,16 +1215,22 @@
       "errors": 2,
       "flow": 1
     },
-    "expectedByWorkflow": {
-      "all": 289,
-      "main": 258,
-      "model": 14,
-      "consent": 14,
-      "errors": 2,
-      "flow": 1
-    },
     "completeDisjointPartition": true,
-    "collectionGate": "blocked: workflow scope outside implementation"
+    "requiredCi": {
+      "head": "61958f6f3261cdfca8f91f97c89ff7e219536fc9",
+      "job": "https://github.com/dawanglaohu/NBshiyan/actions/runs/46885596517/job/143475793663",
+      "check": "e2e",
+      "result": "success",
+      "collection": "A3_COLLECTION all=293 main=262 model=14 consent=14 errors=2 flow=1 disjoint=true complete=true",
+      "mainStep": "Playwright A3 主段（240/262，含同次 RUM 检查）",
+      "visitorMarker": "M7T1_VISITOR_MEDIA_EXECUTED passed=4 skipped=0 retry=0 flaky=0 unexpected=0",
+      "passed": [
+        "M7-T1 city pauses outside the viewport and preserves manual pause after returning",
+        "M7-T1 selected media to real GLB and inquiry en 1920",
+        "M7-T1 selected media to real GLB and inquiry ru 1440",
+        "M7-T1 selected media to real GLB and inquiry ru 390"
+      ]
+    }
   },
   "decisions": [
     {

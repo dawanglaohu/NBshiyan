@@ -58,21 +58,14 @@ pnpm test:e2e e2e/visitor-media-integration.spec.ts
 
 - standalone 构建、类型检查、站点 lint、目标 spec ESLint、36 条媒体/公司/模型单测和 14 条公司制作测试通过。
 - 新增 Playwright 4/4，上游 `home-media`、`model-accessibility`、`company-content` 28/28，均零跳过。真实标签页和本地原件核验通过。公司六档 WebP 按发布脚本复导字节相同。
-- 历史 `docs/brand-media/static` 测试集运行 42 条，unittest 报告 32 个失败、4 个错误。素材、业务代码和该测试集与主干一致。主要失败是历史 SiteHeader 哈希和已撤下的公开 GIF。另有一项依赖已不存在的 M1-T3 planning 目录。
-- 在实测的六份 Playwright 收集报告上执行当前 A3 的原始断言，退出 1。断言期望 289/258，实测 293/262。
-
-## 契约与待修门禁
-
-- 04、17、19 节按 SEO-6、CITY-STILL-WEBP、POST-LAUNCH-P3 核现行 MP4/WebP，独立保留 M1 原件、归档母版和逐帧核验要求。
-- M1 的旧入口依赖当时的发布目录。当前 `verify-media-integrity.py` 和 `verify_company_visuals.py --verify-originals` 因公开 GIF URL 已撤下而退出。旧 `verify-static-media.py --originals-root` 先在历史 SiteHeader 源哈希停止。新版终验引用上述原记录并直接读封存件和真实响应。旧命令和对应断言已列入 M7-T1 的修复范围。
-- A3 固定验证 `all=289`、`main=258`。四条新增常规用例使实际收集变为 `293/262`，五段并集完整且互斥。工作流已列入有效路径。PR #596 的 required E2E 在收集断言退出，仍需同步计数、执行记录与四条具名结果。
-
+- 静态媒体验证回归 42/42，公司制作回归 14/14。静态入口使用 `--originals-root <原件目录> --require-release`，从固定提交 `d5f87f45` 读取字标来源并校验原登记 SHA，两份归档 GIF 和十份网页发布副本均通过。动画入口使用 `--original-gif <原始 GIF>`，公司入口使用 `--verify-originals`。两者与 M7 来源脚本都能在保留归档目录结构的检出中复跑。
+- A3 收集 293 条，主分区 262 条，普通主段执行 240 条。四条访客用例在 Chromium 均一次通过，零跳过和重试。分区并集与全量清单一致。[required E2E，提交 61958f6f32](https://github.com/dawanglaohu/NBshiyan/actions/runs/46885596517/job/143475793663)
 
 ## 自行裁决
 
 | 冲突 | 候选 | 采纳 |
 | --- | --- | --- |
 | 现行工业媒体与任务文字 | A 核已发布的网页副本及归档母版，登记文档补丁。B 维持网页 GIF 条款未完成，等待审查选择恢复 GIF 或修订。 | Jev 1.14.0 选 A，低置信，`spec_change=yes`。网页及归档的核验口径已同步到 04、17、19 节。 |
-| A3 固定收集计数 | A 保留常规注册用例并指出必过门禁缺口。B 独立手动入口。C 仅交上游回归和未跟踪探针。 | Jev 1.14.0 选 A，低置信。四条用例均由默认配置收集。工作流属于有效路径，当前计数门禁待修。 |
+| A3 固定收集计数 | A 保留常规注册用例并指出必过门禁缺口。B 独立手动入口。C 仅交上游回归和未跟踪探针。 | Jev 1.14.0 选 A，低置信。四条用例均由默认配置收集。工作流和两份统计回归均核对更新后的分区计数。 |
 
 完整裁决行及模型版本见 [实测数据](evidence.json) 的 `decisions`。
