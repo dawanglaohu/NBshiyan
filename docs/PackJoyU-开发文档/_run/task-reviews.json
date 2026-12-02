@@ -569,9 +569,11 @@
       "07/11/13/17/19 与现有接口一致。前置 M3-T7/T16/T20/T11 提供账号读取、本人敏感写、受限重绑和恢复向导。补丁仅为 M3-T12 登记七个直接支持文件，未改输出、角色、验收标准或依赖。",
       "src/components/admin/AdminShell.tsx:148、src/app/admin/account/page.tsx:9 和 src/lib/server/admin/layout-gate.ts:14 连接所有后台角色的本人页面。登录回跳只登记精确页面。三种敏感写均复用 src/lib/client/account.ts 的统一请求适配和账号 DTO。",
       "e2e/admin-personal-security.spec.ts:248、:348、:378、:407、:445 分别对应正常写入、409、授权失效、双因素验证与离页清理、未知回执后只读核实。共享协议由 T3/T16/T20 的服务及 PostgreSQL 用例负责。三尺寸实际服务与样式证据属于本集成任务。",
-      "CI 收集 296/265，独立进程执行本任务七例；tests/stats-route.test.ts 和 tests/stats-reliability.test.ts 保留分区完整性及互斥断言。tests/admin-page-outage.test.ts 同时覆盖静态清单和真实 500/503 渲染。"
+      "CI 收集 296/265，独立进程执行本任务七例；tests/stats-route.test.ts 和 tests/stats-reliability.test.ts 保留分区完整性及互斥断言。tests/admin-page-outage.test.ts 同时覆盖静态清单和真实 500/503 渲染。",
+      "第二轮只复核 R1、R2。e1c69fdd 的 e2e/admin-personal-security.spec.ts:510 在真实模式切换提交后丢弃响应，15 秒无重放，核实 GET 401 后分别按 Esc 和关闭并重新使用 TOTP 登录。",
+      "e2e/admin-personal-security.spec.ts:348、:371 只注入 429 与 Retry-After；检测等待期、关闭重开、真实账号 GET 200 后手动验证和真实 GET 401 回登录。提交对应的 Playwright 报告有 7 次首轮通过、0 跳过、0 重试。"
     ],
-    "reviewed": "2026-12-02T11:26:13.522086+00:00",
+    "reviewed": "2026-12-02T12:48:36.534997+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
