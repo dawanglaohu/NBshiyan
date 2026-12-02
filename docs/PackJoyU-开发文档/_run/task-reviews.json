@@ -1,579 +1,526 @@
 {
   "ANALYTICS-ROLLUP": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "cc8f6c42820456de9caf827c90c0d145a59ea02aa70e80a9c8074198268aaa9c",
+    "contractHash": "216650a32e859c660dd36850c8727bdd24f260aadcd8cb97c299ab9bd7a82b85",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 165d8f9be21169e24088e539639362a5db5de64dc3f95ed92f6bfc36823a1d8d。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 .github/workflows/ci.yml。相关共享变更按本证据 validation 核查。"
+      "任务「统计按天汇总」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 prisma/schema.prisma @73061b1043e1, src/lib/analytics/rollup-plan.ts @d94dffb0473c。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "BACKFILL-MJS": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "e5fd32af9232f4e670f30278493ccf121e7dc02c959df234f0b9c4b7cc56218e",
+    "contractHash": "cb6ff2b789685cf315b3424d632afb19acd2f6a738dbad839439ac13d49ac152",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 2633477f1a12b1be9cbc5773279771820a7eb52c6b1d0eaca9010ec4abccc24b。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「hardExpiresAt 回填改为可在生产运行的脚本」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 scripts/backfill-hard-expires-at.mjs @f03cca6c8355。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "BE-350A": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "4e1f67246a60e287ed068a2a62e1c5c92b4aa87e523f27f2330e2a7f846f3bcf",
+    "contractHash": "a1a2162ab818e3f529b1f93275ac090990d873b3d2b4142917cebaa169489e0d",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 66cb07ad49895c1a8467f05023abb55994875e8d9d8ed41ddd34456798af06d7。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「/media/ 缓存头改为短缓存」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/server/public-assets-media.ts @ab471a34f0a5。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "BE-I18N-P0": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "dc0ed91ed37f71a21d703e72d990c551a0a52fc02419c052eac5990d704b727a",
+    "contractHash": "075e8e2490afee70514246697a60cc5655b093838e7ad5c63779ec4f41eec285",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 a29a68bec8398cdac4513cdbad6694bc8819a4d1cfe02b2f09aa5305e8315a7f。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「第 0 期 i18n 后端」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/i18n/published-locale-list.ts @52d60443ed24, src/i18n/published-locales.ts @389e7a2bbf41, src/lib/server/published-locales.ts @32b32d0a0255。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "BE-RATELIMIT-P3": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "7d900db64ff029de65963d580f2417a4a7e6cdf7794ba4ecdb3bc927ac15996d",
+    "contractHash": "44e32890124729d76f99440238c5813d9640407b878ea201795403ce7ca64631",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 b9c91414ede62b83d6340826eb97a763e04d0619d7f970ce207fdcbbaf7295a6。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「限流 P3 与 TCP Redis 存储」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/server/ratelimit/redis.ts @d95a7dc58026。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "BE-RESET-STDIN-TTY": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "c49f6c2dd0fee21832353c219880e2bd0f342e8e51140f75dc777cb98992de90",
+    "contractHash": "e6c8a4b860ab457430ae58ddb8931ea24159e1e1f79ce9327ca4d659be23f633",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 4fd1222d0c8ab704feada019c4b9b8bef168260973cb98dbbfa55de0852206ea。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「reset 脚本要求标准输入也是终端」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 scripts/admin-reset-initial-password-lib.mjs @409165769fc5。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "BE-RESET-TTY": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "97356677ba1d265248c309c1664d08a04cd4b04985cb6d8de16547c4d9534fa0",
+    "contractHash": "d4056b2c275ebeb1d272abab5128f95d40ce314efb4c6f1a16712f7c0e69ba08",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 dc499957ff241f326735feacd397bbe16390ef5879e31ed21f3946f3c80591ca。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「管理员重置文档改为带终端执行」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 deploy/README.md @306cef001c0e。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "CATALOG-MERGE": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "c88bd5397689559defe98344427c2ca58542a72130324874fe3e474d964225d1",
+    "contractHash": "f15e297537eb573db9560feb231adc3ba5f6da2f9b521927452c81ae978d86e1",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 a456371cb4d077cf9aad357f72d5aa7bd883e79f6b329f418bb1d14dbd07b55c。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「按品类合并 3D 目录」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/catalog/catalog.ts @15f0104a3606。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "CI-DB-TESTS": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "f7db4e8dc49e086c5b303c1941e3190c2b227530f4e0b44b2400970908834336",
+    "contractHash": "f209b4854720f8b91b16ecb81003f8777d3ca289c255695642bf266dfd91faab",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 23c83e912473023b3ca020252d9fea70aa24128e0670ed5193ed3c62ee82192b。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 .github/workflows/ci.yml。相关共享变更按本证据 validation 核查。"
+      "任务「数据库测试接进 PostgreSQL 17」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 .github/workflows/ci.yml @49a5324b29fc。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "CI-DEVICE-SERIAL": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "3646793dbd865803cf8c90d85b3a477c8073a5ea43adb3292bb48f27f02e9143",
+    "contractHash": "b88acb7092482e722ec4e7face772f5a120b0baab54ade2ea9e948cff716382e",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 069dd232eb42461558cd19fdb6407c3574564bed6047641d8ef379600bf26cab。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 .github/workflows/ci.yml。相关共享变更按本证据 validation 核查。"
+      "任务「设备会话回归串行执行并在失败时打印 TAP」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 .github/workflows/ci.yml @49a5324b29fc。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "CITY-STILL-WEBP": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "d57997594d6acb9f2e306331e2e4192faef66ad06c1fe3521dfc7ca85e2c64b3",
+    "contractHash": "33b03e8b5f0b5a2cdc60ef3e54a617a68fee222f9f65ef742b101227391621ba",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 1324a18aa8d2b75a13a86f895e2ed8efa190ed0d0ca7c5c5f68536f9cf9f42b9。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「首页城市场景静帧改用响应式 WebP」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/components/layout/BrandScene.tsx @4a359a2be226, src/lib/home/brandMedia.ts @282a1d4e05c3, public/brand/packjoyu-industrial-city-v3-loop-poster-1384.webp @a41e1e2bdf0c。",
+      "BrandScene.tsx:16–17 定义两个 WebP，233–236 行设置 srcSet/sizes；两档文件在 main 与 4bf90f61 的 SHA-256 相同。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "CLIENT-API-DEADLINE": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "78c40292d5001373bcc6ba14df7cadd338b0547a73704c6bed981a891a0200e8",
+    "contractHash": "f3ded88996398754f345736a9b3467c7daab70f0c841054a3275b263bb7052ff",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 44011e5c2e4b0f808cd9f6bbc0444b2456a2f20c99d436cdbdf5fdba6ac40a94。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「deadline 必须打断卡住的正文读取」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/client/api.ts @63d7fe18e493。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "DEP-AUDIT-1": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "73dab99f08467d02e1cfcf8bf9e0656609a6b8e132fdecf0f0a29abf7bf49061",
+    "contractHash": "438b3075d9c621b3f99a0cc7b3a388e91bd3e0f47064edf561abdb9d12cb8797",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 2b2928758adc8b051855bbad360f049f902adfb8c458e5c3a7bdd29233fcf975。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「依赖扫描修复与 zod 临时豁免」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 package.json @86042bad7dbf, scripts/audit-exceptions.json @b5aac17ff77c, scripts/audit-high-prod.ts @42ebea181422。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "DEPLOY-FIX-1": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "7519648d18a099bf2cb263b34590d73bbd5bab48349f9be573e3b64eac14db7c",
+    "contractHash": "f5fd1feac02ce84d53da375f939ef0c8b73be7512515258d9b99df0623a00e47",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 f8d16130205e9ab46034a68d2787386e1f28166de22fe05d8a3198579b449378。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「首页海报移出 docs」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/home/brandMedia.ts @282a1d4e05c3, src/app/[locale]/page.tsx @6b435b1ab49f, public/brand/packjoyu-industrial-city-v3-loop-poster.png @9454a41563cb。",
+      "04 节保留公开 PNG 与归档同尺寸暂停帧的 SHA 关系，网页使用其后落地的 WebP。实物校验由 verify-sources.py:84、189 完成。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "DOCKER-UPLOADS-1": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "ce1ad68602c64943532871d9641c5880f89be944fee7f2a275ef283cec3c7732",
+    "contractHash": "01b06e0210ca0e96382bc7b616b2f739d156f874a72ce174e1fa9f04ef51fcdd",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 a5408c44d3f8dafbf1aa9f2b39999024053b02d73a1194cd860defe23767ca10。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「dockerignore 不再排除上传路由」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 .dockerignore @dde57e64e78a。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "E2E-CONSENT-FIX": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "f0c77ef74f57e00862b16c5d7e4641b4ce8576612b1b25c1ef025c0607ef49b9",
+    "contractHash": "8d9a37ee46ff59328f42b8b8e984f3b1c81fb4b92cb15b3af131c63c76fa6bbf",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 821f0a7574a6fdbedcaace02cbb7a7ec1877f40d411d81203b05bc5845729ed0。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「分析同意导航去重用例在 Node 侧读取回执」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 e2e/analytics-consent.spec.ts @62e637ffca05。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "FE-404-TITLE": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "b8751aed8034109071ca3424cc1decdf62ab75fa1050ea326228a35159967674",
+    "contractHash": "8e72e70245384e08a61b06e7840ffed7a3f98a4fa48fdc18f11da0fc2f7ee031",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 dd71fc3deebc09612235ea1eda86ffd33c61f4c2e843bdcb86bf662c21a16a09。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 src/app/api/admin/chat/conversations/[id]/messages/route.ts, src/app/api/admin/chat/conversations/[id]/route.ts, src/app/api/admin/chat/conversations/operator-read-http.ts。相关共享变更按本证据 validation 核查。"
+      "任务「404 页标题进 head」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/app/[locale]/not-found.tsx @c24613cba666, src/app/[locale]/locale-unavailable/not-found.tsx @b3c63e44a383。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "FE-FAB-390": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "cdcd0fecf0f74faa01007147d0f1c06638bdbd12c0d150feba7a8d024e173fe1",
+    "contractHash": "3735fb1ec654fbeefd41e8407210e9b16844f52c7ed6e17ab0ce779bdad6bae0",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 9a49a9ef9fb86cf7728e65117564ec0078e1d9819bdee9fa4b90655490172f08。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「390px 下展开的浮动按钮不再遮挡页脚链接」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/app/globals.css @fdc27524f7bb, e2e/fab-footer-390.spec.ts @bca50f868ea5。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "GATE-HARDEN": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "dd3c5d43d378ec2ccdb25f3d00ee4512ea72e752247063c132cfce80959aae0d",
+    "contractHash": "b70887a7b25b043cdc0d4a93d3ffc15f794a1d4ff97e737b44540f3b294e1df6",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 9d7bf70e54973d79e509185664016d4c0dee8dc6747ec5778afa22aa1bcb0f3e。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「安全审查 gate 防止 workflow 绕过」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 docs/PackJoyU-开发文档/图谱/任务/GATE-HARDEN.md @7d9b99d9d6ec。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "GATE-HARDEN-2": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "e1fbced19f3648b01ff7e7ebfbf3631bbb368967b17130656d05b8fdaf5de8bd",
+    "contractHash": "91c8dbe8e345072d91d30c61eadce8e0d90608b5212b05b40c64ef42a0a3e42a",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 15fe0ba8ca295a13a9b5644723b70c7052b31669868cb3d920eaba64cdcd748c。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「gate 合入后的路径清单后续」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 .github/CODEOWNERS @15f374e0943e。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "GATE-PATHS-1": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "44118272c4985115385bfb3bfb3e740dd505f6e3c989225eb1532d645bb7600a",
+    "contractHash": "5acc9b1a6beaf6ecff0837a1a447b17eead8b70abac2024f78fb942ef285224a",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 84c45198ed5b7ee0db9cc88b6a13bc64ad6d238a945fc28d383380dfe3358e12。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「安全审查补齐构建与部署敏感路径」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 docs/PackJoyU-开发文档/图谱/任务/GATE-PATHS-1.md @ef5c1415dec2。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "GATE-PATHS-2": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "cb5bd75a1ccd14f9759237f57a3c69fcee06acd51fb225899bc630af749cf2e8",
+    "contractHash": "a34ec1de59b0c5082aa9d0922ee864947ff5855a4a6e5099c76eaf11731e1f2a",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 67ced6a2c81beb7157187f183ccfa5b3f9791aafd39e7c283b77fd56db191433。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「安全审查补齐认证与后台路径」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 docs/PackJoyU-开发文档/图谱/任务/GATE-PATHS-2.md @1ec40b6d31a5。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "GIFT-CARD-ASSETS": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "fabd5148b689474de6aed05da6696218a2d46b70413c60d57e999589076b1b66",
+    "contractHash": "989684a95f1ff08f4a5dc3e08c073f289af17ac357bdf5e210f877ec3d667ab9",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 e1c2c33d74ad25cd3ff2bb501a488a5a08821433177917b3edda9f7f4d28a7a2。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「贺卡 D 方案模型、海报与两张 OG 图」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 public/models/gift-card.e5bf7ec9.glb @9839331d0de0, public/models/gift-card.e5bf7ec9.lod0.glb @9c4bccc6c975, public/images/posters/custom-greeting-cards.6c079f1d.webp @9a5388531dff。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "GIFT-CARDS-RENAME": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "b70072a490e018a79b9250a0131cc3f2e6bb4791907e66d3a6e3b8607585f024",
+    "contractHash": "dc4070e5cc3813ae9e21c5939d74237d7d3e9cf96fe215ea7fb3439cb8517344",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 f9f04b60a2ee181c8d6568c257725be3f6f1128ee575e9374a98ba3af78482a5。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「礼品卡品类 slug 与 SEO 元数据改为贺卡」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/seo/categoryMeta.ts @c51db3b56e0f, src/data/products.ts @d524c8f860c5, tests/gift-cards-seo.test.ts @caa7f9a560e2。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "GUARD-503": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "bf2907d7c9c0d83e048f19a3fa76bd151c475429753e7af2aa2bde829727b877",
+    "contractHash": "7e63b71959532e298d272d528ca34a1d7f85bc8e5e9e972778462141e72291a2",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 7d1ee8c54b671ca7595faf2c2e830a8edbdd86eb3ea0937e42531d1afbd02231。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「数据库故障时保留后台登录并返回 503」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/server/admin/page-access.ts @88bb237d40d3, src/lib/server/admin/guard.ts @dde70a997ab5。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "HOTFIX-LOGIN-EMPTY": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "d1df1b52c7f0648131432600a5093e1f1a61f8b76bdc0cac3e6806c2b4169af2",
+    "contractHash": "cfce1d42616ba6fa705383013d0e46dd9f97a6cf4c68f3c8274531b183802c1f",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 57fc369a495a2d4a572a358ed0f497ea87c1512b9dc929da679d3748c0e3e354。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「默认登录页空框不再挡住登录」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/auth.ts @2a1f4c9bda9b, tests/hotfix-login-empty.test.ts @3d552e6661b7。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M1-T1": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "983f480e1555d931ca79868e605616be35f989ec283be1ec54cf74db090af819",
+    "contractHash": "7052fdcef31803b781d8e14eca818e9ccb2f6db609bac7f728cf2838a4bc588d",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 9de436386d433ba958f8103d6e0f701d0795bec58c61ec37fab6546981ccc6eb。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 .github/workflows/ci.yml, src/app/api/admin/chat/conversations/[id]/messages/route.ts, src/app/api/admin/chat/conversations/[id]/route.ts, src/app/api/admin/chat/conversations/operator-read-http.ts。相关共享变更按本证据 validation 核查。"
+      "任务「接入8个核心品牌变量及既有路径真实冒烟」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/styles/tokens.css @77e425e12157, src/app/globals.css @fdc27524f7bb。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M1-T2": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "d21f269dc6f098f88016bbbaa5ceef85de89a9e8eb9320c3d51ee144de7c82a1",
+    "contractHash": "6e783e0635b2ed04129bee9879429bf8a08a0211e00a69d902a0627b7c33b6a1",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 3676a39791441edd40be106b7807598e9367528680d642b052f52434d30d6984。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 src/lib/contracts/chat.ts, tests/contracts-foundation.test.ts。相关共享变更按本证据 validation 核查。"
+      "任务「导出新增领域共享schema与DTO」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/contracts/common.ts @d9bb04def9d6, src/lib/contracts/account.ts @2cd92169b348, src/lib/contracts/recovery.ts @4d1e9c3698f6。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M1-T3": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "e623e49631aa672d48e266c70379f0d62edaa9f151fb81cf8ab448d4cdac65f9",
+    "contractHash": "3bc8dfb051988be9bc1b46017511973ca196447fd88309241a6ed2681f84aceb",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 9c7bfa1e9435741006a67f0c50196cbe39350cc5125ce5ab5cbe5a73de553ede。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「制作JPG换标及视频海报发布副本」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 public/brand/packjoyu-logo-master.svg @5e0ec2023829, docs/brand-media/static/brand-static-media.json @7717bd376243, docs/brand-media/static/selected_release_checks.py @831c95e8862e。",
+      "静态媒体命令拒绝历史 SiteHeader 哈希；42 项回归报告 32 failures、4 errors。",
+      "契约继续要求制作来源及真实材料核验。文档复核通过；对应旧核验入口实跑失败，保留代码待复验标记，修复经主干确认后再清除。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:31:08.270655+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M1-T4": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "a8438d76d5e46a5569eb13e4fbf9d6434fba72859ee9ea62965bc426f23fcfa3",
+    "contractHash": "4a78c2c39bf8980c93ee11678bb36677f27d946fc8bec0abe7b3eb7088e65785",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 feddac9e006614b5a49302ec4b2500c028f1e9a66b06e6df2f248a166f51c418。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 src/app/api/admin/chat/conversations/[id]/messages/route.ts, src/app/api/admin/chat/conversations/[id]/route.ts, src/app/api/admin/chat/conversations/operator-read-http.ts。相关共享变更按本证据 validation 核查。"
+      "任务「接好选定视频与分区PNG/GIF场景」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/navigation/routes.ts @29552f7c1747, src/components/layout/SiteHeader.tsx @6a531357d2a2。",
+      "当前 main 的 BrandScene.tsx:230、239 和 brandMedia.ts:11 按 WebP/MP4 呈现工业场景；e2e/home-media.spec.ts:200、445、627 覆盖准入、暂停和三种视口。原母版与现行发布副本分别按选定 SHA 和来源提交复算。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M1-T5": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "9c3bfc24eedd00af1641548868a90edcdefd45c38660519ce3a2f1473b4dd57d",
+    "contractHash": "c3b352c8d84c116a02fd1c6604f5638d0def91d46dfd23cdbf9c156654592b1b",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 3b40b65643041c727ce913de3950d4cbefb4842e5a9c3e3819265a4b8b8283ce。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 src/app/api/admin/chat/conversations/[id]/messages/route.ts, src/app/api/admin/chat/conversations/[id]/route.ts, src/app/api/admin/chat/conversations/operator-read-http.ts。相关共享变更按本证据 validation 核查。"
+      "任务「集成己方公司内容与选定图稿」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 scripts/export-company-plate.mjs @206faf0bf760, public/brand/company/company-introduction-v3-en-w800.77f0c95d.webp @8fdbdec07107, public/brand/company/company-introduction-v3-en-w1600.7033e7eb.webp @dd8928cc408c。",
+      "公司图稿使用六档 WebP。实测来源脚本比对 SVG、五项事实和页面追溯，company-content 单测通过。变动条款只规定首页工业场景的传输格式。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M1-T6": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "7d52562477a0d79bc43a9a5a13d95f1c8417fd128e2a1a4895b658dca0ef67c4",
+    "contractHash": "3fd4f6e208d18629e0c2fd000e2be47f438db3235b713adb0b3229f2d39ec089",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 bedc62fd55d12a3284b2582a3e907fa1f8d8bc6395e19b5a2601ce134439cc86。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「核验已确认GIF及发布媒体集合」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 docs/brand-media/static/held/packjoyu-industrial-city-v3-loop-poster.png @9454a41563cb, public/brand/packjoyu-industrial-city-v3-loop-poster.png @9454a41563cb, public/brand/packjoyu-industrial-city-v3.png @3efae2cd2b39。",
+      "动画核验命令读取已撤下的公开 GIF，退出 FileNotFoundError。",
+      "契约继续要求制作来源及真实材料核验。文档复核通过；对应旧核验入口实跑失败，保留代码待复验标记，修复经主干确认后再清除。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:31:08.270655+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M1-T7": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "fd540a53b8a1c62d2b73bc81a2dc4c2bafeb1f6873c4c32b67d5d26dc66ef591",
+    "contractHash": "3b07821008268573f8cb9a86f452fc85d26decaa456e9bdb870b531737af7f68",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 29db36211f7739b0ce7935bc04c64831e0e42a0db24c04356200c9d3b25e0949。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「补齐共享视觉变量与原生UI包装」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/styles/tokens.css @77e425e12157, src/components/ui/Button.tsx @5fef4bf1d99d。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M1-T8": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "f7f95a68b6fd510a3715d73adefe9610f1b4bd25538bb06f7e188a15a0246f2e",
+    "contractHash": "a5b20e178344ddaea30f28c9f0f2f84757e6be3c796f6aabb18ae0865814e362",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 1140fa096ab0828485c89a951c762cb442c49b083e5d5436f4d2053790d74553。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「接通统一fetch取消与错误适配」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/client/api.ts @63d7fe18e493。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M1-T9": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "38047112a2bb4d8531eca81335d073ba34230529a0bfa5bf1bcf8ef27eb04665",
+    "contractHash": "56afbd19260fd9f9978975a372940cb473774420af36905813986c89ce50e51f",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 bc05e0396bdddab94a72e7f16f00891fd8fbc1666b4c91813dc985734d2b9d22。",
-      "前置 M1-T1、M1-T3 的契约哈希传播，本任务 context 全字段相同。三个图稿交付路径均无文件差异。复跑 company-content 与 company-visuals-selected-input 共 11 项通过，零跳过。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「复用已确认素材交付公司图稿工程」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 docs/brand-content/company-visuals.json @75acf56c27b3。",
+      "公司核验 --verify-originals 退出，找不到已撤下的公开预览 GIF。",
+      "契约继续要求制作来源及真实材料核验。文档复核通过；对应旧核验入口实跑失败，保留代码待复验标记，修复经主干确认后再清除。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:31:08.270655+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M2-T1": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "2e563392c02a1673dff958fd40521b9cf43d37ae2268c3830f99c2f5689950b5",
+    "contractHash": "855e6188f95f1d07a9425e4709207b12cf88f5a4dd7394873b3f0c51f8f02820",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 dffcb664fd7535abd29d8b3f31ac14c9da78ad2d0f6c9943573c149a9350a3bd。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 src/app/api/admin/chat/conversations/[id]/messages/route.ts, src/app/api/admin/chat/conversations/[id]/route.ts, src/app/api/admin/chat/conversations/operator-read-http.ts。相关共享变更按本证据 validation 核查。"
+      "任务「扩展产品卡视口与精简信息区」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/seo/mock.ts @87daabc46955, src/app/[locale]/products/page.tsx @27c7fde308b2。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M2-T2": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "64bb6ccb33fe8acaff1e64bbbd18136fe7cb797b1e2ccc5e3b3fb25a59cf01ec",
+    "contractHash": "8d5988628f10c03f1ce6e26210d81d0699d1a4d79a6f8c5ff302b519a1f2e7be",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 6db10aa0dbcd0495de622da814bd548f78440c0cdc97f8f2db1243a3298e78d4。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 src/app/api/admin/chat/conversations/[id]/messages/route.ts, src/app/api/admin/chat/conversations/[id]/route.ts, src/app/api/admin/chat/conversations/operator-read-http.ts。相关共享变更按本证据 validation 核查。"
+      "任务「修正模型直接拖动与滚轮焦点」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/three/model-pointer.ts @ed6ef201e1fa。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M2-T3": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "3b1a60c7f5db5c132b35d1d88b728244fb078ca4805eb3dff03ded9a81ca0e17",
+    "contractHash": "fa277dc926fd2fe1c3fb02c2074d189558bfe5572b328e0548fdbd1418bc2021",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 84450a08492da2e6c05aba365b32e125b435f1dc6ae32499c69ba52f5fc97629。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 src/app/api/admin/chat/conversations/[id]/messages/route.ts, src/app/api/admin/chat/conversations/[id]/route.ts, src/app/api/admin/chat/conversations/operator-read-http.ts。相关共享变更按本证据 validation 核查。"
+      "任务「接通模型键盘触屏与复位控件」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/three/model-accessibility.ts @9a533d27dfd0。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M2-T4": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "58dcf1c89a07203dd682a02f79ccf2969b973ed4c4c55b10a5e595d849454434",
+    "contractHash": "8e2d6eec8badff9e620431a3459e4c6a49e2dc9df5d3f62eab1438761069a530",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 9e2484ffabf5e74f6b68c746f233322ec411470aa2b48fca86dcaf393eb72359。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「定义模型分析事件生命周期纯规则」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/analytics/model-events.ts @d510115d1479。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M2-T5": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "743b2f8d7d72165017fa74f032aa56f26a27f17e39f2efdcbf2eab1df82158d3",
+    "contractHash": "68701aa0e8e5ca28cf09add3f8945e971bc9ef2fa452b9d8f553ab01393dbfcd",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 77c3e646bb1c6ac4d5effa4f74f3d1616bf0f00f7050f8851b7623bf3846b901。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 .github/workflows/ci.yml, src/app/api/admin/chat/conversations/[id]/messages/route.ts, src/app/api/admin/chat/conversations/[id]/route.ts, src/app/api/admin/chat/conversations/operator-read-http.ts。相关共享变更按本证据 validation 核查。"
+      "任务「连接产品上下文到既有询盘表单」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/components/quote/InquireProductLink.tsx @c97cbddcb059, src/components/three/ProductGallery.tsx @470399de5b35, src/app/[locale]/products/page.tsx @27c7fde308b2。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M2-T6": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "6192a5015592e00e2f573a082f7ab1d52a59497b6657fc336c5a813f9d4bd21c",
+    "contractHash": "7d3808b250e528b59d28ddb7779c79e5db55dcfd831b82c347ea6db99b8eefb8",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 9ca48b5482d36d4c482688ed1a82ed06cd3d09439fcbaeb354ed19a7db6e9c86。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 .github/workflows/ci.yml, src/app/api/admin/chat/conversations/[id]/messages/route.ts, src/app/api/admin/chat/conversations/[id]/route.ts, src/app/api/admin/chat/conversations/operator-read-http.ts。相关共享变更按本证据 validation 核查。"
+      "任务「接通真实模型失败与海报回退」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/three/model-fallback.ts @47a70c248357。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M2-T7": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "cdb170adb3a098720d444943633c88baf061bf0ecfcb4fcccf6cdbf2b6356df8",
+    "contractHash": "0b6f781d3f7f56ebc370db33a4f704b03f5180be7f57baa26c1274255862375d",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 4e9ac2632df54a420b68f950e7a63dd27af718d9d6d6a566b79b0c8224489aa7。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 .github/workflows/ci.yml, src/app/api/admin/chat/conversations/[id]/messages/route.ts, src/app/api/admin/chat/conversations/[id]/route.ts, src/app/api/admin/chat/conversations/operator-read-http.ts, src/lib/contracts/chat.ts。相关共享变更按本证据 validation 核查。"
+      "任务「把真实GLB生命周期接入分析采集」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/components/analytics/model-events-producer.ts @519378f4f65d。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M2-T8": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "52a35e7528046f7217aa34789cdc32ffcd8e60691ef6196cdadf446c1fcc284e",
+    "contractHash": "e178b9b5cea9501ed54c931a3b3527c787232ca5681cf5ad9c7cb5134852c2c8",
     "evidence": [
-      "第19节第27行的六项前置均已落地。产品卡沿用 M2-T5 的目录 slug、M2-T7 的同意门控以及 M4-T5、T6、T9、T14 的双端收件、轮询和回复。第13节 E-16/E-31/E-37/E-40、第10节 POST /api/chat/conversations 的请求与回执、integration 阶段与 frontendRoutes 接线保持原义。",
-      "第17节第40–44行要求在真实构建与 PostgreSQL 上验收。ci.yml:943–946、tests/stats-route.test.ts:426–438 和 tests/stats-reliability.test.ts:874–875 同时固定 A3 总数及分区。三个文件都进入 supportPaths，既有 e2e/product-contact.spec.ts 输出路径保留。PR #563 也编辑工作流，尚处于草稿状态。合入前须采用当时主干的 A3 基线。",
-      "PR #594 第 2 轮 R1。cb7e5c41 的 e2e/product-contact.spec.ts:171、271、335 覆盖三尺寸人工往返、丢回执同键重试与真实拒写。GitHub run 46837249255、job 143308655315、artifact 15586215290：A3 全量 289，主分区 258，其余 14/14/2/1，分区互斥且并集完整。五条各有一个 retry=0 / passed 的 Chromium 结果，主段没有重复执行。",
-      "ci.yml:1307 的专用数据库承载产品专段，ci.yml:1409 核对执行证据；stats-route.test.ts:394 和 stats-reliability.test.ts:864 同步固定计数。四项托管检查均成功。同一提交的 bot 审查完成，无发现。"
+      "任务「贯通产品咨询与人工收件回复」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/app/[locale]/products/page.tsx @27c7fde308b2, src/components/three/ProductGallery.tsx @470399de5b35, src/components/chat/ProductChatEntry.tsx @ac65df2e4400。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-12-02T08:45:59.913925+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T1": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "128fcf2923d6be2126de944dc29d94af3b6052a3bc336dc0929d1aa591dbd59d",
+    "contractHash": "78ca99f44f9126d57010e8baec224ffed56ab06aa2a50f271a14b84d3690cbfa",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 589b803f4f914ca11f01413929e83facc2e7908196507f5d4551c3a9502c4d75。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 .github/workflows/ci.yml, src/app/api/admin/chat/conversations/[id]/messages/route.ts, src/app/api/admin/chat/conversations/[id]/route.ts, src/app/api/admin/chat/conversations/operator-read-http.ts, src/lib/server/composition.ts。相关共享变更按本证据 validation 核查。"
+      "任务「将真实Auth.js会话绑定当前设备与权限」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 prisma/schema.prisma @73061b1043e1, src/lib/server/admin/device-session.ts @1c1e03f7bc10。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T10": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "1dc7eb5812144d86b845b8e6fc0c17af50e1fcd616526fda00bd0cefc0202cdd",
+    "contractHash": "adf2ff11252090a328e21b24f5494a1df03f50a8c694130f9a62760e62a9c99b",
     "evidence": [
-      "与上一已验证提交 c1796de4 比较 M3-T10 的任务定义、有效路径、接口和阶段逐字段一致。#586 更新的是运维测试；首次绑定生产代码和浏览器用例仍来自 #588。",
-      "07/10/13/17/19 节与当前任务契约复核：第07节的可见登录入口和手动令牌字段在 EnrollWizard.tsx 实现，历史 fragment 导入清 URL。沿既有 enroll/confirm 契约，错误凭据不启用无密码方式。E-05、E-08、E-10 的后端行为由 PostgreSQL 与浏览器验证。",
-      "第2轮复验提交 47bccd7f 在 GitHub 的 E2E 全部通过。普通首次绑定、迟到响应清理两条用例独立运行，主组243、总计274，完整并集无重复和缺项。三尺寸脱敏 GIF、真实登录/受保护 GET 已随 PR #588 留档。",
-      "合入独立依赖迁移后对照任务条款、接口和有效路径，均与已复核契约相同。令牌、邮箱、密码的在途只读保护继续由 e2e/admin-enrollment-ui.spec.ts 覆盖，密码边界沿 M7-T10 的 UTF-16 约定。",
-      "19节 M3-T10 与 07节第113行要求从登录页接入既有一次性令牌。M3-T6 提供 admin-auth-ui，M3-T2 提供 first-enrollment；integration 阶段使用 10 节的 enroll/confirm 既有字段和响应。E-05/E-08/E-10 与 13、17 节核对。当前界面从普通入口缺少既有令牌输入，相关实现仍待返工。",
-      "本补丁仅给 M3-T10 增加 7 个支持路径。src/lib/admin/enroll.ts、tests/admin-enroll-347-fe.test.ts、e2e/admin-enroll.spec.ts 分别拥有链接说明和旧断言。tests/admin-enroll-p1.test.ts 拥有离页、下载与固定回跳检查。其余三个文件拥有 CI 分区和精确计数。原有接口、任务产出、阶段和边界不变。",
-      "第17节定向复核：PostgreSQL 17.5 上 enroll-current-state、login-mode、account-mode-password 共 25 项通过，0 跳过。当前浏览器收集为总组 274、主组 243，ci.yml:941 的 272/241 属本轮返工。2026-11-30 对照原 PR #588 与其他开放 PR 的实际路径，#563 同改 ci.yml，更新分区时须保留其独立变更。",
-      "第11节三尺寸脱敏 GIF 和样式来自 ea54aabd，三份 SHA-256 匹配，18 个页面状态的适用密度项/overflow 通过。第07节首次绑定正常点击入口的令牌输入覆盖仍欠缺。此处登记契约，产品与 CI 验收见 PR #588。"
+      "任务「接通首次绑定表单与一次展示材料」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/components/layout/SiteFooter.tsx @949d50496163, src/components/admin/auth/LoginForm.tsx @88782c445d46, src/components/admin/enroll/EnrollWizard.tsx @0da2dd837323。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-12-01T07:37:17.276455+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T11": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "3337e0aac046b0694bd9abb6f84b997c2869fde9351bfd64acecf5c63ec898f6",
+    "contractHash": "57b88c74403fa5e7966d6e776fdfcee96b7699e56e228df027e2ae08093977c7",
     "evidence": [
-      "核对 M3-T6／T5／T18／T20 的已落地任务笔记和生产入口。独立登录、受限 enroll/confirm、OS-owner CLI、SELF_REAUTH 能力与本任务输入一致。",
-      "按 07、10、11、12、17、19 节核对独立路由、前置调用、共享 DTO 和阶段。routes.ts:58、SiteFooter.tsx:42、LoginForm.tsx:483、admin-recovery/page.tsx:5 连成可见入口；recovery.ts:16 EXPLICIT POST 使用三个共享 DTO。",
-      "核对生效路径与 PR #590 初始 head cfff30e8，无开放下游 PR，已落地 M7-T3 的改动与补列的三处支持文件无冲突。仅增补英俄登录回归和 A3 CI 路径，验收与边界不变。",
-      "GitHub Actions 46618023196 的 PostgreSQL 17 前置 start/enroll/confirm 6/8/15 项无失败无跳过。旧登录单测本机先失败，替换断言后与 OS-owner、首次绑定回归一起 54/54 通过；A3 补五个用例的精确计数，保留分区完整和不重叠断言。",
-      "三个三尺寸 GIF blob 与原始 PR head 的现有本地证据相符。密度记录的入口、设置、结果面板符合卡片密度、样式和 overflow 要求，PR 代码验收仍须等本次支持门禁更新后的 CI。",
-      "GitHub Actions 46637316026 的 Unit tests 确认旧登录断言已消解，剩下两条静态 A3 旧计数断言。定向复现二红，修正精确数量后同命令二绿，相关 ESLint 通过。",
-      "第二补丁支持路径只添 tests/stats-route.test.ts 和 tests/stats-reliability.test.ts。两文件 diff 仅同步 274/243 为 279/248，对隔离库、具名执行、分区去重及完整性断言无变更。",
-      "第二轮 R1：上游 PR #591 的 9d5471c8 将测试替身改为 recordFinalResponse<T>(response: FinalResponse<T>)。已确认修复进入 main、同步至本分支，全量 tsc --noEmit 退出 0，原两处 TS2322 消失。"
+      "任务「接通独立恢复及受限重绑向导」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/components/admin/auth/LoginForm.tsx @88782c445d46, src/app/admin-recovery/layout.tsx @c1177b78c1b4, next.config.ts @96efaffe1f38。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-12-01T13:26:23.738572+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T12": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "a6b7e5ca2c55cccdd54e05be0c32b24d45fc9e93d4610c88174ee5cfac569b99",
+    "contractHash": "8c57ea8d42a43cc8037329394f9c6674b61082062565e0e0a10ce284b939d99c",
     "evidence": [
       "07/11/13/17/19 与现有接口一致。前置 M3-T7/T16/T20/T11 提供账号读取、本人敏感写、受限重绑和恢复向导。补丁仅为 M3-T12 登记七个直接支持文件，未改输出、角色、验收标准或依赖。",
       "src/components/admin/AdminShell.tsx:148、src/app/admin/account/page.tsx:9 和 src/lib/server/admin/layout-gate.ts:14 连接所有后台角色的本人页面。登录回跳只登记精确页面。三种敏感写均复用 src/lib/client/account.ts 的统一请求适配和账号 DTO。",
       "e2e/admin-personal-security.spec.ts:248、:348、:378、:407、:445 分别对应正常写入、409、授权失效、双因素验证与离页清理、未知回执后只读核实。共享协议由 T3/T16/T20 的服务及 PostgreSQL 用例负责。三尺寸实际服务与样式证据属于本集成任务。",
       "CI 收集 296/265，独立进程执行本任务七例；tests/stats-route.test.ts 和 tests/stats-reliability.test.ts 保留分区完整性及互斥断言。tests/admin-page-outage.test.ts 同时覆盖静态清单和真实 500/503 渲染。",
       "第二轮只复核 R1、R2。e1c69fdd 的 e2e/admin-personal-security.spec.ts:510 在真实模式切换提交后丢弃响应，15 秒无重放，核实 GET 401 后分别按 Esc 和关闭并重新使用 TOTP 登录。",
-      "e2e/admin-personal-security.spec.ts:348、:371 只注入 429 与 Retry-After；检测等待期、关闭重开、真实账号 GET 200 后手动验证和真实 GET 401 回登录。提交对应的 Playwright 报告有 7 次首轮通过、0 跳过、0 重试。"
+      "e2e/admin-personal-security.spec.ts:348、:371 只注入 429 与 Retry-After；检测等待期、关闭重开、真实账号 GET 200 后手动验证和真实 GET 401 回登录。提交对应的 Playwright 报告有 7 次首轮通过、0 跳过、0 重试。",
+      "对照 main 54ed5fe4 的 M3-T12 和 M7-T1 修复提交 61958f6f。相同 14 个测试与六份真实 Playwright 收集报告通过；合并两组默认用例后 all=300、main=269，普通段 240，个人安全 7 条独立执行，四条访客用例继续在普通主段执行。M3-T12 的有效范围和定义与 PR #595 主干完全一致。个人安全具名门禁和独立分区均保留；前台工业媒体发布口径不改变后台安全页要求。"
     ],
-    "reviewed": "2026-12-02T12:48:36.534997+00:00",
+    "reviewed": "2026-12-02T13:48:07.895698+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
@@ -591,145 +538,133 @@
   },
   "M3-T14": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "242be411d3de46198033f16e52954b2a4528e497d9794b0c2998bcb4280dc5f0",
+    "contractHash": "9519e5ccff359402ffb65ad78981bd754ddb9c9ef5735a4b7c29735b8f3a7d6e",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 b6dc1db1c209e5c3326dfeb519cc152bb7db6088788f1fe97d949316c7a6865f。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 src/lib/server/composition.ts。相关共享变更按本证据 validation 核查。"
+      "任务「接通新API配置、错误映射与脱敏计数」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 prisma/schema.prisma @73061b1043e1, src/lib/server/config.ts @9fa4942f0e99。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T15": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "b1fb1c1ee0500e88d9a64b043718358adc7c2ca18304c6bcf2f8a524a4f9f5df",
+    "contractHash": "102242231db3aba6a2f9588b73e28b4665b5ea0b9b273f7759bd484cb02d2cb5",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 87dd3f066a6e2436b58d412d68bddd38da73313d13ca0070d77ed3b189928b80。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 src/app/api/admin/chat/conversations/[id]/messages/route.ts, src/app/api/admin/chat/conversations/[id]/route.ts, src/app/api/admin/chat/conversations/operator-read-http.ts, src/lib/server/composition.ts。相关共享变更按本证据 validation 核查。"
+      "任务「通过真实活动写回会话期限并验证四条Auth.js路径」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/app/api/admin/account/session/activity/route.ts @558a583667f4, src/lib/server/admin-session-activity.ts @3342259be4f9, src/lib/server/admin/device-session.ts @1c1e03f7bc10。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T16": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "d9d0a9e2cdc3afe06db8dbf3c96fae9dd80380ce5103a73c45236f142f8f3f65",
+    "contractHash": "9b2edc6cc569ffeacb123ec980479f7a46671756633699f13164ffbc6d05dc5f",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 2b93fd8d319f12b07bb2b1499d5c0b2e8cb9574e7d1d78fc8fe6026757568443。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 src/app/api/admin/chat/conversations/[id]/messages/route.ts, src/app/api/admin/chat/conversations/[id]/route.ts, src/app/api/admin/chat/conversations/operator-read-http.ts, src/lib/server/composition.ts。相关共享变更按本证据 validation 核查。"
+      "任务「原子切换本人登录方式与密码」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/server/admin/account-repo.ts @f3d5c44e1779, src/lib/server/admin/account-security.ts @253384a90cc9。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T17": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "801cbb454028d416c7f7e4c1e119ccadf6879485d743ad05609268b0334c772a",
+    "contractHash": "3ef34bc415f5ac6dbd9f334e8fc7a98f981897b126deb9de58a1485703d5685c",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 f544b94511bc006916ff37c31ca74f1b23ee67be2ccd80537930d0e46d5121d3。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 .github/workflows/ci.yml, src/app/api/admin/chat/conversations/[id]/messages/route.ts, src/app/api/admin/chat/conversations/[id]/route.ts, src/app/api/admin/chat/conversations/operator-read-http.ts, src/lib/server/composition.ts。相关共享变更按本证据 validation 核查。"
+      "任务「提供本人设备列表及目标撤销API」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/server/admin/device-repo.ts @334c3898f215。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T18": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "38963bfd51cc1c98d87da66bd9729babd13d0b94b98fec928dc48bb497149531",
+    "contractHash": "381b50f7eb0275d63e81f9b57b6d5ee0266a88cf7bc332b49fbd363bde30d262",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 90bc3a46eb559da044ce7c53509accebf706c52e2974416d680da4b3d286ed03。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「提供受OS权限保护的本地恢复预授权CLI」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 scripts/admin-authorize-recovery.mjs @0b516d8804fb。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T19": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "8325f0e43da9409e5815780b72cd2514900220698e4fd617410418d7a787958b",
+    "contractHash": "f4ee3fbcfcd6a13974bd041a04b7b093cdc326b30f664dad5f43786ff01cd3fb",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 dfeebb05488e88d58493a1cfe681436bcb87d54a729b01cf90dbe0e96ec48973。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 src/app/api/admin/chat/conversations/[id]/messages/route.ts, src/app/api/admin/chat/conversations/[id]/route.ts, src/app/api/admin/chat/conversations/operator-read-http.ts, src/lib/server/composition.ts。相关共享变更按本证据 validation 核查。"
+      "任务「原子核销恢复码或permit为受限会话」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 prisma/schema.prisma @73061b1043e1。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T2": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "fcd47fe70409804ef695fb15ba6324a24e74f4d0898810cc0c0fcd769774b454",
+    "contractHash": "e8c2062ed32c766dd71d5333c7e313f6cf5a22f66e010015c3052332c2eab936",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 0bfb7b1ad657f06807f869bcd122aa391406440fdfd43c8735570f333c7c42bc。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 src/app/api/admin/chat/conversations/[id]/messages/route.ts, src/app/api/admin/chat/conversations/[id]/route.ts, src/app/api/admin/chat/conversations/operator-read-http.ts, src/lib/server/composition.ts。相关共享变更按本证据 validation 核查。"
+      "任务「校验登录方式并原子核销当前验证器时间步」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/auth.ts @2a1f4c9bda9b, src/lib/server/admin/login.ts @5841f9a55623。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T20": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "dcd5b906949dc383137ed430de7c442920be8c1f21bb9e05b18f6f0479f65cdf",
+    "contractHash": "29d324c6ab44da4cf3fc12673c5903bb066d9237f9be90019321a9948a9d79fe",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 c996a68da72a0bfde65362cfef58d4eddcca41a7071a9533d900fe737d08a370。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 .github/workflows/ci.yml, src/app/api/admin/chat/conversations/[id]/messages/route.ts, src/app/api/admin/chat/conversations/[id]/route.ts, src/app/api/admin/chat/conversations/operator-read-http.ts, src/lib/server/composition.ts。相关共享变更按本证据 validation 核查。"
+      "任务「将本人换验证器接入受限重绑」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/app/api/admin/account/2fa/reset/route.ts @13f0cae2312e, src/lib/server/admin/self-rebind.ts @d777b67da288。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T21": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "1907a76f0c80065c684d2aa76e011363c8faab8380111e6b1b4f82e2d57d05fe",
+    "contractHash": "6005bdfa1fddb5a6eb8a61357dfccebe032a136b9688022e4db5a5696706be27",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 3d202ab7048e3ce32d4ffc00e9ce260f190e44539c30f64943dd04b0d07900d8。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 .github/workflows/ci.yml。相关共享变更按本证据 validation 核查。"
+      "任务「迁移原询盘列表、详情与往来邮件视觉」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/components/admin/InquiryDetail.tsx @8286c9f3f189。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T22": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "e5fb89a00e13c68b0ccb84a7c18d20125f89c13edd3862f24c64b0e6f673d627",
+    "contractHash": "85ef679ac24125aae2d245d2193613a1ba94b6868a4b3f504fda05678cb97f4b",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 a86a109cefdd7d7669edb2659ae48cbaee29b477e815a619faf9ce159c834b5d。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 .github/workflows/ci.yml。相关共享变更按本证据 validation 核查。"
+      "任务「迁移未归类邮件样式并保持关闭门禁」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/components/admin/mail/UnassignedInbox.tsx @d5443a3ec4a8。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T23": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "3c812f1aca81d1a893ccdd6f0f0ec98002467b0d1fe43bf64267c9dfec200326",
+    "contractHash": "d94b8ac031dbfc7e60fcf99ef027394220e1b1e981cf632e90735dfe687770ae",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 f6d4b7e5f999e72b2a7e2453a048180703f0ba50d9b36fd2e3895866883d5fb0。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 .github/workflows/ci.yml。相关共享变更按本证据 validation 核查。"
+      "任务「迁移既有模型上传和预览工作流视觉」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/components/admin/models/ModelUpload.tsx @7a92818a8846。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T24": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "cb96a574fa6e22ec7ced9d176c2827798c161ff89e3d2f30593d730efdaee242",
+    "contractHash": "be28f80089092b27910f2809df5ea17fda7149a9f73d0792dcd0b78e870d10f8",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 9bf44b550200c368869c658394c5576ce1fa17f3408959b273ca430c0db60212。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 .github/workflows/ci.yml。相关共享变更按本证据 validation 核查。"
+      "任务「迁移规格列表及品类编辑器视觉」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/components/admin/specs/specs.css @efc887c27a09, tests/spec-editor-render.test.ts @46ef4c60c031, src/components/admin/specs/SpecEditor.tsx @d7b89c7ef0d2。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
@@ -747,62 +682,56 @@
   },
   "M3-T3": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "b112537bdefebc324ee0e4630a032763d80e1d7fbb90bbd865c789337dcda30e",
+    "contractHash": "036dac9ef6771bf7d50077750aa1a24e9671eda680c46ebf02d681daa622018d",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 1d4c4b6b772d1de46fedfbd3ae98af07e7e4f48447c15940d6012b8032b4f944。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 .github/workflows/ci.yml, src/app/api/admin/chat/conversations/[id]/messages/route.ts, src/app/api/admin/chat/conversations/[id]/route.ts, src/app/api/admin/chat/conversations/operator-read-http.ts, src/lib/server/composition.ts。相关共享变更按本证据 validation 核查。"
+      "任务「签发一次性新鲜本人授权」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 prisma/schema.prisma @73061b1043e1, src/app/api/admin/account/reauth/route.ts @02a2c33f648a, src/lib/server/admin/action-grant.ts @5a0ac55c31b5。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T4": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "cb430097765a4100265adfed8622c7789273279925d8a8272482105891b46301",
+    "contractHash": "fcc2758139ce5631c037773d4106992f9fa19e6fc3699797a22399c2240246d8",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 09a9c1ca6d3b6c6572e4d567614be40715891603fa58ef678d5ab5af22f7bd68。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 src/app/api/admin/chat/conversations/[id]/messages/route.ts, src/app/api/admin/chat/conversations/[id]/route.ts, src/app/api/admin/chat/conversations/operator-read-http.ts, src/lib/server/composition.ts。相关共享变更按本证据 validation 核查。"
+      "任务「签发管理员目标恢复permit」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 prisma/schema.prisma @73061b1043e1, src/lib/server/admin/recovery-repo.ts @fe221f2d3220。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T5": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "27dfb77aeab3ed0e6055af679fbae268bcd3a1ca730c17e6bc027245b6d876d0",
+    "contractHash": "5491580a60de9a42bc75d97cef61fc8e7f19044e913f123fb21e2fff22c127e7",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 72834b55fe1f15dc564927b3beb7404b529b70a2bfce464afb2eaf17030bd8de。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 .github/workflows/ci.yml, src/app/api/admin/chat/conversations/[id]/messages/route.ts, src/app/api/admin/chat/conversations/[id]/route.ts, src/app/api/admin/chat/conversations/operator-read-http.ts, src/lib/server/composition.ts。相关共享变更按本证据 validation 核查。"
+      "任务「接通受限重入绑定与最终一次确认」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/server/admin/recovery-enrollment.ts @c763927e4d53。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T6": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "135c6e475bbdafaca85503701c1bed430b34e872dcbfb6e74011dea7a6440db1",
+    "contractHash": "3120e5b10b7e306599b711e1d3057e4d54427134ee472c064541c6bbcc31fd29",
     "evidence": [
-      "承接 M3-T6.review-contract.evidence.json 的前置、接口、13/17/19 节及 integration 阶段复核。补丁仅新增 e2e/stats-source-states.spec.ts 一个支持路径；13 个下游仅前置哈希传播。",
-      "GitHub CI 46363871565 的 PG17 登录模式文件 13 passed、0 failed/skipped/todo/cancelled；两份登录 spec 各 3 passed。d1f3d7e7 的浏览器用例覆盖显式模式与旧表单、角色回跳、en/ru 不可交互恢复说明、三尺寸样式、焦点、密度和成功看板。新增回归先复现未上线的子路径被采用，当前仅保留实际路由形状。",
-      "来自主干 #581 的看板逐源套件仍用旧中文两步登录。CI 在 stats-source-states.spec.ts:155 等待邮箱标签超时。新增支持路径用于改成选密码方式、同次提交 email/password/totp、到询盘页后点击原 stats-link；全部看板业务断言和 PG17 独立库继续生效。",
-      "任务范围、验收强度和其他已落地任务的状态不变。"
+      "任务「接通唯一登录页和明确方式字段」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/components/layout/SiteFooter.tsx @949d50496163, src/app/admin-login/page.tsx @48bd0248bb4d, src/components/admin/auth/LoginForm.tsx @88782c445d46。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-30T06:43:49.396082+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T7": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "5d9c83fa8747cf578b6421803150a8c091097523229650424716abb05ce4e6cf",
+    "contractHash": "9402efd551b35e8d63e203d5036dbb1533360a9fd29bfe69c682bbc0d4830670",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 0a364a9c7baea18024841cb50af425fdadcb2b29170900265f90d80b060fda65。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 src/app/api/admin/chat/conversations/[id]/messages/route.ts, src/app/api/admin/chat/conversations/[id]/route.ts, src/app/api/admin/chat/conversations/operator-read-http.ts。相关共享变更按本证据 validation 核查。"
+      "任务「统一后台外壳并只上报真实活动」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/client/account.ts @fcd203d42e6c, src/components/admin/auth/AdminSessionActivity.tsx @b5dec0566cd7。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
@@ -832,443 +761,394 @@
   },
   "M4-T1": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "9f14bee2c01313ffb610895b367fb4354d7f2771cdcd256762c82aa39ae7216c",
+    "contractHash": "d907c4537a46d350a6dd76a1fb10e0c701fe58a4dd616958bfd99171d4f530c2",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 2978ec09f5edfce4f7b10eff74a4eec14a9df95bae617451912049611aa271d7。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 .github/workflows/ci.yml, src/app/api/admin/chat/conversations/[id]/messages/route.ts, src/app/api/admin/chat/conversations/[id]/route.ts, src/app/api/admin/chat/conversations/operator-read-http.ts, src/lib/server/chat/repo.ts, src/lib/server/composition.ts。相关共享变更按本证据 validation 核查。"
+      "任务「原子保存咨询首消息及唯一通知出箱」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 prisma/schema.prisma @73061b1043e1。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M4-T10": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "a7aeee15e87571666556fc084e1f63ec7269be92afde0c607069a1fd49f28c1a",
+    "contractHash": "c2d0bee63283edde42c976d8d04233d53e081f27b6cc7efcc75ae4bfde3f479c",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 41764a1287e334f2135e833098b8b5fc68d01b643dfea6d56f8e1d7a809dd688。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 .github/workflows/ci.yml, src/app/api/admin/chat/conversations/[id]/messages/route.ts, src/app/api/admin/chat/conversations/[id]/route.ts, src/app/api/admin/chat/conversations/operator-read-http.ts, src/lib/server/chat/message-service.ts, src/lib/server/chat/repo.ts, src/lib/server/composition.ts。相关共享变更按本证据 validation 核查。"
+      "任务「幂等追加访客消息并更新咨询保留期限」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/app/api/chat/conversations/[id]/messages/route.ts @e6fa6b8b74eb, src/lib/server/composition.ts @88e7a274a4f8, src/lib/server/chat/repo.ts @3833931b3b71。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M4-T11": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "678bfc29914055576bb5b44ac78a6cfb7fa9d37ebc4fd21a7924db9b7ea9681a",
+    "contractHash": "388fd8b5f9a3143322fe0441e6dd70ad02c3709bc8dab8c08a4d8281007fc525",
     "evidence": [
-      "第 19 节验收 1 至 3、E-16/E-31/E-32/E-33/E-78 对应当前身份、真实持久作者、幂等、关闭 CAS 和两端访问范围。当前 src/lib/server/composition.ts:224 连接两端读服务和写服务。需求和有效路径见第 10/19 节及 M4-T11-author-sync。",
-      "R1：src/lib/contracts/chat.ts:195 校验按本页 OPERATOR 消息排列的 authors，author-ref.ts:8 按咨询与数据库作者派生。真实 Next/Auth.js/PG 本轮同一探针复验两端正文均匹配，各有 2 个作者映射。tests/chat-operator-write.http.test.ts:229 核两名不同作者、稳定重复读、空页、历史缺失作者和跨咨询隔离。",
-      "R2：.github/workflows/ci.yml:437、486、546、592 已配置专库、require、执行、报告与逐文件校验。GitHub PG17 作业 139014262836 的运营写套件 7 项通过，fail/skip/todo/cancelled 均为 0。完整 e2e job 成功。",
-      "R3：repo.ts:95、140、149、242 接管查重、行锁、关闭 CAS 与消息写入，message-service.ts:69/86 和 operator-write.ts:39/83 在原事务调用。首消息、访客追加、人工并发、回滚、关闭后 409 及撤权回归均通过。实现 head 1376fae 的四项 CI 检查均通过。"
+      "任务「保存真实人工回复并关闭咨询」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/app/api/admin/chat/conversations/[id]/messages/route.ts @ce53b1b8402f, src/app/api/admin/chat/conversations/[id]/route.ts @48ee71da99c2, src/app/api/admin/chat/conversations/operator-read-http.ts @c49df30f590b。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M4-T12": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "f393de54a73d3875c110cad35f8ceb4786d960975ead89977ee5d3add492c429",
+    "contractHash": "095fc8a8801ef733d9273eab28dc617c509032bde90fda12c825bf18eed8ac61",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 2b56f3df002e969fd15831189a549a70e0dec111cf6d316431aab1d7494761b7。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 .github/workflows/ci.yml, src/app/api/admin/chat/conversations/[id]/messages/route.ts, src/app/api/admin/chat/conversations/[id]/route.ts, src/app/api/admin/chat/conversations/operator-read-http.ts, src/lib/server/composition.ts。相关共享变更按本证据 validation 核查。"
+      "任务「注册既有邮件队列真实POST调度」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/app/api/admin/cron/mail-queue/route.ts @4ea8fbed181c, deploy/cron.nbshiyan @58b0f8ce2d01, src/lib/server/mail/queue-job.ts @a940aaf1ef84。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M4-T13": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "9d121be421a4ccd6cf114573e1b8b2566e988ebc201df624c79273f2e1513710",
+    "contractHash": "21b98a13c3136ac74326b86b1dce92b94efd29d2c2bb11411fda3108f8d30bfb",
     "evidence": [
-      "19 模块任务拆分第 65 行和 13 边界第 92–95 行保留原验收 1、2 与 E-86 至 E-89。前置 M4-T7、M4-T11 提供固定保留作业和真实活动写入。M4-T9、M4-T4 提供浏览器轮询和隔离 SMTP 的既有用例。任务阶段 integration，接线 jobs/container，均未改变。",
-      "17 测试策略第 26、29、42 行要求专用 PostgreSQL 17、独立 schema 和零环境跳过，通知由隔离 SMTP 验证。ci.yml 增加专用回环 URL 与 require、运行清单、报告清单、逐文件计数和具名 TAP 检查。PR #582 修改 A3 分区，与这几处 PG17 配置的改动不相交。",
-      "M4-T13 专用 PostgreSQL 17.12 运行 7 个用例，实际 fileGate 记录 pass=7 fail=0 skip=0 todo=0 cancelled=0。无专用 URL 时负控会整组跳过并退出 0，设置 require 后用通用 DATABASE_URL 代替会退出 1。",
-      "受影响的 M7-T4、M7-T8、M7-T9、M7-T10 的任务正文、边界、声明路径、章节和契约上下文逐项相同，哈希变化来自依赖传递。",
-      "R1 已核：2c70a58fd4547eae5792cfc4063730d39fa8aced 相对于 d1d75c95 仅修改获准的两份集成测试。浏览器流程读取同一咨询的持久化 retainUntil 验证隐藏、恢复、分页补读及成功提交后同键重试。TLS SMTP 流程在 465 接受后、逐次 451、接收中断及清扫后回查相同列。",
-      "同一提交的 GitHub Actions 46362944670：job 141662004219 运行 Chromium 聊天套件 5/5 和 PG17 并发 7/7，后者零失败、跳过、todo 和取消。job 141662004473 的真实 TLS SMTP 套件 5/5，零跳过。四项检查通过。"
+      "任务「在隔离授权策略下原子匿名化过期咨询」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/server/composition.ts @88e7a274a4f8, src/lib/server/chat/retention-service.ts @e6425270fecb。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-30T07:17:09.916150+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M4-T14": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "0bf02f03b159919f85f07257e37a0661f5ddbdfd681c0c889474edc03f20a422",
+    "contractHash": "63b91b206e3e21330716610273c4cc35a57d61a3c125906e3cbc27dd2152da28",
     "evidence": [
-      "第19节第66行、13节六项边界与17节真实双端验收沿用第1轮证据。补丁将两个直接断言 A3 收集和子段的现有回归文件纳入有效路径。除 M4-T14 外，当前开放 PR 无这两个文件的改动。",
-      "987a9ab9 的 .github/workflows/ci.yml:943、1004、1275、1370 将五条用例纳入完整收集并独立运行。tests/stats-route.test.ts:426 与 tests/stats-reliability.test.ts:874 保留统计子段及完整性检查。本轮与独立契约、生产审计回归共同复跑，66/66 通过，跳过 0。",
-      "GitHub Actions 46785323883 的 e2e 作业 143133666183 实测 284 条，main 253，其他分区 14/14/2/1。M4T14_CHAT_ROUNDTRIP_EXECUTED passed=5 skipped=0 retry=0 flaky=0 unexpected=0；A3_SUMMARY segments=12 released=12 chat_roundtrip_passed=5。四项作业成功，R1 已修。"
+      "任务「在真实双端会话接通人工回复与关闭」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/components/admin/chat/OperatorReplyComposer.tsx @5c672162ddb2, src/components/admin/chat/CloseConversation.tsx @47586d020131, src/components/admin/chat/ThreadContainer.tsx @0c0d832b9d43。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-12-02T01:59:24.761221+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M4-T15": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "348461bd479080aa917376e6bd8fecdf6e7642be55342325968aead2beea904f",
+    "contractHash": "099cb3b3d2cde9defc47eb3f888ffb0386d252b36c1ac46b271c65e30e937612",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 13a61ec120ed99b6bb0be30afd15fb1d7a19d406dadc18cc185a86e6e0973bf1。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 src/app/api/admin/chat/conversations/[id]/messages/route.ts, src/app/api/admin/chat/conversations/[id]/route.ts, src/app/api/admin/chat/conversations/operator-read-http.ts。相关共享变更按本证据 validation 核查。"
+      "任务「移除Tawk接线并说明必要人工咨询」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 security-headers.ts @27cd75d67348, src/lib/consent.ts @857f2885daaa。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M4-T2": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "58e5b5a7f73b6c81ec1de86b7e74813db7e93abef22e20bdf03c76e96ad87f2c",
+    "contractHash": "7dcd1c213dc0c95b29f8fbd9b2ebcd850f17533e14e759687a818d237d32c4ed",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 ba2d2aba2c9c8c13152e0bdfed406c66e82dcd47c616f4e6d34851791855a759。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 .github/workflows/ci.yml, src/app/api/admin/chat/conversations/[id]/messages/route.ts, src/app/api/admin/chat/conversations/[id]/route.ts, src/app/api/admin/chat/conversations/operator-read-http.ts, src/lib/server/chat/repo.ts, src/lib/server/chat/visitor-read.ts, src/lib/server/composition.ts。相关共享变更按本证据 validation 核查。"
+      "任务「读取访客消息页并单调推进读位置」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/app/api/chat/conversations/[id]/route.ts @5ea818866d72, src/app/api/chat/conversations/[id]/read/route.ts @3fd9bd92f0d1, src/lib/server/chat/visitor-read.ts @8e2811ce4946。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M4-T3": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "444dcf78715f593cdbb132ea71a2f9cb0f1fff0426e24c4bbf94b8119b1c7bc7",
+    "contractHash": "f3a068e7c338f9df3e1b54fc1ac6cc1c3a08d8858bb6cecdddee9ee240083de7",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 45132b347bcdc61f1f800585e7a30aa33c29cbd67179ad620b7781f2bea9086a。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 .github/workflows/ci.yml, src/app/api/admin/chat/conversations/[id]/messages/route.ts, src/app/api/admin/chat/conversations/[id]/route.ts, src/app/api/admin/chat/conversations/operator-read-http.ts, src/lib/contracts/chat.ts, src/lib/server/chat/inbox-repo.ts, src/lib/server/chat/operator-read.ts, src/lib/server/composition.ts, tests/contracts-foundation.test.ts。相关共享变更按本证据 validation 核查。"
+      "任务「查询当前授权运营的收件箱及读状态」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/app/api/admin/chat/conversations/route.ts @bab84e190a77, src/app/api/admin/chat/conversations/[id]/route.ts @48ee71da99c2, src/app/api/admin/chat/conversations/[id]/read/route.ts @24d0b9c26062。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M4-T4": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "cb47f1a83aa14bcb582452d7f8a5e521dd503e2025778644746b5022f67253eb",
+    "contractHash": "aa0fc3c824dc06bf5bdbf448255ed2ac6b8d96ef7c9ee343ffbfe917f5012040",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 9a43d392c7a5dea61897358bb5a995d8ed883ae91afb661f8eefe1a422044d7a。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 .github/workflows/ci.yml, src/app/api/admin/chat/conversations/[id]/messages/route.ts, src/app/api/admin/chat/conversations/[id]/route.ts, src/app/api/admin/chat/conversations/operator-read-http.ts, src/lib/server/composition.ts。相关共享变更按本证据 validation 核查。"
+      "任务「消费持久聊天通知并注册每分钟作业」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 deploy/cron.nbshiyan @58b0f8ce2d01, src/app/api/admin/cron/operations/route.ts @aa8b679c2698, src/lib/server/composition.ts @88e7a274a4f8。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M4-T5": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "5ecfdc39582cf909209fdf624b8c386011c082939f523ecee6b3f86f231d696b",
+    "contractHash": "bc450fa57fb67df28173573c5b16b56291eadea04a5b5bd216fba47ebbfe350e",
     "evidence": [
-      "第19节第57行规定公开联系页的必要会话、首条与追加、显式读取和 chat_start；第58、61行分别将运营页和自动轮询分配给后续任务。第13节第23、37、42、44–46、53、91行定义八条边界。第17节第40–44、68、80行规定测试、真实服务和密度证据。",
-      "核对五项前置与代码消费点：访客追加 route 与 message-service、Tawk 清理与现有联系说明、client/api.ts 的取消重试、server/analytics/ingest.ts 的准入与去重、client/analytics.ts 的导航和事件队列均在本层基线。ChatContainer.tsx 调用 src/lib/client/chat.ts，后者复用共享 DTO 与 requestApi。",
-      "第10节方法及回执字段与 src/lib/contracts/chat.ts 第33、95、102、203行和 src/lib/contracts/analytics.ts 第75、102行对应。集成阶段需点击入口并比对实际回执、失败状态和真实聚合。",
-      "当前补丁仅在本任务 supportPaths 加入 .github/workflows/ci.yml，使新增 E2E 能接入现有 A3 分区。PR 571 的 45591184882/139125513624 实收 all=250/main=219，工作流第885行仍为244/213。PR 563 也触及此共享路径，继续原 PR 时须保留其独立分区要求。",
-      "对比补丁 changes，目标任务仅 definition/effectivePaths 改变，其余十项下游任务上下文逐项相等，仅供应方哈希传播。未改验收、边界、接口、阶段或下游职责。本记录仅复核任务契约。fc1098ac 的实现结论为 rework，手动刷新游标、并发覆盖、后补同意及 CI 尚有阻断。"
+      "任务「接通访客聊天打开与消息编辑器」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/app/[locale]/contact/page.tsx @7d876a156ddf, src/components/chat/ContactChatEntry.tsx @8917b9325ee4, src/components/chat/ChatContainer.tsx @9d8fcf42fb4a。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T11:04:21.720190+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M4-T6": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "80e2e4b33fe879af31a92a6d5dfddaa2eb1f75e912972273bd6e99833fb7ab6b",
+    "contractHash": "8478c3e65e93b7426d3be5736c9aa08427d425a96c1f36af450f5a2e1114570b",
     "evidence": [
-      "复核第19节 M4-T6、13节 E-31/32/34/35/41/76/77/78/79 及17节真实浏览器验收。前置 M4-T3 的运营列表、正文及 read 接口、M3-T7 后台壳、M4-T9 单在途轮询继续复用。本轮核对上一轮 R1–R4，产品改动对应 b6e138df0caf84caa27b2c8a51890282e75d2b56。",
-      "R1: ThreadContainer.tsx:73 处理打开的抽屉、收起过渡与固定顶栏裁剪；e2e/chat-operator-inbox.spec.ts:281 等待真实响应，核对遮挡命中、POST 目标和数据库游标 0→1，顶栏遮住下一条时维持 1。R2: layout-gate.ts:22 和 safe-callback.ts:85 登记相同角色并校验单段 ID，详情页和 API 保留独立守卫；同一 E2E 文件:355 核对授权和默认回跳。",
-      "R3: tests/admin-page-outage.test.ts:130、171 将两个真实页面加入 500/503 渲染及正文排除断言。R4: GitHub Actions 46414072807 的 build-and-audit 已成功，e2e job 141832166981 的独立收件箱步骤已成功。E2E 以真实 POST、UI 回执和数据库消息核验建会；配置收集 272，分区 241/14/14/2/1，三个指定用例须无跳过。PR 内三份 GIF 的 Git blob 与资产分支一致，六份 JSON 对应同一实现提交，横溢出为零。",
-      "本补丁仅将 tests/stats-reliability.test.ts 加入 M4-T6 支持路径；第864行起与 tests/stats-route.test.ts 都校验同一 A3 分区，既有专库与 14 项执行断言保留。其余开放 PR 未修改该文件。逐项比较七个下游契约上下文未变，只传播前置哈希；已落地待复验数为零。"
+      "任务「接通运营收件箱和只读会话页」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/server/admin/layout-gate.ts @7d0360fb1302, src/lib/admin/safe-callback.ts @ed1e5da3f2e2, src/app/admin/chat/page.tsx @f55cdc7b9706。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-30T12:38:57.500610+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M4-T7": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "928de3a69f43863bab8639bd8b6f8795c0ce8c72ba7e1bb967798794fbac43e7",
+    "contractHash": "4e3d32281beb1c0c17d2f448a460647f449fb19eb375f64bdd9c8f60218b74bf",
     "evidence": [
-      "PR #572 在 df39ca60b7b8c5f1787ae007d1e7d56d352e6cdb 完成 R1、R2。相对第 1 轮审查提交 4adf87c1 只修改 PG17 workflow 和聊天保留回归文件，原契约、候选查询与生产授权边界一致。",
-      "R1：.github/workflows/ci.yml:470 配置专用回环地址与必需标志，:490、:551、:598 对应报告、执行与校验清单，:655 核对 16 条全过和真实 DB 套件。托管作业 https://github.com/dawanglaohu/NBshiyan/actions/runs/45730107654/job/139609710223 的文件实录为 pass=16 fail=0 skip=0 todo=0 cancelled=0。独立 PG17.12 复跑同样 16/16。保留通用 DATABASE_URL 并移除专用 URL 时，测试以退出码 1 拒绝启动。",
-      "R2：tests/chat-retention-dryrun.http.test.ts:485 在隔离 schema 就绪后导入实际 POST，:594 走默认生产组合点。缺或错 Bearer 返回 401，无 JobState 且哈希不变；默认 SUCCEEDED 与未授权 FAILED/forbidden 各计 2 个候选和 0 个删除，前次成功时间及业务行哈希保持。:691 验证 cookie 与 90 天内容独立；:1020 在相同到期时刻和其后 1ms 验证候选、单开和双开的拒绝路径。实际生产 SQL、cron 与 E-85/E-86/E-88 的第一轮证据在 patches/m4t7-pg17-file-gate.evidence.json。",
-      "前置 M4-T3/M5-T1/M5-T8 已提供运营读状态、持久租约与固定调度。deploy/cron.nbshiyan:25、src/app/api/admin/cron/operations/route.ts:15、src/lib/server/composition.ts:283、src/lib/server/chat/retention-candidates.ts:101 是每日只读统计的生产链。复核 13 节 E-85/E-86/E-88、17 节隔离实测、19 节 M4-T7 范围及 10 节 JobResultDTO，清理授权及真实删除均未扩大。"
+      "任务「注册聊天保留候选与默认拒绝真实清理」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/server/config.ts @9fa4942f0e99, prod-env-check.ts @dbfe9ada41c8。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-26T01:23:14.415273+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M4-T8": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "809cda099a029dfa183e71f9e6666913027b082b122096c79f3972786f6319a0",
+    "contractHash": "903fe1a633854adcbace94a08a71897187cffb20c4c875db321ecfbb4c66e17c",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 e99012085fab5b666e2081b0d0a41e6376fe269c8361e4cbf4c24cecc789aab2。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 src/app/api/admin/chat/conversations/[id]/messages/route.ts, src/app/api/admin/chat/conversations/[id]/route.ts, src/app/api/admin/chat/conversations/operator-read-http.ts, src/lib/server/composition.ts。相关共享变更按本证据 validation 核查。"
+      "任务「建立主动联系才签发的必要cookie」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 prisma/schema.prisma @73061b1043e1, src/lib/server/config.ts @9fa4942f0e99, src/lib/server/composition.ts @88e7a274a4f8。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M4-T9": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "baf92ef761f4e88beebe1292ced924c7929202402a68ef9711f27c803244de77",
+    "contractHash": "671712420350decfb5f544873218b4a459041311852e45bfa764dc2db51db73f",
     "evidence": [
-      "第 2 轮仅复核 PR #575 的 R1、R2 与随返工更新的两项 CI 夹具。前置任务与数据契约均沿用第 1 轮证据。原分支 cf1d689f 的四项 GitHub 作业均成功，本地轮询、重试和分页单测 8 项通过、零跳过。",
-      "R1：ChatContainer 在发送前判断离线，未发包时 attempts=0，可编辑草稿仅在当前标签页内存；在线发起后丢失回执且随后掉线时，chat-retry 保留原载荷。cf1d689f 的真实服务 Playwright 专项验证原 UUID 重试、duplicate 回执、运营读取及通知出箱；本轮增强首消息在途断网场景的邮箱只读及原服务端消息 ID 断言。",
-      "R2：隐藏使旧轮询代次失效并取消正在拉取的分页。fetchChatConversationUpdates 在请求前后检查中止信号，恢复后从连续游标补到 seq=55。GitHub 作业 140340188971 的 5 条聊天专项均通过。独立 Chromium 组件复验发现 /read 首次失败后可能在隐藏期间发送第二个 POST：修正前请求可见性为 visible、hidden；修正后为 visible、visible，隐藏期间为零，恢复时读目标可补报。真实服务回归现同时检查隐藏期间的 GET、POST /read 与持久读游标。",
-      "GitHub run 45948988345：A3 收集 261，五段合计 251 passed、10 skipped；5 项 M4-T9 均实际通过。PR 中三个 cf1d689f 录屏按资产提交 8f4bf38f 核对 HTTP 200、image/gif、文件大小和 SHA-256。",
-      "复核 m4-t9-analytics-e2e-race、m4-t9-composer-e2e-sync：等待真实落库行或记录真实 route.fetch() 响应。均保留生产轮询节奏。两次 Jev 裁决均采纳 A。"
+      "任务「集成聊天轮询、断网重试与失权停止」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/client/chat-poller.ts @63b05f8e6bac, src/lib/client/chat-retry.ts @8dac2cffbb05。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-27T06:54:30.188382+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M5-T1": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "07a493e262f4534714210b1997c22b4fe99839011110356d0c9311cfe87c0b3f",
+    "contractHash": "66c67c2525904b18a035acf947c947674f3872ad079220575b550574bb68b296",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 3802803559f4afa5817e65ce7aff9a4fa5bf7f5766b8150659d5ceaaa6f7986a。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「建立JobState租约与代次仓储原语」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 prisma/schema.prisma @73061b1043e1, deploy/deploy.sh @2dc7f2570c68。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M5-T10": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "db52f15b03f06863961abbe363e3c39926269d6dc05c40031dc057ae1046cadf",
+    "contractHash": "83f4f560208e378f42d3efeb398f811b1388aa6c427ef07e1a3f5fb8237097a0",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 493fa2ee8b3862085c871d77d3e605a48af35c529124e6b92960381dc5a0ce7c。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 .github/workflows/ci.yml, src/app/api/admin/chat/conversations/[id]/messages/route.ts, src/app/api/admin/chat/conversations/[id]/route.ts, src/app/api/admin/chat/conversations/operator-read-http.ts。相关共享变更按本证据 validation 核查。"
+      "任务「呈现ADMIN时区表单与保存反馈」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/components/admin/AdminShell.tsx @e85f13e92cdf, src/app/admin/settings/page.tsx @62f921b2f5be, src/components/admin/settings/SettingsSections.tsx @ef85b2d6ff2d。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M5-T11": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "3610e039214eed5bac555606e524b05c5a4c5ba3f4dc63c6c18dd5845f56e085",
+    "contractHash": "10e705866122999abaf84f5c260b6bf625058260b213b17bdc229c414ef38a11",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 e3d9c9e10cb9e899375e06d313abe8637f520dd66d276f5b7d99cf35039c7a1f。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 .github/workflows/ci.yml, src/lib/server/composition.ts。相关共享变更按本证据 validation 核查。"
+      "任务「注册默认dry-run的分析保留任务」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/server/analytics/retention.ts @aafac43cfee6。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M5-T12": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "c1e15efdde0b87bf3d117682e3659e5c455a6d0532e902a1105bf5a79ceca1dd",
+    "contractHash": "2181616c91ea4631023b705c2fdbc32a789a6682adb1e91295929d0fceb577ce",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 ca236a210dc8b28c3778203add7e6182e80850043b26e154f99939637c853a14。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 .github/workflows/ci.yml, src/lib/server/composition.ts。相关共享变更按本证据 validation 核查。"
+      "任务「补齐13个自然月无身份日聚合的3D耗时、配对终态与日级独立访客」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 prisma/schema.prisma @73061b1043e1, src/lib/analytics/day-boundaries.ts @c94e8e6641d7, src/lib/analytics/daily-aggregate.ts @345293df1a91。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M5-T2": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "21cd93940ec070ad0fd6391a3faf92d992a7d5119fc76a85e9213b39d6202709",
+    "contractHash": "f9a9cb0e7e0f860d89cbbd08f7690cf6044c1d99b2a087c1f3e10c3fbe33b3b4",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 f00e31887aa3544cba2a66e74dfc2b75463893b42730f1ba71a414897685c28f。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 src/app/api/admin/chat/conversations/[id]/messages/route.ts, src/app/api/admin/chat/conversations/[id]/route.ts, src/app/api/admin/chat/conversations/operator-read-http.ts, src/lib/server/composition.ts。相关共享变更按本证据 validation 核查。"
+      "任务「接通服务端分析同意签名cookie」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/app/api/analytics/consent/route.ts @e812747635ee, src/app/api/analytics/consent/post.ts @557e89b96f89。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M5-T3": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "75ccea1533106bdc9594744aefd3c67fb0889fbe22280870bddc33a84186d082",
+    "contractHash": "8f680ae9c1aca94e74f593709ea7a7966501f86f8719ae8f48ad5a0d13d4e659",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 2619f9054301f6c100b74196d827b680cc87d69ab96398d1e94251e0792597f9。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「以一致快照重算并原子替换日聚合」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/server/analytics/aggregate.ts @17d08df6f3bf, src/lib/server/analytics/aggregate-repo.ts @cd9e1a710f5d。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M5-T4": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "5a24174e73258d404414de2b6c6346150e3b57790eaa870705fcc15879e8f8ca",
+    "contractHash": "831678f1b3d77ea79d11b712f1c31159900e348507146abf6ef87df56a50123c",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 cb7376adf632041d774bd5e0642914031a42bbd5b53cf0f3ca824a4149f68513。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 .github/workflows/ci.yml, src/app/api/admin/chat/conversations/[id]/messages/route.ts, src/app/api/admin/chat/conversations/[id]/route.ts, src/app/api/admin/chat/conversations/operator-read-http.ts, src/lib/server/composition.ts。相关共享变更按本证据 validation 核查。"
+      "任务「接通时区设置HTTP与重算范围查询」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/app/api/admin/settings/analytics/route.ts @092149bb12d8, src/lib/server/analytics/settings.ts @6a67fb96855b。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M5-T5": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "fd51f288aba79e04fd1afa54ad49adaf5a95d331831fa06eeb42538689f76a72",
+    "contractHash": "dbd06494068e026a6571ddc6160436fc1094f7b76a9da17ebe37c2ef86681785",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 13c8cb3bf0bc1b1c18e5eac1c8f42a24a37462f34fda31e60c28da58a9615a14。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 .github/workflows/ci.yml。相关共享变更按本证据 validation 核查。"
+      "任务「实现分析保留候选与覆盖边界计划器」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/server/analytics/retention-plan.ts @d3b008538c3f。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M5-T6": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "7ac31240c245c19f7962aad57b05fe52bb7eba39e1d8d666e47f7e8fde29cd29",
+    "contractHash": "783e753ef3d963fa258b5f633897b312634576a7d1b8a08341c1784dacbbf261",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 5bff63aa5dbe84f1b096931b1cc55486e6e01c1b4ad75f06df1504f73d2c4e76。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 src/app/api/admin/chat/conversations/[id]/messages/route.ts, src/app/api/admin/chat/conversations/[id]/route.ts, src/app/api/admin/chat/conversations/operator-read-http.ts, src/lib/contracts/chat.ts, src/lib/server/composition.ts。相关共享变更按本证据 validation 核查。"
+      "任务「持久化严格白名单分析事件」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 prisma/schema.prisma @73061b1043e1, src/app/api/analytics/events/route.ts @ac4f76e9dc63, src/app/api/analytics/events/post.ts @62418a29966c。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M5-T7": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "653f21695d1fdbc6789681ed3de71293f0d335772e5ca373c69b4fa791f4378d",
+    "contractHash": "a9db96afd1de4f664da43ea63d5f3c0784fcfa2da59cfd1b17438f78dcc6a439",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 e244889987cbee990bbb884016f3a85869000f22cfb556cc45540d6c83bb7f21。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 src/app/api/admin/chat/conversations/[id]/messages/route.ts, src/app/api/admin/chat/conversations/[id]/route.ts, src/app/api/admin/chat/conversations/operator-read-http.ts, src/lib/contracts/chat.ts。相关共享变更按本证据 validation 核查。"
+      "任务「接通同意UI、页面事件与隐私说明」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/client/analytics.ts @1dd41fc78db4。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M5-T8": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "69281ad7af1a7ced734916541297328f9a78c2e6f8a24270d36f448a4c80a8d0",
+    "contractHash": "9ada54d5243680fcbea04c7e2d120b7f131a0394754604b1b60885830d69940a",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 5687cec7ce80d0c8a7e8fe61947f250cc251d913aa752dc74dbd7e339249b0e0。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 .github/workflows/ci.yml, src/app/api/admin/chat/conversations/[id]/messages/route.ts, src/app/api/admin/chat/conversations/[id]/route.ts, src/app/api/admin/chat/conversations/operator-read-http.ts, src/lib/server/composition.ts。相关共享变更按本证据 validation 核查。"
+      "任务「注册聚合作业并接通真实5分钟cron」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/server/jobs/registry.ts @f897319d707a。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M5-T9": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "f620ced67064d6c2346d2a80d60e1755ecf37424f2cb1139f14428c8d07950c6",
+    "contractHash": "207b8f84f7e5ae0df48606618095ebbe07ffa82c142325ee0a67ac94c745cdda",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 40c11ba7707df9beb1ff971823384439c66f9dde7d5a469a283587d0ce8af4bf。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「建立版本化IANA时区与自然日仓储规则」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/analytics/day-boundaries.ts @c94e8e6641d7。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M6-T1": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "3fb2e70b5c94e6407029085ecf12114f29949abdee88679987afadbc9093448f",
+    "contractHash": "7f0aed46cfb1547e52ff039f9797bc5c12758c058fdcfd4cd14e333c700832b1",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 721060775265769a1ff1fe5adb8a981de85b3ccaa3011954f5e1662a9a2b6a74。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「定义统计查询范围与核心来源DTO」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/server/ops/stats-query.ts @3ff0352060b6。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M6-T2": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "d7243dbe4b2928c23c14b2186b189035d79f2a0d5938b9b8364d412636cc7f83",
+    "contractHash": "2b1827f4b0fa32b227534c7cca75f3392b5107c203f2801ff47f3038f0d038e5",
     "evidence": [
-      "第19节 M6-T2 与第13节 E-62/E-66、第17节真实 HTTP/数据库测试相符。已落地 M6-T6 提供角色统计入口，M4-T4 提供持久聊天链路。生产入口 src/app/api/admin/stats/route.ts:9 经 src/lib/server/admin/guard.ts:53、src/auth.ts:215 与 src/lib/server/db.ts:3 取得会话及数据库；src/lib/server/composition.ts:131 注入三项业务读取器。",
-      "AC1、E-62：src/lib/server/ops/business-source.ts:31 按持久化行计数，仅投影数量。tests/stats-business.test.ts:474 通过真实路由与 PostgreSQL 核幂等、垃圾和个人字段，:571 核产品过滤与多明细去重。e2e/stats-business-api.spec.ts:38 经真实 HTTP 核增量为询盘 1、会话 1、消息 2，拒绝或重试均不增加计数。",
-      "AC2、E-66：src/lib/server/ops/stats-service.ts:286 在查询前裁剪来源，:385 透传当前用户 ID。business-source.ts:36 复用 inquiryScope，:72 启动只读事务，:79 将异常隔离在单来源。tests/stats-business.test.ts:542 对照两名 SALES 的询盘范围，:616 核匿名/EDITOR 与混合来源，:648 实测 transaction_read_only=on、失败后保存与恢复计数。",
-      "PR 576 实施提交 79c63438。本机 PostgreSQL 17.5 强制专库执行两个测试文件，14+9 通过，0 失败、0 跳过；corepack pnpm@10 lint 通过。GitHub Actions run 45967918496/e2e job 140400976243 同样通过 14+9 和 Chromium 具名用例 stats-business-api.spec.ts:38。",
-      "补丁仅将 stats-service.ts、stats-route.test.ts、.github/workflows/ci.yml 加入 M6-T2 支持路径。PR 563 也修改 CI，双方各自基于 main、没有 PR 叠在 M6-T2 上。其他六个未落地任务仅继承新的上游哈希，本身条款与路径逐字段相同。复核裁决见 judgments.jsonl:1096、1097。"
+      "任务「接入询盘与聊天只读业务计数」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/server/ops/business-source.ts @05f8952e2b61, src/lib/server/ops/stats-service.ts @065003fd84b4。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-27T09:22:11.904785+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M6-T3": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "832188de158a12d800579012760f29eb372dfe14d4090faed44fd8f3d943aca9",
+    "contractHash": "e17807f7e793e644122697b79337ccd55e5298e814ab17d9b758363344f26e1f",
     "evidence": [
-      "PR #577 实施提交 4f87c075。09、10、13、17、18、19 节及 M5-T1、M5-T8、M6-T6 的职责与上一轮已登记的契约一致。正式报告、固定作业、stats 均经原生产装配。PG17 工作流 46012115343 的专库步骤通过，tests/ops-report.test.ts 精确门禁为 17 pass / 0 fail / 0 skip。",
-      "R1：deploy/ops-report.py:456 比较完成时间并把验证绑定到同名归档。tests/ops-report.test.ts:1022 从正式脚本经 HTTP 到 ADMIN stats GET，新归档显示今日完成时间和 partial。R2：src/lib/server/ops/ops-sample.ts:253 在同一受预算事务内写快照并完成租约；tests/ops-report.test.ts:1229 验证接管后旧轮对空库或已存快照均无影响，正常代次、独立报告幂等与 409 通过。",
-      "R3：脚本 NoRedirectHandler 禁止携凭据重定向；tests/ops-report.test.ts:469 对 301/302/303/307/308 各仅一次请求，并验证原地址 5xx 有界重试。R4：deploy/deploy.sh:19 写入 compose.env；deploy/ops-report.py:155 解析所选应用文件。tests/ops-report.test.ts:565、1022 覆盖默认 .env 缺失时自定义应用文件及真实 POST。",
-      "R5：tests/ops-report.test.ts:1432 校验 */15 表达式并直接执行其模板命令，重启两个独立服务进程。独立 WSL cron 验证在 2026-11-27T13:45:09.712Z 与 14:00:03.967Z 自动触发；进程 43572 → 43348，同库 generation 1 → 2，均为 SUCCEEDED，两次 ADMIN stats GET 均为 200，storage 1024 → 3072 字节，backup 均为 not_connected。WSL 守护进程经隔离 docker exec 适配器执行真实模板命令，HTTP 服务挂载生产处理器。"
+      "任务「登记存储备份报告与运维采样」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 prisma/schema.prisma @73061b1043e1, src/lib/server/ops/ops-report.ts @39bc3f00bbbc。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-27T14:27:52.448020+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M6-T4": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "c7b7ab2bf05bde030687ab7b433001005e7ecbbf8bf5d330205151af3eb79f4c",
+    "contractHash": "3ca5f3564d7805739eeda037976242ff3c363c815f052706e6ffb9d41c0c44e9",
     "evidence": [
-      "M6-T6 stats-core、M3-T7 admin-shell-profile-ui 继续提供后台壳导航及已授权的 GET /api/admin/stats。19节与13节 E-61/E-63/E-66、17节真实会话与三尺寸验收要求未变。",
-      "StatsContainer.tsx:741 按目标查询和真实 revision 选快照，:833 的 403 分支清缓存并屏蔽越权 sources。:298、:409 区分配对来源状态和同版本单源失败。e2e/stats-page.spec.ts:960、:1031、:1054、:1145 覆盖延迟、版本更换、3D状态与失权。",
-      "e2e/stats-page.spec.ts:135 在 Node 端读取并原样转交真实统计响应。:268、:1215 保留真实授权统计链、三角色、三视口。实施方独立服务日志记录统计三例通过，重启后页面两例通过。",
-      "main 2023b8ea 已纳入 stats-reliability-api.spec.ts。合并后 .github/workflows/ci.yml:934、:952、:955 校验 all=265、main=234 并单独核对两个规格；:984 指定原三个 main-stats 用例。tests/stats-route.test.ts:426 和 tests/stats-reliability.test.ts:874 使用相同门槛，保留 M6-T5 专库14例门禁。"
+      "任务「交付可导航的核心数据看板页面」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/navigation/routes.ts @29552f7c1747, src/components/admin/AdminShell.tsx @e85f13e92cdf, src/lib/server/admin/layout-gate.ts @7d0360fb1302。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-28T10:25:30.012133+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M6-T5": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "f71208e6f8991e6353506751477014356eda20b83f1f1e5797d5578e9c0f5697",
+    "contractHash": "8f28eb8d0b3027ade1b977ddf306753790835c81de8c1e0607c5dcfe7581765d",
     "evidence": [
-      "契约 f71208e6 引用 M6-T6 的 stats-core 与 M4-T4 的 chat-notification-job；与第10节分源 DTO、第13节 E-51/52/53/64/67、第17节真实 HTTP 与通知作业、第19节 M6-T5 接线要求一致。本轮沿用已核验的四个支持路径，未改契约。",
-      "PR #578 返工提交 aedd8492：R1 隔离 STARTTLS SMTP、持久化行、授权 GET 三方对照见 tests/stats-reliability.test.ts:1585 和 :1764。R2 同请求单快照见 src/lib/server/ops/reliability-source.ts:270 及并发写入测试 :1511；R3 生产装配及三态断言见 src/lib/server/composition.ts:142、tests/stats-reliability.test.ts:1350。",
-      "R4 已通过 anonymizeInquiriesTx 跨日回归（tests/stats-reliability.test.ts:1970）。R5 服务按日期、产品及有效时区修订校验旧查询，缺键或异键返回失败空值，同键保留明细和成功时间（src/lib/server/ops/stats-service.ts:351，tests/stats-reliability.test.ts:2148、:2166）。",
-      "审查复跑本地 PostgreSQL 12 的 14 项可靠性用例，14 通过、0 跳过；tsc --noEmit、next lint 和 lint-ru-yo 通过。GitHub Actions 46106996100 的 PG17 三个文件分别 14、9、14 项通过且无跳过，A3 的 stats-reliability-api.spec.ts:27 在真实 standalone 上具名通过。返工提交四项 CI 全绿，bot 对同一 SHA 的复核无新发现。"
+      "任务「接入HTTP和邮件可靠性来源」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/contracts/ops.ts @2d3f369b3978, src/lib/server/ops/reliability-source.ts @7290c8015e83。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-28T06:13:39.959590+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M6-T6": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "8d450411d1e7d60896dbe7105cc52a15d734a24956d209504050128c6be7f9e7",
+    "contractHash": "6618fd5109ccd811bd2f1d7a15d267c0ddf1c7cbaaa2d9db79b6e3c19bfb835c",
     "evidence": [
-      "前置 M6-T1、M5-T4 已落地，M6-T6 的接口与接线按 10、13、17、19 节核对。原 PR #573，补丁 M6-T6-r1-stats-http-paths 已授权共享 DTO 与 CI 工作流。该记录复核任务契约；落地另核同一 head 的 bot 与必过检查。",
-      "R1：src/lib/contracts/ops.ts:107 和 src/lib/server/ops/stats-service.ts:329 使 GET 返回 M6-T1 已计算的配对读数及覆盖。tests/stats-route.test.ts:873 真登录 HTTP 核 1/3、零、无 start、部分覆盖及单选行为。",
-      "R2：src/lib/server/ops/stats-service.ts:190、:283 同快照读设置与待办，查询前按角色裁剪。tests/stats-route.test.ts:989 通过真实设置变更和作业消费核查当前与历史 revision 的 recomputableFrom、UTC 标签和过期数据。WSL PG12 专库 stats-route 9 项通过，0 跳过。",
-      "R3：.github/workflows/ci.yml:442、:666、:905、:995 将 PG17 专库和统计浏览器用例纳入必过检查；A3 分区总计 256、主段 225，仍校验全集与互斥。运行 45805141449 的 PG17 逐文件结果为 9 pass / 0 skip。该轮主段同意写返回 429；统计用例改为主段内独立应用进程，真实 Chrome 单例与具名证据解析均通过，最终整组结果由 PR 检查记录。"
+      "任务「接通受角色限制的真实统计HTTP入口」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/app/api/admin/stats/route.ts @c1f8a4d51b3e, src/lib/server/ops/stats-service.ts @065003fd84b4。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-26T11:26:57.969714+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M6-T7": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "beafd9b27dd749dd8c86bfcb5161cf288b9bf2d674d12e0b91074d138b1b0f2b",
+    "contractHash": "1c8017712fb6c08ed7ab2fc02e53470167c1be6efcf3076a5143e31da104a50f",
     "evidence": [
-      "19 节 M6-T7 限定 M6-T4 的已注册后台入口。e2e/stats-source-states.spec.ts:141 从 /admin-login 真实登录并点击侧栏，SourceCard 和 StatsTrend 分别由 StatsContainer 消费。13 节 E-49 至 E-54 与 E-67、17 节看板来源测试及 10 节 DTO 的既有验收语义保持一致。",
-      "原四个交付路径、四项前置能力及全部边界逐字段核对。支持文件限定为 .github/workflows/ci.yml 的 A3 分区、tests/stats-route.test.ts:426 与 tests/stats-reliability.test.ts:874 的精确分母断言。M3-T6 工作树也在改前两个文件，后续推送需按最新主干合并两项用例的数量与执行分区。",
-      "在隔离 PG17 和 standalone 中执行真实 GET、三尺寸 D1–D6 与 Enter 重试。代码验收另见 PR #581，默认站点日快照失效和新增测试的默认 CI 登记仍需实施返工。该记录复核任务定义。"
+      "任务「完成看板逐源状态与故障呈现」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/components/admin/stats/SourceCard.tsx @28efe35ed554, src/components/admin/stats/StatsContainer.tsx @a1e5168a1888。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-30T00:48:26.504753+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M7-T1": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "11b9a57f54d4d61ffb53eb3cd87f27336aee17086a5d5d4c763dba14cbe4863e",
+    "contractHash": "c7d4b3a6b2d2781f2f3bb1f0f3f858dc9de9eed4546bfe1bf818f14258822f27",
     "evidence": [
-      "第19节第87行经 M2-T8 消费产品聊天入口。补丁 changes 中本卡上游哈希变化，三尺寸媒体、可见入口、来源核验与产品浏览验收条款相同。",
-      "M4-T14-a3-count-tests 的 before/after 显示本任务各契约字段一致，哈希变化仅由上游两份 A3 计数回归的支持路径传播。",
-      "第19节第87行。补丁 m2t8-product-contact-ci 的前后对照中，本任务的验收、前置、接口、阶段、接线、边界与有效路径逐字段相同。哈希变化来自上游 M2-T8 增加三个 A3 支持文件。"
+      "任务「终验公开媒体与3D访客路径」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 definition, effectivePaths, sections, task；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 .github/workflows/ci.yml @49a5324b29fc, docs/brand-content/source/verify_company_visuals.py @d2f441acab69, docs/brand-media/animation/verify-media-integrity.py @9fe840e6cd20。",
+      "19 节列明 M1-T5、M2-T5、M2-T8，分别提供 company-content、product-inquiry、product-contact；三者状态均已落地。19 节第 87 行与 13 节七个边界核对，17 节第 69–70 行同时要求网页副本和母版校验。第 10 节接口不变，询盘实际使用 productSlug。task-contracts.json 的 integration 阶段、两个交付路径、CI 与旧验证器的支持路径覆盖本轮要求。PR #563 同触 ci.yml，需在推送工作流修改前对照实际 base。此项登记仅复核契约，A3 和来源回归仍待修复。",
+      "R1 的 required CI 在 d0d12ab4 的两个统计测试读取旧分区断言时退出；这两个文件已加入 supportPaths。只修改常量、测试名和失败文案。两个具名测试体以实际 ci.yml 复现旧版 0/2，新版 2/2。第 13、17、19 节、七个边界与 M1-T5/M2-T5/M2-T8 供给责任不变。PR #595 在独立分支触及相同行，按最终主干基线协调精确数量。",
+      "对照 main 54ed5fe4 的 M3-T12 和 M7-T1 修复提交 61958f6f。相同 14 个测试与六份真实 Playwright 收集报告通过；合并两组默认用例后 all=300、main=269，普通段 240，个人安全 7 条独立执行，四条访客用例继续在普通主段执行。"
     ],
-    "reviewed": "2026-12-02T07:32:35.380287+00:00",
+    "reviewed": "2026-12-02T13:47:50.688163+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M7-T10": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "55efc02f4fa6dc38cb41191ed5d380086ef1fa2829035f9e2cd291bccef36038",
+    "contractHash": "a644986acd6122e95a39c19d59e5b45b15a17930d579bceeeb1e73b7040cd9ce",
     "evidence": [
       "第19节第96行经 M7-T9 承接上游哈希。对比 origin/main 与本层，package.json:43、pnpm-lock.yaml:2819 和 scripts/audit-exceptions.json:2 相同（Zod 4.6.7、豁免为空）；tests/contracts-foundation.test.ts:219、537 的严格对象与独立消费者契约相同。当前 PR 的 build-and-audit 已通过。",
       "M4-T14-a3-count-tests 的 before/after 显示本任务各契约字段一致，哈希变化仅由上游两份 A3 计数回归的支持路径传播。",
@@ -1276,9 +1156,10 @@
       "第19节第96行。补丁 m2t8-product-contact-ci 的前后对照中，本任务的验收、前置、接口、阶段、接线、边界与有效路径逐字段相同。哈希变化来自上游 M2-T8 增加三个 A3 支持文件。",
       "核对 25f99ea7 主干与本工作树的包、锁、审计豁免、共享契约及对应测试内容一致。本轮 WSL 重跑 contracts-foundation 和 audit-high-prod，所在 76 项用例全部通过且零跳过。",
       "M3-T12-review-scope 仅沿上游 providers 传播哈希。逐字段比对本任务的前后 context 相同，既定输出、有效路径、边界及验收阶段均相同。",
-      "相对 main，Zod 补丁、锁文件、账号契约、审计例外及各自回归文件零差异。在本次补丁上复跑 contracts-foundation 与 audit-high-prod 共 52/52，通过且无跳过。"
+      "相对 main，Zod 补丁、锁文件、账号契约、审计例外及各自回归文件零差异。在本次补丁上复跑 contracts-foundation 与 audit-high-prod 共 52/52，通过且无跳过。",
+      "对照 main 54ed5fe4 的 M3-T12 和 M7-T1 修复提交 61958f6f。相同 14 个测试与六份真实 Playwright 收集报告通过；合并两组默认用例后 all=300、main=269，普通段 240，个人安全 7 条独立执行，四条访客用例继续在普通主段执行。该任务的本地契约、有效路径与验收未变，两个上游的供给接口和依赖关系保持一致。"
     ],
-    "reviewed": "2026-12-02T11:32:26.252075+00:00",
+    "reviewed": "2026-12-02T13:48:07.895698+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
@@ -1299,25 +1180,25 @@
   },
   "M7-T3": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "0aece9a63929f5aaacc6b96ac349b481af58377fbc989ba1b9f2db541eb3fe67",
+    "contractHash": "e4249fa46578097409dd55dfc9aea790a8878b213ba1ee011679fb6fc2c2ab18",
     "evidence": [
-      "04-执行/19-模块任务拆分.md 第 89 行、03-质量/13-边界问题与异常处理.md 与 03-质量/17-测试策略.md 定义了分析集成终验。已有同意、模型事件、聚合、保留、时区与看板服务供测试消费。生产接口、作业注册和数据模型沿用前置任务。",
-      "e2e/analytics-integration.spec.ts:116 从同意控件进入真实 GLB、作业和已认证看板，按产品及 viewId 与数据库核对。tests/analytics-time-integration.db.test.ts:197、234、294、345、370 覆盖日界、迟到、快照、租约、统计口径及保留授权。专用 PG17 审查复跑 6/6、跳过 0。",
-      "第17节的具名 CI 运行需要 .github/workflows/ci.yml。补丁只在本任务 supportPaths 增加该文件。两个用例均有显式运行条件，当前 PR 的 CI 尚未配置，列为实施返工。依赖审计在当前 head 失败，属于落地门禁。"
+      "任务「终验同意到分析看板及统计日界线」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 e2e/analytics-integration.spec.ts @342e0e446459。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-12-01T02:25:35.007257+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M7-T4": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "ea789ed5cbe658379073bfdae3023209bf5f084e7b8afbc5f542a1e4fe63205d",
+    "contractHash": "c056ca451acc764c5efee35f082f07cae9ac94fea5f114eb23000d749594bd57",
     "evidence": [
-      "第19节第90行直接依赖 M4-T14，并消费 M2-T8 和 M7-T1。补丁变化限于上游 CI 路径，产品上下文、同键重试、容量降级和隔离目标的边界条款相同。",
-      "M4-T14-a3-count-tests 的 before/after 显示本任务各契约字段一致，哈希变化仅由上游两份 A3 计数回归的支持路径传播。",
-      "第19节第90行。补丁 m2t8-product-contact-ci 的前后对照中，本任务的验收、前置、接口、阶段、接线、边界与有效路径逐字段相同。哈希变化来自上游 M2-T8 增加三个 A3 支持文件。"
+      "任务「终验询盘聊天闭环与容量降级」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 docs/PackJoyU-开发文档/图谱/任务/M7-T4.md @d06604ad0bb1。",
+      "供给方 M7-T1 的版本更新；双方的任务依赖、visitor-media-acceptance 产出和本任务的询盘/聊天接口责任一致。M7-T1 仍在审查，M7-T4 保持未落地。",
+      "「终验询盘聊天闭环与容量降级」的任务、阶段、依赖、边界、验收和有效路径逐字段与补丁前一致。变化仅来自 M7-T1 的两个 CI 测试支持路径；其 visitor-media-acceptance 产出及接口保持上一版。",
+      "对照 main 54ed5fe4 的 M3-T12 和 M7-T1 修复提交 61958f6f。相同 14 个测试与六份真实 Playwright 收集报告通过；合并两组默认用例后 all=300、main=269，普通段 240，个人安全 7 条独立执行，四条访客用例继续在普通主段执行。该任务的本地契约、有效路径与验收未变，两个上游的供给接口和依赖关系保持一致。"
     ],
-    "reviewed": "2026-12-02T07:32:35.380287+00:00",
+    "reviewed": "2026-12-02T13:48:07.895698+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
@@ -1347,401 +1228,370 @@
   },
   "M7-T7": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "ccbfb1a16ea659423236e05476d40c301978c303c03e51f03f126cf4a954aef4",
+    "contractHash": "627638e3b8e32d472798a3ce19fe321d33eba637e9243847509f23ced58500fc",
     "evidence": [
-      "核对 main 合并提交 52e6cd75 与 #586 的运维测试和 stats 重试支持路径。源定义及有效路径与 M7-T7 原补丁完全一致，三处运维/通知测试文件相对 main 无差异；该 PR 的所有必过检查为 success。",
-      "第 19 节第 93 行的四个前置能力、两个终验与第 13/17 节一致。部署每分钟登记见 deploy/cron.nbshiyan:22，作业组合见 src/lib/server/composition.ts:347。M7-T7 交付 tests/chat-notification-restart.integration.test.ts、e2e/operations-sources-integration.spec.ts 与 docs/acceptance/operations/；原支持补丁另列 e2e/stats-source-states.spec.ts。",
-      "修复 PR #589 已在 cbacf83a 合入 main。Zod 4.6.7、cross-spawn 7.1.2、空审计豁免及生产代码与已审 900ef19e 一致，本分支相对该生产树仅有 3 个已经逐文件比对的测试变化。原 high/critical 门禁无豁免运行通过。第 2 轮 R1 的依赖前提已满足。",
-      "隔离 PostgreSQL 17.5、Chromium、standalone 与真实分钟 crond/TLS SMTP 复跑两项终验及两项回归，4/4 通过。e2e/operations-sources-integration.spec.ts:153 保留 2048 字节及 2026-12-01T06:28:23.251Z，备份 partial，询盘 1，HTTP 分母 +3、5xx +1。tests/chat-notification-restart.integration.test.ts:242、258、292 对账 06:29:00.807Z 的 HTTP 200、三次真实尝试、sent/failed/unknown 各 1 与匿名/EDITOR 401/403。",
-      "e2e/stats-source-states.spec.ts:214、241、246 与 e2e/stats-reliability-api.spec.ts:27 在升级依赖后均首次通过。R2 对正常后台轮询按同源、GET、固定路径及参数精确归属；重试仅一次统计 GET、原值和原成功时间保留。额外统计 GET 和收件箱 POST 两个负控曾在相应断言失败。"
+      "任务「终验运维来源与通知重启消费」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 e2e/operations-sources-integration.spec.ts @6c4472339e65, e2e/stats-source-states.spec.ts @2266aad07775。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-12-01T07:38:01.593011+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M7-T8": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "e9684a107df59ad2fcf83c7b15794627820707998c2bad49c7867ced3f12ffc2",
+    "contractHash": "d6c14be3ebc5a957e83f47c1396c4f2f1124068d5bc9c89bea5f2c938b490638",
     "evidence": [
       "第19节第94行经 M7-T4 核对候选分发物的真实 head、检查和批准情况。本卡只有上游哈希变化；来源核查及失败时保留未满足项的要求相同。",
       "M4-T14-a3-count-tests 的 before/after 显示本任务各契约字段一致，哈希变化仅由上游两份 A3 计数回归的支持路径传播。",
       "第19节第94行。补丁 m2t8-product-contact-ci 的前后对照中，本任务的验收、前置、接口、阶段、接线、边界与有效路径逐字段相同。哈希变化来自上游 M2-T8 增加三个 A3 支持文件。",
-      "M3-T12-review-scope 仅沿上游 providers 传播哈希。逐字段比对本任务的前后 context 相同，既定输出、有效路径、边界及验收阶段均相同。"
+      "M3-T12-review-scope 仅沿上游 providers 传播哈希。逐字段比对本任务的前后 context 相同，既定输出、有效路径、边界及验收阶段均相同。",
+      "对照 main 54ed5fe4 的 M3-T12 和 M7-T1 修复提交 61958f6f。相同 14 个测试与六份真实 Playwright 收集报告通过；合并两组默认用例后 all=300、main=269，普通段 240，个人安全 7 条独立执行，四条访客用例继续在普通主段执行。该任务的本地契约、有效路径与验收未变，两个上游的供给接口和依赖关系保持一致。"
     ],
-    "reviewed": "2026-12-02T11:32:26.252075+00:00",
+    "reviewed": "2026-12-02T13:48:07.895698+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M7-T9": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "b9c2c086d0b3ee2c3bed3236a7ebede99ddb048cb3a9e848d829f279575b8408",
+    "contractHash": "8b9428caaaee9fedc11e47cf04905814296aaa0adfdc00ff3786ccce4ff67c46",
     "evidence": [
       "第19节第95行以上游 M7-T8 的来源核验为前置。补丁传递哈希变化，恢复脚本、隔离目标、校验和与恢复结果的契约相同。",
       "M4-T14-a3-count-tests 的 before/after 显示本任务各契约字段一致，哈希变化仅由上游两份 A3 计数回归的支持路径传播。",
       "第19节第95行。补丁 m2t8-product-contact-ci 的前后对照中，本任务的验收、前置、接口、阶段、接线、边界与有效路径逐字段相同。哈希变化来自上游 M2-T8 增加三个 A3 支持文件。",
-      "M3-T12-review-scope 仅沿上游 providers 传播哈希。逐字段比对本任务的前后 context 相同，既定输出、有效路径、边界及验收阶段均相同。"
+      "M3-T12-review-scope 仅沿上游 providers 传播哈希。逐字段比对本任务的前后 context 相同，既定输出、有效路径、边界及验收阶段均相同。",
+      "对照 main 54ed5fe4 的 M3-T12 和 M7-T1 修复提交 61958f6f。相同 14 个测试与六份真实 Playwright 收集报告通过；合并两组默认用例后 all=300、main=269，普通段 240，个人安全 7 条独立执行，四条访客用例继续在普通主段执行。该任务的本地契约、有效路径与验收未变，两个上游的供给接口和依赖关系保持一致。"
     ],
-    "reviewed": "2026-12-02T11:32:26.252075+00:00",
+    "reviewed": "2026-12-02T13:48:07.895698+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "MAIN-E2E-FIX": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "aefc81da42332cbf7087fae445aa59bbc1296e012a6de2d50193909a866924c9",
+    "contractHash": "9a16ed51a628564b82c08ae5bcf7d0c885dc06b737fd6b853c65938883acfc43",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 c729b05bde2a1cad545a408b08eb54877eca8257eedc71ef52687e82ecc1b784。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「修复 main 上 analytics 数据库测试的品类规则」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 tests/analytics-ingest.http.db.test.ts @3a426c709402, tests/analytics-ingest.test.ts @3c620271837c, tests/catalog-merge.test.ts @8efdc31b5700。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "POST-LAUNCH-P3": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "5eca51e6071027eac71840b2d638433884ed846525e610463671db2780d1fb4a",
+    "contractHash": "956eeee05132cce7977733474b726e5740ffc7f03df059b9607295e8b41d655d",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 67f61d43602f45fb05e25092dc09676d0be8942ad43b5636f68ff20ebe8a17a9。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「上线后小任务」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 next.config.ts @96efaffe1f38。",
+      "逐项验证两个已经撤除的公开 GIF 路径，归档 source.path 的 SHA 和 361 帧独立复算通过；现行动态 URL 对应 BRAND_MEDIA.scene 的两档 MP4。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R3-T09233008": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "4ae27ca483479a55d1b048eb1b3092ef60c1c681fc3a8f01cae8cdc3fbaea588",
+    "contractHash": "8c1b50239b49af1d2a52a2f52f20f50ea08320a58396c7e888a7a62f59ccddce",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 dbb84fe1b712dae3acb6fb33b3ee6dbabfaaa4c1d1283fc6042f5713dd7e9ccc。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 .github/workflows/ci.yml。相关共享变更按本证据 validation 核查。"
+      "任务「在适用平台执行存储权限与符号链接安全验收」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 tests/prod-env-check.test.ts @34519e9b244e。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R3-T09598683": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "36b5836e1057be60034b2f8af1a2c9a407f62b445ea24c42dffba4f77b714b89",
+    "contractHash": "e3379e5626ec3cdeada2b4f7c8b349db991a07663165e17caaa251b5d7603dff",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 6e2ae9935ce6844056d381ba2b3a3d22f263b4109555836339dccf62ffeb3207。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「让首页在扣除公开品牌边距后铺满宽度」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/styles/tokens.css @77e425e12157, src/app/globals.css @fdc27524f7bb。",
+      "检查 src/styles/tokens.css 与 11 节原布局要求；媒体发布格式更新没有改变容器、边距或断点。三视口记录见 docs/acceptance/visitor-media/evidence.json。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R3-T12074461": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "1a02dd1297f914bd35088be59af65d5c6a7447870fff5eeb49af62202f27204f",
+    "contractHash": "a16de80a1bea3dabe1b86e516e633ffbef9d212cbfaf067284d4e0dccd4b06bb",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 51e2b126ad7c5d1eda02a7a077d772dc0c80406264a520d01367ed29b98f39ad。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「把 11 节首页铺满写成从 1489px 起，并把 48px 与 24px 写成目标值」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 docs/PackJoyU-开发文档/02-设计/11-UI.md @5a8f58e17cd0。",
+      "核对 11 节页面宽度、断点与外边距条款；04、17 的差异只涉及媒体来源、传输和暂停。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R3-T21757567": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "31cadfc4d606da3699499722555543a36a300bd73fe975d66abd05e0a5c8d6b1",
+    "contractHash": "ca662a96851b7419eaf6859be032f4dd7caa5393d7232df15c2764c829885a44",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 1682a34f8a2541d6a116f6a4c20c5f31c65eda07a0620fd79f84b982ca793f8a。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「让内容导入用例使用实际Python并执行全部保护断言」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 tests/sanity-import.test.ts @49bc14c97f8b。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R3-T22883505": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "60957ff930631a56274cd7613c2218143bc9ffcb68f0023228a2475c56b159ec",
+    "contractHash": "a1453a4eee1786721335c5fe54a61fc01d01cee7149ff95b4dabac217143b9f9",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 39b1f1e5c5e81be576b831a8edc3c45607cf14a860500597cba22c922147736d。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 .github/workflows/ci.yml。相关共享变更按本证据 validation 核查。"
+      "任务「补齐Linux独立产物与适用后台密度实证」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 .github/workflows/ci.yml @49a5324b29fc。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R3-T56876634": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "3a3157a39dd5515b2ce0e920db7726bc99202360897473c59b9204b5f2c4620b",
+    "contractHash": "f61860ca6f4db385ab405c34d048b08c052f566a95888c9a073e758e55711f80",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 40ce58d1533fb4ada619cc5cddfd58abff4b3264408c5e194dbb68839ef053ed。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「给公司图稿逐件登记选定输入路径、SHA 与用途」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 docs/brand-content/company-visuals.json @75acf56c27b3, tests/company-visuals-selected-input.test.ts @0c06363c57dc。",
+      "公司图稿 selectedInput 绑定现用 logo master，核验源 SVG/Web PNG；tests/company-visuals-selected-input.test.ts 参与本轮 17 项补充检查，全绿。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R3-T71889698": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "44104761e9929b775c1755af90deeb1808b415b87b43570435fb892b68c010cd",
+    "contractHash": "8e838a87fdb4915611c98ecc36c5fcf884b866664beeb9e52ad35f897b1cdd8d",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 ac0f56459f913608ad74ed7709695cbf3aacbbccc9eccfd57c19f9fc2d2e16e9。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「保留令牌签发审计并修正重置并发测试预期」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 scripts/admin-reset-initial-password-lib.mjs @409165769fc5, tests/admin-reset-initial-password.db.test.ts @ae75783ad8b9。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R3-T75625096": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "a32c0e0d65029bfcb4a1be03bb5d1e8632004ce6b4a011f8aaccaff53ad04488",
+    "contractHash": "b37744109816dc67439491c24bd527f9519cf035f12fc205e896b21b06730444",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 fcc95d81c9d5a0971f54a9fd69511762d256c3a56a3b6eed55e8c85f484930ab。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「修正已登录后台适用工作面的密度失败」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/app/admin/admin.css @85dd76587fc2, src/components/admin/settings/settings.css @5d477688a62d。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R3-T86511435": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "4ebd78541c0ab964f5956262993bbc835632603fccfd35759819434d77659300",
+    "contractHash": "dbf5110a5d1bdb669d2d10aef451390fda9ef5a47b78a681dccebab35f45aa32",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 2ca35082dbf9cee5367a6c96fc3c16f7464a7ad4d39c0cfcb88cec69d6c9e6de。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「在一次性 PostgreSQL 17 上重跑本批数据库验收」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 tests/job-leases.db.test.ts @e9aad3917d5f。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R3-T87287564": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "e771ed01b2eafb415eab99f5a7b0299ebe3c4b415ce8c0e66105621019afc6c6",
+    "contractHash": "9d8bfac9e9cdcff950da0b881a64a42c7e33f139e8dda14ed54443a3e305dade",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 8676b6a63822e892a9a45ee811d92b278b1865cfd1e8c8243d7fe3dce14a1f14。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「统一文件身份比较以通过Windows路径负例」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 scripts/lint-ru-yo.mjs @7544b5346a88。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R3-T92231765": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "c60f648e087e048c8384502059bdeb75bbc7e18770e37b29f9184f2e04c3c6a7",
+    "contractHash": "030c8b6a4388099e29b2786d6d9bda8cd12ef790ace79d5a411cbde5ec341aab",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 6c485330535833b60044e07cb58702879c0cfc294b51091082591cd96d35c852。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「使源码断言与Shell验证在实际检出换行下可靠执行」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 .gitattributes @10d756350571, tests/admin-enroll-hardening-347-348.test.ts @ec3cb93aae3e。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R4-T16305211": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "954ccf35d3f88f5feaebef2d3cf78af902002d1e7a6cdaa7332817346f9a7b35",
+    "contractHash": "aaa1463fa718495722ffa3f15d38b01708d42e529c70bfa50d078122306ecdd5",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 e0b738e120a4759d40a425c54665e5df9b3809677598e9e5d81b7af65eeae112。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「对齐 E-20 的独立聊天开关与当前联系页」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/app/[locale]/contact/HumanContactNotice.tsx @97ab1531cb57。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R4-T64765902": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "91790231feb47b4d70811511cadbab90e7520057a6ec533fa367d983d4927919",
+    "contractHash": "148c9a36317c6713c814cd16d3b0ae1656722a8fa5755102b95bafb607c18585",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 c0b12becfb5c9d2afc37e4a473ca5f13779cba525e86b550e962ccb3ffc9fcc6。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「去掉只被测试引用的 isAdminPath」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/consent.ts @857f2885daaa, src/components/consent/CookieConsent.tsx @c1826c75c755。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R4-T76958784": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "a2157ce75a9a8cebf2d7a561e534961f353a6a10461eb58978ef1259e1f94a8b",
+    "contractHash": "7390c718321e418646d55c6ba98937c05752e6eb89cc1e4b04604dfde9916842",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 e61f67a7f1e57a0f38c90b9b23682451138e20ca5c6993645e8ffcba41db5f47。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「在隐私页写明聊天 cookie 的 7 天、30 天与 90 天设计默认」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 messages/en.json @13ef2355a5a9, messages/ru.json @66d51a9b63f0, tests/m4-t15-copy.test.ts @27b428697b8b。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R4-T78812657": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "2d49077be3e427412cd50dcb7a98136ee30aafb4f95b97d8516000d1166f713b",
+    "contractHash": "5e6f00368cefd89901cfab5fce3283639256698284cb361f949d31a177e0dce2",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 7f247aa279df86806cc12af0813604d0a8e7d8b25e396eaf02fcf62bfeeccb3e。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「对齐普通会话的 12 小时绝对截止与 E-01」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/server/config.ts @9fa4942f0e99, src/lib/server/admin/session-expiry.ts @3d11d696c06e。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R5-T10248697": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "de01a76e443e9abf4dd09b92d4a1b7cb4246ab2862e2d291f977b59a165292d5",
+    "contractHash": "a9cd2fb9a58f899146ad2bdce7dba8ce3392ca2ec0d958023fa4f54712869f43",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 edd7e0a03ee82b3dfe8c98f11584890d661ce3e579b00b9e462285aac6e2bc95。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「跳过本地午夜的自然日仍能算出左闭右开边界」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/analytics/day-boundaries.ts @c94e8e6641d7。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R5-T59021355": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "4bcef02ed34de710e40e4225dbf239ec6e1f265de5c0b98adf2551027aba5271",
+    "contractHash": "c8cf3af54041e1bbc66d0ae9d328c54aaa1788e596ae3fb8fb9e23d6212c2643",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 77e237d0cfb06634a36f3cfc9a593ccf45ab0137c55452a72095817e5b4f36c2。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「普通登录拒绝非空恢复码且不建设备会话」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/server/admin/login.ts @5841f9a55623, tests/admin-login-mode.db.test.ts @8fa1035b30b3。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R7-T14077261": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "6d1e39556f9184973030ede0b786381a3093bc38ce2210bf1d8c7106fb6a9d46",
+    "contractHash": "16e38c4ad5b29c702ab9c22be54adffdd1cb33fcb7bbda0e5b7af28777eac7e9",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 d21535fc62ebcab06c967640fbb32f03457078a99f635b05bcc4dcd248b51223。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「补 M5-T3 E-82 超范围日的非空服务路径与原有数据保留用例」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 tests/analytics-aggregate.db.test.ts @e9ff773d7a21。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R7-T21418022": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "93197d4fdd9fcd32b5e6e456728b73a68117b41aa8130d2348cd9a519b7d0310",
+    "contractHash": "bd224cea14ce29e7f8835dba080ddc92ca5a6d497c921ab9faf28deccc5a6059",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 9fe3cf54eedbbad2afeb81f5927e558cb237d9e6aa24fe2335fa2cefb9e3586c。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「修复 M5-T3 非 UTC 会话下的聚合时间语义」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/server/analytics/aggregate-repo.ts @cd9e1a710f5d。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R7-T31416198": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "42bae5b2aa18d537ca0d69a3954d788efe058360c020a171168f91d16a264afa",
+    "contractHash": "981e4f8c69fe24b5898bffe695de17af944540657d1046bd434823dd3bb50db5",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 335271370b522db371eee2c871bc2b6c8bcb0d77d7a846f2ca5dda7547941c80。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「补 M5-T3 同一连接内非 UTC 会话的时间边界证据」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 tests/analytics-aggregate.db.test.ts @e9ff773d7a21。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R9-T71605271": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "2f342e77f83f426de40efa7b8269460382594d39cde9b338be0d3b556d985df7",
+    "contractHash": "ad54f1c69ca56ec216be802604d9fc4a6eeb70637090e98304b488d913640c5f",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 561bfcaf7573ad3cc35d17cdd9747c946f6f84763cff936acde30469932d5317。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「contact 布局按确认的 11-UI:217 约束闭合三尺寸验收」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/app/[locale]/contact/page.tsx @7d876a156ddf, src/app/globals.css @fdc27524f7bb, tests/inquiry-a11y-308.test.ts @8f20e3a47c19。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "RETENTION-CLEANUP": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "1c46506d260eea2c7b6d09d1fad459e405e266cad6831b529eea6e0650c30d6f",
+    "contractHash": "a3ddf4cc9b26c7bf495fcdac9f70f3092fae891010c33f536a0e36985cd03b61",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 32b5c24bff584e0798ce9be065a7a4f880a5731a8e8d2c54c2439476fc9262a8。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照本次生产、测试及 CI 差异，有效路径交集为 .github/workflows/ci.yml。相关共享变更按本证据 validation 核查。"
+      "任务「保留期清理」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/server/retention.ts @d359438795db。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "SEO-1": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "ead9c4ef421b66a324a34dee235b796dcc294bffd3e9efd40ccd3b3a097e14b2",
+    "contractHash": "15d168ad933865ab40be4c87e378c0eb0d34764c6cdcc4f7035679cc5915fcbc",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 6cf234c6558cc44e3299bcd0bc3a8b3876b5336f4ba612ac88c8eb3183bd9a23。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「/about 进入 sitemap 并带 1600 图」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/app/sitemap.ts @45dd830b3d3b, src/lib/seo/sitemapEntries.ts @ce181137db14, src/lib/server/site-settings.ts @8fb5a56f6370。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "SEO-2": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "c316777c34f1d87f875842a2a2c927dbc298f658c0a0f6a97f66881adc431649",
+    "contractHash": "98be97fd5c40d151b39335e378f4e7c3500b1962732aefb5891a34597d07361f",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 a46ac0261c247e9c9fdfe1de68c15a599b083c929a754c31d4cf8ec92496fd5d。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「静态 /og jpg 的缓存头」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 next.config.ts @96efaffe1f38。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "SEO-4": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "344ead73714ec9a31af1968f9347898fbab7aeb58d401935d4781ab99852ba42",
+    "contractHash": "289c8513534b7ef6dcae88cd66a5c54b96e61929d081af0204fbaf1b8e2faac7",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 659c6fce36e6884c30bcb71585f932745ea5472576b3bb52301e7a493ef6300d。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「生产环境只认 APP_ENV」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/site.ts @34a6ae5f4eee, src/lib/server/security.ts @3b38864d345e, src/lib/seo/mock.ts @87daabc46955。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "SEO-5": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "70009c59d591ce3bbefa7f789e56754772bd11978341afab51a05b09a28bbf53",
+    "contractHash": "926aadd939a0b45199302cc5f697187166cae5ee644d4edf718dcc9eb0bc01b1",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 c53a9d53ad86f6a8302cc3af8f8015c61033f66c91d78b8e7f6ab669a054188c。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「404 页只留一个 robots meta」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/app/[locale]/not-found.tsx @c24613cba666, src/app/[locale]/locale-unavailable/not-found.tsx @b3c63e44a383。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "SEO-6": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "1c978a2fb38ce03505b09fe0a1f6b6ef79f660c00514017a79d2d0c899a853f8",
+    "contractHash": "ac94a5354451759b22ea7ba5be4372a25ab0c064a48c60f9dc3e5e86668b9b8a",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 655b6df983f787f2bccbdc172bed48d19f0e791628566e8ce99975a04aa7b404。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「首页城市场景 GIF 改为视频」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/home/brandMedia.ts @282a1d4e05c3, src/components/layout/BrandScene.tsx @4a359a2be226。",
+      "brandMedia.ts:13–14 登记 1384/2000 MP4；两档文件在 main 与 53f8e823 的 SHA-256 相同。BrandScene.tsx:239 的 video 使用 muted、playsInline、loop。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "SEO-7": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "cc5e17f6382af9cb14b1728f0bbc3765936601c737079f17623dab981d0c428a",
+    "contractHash": "37ffe8a34ae89cc6f926dd2b8b49d66eb7eadf832cd66ae00804424dfe266ffc",
     "evidence": [
-      "主干 ff96ab1c 的任务笔记及交接台均已落地，原语义复核通过，原契约 4a60a277a89c2bb0b2293102493a4bc83b16e4a2af09e028642a3174b15a5274。",
-      "仅第 10 节共享引用变化。两端聊天详情新增本页作者映射。本任务自身的验收、边界、有效路径、前置声明与接口产出均逐字段相同。",
-      "对照主干与实现提交，生产代码、测试及 CI 变更均在该任务有效路径之外。"
+      "任务「/about 的 sitemap 与页面统一规则」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/app/[locale]/about/page.tsx @ef751ec05070, src/app/sitemap.ts @45dd830b3d3b, src/lib/seo/about.ts @0c53a808536c。",
+      "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
     ],
-    "reviewed": "2026-11-25T08:08:32.591031+00:00",
+    "reviewed": "2026-12-02T11:26:58.647710+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   }

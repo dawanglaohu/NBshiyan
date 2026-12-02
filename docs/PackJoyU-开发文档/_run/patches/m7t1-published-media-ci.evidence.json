@@ -1,0 +1,1181 @@
+{
+  "scope": "task-contract",
+  "tasks": {
+    "ANALYTICS-ROLLUP": {
+      "contractHash": "216650a32e859c660dd36850c8727bdd24f260aadcd8cb97c299ab9bd7a82b85",
+      "evidence": [
+        "任务「统计按天汇总」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 prisma/schema.prisma @73061b1043e1, src/lib/analytics/rollup-plan.ts @d94dffb0473c。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "BACKFILL-MJS": {
+      "contractHash": "cb6ff2b789685cf315b3424d632afb19acd2f6a738dbad839439ac13d49ac152",
+      "evidence": [
+        "任务「hardExpiresAt 回填改为可在生产运行的脚本」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 scripts/backfill-hard-expires-at.mjs @f03cca6c8355。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "BE-350A": {
+      "contractHash": "a1a2162ab818e3f529b1f93275ac090990d873b3d2b4142917cebaa169489e0d",
+      "evidence": [
+        "任务「/media/ 缓存头改为短缓存」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/server/public-assets-media.ts @ab471a34f0a5。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "BE-350B": {
+      "contractHash": "ed3eaa9d2ca55da85cdcd3200c3b55c5ccf82fec397a39dcaa4d4273814df088",
+      "evidence": [
+        "任务「PublicAsset 上线运维清单」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 deploy/README.md @306cef001c0e, docs/launch-infra.md @13280a67c59c, launch-runbook.md @7b304d1b6b6d。",
+        "补丁前已有待复核或缺失记录；本轮只核共享条款差异。"
+      ],
+      "verdict": "pending"
+    },
+    "BE-I18N-P0": {
+      "contractHash": "075e8e2490afee70514246697a60cc5655b093838e7ad5c63779ec4f41eec285",
+      "evidence": [
+        "任务「第 0 期 i18n 后端」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/i18n/published-locale-list.ts @52d60443ed24, src/i18n/published-locales.ts @389e7a2bbf41, src/lib/server/published-locales.ts @32b32d0a0255。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "BE-RATELIMIT-P3": {
+      "contractHash": "44e32890124729d76f99440238c5813d9640407b878ea201795403ce7ca64631",
+      "evidence": [
+        "任务「限流 P3 与 TCP Redis 存储」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/server/ratelimit/redis.ts @d95a7dc58026。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "BE-RESET-STDIN-TTY": {
+      "contractHash": "e6c8a4b860ab457430ae58ddb8931ea24159e1e1f79ce9327ca4d659be23f633",
+      "evidence": [
+        "任务「reset 脚本要求标准输入也是终端」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 scripts/admin-reset-initial-password-lib.mjs @409165769fc5。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "BE-RESET-TTY": {
+      "contractHash": "d4056b2c275ebeb1d272abab5128f95d40ce314efb4c6f1a16712f7c0e69ba08",
+      "evidence": [
+        "任务「管理员重置文档改为带终端执行」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 deploy/README.md @306cef001c0e。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "CATALOG-MERGE": {
+      "contractHash": "f15e297537eb573db9560feb231adc3ba5f6da2f9b521927452c81ae978d86e1",
+      "evidence": [
+        "任务「按品类合并 3D 目录」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/catalog/catalog.ts @15f0104a3606。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "CI-DB-TESTS": {
+      "contractHash": "f209b4854720f8b91b16ecb81003f8777d3ca289c255695642bf266dfd91faab",
+      "evidence": [
+        "任务「数据库测试接进 PostgreSQL 17」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 .github/workflows/ci.yml @49a5324b29fc。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "CI-DEVICE-SERIAL": {
+      "contractHash": "b88acb7092482e722ec4e7face772f5a120b0baab54ade2ea9e948cff716382e",
+      "evidence": [
+        "任务「设备会话回归串行执行并在失败时打印 TAP」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 .github/workflows/ci.yml @49a5324b29fc。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "CITY-STILL-WEBP": {
+      "contractHash": "33b03e8b5f0b5a2cdc60ef3e54a617a68fee222f9f65ef742b101227391621ba",
+      "evidence": [
+        "任务「首页城市场景静帧改用响应式 WebP」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/components/layout/BrandScene.tsx @4a359a2be226, src/lib/home/brandMedia.ts @282a1d4e05c3, public/brand/packjoyu-industrial-city-v3-loop-poster-1384.webp @a41e1e2bdf0c。",
+        "BrandScene.tsx:16–17 定义两个 WebP，233–236 行设置 srcSet/sizes；两档文件在 main 与 4bf90f61 的 SHA-256 相同。"
+      ],
+      "verdict": "pass"
+    },
+    "CLIENT-API-DEADLINE": {
+      "contractHash": "f3ded88996398754f345736a9b3467c7daab70f0c841054a3275b263bb7052ff",
+      "evidence": [
+        "任务「deadline 必须打断卡住的正文读取」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/client/api.ts @63d7fe18e493。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "DEP-AUDIT-1": {
+      "contractHash": "438b3075d9c621b3f99a0cc7b3a388e91bd3e0f47064edf561abdb9d12cb8797",
+      "evidence": [
+        "任务「依赖扫描修复与 zod 临时豁免」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 package.json @86042bad7dbf, scripts/audit-exceptions.json @b5aac17ff77c, scripts/audit-high-prod.ts @42ebea181422。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "DEPLOY-FIX-1": {
+      "contractHash": "f5fd1feac02ce84d53da375f939ef0c8b73be7512515258d9b99df0623a00e47",
+      "evidence": [
+        "任务「首页海报移出 docs」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/home/brandMedia.ts @282a1d4e05c3, src/app/[locale]/page.tsx @6b435b1ab49f, public/brand/packjoyu-industrial-city-v3-loop-poster.png @9454a41563cb。",
+        "04 节保留公开 PNG 与归档同尺寸暂停帧的 SHA 关系，网页使用其后落地的 WebP。实物校验由 verify-sources.py:84、189 完成。"
+      ],
+      "verdict": "pass"
+    },
+    "DOCKER-UPLOADS-1": {
+      "contractHash": "01b06e0210ca0e96382bc7b616b2f739d156f874a72ce174e1fa9f04ef51fcdd",
+      "evidence": [
+        "任务「dockerignore 不再排除上传路由」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 .dockerignore @dde57e64e78a。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "E2E-CONSENT-FIX": {
+      "contractHash": "8d9a37ee46ff59328f42b8b8e984f3b1c81fb4b92cb15b3af131c63c76fa6bbf",
+      "evidence": [
+        "任务「分析同意导航去重用例在 Node 侧读取回执」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 e2e/analytics-consent.spec.ts @62e637ffca05。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "FE-347": {
+      "contractHash": "1e070c21c7c4b9febc8fd3479b0eb2e5bd3b112b980f012a71d2867eb6793854",
+      "evidence": [
+        "任务「FE-347 线上核对一次性绑定链接」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 e2e/admin-enroll.spec.ts @5c08ca39fb00, src/components/admin/enroll/EnrollWizard.tsx @0da2dd837323, src/components/admin/users/UsersAdmin.tsx @c34478bea4e0。",
+        "补丁前已有待复核或缺失记录；本轮只核共享条款差异。"
+      ],
+      "verdict": "pending"
+    },
+    "FE-378": {
+      "contractHash": "6c67efccf08e76f628664ba40701d606b3ac2833ae42d5788a7976c930d582f6",
+      "evidence": [
+        "任务「关于页斜体图标和删图确认文案」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/components/admin/settings/AboutSettings.tsx @4cbbba24a57c, src/lib/admin/about-images.ts @64fbc8bf035d。",
+        "补丁前已有待复核或缺失记录；本轮只核共享条款差异。"
+      ],
+      "verdict": "pending"
+    },
+    "FE-404-TITLE": {
+      "contractHash": "8e72e70245384e08a61b06e7840ffed7a3f98a4fa48fdc18f11da0fc2f7ee031",
+      "evidence": [
+        "任务「404 页标题进 head」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/app/[locale]/not-found.tsx @c24613cba666, src/app/[locale]/locale-unavailable/not-found.tsx @b3c63e44a383。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "FE-FAB-390": {
+      "contractHash": "3735fb1ec654fbeefd41e8407210e9b16844f52c7ed6e17ab0ce779bdad6bae0",
+      "evidence": [
+        "任务「390px 下展开的浮动按钮不再遮挡页脚链接」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/app/globals.css @fdc27524f7bb, e2e/fab-footer-390.spec.ts @bca50f868ea5。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "GATE-HARDEN": {
+      "contractHash": "b70887a7b25b043cdc0d4a93d3ffc15f794a1d4ff97e737b44540f3b294e1df6",
+      "evidence": [
+        "任务「安全审查 gate 防止 workflow 绕过」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 docs/PackJoyU-开发文档/图谱/任务/GATE-HARDEN.md @7d9b99d9d6ec。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "GATE-HARDEN-2": {
+      "contractHash": "91c8dbe8e345072d91d30c61eadce8e0d90608b5212b05b40c64ef42a0a3e42a",
+      "evidence": [
+        "任务「gate 合入后的路径清单后续」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 .github/CODEOWNERS @15f374e0943e。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "GATE-PATHS-1": {
+      "contractHash": "5acc9b1a6beaf6ecff0837a1a447b17eead8b70abac2024f78fb942ef285224a",
+      "evidence": [
+        "任务「安全审查补齐构建与部署敏感路径」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 docs/PackJoyU-开发文档/图谱/任务/GATE-PATHS-1.md @ef5c1415dec2。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "GATE-PATHS-2": {
+      "contractHash": "a34ec1de59b0c5082aa9d0922ee864947ff5855a4a6e5099c76eaf11731e1f2a",
+      "evidence": [
+        "任务「安全审查补齐认证与后台路径」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 docs/PackJoyU-开发文档/图谱/任务/GATE-PATHS-2.md @1ec40b6d31a5。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "GIFT-CARD-ASSETS": {
+      "contractHash": "989684a95f1ff08f4a5dc3e08c073f289af17ac357bdf5e210f877ec3d667ab9",
+      "evidence": [
+        "任务「贺卡 D 方案模型、海报与两张 OG 图」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 public/models/gift-card.e5bf7ec9.glb @9839331d0de0, public/models/gift-card.e5bf7ec9.lod0.glb @9c4bccc6c975, public/images/posters/custom-greeting-cards.6c079f1d.webp @9a5388531dff。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "GIFT-CARDS-RENAME": {
+      "contractHash": "dc4070e5cc3813ae9e21c5939d74237d7d3e9cf96fe215ea7fb3439cb8517344",
+      "evidence": [
+        "任务「礼品卡品类 slug 与 SEO 元数据改为贺卡」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/seo/categoryMeta.ts @c51db3b56e0f, src/data/products.ts @d524c8f860c5, tests/gift-cards-seo.test.ts @caa7f9a560e2。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "GUARD-503": {
+      "contractHash": "7e63b71959532e298d272d528ca34a1d7f85bc8e5e9e972778462141e72291a2",
+      "evidence": [
+        "任务「数据库故障时保留后台登录并返回 503」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/server/admin/page-access.ts @88bb237d40d3, src/lib/server/admin/guard.ts @dde70a997ab5。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "HOTFIX-LOGIN-EMPTY": {
+      "contractHash": "cfce1d42616ba6fa705383013d0e46dd9f97a6cf4c68f3c8274531b183802c1f",
+      "evidence": [
+        "任务「默认登录页空框不再挡住登录」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/auth.ts @2a1f4c9bda9b, tests/hotfix-login-empty.test.ts @3d552e6661b7。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M1-T1": {
+      "contractHash": "7052fdcef31803b781d8e14eca818e9ccb2f6db609bac7f728cf2838a4bc588d",
+      "evidence": [
+        "任务「接入8个核心品牌变量及既有路径真实冒烟」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/styles/tokens.css @77e425e12157, src/app/globals.css @fdc27524f7bb。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M1-T2": {
+      "contractHash": "6e783e0635b2ed04129bee9879429bf8a08a0211e00a69d902a0627b7c33b6a1",
+      "evidence": [
+        "任务「导出新增领域共享schema与DTO」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/contracts/common.ts @d9bb04def9d6, src/lib/contracts/account.ts @2cd92169b348, src/lib/contracts/recovery.ts @4d1e9c3698f6。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M1-T3": {
+      "contractHash": "3bc8dfb051988be9bc1b46017511973ca196447fd88309241a6ed2681f84aceb",
+      "evidence": [
+        "任务「制作JPG换标及视频海报发布副本」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 public/brand/packjoyu-logo-master.svg @5e0ec2023829, docs/brand-media/static/brand-static-media.json @7717bd376243, docs/brand-media/static/selected_release_checks.py @831c95e8862e。",
+        "静态媒体命令拒绝历史 SiteHeader 哈希；42 项回归报告 32 failures、4 errors。",
+        "契约继续要求制作来源及真实材料核验。文档复核通过；对应旧核验入口实跑失败，保留代码待复验标记，修复经主干确认后再清除。"
+      ],
+      "verdict": "pass"
+    },
+    "M1-T4": {
+      "contractHash": "4a78c2c39bf8980c93ee11678bb36677f27d946fc8bec0abe7b3eb7088e65785",
+      "evidence": [
+        "任务「接好选定视频与分区PNG/GIF场景」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/navigation/routes.ts @29552f7c1747, src/components/layout/SiteHeader.tsx @6a531357d2a2。",
+        "当前 main 的 BrandScene.tsx:230、239 和 brandMedia.ts:11 按 WebP/MP4 呈现工业场景；e2e/home-media.spec.ts:200、445、627 覆盖准入、暂停和三种视口。原母版与现行发布副本分别按选定 SHA 和来源提交复算。"
+      ],
+      "verdict": "pass"
+    },
+    "M1-T5": {
+      "contractHash": "c3b352c8d84c116a02fd1c6604f5638d0def91d46dfd23cdbf9c156654592b1b",
+      "evidence": [
+        "任务「集成己方公司内容与选定图稿」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 scripts/export-company-plate.mjs @206faf0bf760, public/brand/company/company-introduction-v3-en-w800.77f0c95d.webp @8fdbdec07107, public/brand/company/company-introduction-v3-en-w1600.7033e7eb.webp @dd8928cc408c。",
+        "公司图稿使用六档 WebP。实测来源脚本比对 SVG、五项事实和页面追溯，company-content 单测通过。变动条款只规定首页工业场景的传输格式。"
+      ],
+      "verdict": "pass"
+    },
+    "M1-T6": {
+      "contractHash": "3fd4f6e208d18629e0c2fd000e2be47f438db3235b713adb0b3229f2d39ec089",
+      "evidence": [
+        "任务「核验已确认GIF及发布媒体集合」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 docs/brand-media/static/held/packjoyu-industrial-city-v3-loop-poster.png @9454a41563cb, public/brand/packjoyu-industrial-city-v3-loop-poster.png @9454a41563cb, public/brand/packjoyu-industrial-city-v3.png @3efae2cd2b39。",
+        "动画核验命令读取已撤下的公开 GIF，退出 FileNotFoundError。",
+        "契约继续要求制作来源及真实材料核验。文档复核通过；对应旧核验入口实跑失败，保留代码待复验标记，修复经主干确认后再清除。"
+      ],
+      "verdict": "pass"
+    },
+    "M1-T7": {
+      "contractHash": "3b07821008268573f8cb9a86f452fc85d26decaa456e9bdb870b531737af7f68",
+      "evidence": [
+        "任务「补齐共享视觉变量与原生UI包装」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/styles/tokens.css @77e425e12157, src/components/ui/Button.tsx @5fef4bf1d99d。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M1-T8": {
+      "contractHash": "a5b20e178344ddaea30f28c9f0f2f84757e6be3c796f6aabb18ae0865814e362",
+      "evidence": [
+        "任务「接通统一fetch取消与错误适配」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/client/api.ts @63d7fe18e493。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M1-T9": {
+      "contractHash": "56afbd19260fd9f9978975a372940cb473774420af36905813986c89ce50e51f",
+      "evidence": [
+        "任务「复用已确认素材交付公司图稿工程」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 docs/brand-content/company-visuals.json @75acf56c27b3。",
+        "公司核验 --verify-originals 退出，找不到已撤下的公开预览 GIF。",
+        "契约继续要求制作来源及真实材料核验。文档复核通过；对应旧核验入口实跑失败，保留代码待复验标记，修复经主干确认后再清除。"
+      ],
+      "verdict": "pass"
+    },
+    "M2-T1": {
+      "contractHash": "855e6188f95f1d07a9425e4709207b12cf88f5a4dd7394873b3f0c51f8f02820",
+      "evidence": [
+        "任务「扩展产品卡视口与精简信息区」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/seo/mock.ts @87daabc46955, src/app/[locale]/products/page.tsx @27c7fde308b2。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M2-T2": {
+      "contractHash": "8d5988628f10c03f1ce6e26210d81d0699d1a4d79a6f8c5ff302b519a1f2e7be",
+      "evidence": [
+        "任务「修正模型直接拖动与滚轮焦点」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/three/model-pointer.ts @ed6ef201e1fa。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M2-T3": {
+      "contractHash": "fa277dc926fd2fe1c3fb02c2074d189558bfe5572b328e0548fdbd1418bc2021",
+      "evidence": [
+        "任务「接通模型键盘触屏与复位控件」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/three/model-accessibility.ts @9a533d27dfd0。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M2-T4": {
+      "contractHash": "8e2d6eec8badff9e620431a3459e4c6a49e2dc9df5d3f62eab1438761069a530",
+      "evidence": [
+        "任务「定义模型分析事件生命周期纯规则」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/analytics/model-events.ts @d510115d1479。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M2-T5": {
+      "contractHash": "68701aa0e8e5ca28cf09add3f8945e971bc9ef2fa452b9d8f553ab01393dbfcd",
+      "evidence": [
+        "任务「连接产品上下文到既有询盘表单」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/components/quote/InquireProductLink.tsx @c97cbddcb059, src/components/three/ProductGallery.tsx @470399de5b35, src/app/[locale]/products/page.tsx @27c7fde308b2。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M2-T6": {
+      "contractHash": "7d3808b250e528b59d28ddb7779c79e5db55dcfd831b82c347ea6db99b8eefb8",
+      "evidence": [
+        "任务「接通真实模型失败与海报回退」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/three/model-fallback.ts @47a70c248357。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M2-T7": {
+      "contractHash": "0b6f781d3f7f56ebc370db33a4f704b03f5180be7f57baa26c1274255862375d",
+      "evidence": [
+        "任务「把真实GLB生命周期接入分析采集」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/components/analytics/model-events-producer.ts @519378f4f65d。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M2-T8": {
+      "contractHash": "e178b9b5cea9501ed54c931a3b3527c787232ca5681cf5ad9c7cb5134852c2c8",
+      "evidence": [
+        "任务「贯通产品咨询与人工收件回复」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/app/[locale]/products/page.tsx @27c7fde308b2, src/components/three/ProductGallery.tsx @470399de5b35, src/components/chat/ProductChatEntry.tsx @ac65df2e4400。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M3-T1": {
+      "contractHash": "78ca99f44f9126d57010e8baec224ffed56ab06aa2a50f271a14b84d3690cbfa",
+      "evidence": [
+        "任务「将真实Auth.js会话绑定当前设备与权限」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 prisma/schema.prisma @73061b1043e1, src/lib/server/admin/device-session.ts @1c1e03f7bc10。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M3-T10": {
+      "contractHash": "adf2ff11252090a328e21b24f5494a1df03f50a8c694130f9a62760e62a9c99b",
+      "evidence": [
+        "任务「接通首次绑定表单与一次展示材料」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/components/layout/SiteFooter.tsx @949d50496163, src/components/admin/auth/LoginForm.tsx @88782c445d46, src/components/admin/enroll/EnrollWizard.tsx @0da2dd837323。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M3-T11": {
+      "contractHash": "57b88c74403fa5e7966d6e776fdfcee96b7699e56e228df027e2ae08093977c7",
+      "evidence": [
+        "任务「接通独立恢复及受限重绑向导」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/components/admin/auth/LoginForm.tsx @88782c445d46, src/app/admin-recovery/layout.tsx @c1177b78c1b4, next.config.ts @96efaffe1f38。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M3-T12": {
+      "contractHash": "3f75cb8e67d98bb188de637fa7c012cfe5ced1be72450e5338f846ba1b260ab3",
+      "evidence": [
+        "任务「接通个人安全页与共享新鲜验证对话框」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 messages/en.json @13ef2355a5a9, messages/ru.json @66d51a9b63f0, src/components/admin/AdminShell.tsx @e85f13e92cdf。",
+        "补丁前已有待复核或缺失记录；本轮只核共享条款差异。"
+      ],
+      "verdict": "pending"
+    },
+    "M3-T13": {
+      "contractHash": "def503850a18d7cbd77e8f4ea2823a63a0147593200abf11834fc435f023883d",
+      "evidence": [
+        "任务「接通退出全部设备确认与结果核实」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 messages/en.json @13ef2355a5a9, messages/ru.json @66d51a9b63f0, src/components/admin/AdminShell.tsx @e85f13e92cdf。",
+        "补丁前已有待复核或缺失记录；本轮只核共享条款差异。"
+      ],
+      "verdict": "pending"
+    },
+    "M3-T14": {
+      "contractHash": "9519e5ccff359402ffb65ad78981bd754ddb9c9ef5735a4b7c29735b8f3a7d6e",
+      "evidence": [
+        "任务「接通新API配置、错误映射与脱敏计数」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 prisma/schema.prisma @73061b1043e1, src/lib/server/config.ts @9fa4942f0e99。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M3-T15": {
+      "contractHash": "102242231db3aba6a2f9588b73e28b4665b5ea0b9b273f7759bd484cb02d2cb5",
+      "evidence": [
+        "任务「通过真实活动写回会话期限并验证四条Auth.js路径」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/app/api/admin/account/session/activity/route.ts @558a583667f4, src/lib/server/admin-session-activity.ts @3342259be4f9, src/lib/server/admin/device-session.ts @1c1e03f7bc10。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M3-T16": {
+      "contractHash": "9b2edc6cc569ffeacb123ec980479f7a46671756633699f13164ffbc6d05dc5f",
+      "evidence": [
+        "任务「原子切换本人登录方式与密码」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/server/admin/account-repo.ts @f3d5c44e1779, src/lib/server/admin/account-security.ts @253384a90cc9。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M3-T17": {
+      "contractHash": "3ef34bc415f5ac6dbd9f334e8fc7a98f981897b126deb9de58a1485703d5685c",
+      "evidence": [
+        "任务「提供本人设备列表及目标撤销API」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/server/admin/device-repo.ts @334c3898f215。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M3-T18": {
+      "contractHash": "381b50f7eb0275d63e81f9b57b6d5ee0266a88cf7bc332b49fbd363bde30d262",
+      "evidence": [
+        "任务「提供受OS权限保护的本地恢复预授权CLI」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 scripts/admin-authorize-recovery.mjs @0b516d8804fb。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M3-T19": {
+      "contractHash": "f4ee3fbcfcd6a13974bd041a04b7b093cdc326b30f664dad5f43786ff01cd3fb",
+      "evidence": [
+        "任务「原子核销恢复码或permit为受限会话」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 prisma/schema.prisma @73061b1043e1。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M3-T2": {
+      "contractHash": "e8c2062ed32c766dd71d5333c7e313f6cf5a22f66e010015c3052332c2eab936",
+      "evidence": [
+        "任务「校验登录方式并原子核销当前验证器时间步」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/auth.ts @2a1f4c9bda9b, src/lib/server/admin/login.ts @5841f9a55623。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M3-T20": {
+      "contractHash": "29d324c6ab44da4cf3fc12673c5903bb066d9237f9be90019321a9948a9d79fe",
+      "evidence": [
+        "任务「将本人换验证器接入受限重绑」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/app/api/admin/account/2fa/reset/route.ts @13f0cae2312e, src/lib/server/admin/self-rebind.ts @d777b67da288。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M3-T21": {
+      "contractHash": "6005bdfa1fddb5a6eb8a61357dfccebe032a136b9688022e4db5a5696706be27",
+      "evidence": [
+        "任务「迁移原询盘列表、详情与往来邮件视觉」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/components/admin/InquiryDetail.tsx @8286c9f3f189。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M3-T22": {
+      "contractHash": "85ef679ac24125aae2d245d2193613a1ba94b6868a4b3f504fda05678cb97f4b",
+      "evidence": [
+        "任务「迁移未归类邮件样式并保持关闭门禁」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/components/admin/mail/UnassignedInbox.tsx @d5443a3ec4a8。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M3-T23": {
+      "contractHash": "d94b8ac031dbfc7e60fcf99ef027394220e1b1e981cf632e90735dfe687770ae",
+      "evidence": [
+        "任务「迁移既有模型上传和预览工作流视觉」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/components/admin/models/ModelUpload.tsx @7a92818a8846。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M3-T24": {
+      "contractHash": "be28f80089092b27910f2809df5ea17fda7149a9f73d0792dcd0b78e870d10f8",
+      "evidence": [
+        "任务「迁移规格列表及品类编辑器视觉」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/components/admin/specs/specs.css @efc887c27a09, tests/spec-editor-render.test.ts @46ef4c60c031, src/components/admin/specs/SpecEditor.tsx @d7b89c7ef0d2。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M3-T25": {
+      "contractHash": "5cacf3f10cd712a5efc1c3a9222fbc1bbde073a02793fc269a0d1c2fb3569c3f",
+      "evidence": [
+        "任务「统一既有站点设置和账号表完整视觉」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/components/admin/settings/AboutImages.tsx @17e99e68bdb2, src/components/admin/settings/AboutSettings.tsx @4cbbba24a57c, src/components/admin/settings/ConfirmDialog.tsx @7426577393cd。",
+        "补丁前已有待复核或缺失记录；本轮只核共享条款差异。"
+      ],
+      "verdict": "pending"
+    },
+    "M3-T3": {
+      "contractHash": "036dac9ef6771bf7d50077750aa1a24e9671eda680c46ebf02d681daa622018d",
+      "evidence": [
+        "任务「签发一次性新鲜本人授权」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 prisma/schema.prisma @73061b1043e1, src/app/api/admin/account/reauth/route.ts @02a2c33f648a, src/lib/server/admin/action-grant.ts @5a0ac55c31b5。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M3-T4": {
+      "contractHash": "fcc2758139ce5631c037773d4106992f9fa19e6fc3699797a22399c2240246d8",
+      "evidence": [
+        "任务「签发管理员目标恢复permit」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 prisma/schema.prisma @73061b1043e1, src/lib/server/admin/recovery-repo.ts @fe221f2d3220。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M3-T5": {
+      "contractHash": "5491580a60de9a42bc75d97cef61fc8e7f19044e913f123fb21e2fff22c127e7",
+      "evidence": [
+        "任务「接通受限重入绑定与最终一次确认」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/server/admin/recovery-enrollment.ts @c763927e4d53。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M3-T6": {
+      "contractHash": "3120e5b10b7e306599b711e1d3057e4d54427134ee472c064541c6bbcc31fd29",
+      "evidence": [
+        "任务「接通唯一登录页和明确方式字段」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/components/layout/SiteFooter.tsx @949d50496163, src/app/admin-login/page.tsx @48bd0248bb4d, src/components/admin/auth/LoginForm.tsx @88782c445d46。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M3-T7": {
+      "contractHash": "9402efd551b35e8d63e203d5036dbb1533360a9fd29bfe69c682bbc0d4830670",
+      "evidence": [
+        "任务「统一后台外壳并只上报真实活动」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/client/account.ts @fcd203d42e6c, src/components/admin/auth/AdminSessionActivity.tsx @b5dec0566cd7。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M3-T8": {
+      "contractHash": "818278434b1dc6f3d396acb0fb22b9c9b57fb4800e998492793997506ee5cc96",
+      "evidence": [
+        "任务「显示本人设备并退出指定设备」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 messages/en.json @13ef2355a5a9, messages/ru.json @66d51a9b63f0, src/components/admin/AdminShell.tsx @e85f13e92cdf。",
+        "补丁前已有待复核或缺失记录；本轮只核共享条款差异。"
+      ],
+      "verdict": "pending"
+    },
+    "M3-T9": {
+      "contractHash": "08a60555535905b3f8dd8b04b89df6a521b6eebaddc523e2ed7b9f29e76e0fb1",
+      "evidence": [
+        "任务「在账号行复用验证对话框授权恢复」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 messages/en.json @13ef2355a5a9, messages/ru.json @66d51a9b63f0, src/app/admin/users/page.tsx @6241df1702d1。",
+        "补丁前已有待复核或缺失记录；本轮只核共享条款差异。"
+      ],
+      "verdict": "pending"
+    },
+    "M4-T1": {
+      "contractHash": "d907c4537a46d350a6dd76a1fb10e0c701fe58a4dd616958bfd99171d4f530c2",
+      "evidence": [
+        "任务「原子保存咨询首消息及唯一通知出箱」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 prisma/schema.prisma @73061b1043e1。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M4-T10": {
+      "contractHash": "c2d0bee63283edde42c976d8d04233d53e081f27b6cc7efcc75ae4bfde3f479c",
+      "evidence": [
+        "任务「幂等追加访客消息并更新咨询保留期限」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/app/api/chat/conversations/[id]/messages/route.ts @e6fa6b8b74eb, src/lib/server/composition.ts @88e7a274a4f8, src/lib/server/chat/repo.ts @3833931b3b71。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M4-T11": {
+      "contractHash": "388fd8b5f9a3143322fe0441e6dd70ad02c3709bc8dab8c08a4d8281007fc525",
+      "evidence": [
+        "任务「保存真实人工回复并关闭咨询」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/app/api/admin/chat/conversations/[id]/messages/route.ts @ce53b1b8402f, src/app/api/admin/chat/conversations/[id]/route.ts @48ee71da99c2, src/app/api/admin/chat/conversations/operator-read-http.ts @c49df30f590b。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M4-T12": {
+      "contractHash": "095fc8a8801ef733d9273eab28dc617c509032bde90fda12c825bf18eed8ac61",
+      "evidence": [
+        "任务「注册既有邮件队列真实POST调度」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/app/api/admin/cron/mail-queue/route.ts @4ea8fbed181c, deploy/cron.nbshiyan @58b0f8ce2d01, src/lib/server/mail/queue-job.ts @a940aaf1ef84。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M4-T13": {
+      "contractHash": "21b98a13c3136ac74326b86b1dce92b94efd29d2c2bb11411fda3108f8d30bfb",
+      "evidence": [
+        "任务「在隔离授权策略下原子匿名化过期咨询」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/server/composition.ts @88e7a274a4f8, src/lib/server/chat/retention-service.ts @e6425270fecb。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M4-T14": {
+      "contractHash": "63b91b206e3e21330716610273c4cc35a57d61a3c125906e3cbc27dd2152da28",
+      "evidence": [
+        "任务「在真实双端会话接通人工回复与关闭」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/components/admin/chat/OperatorReplyComposer.tsx @5c672162ddb2, src/components/admin/chat/CloseConversation.tsx @47586d020131, src/components/admin/chat/ThreadContainer.tsx @0c0d832b9d43。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M4-T15": {
+      "contractHash": "099cb3b3d2cde9defc47eb3f888ffb0386d252b36c1ac46b271c65e30e937612",
+      "evidence": [
+        "任务「移除Tawk接线并说明必要人工咨询」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 security-headers.ts @27cd75d67348, src/lib/consent.ts @857f2885daaa。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M4-T2": {
+      "contractHash": "7dcd1c213dc0c95b29f8fbd9b2ebcd850f17533e14e759687a818d237d32c4ed",
+      "evidence": [
+        "任务「读取访客消息页并单调推进读位置」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/app/api/chat/conversations/[id]/route.ts @5ea818866d72, src/app/api/chat/conversations/[id]/read/route.ts @3fd9bd92f0d1, src/lib/server/chat/visitor-read.ts @8e2811ce4946。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M4-T3": {
+      "contractHash": "f3a068e7c338f9df3e1b54fc1ac6cc1c3a08d8858bb6cecdddee9ee240083de7",
+      "evidence": [
+        "任务「查询当前授权运营的收件箱及读状态」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/app/api/admin/chat/conversations/route.ts @bab84e190a77, src/app/api/admin/chat/conversations/[id]/route.ts @48ee71da99c2, src/app/api/admin/chat/conversations/[id]/read/route.ts @24d0b9c26062。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M4-T4": {
+      "contractHash": "aa0fc3c824dc06bf5bdbf448255ed2ac6b8d96ef7c9ee343ffbfe917f5012040",
+      "evidence": [
+        "任务「消费持久聊天通知并注册每分钟作业」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 deploy/cron.nbshiyan @58b0f8ce2d01, src/app/api/admin/cron/operations/route.ts @aa8b679c2698, src/lib/server/composition.ts @88e7a274a4f8。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M4-T5": {
+      "contractHash": "bc450fa57fb67df28173573c5b16b56291eadea04a5b5bd216fba47ebbfe350e",
+      "evidence": [
+        "任务「接通访客聊天打开与消息编辑器」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/app/[locale]/contact/page.tsx @7d876a156ddf, src/components/chat/ContactChatEntry.tsx @8917b9325ee4, src/components/chat/ChatContainer.tsx @9d8fcf42fb4a。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M4-T6": {
+      "contractHash": "8478c3e65e93b7426d3be5736c9aa08427d425a96c1f36af450f5a2e1114570b",
+      "evidence": [
+        "任务「接通运营收件箱和只读会话页」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/server/admin/layout-gate.ts @7d0360fb1302, src/lib/admin/safe-callback.ts @ed1e5da3f2e2, src/app/admin/chat/page.tsx @f55cdc7b9706。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M4-T7": {
+      "contractHash": "4e3d32281beb1c0c17d2f448a460647f449fb19eb375f64bdd9c8f60218b74bf",
+      "evidence": [
+        "任务「注册聊天保留候选与默认拒绝真实清理」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/server/config.ts @9fa4942f0e99, prod-env-check.ts @dbfe9ada41c8。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M4-T8": {
+      "contractHash": "903fe1a633854adcbace94a08a71897187cffb20c4c875db321ecfbb4c66e17c",
+      "evidence": [
+        "任务「建立主动联系才签发的必要cookie」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 prisma/schema.prisma @73061b1043e1, src/lib/server/config.ts @9fa4942f0e99, src/lib/server/composition.ts @88e7a274a4f8。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M4-T9": {
+      "contractHash": "671712420350decfb5f544873218b4a459041311852e45bfa764dc2db51db73f",
+      "evidence": [
+        "任务「集成聊天轮询、断网重试与失权停止」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/client/chat-poller.ts @63b05f8e6bac, src/lib/client/chat-retry.ts @8dac2cffbb05。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M5-T1": {
+      "contractHash": "66c67c2525904b18a035acf947c947674f3872ad079220575b550574bb68b296",
+      "evidence": [
+        "任务「建立JobState租约与代次仓储原语」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 prisma/schema.prisma @73061b1043e1, deploy/deploy.sh @2dc7f2570c68。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M5-T10": {
+      "contractHash": "83f4f560208e378f42d3efeb398f811b1388aa6c427ef07e1a3f5fb8237097a0",
+      "evidence": [
+        "任务「呈现ADMIN时区表单与保存反馈」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/components/admin/AdminShell.tsx @e85f13e92cdf, src/app/admin/settings/page.tsx @62f921b2f5be, src/components/admin/settings/SettingsSections.tsx @ef85b2d6ff2d。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M5-T11": {
+      "contractHash": "10e705866122999abaf84f5c260b6bf625058260b213b17bdc229c414ef38a11",
+      "evidence": [
+        "任务「注册默认dry-run的分析保留任务」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/server/analytics/retention.ts @aafac43cfee6。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M5-T12": {
+      "contractHash": "2181616c91ea4631023b705c2fdbc32a789a6682adb1e91295929d0fceb577ce",
+      "evidence": [
+        "任务「补齐13个自然月无身份日聚合的3D耗时、配对终态与日级独立访客」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 prisma/schema.prisma @73061b1043e1, src/lib/analytics/day-boundaries.ts @c94e8e6641d7, src/lib/analytics/daily-aggregate.ts @345293df1a91。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M5-T2": {
+      "contractHash": "f9a9cb0e7e0f860d89cbbd08f7690cf6044c1d99b2a087c1f3e10c3fbe33b3b4",
+      "evidence": [
+        "任务「接通服务端分析同意签名cookie」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/app/api/analytics/consent/route.ts @e812747635ee, src/app/api/analytics/consent/post.ts @557e89b96f89。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M5-T3": {
+      "contractHash": "8f680ae9c1aca94e74f593709ea7a7966501f86f8719ae8f48ad5a0d13d4e659",
+      "evidence": [
+        "任务「以一致快照重算并原子替换日聚合」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/server/analytics/aggregate.ts @17d08df6f3bf, src/lib/server/analytics/aggregate-repo.ts @cd9e1a710f5d。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M5-T4": {
+      "contractHash": "831678f1b3d77ea79d11b712f1c31159900e348507146abf6ef87df56a50123c",
+      "evidence": [
+        "任务「接通时区设置HTTP与重算范围查询」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/app/api/admin/settings/analytics/route.ts @092149bb12d8, src/lib/server/analytics/settings.ts @6a67fb96855b。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M5-T5": {
+      "contractHash": "dbd06494068e026a6571ddc6160436fc1094f7b76a9da17ebe37c2ef86681785",
+      "evidence": [
+        "任务「实现分析保留候选与覆盖边界计划器」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/server/analytics/retention-plan.ts @d3b008538c3f。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M5-T6": {
+      "contractHash": "783e753ef3d963fa258b5f633897b312634576a7d1b8a08341c1784dacbbf261",
+      "evidence": [
+        "任务「持久化严格白名单分析事件」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 prisma/schema.prisma @73061b1043e1, src/app/api/analytics/events/route.ts @ac4f76e9dc63, src/app/api/analytics/events/post.ts @62418a29966c。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M5-T7": {
+      "contractHash": "a9db96afd1de4f664da43ea63d5f3c0784fcfa2da59cfd1b17438f78dcc6a439",
+      "evidence": [
+        "任务「接通同意UI、页面事件与隐私说明」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/client/analytics.ts @1dd41fc78db4。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M5-T8": {
+      "contractHash": "9ada54d5243680fcbea04c7e2d120b7f131a0394754604b1b60885830d69940a",
+      "evidence": [
+        "任务「注册聚合作业并接通真实5分钟cron」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/server/jobs/registry.ts @f897319d707a。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M5-T9": {
+      "contractHash": "207b8f84f7e5ae0df48606618095ebbe07ffa82c142325ee0a67ac94c745cdda",
+      "evidence": [
+        "任务「建立版本化IANA时区与自然日仓储规则」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/analytics/day-boundaries.ts @c94e8e6641d7。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M6-T1": {
+      "contractHash": "7f0aed46cfb1547e52ff039f9797bc5c12758c058fdcfd4cd14e333c700832b1",
+      "evidence": [
+        "任务「定义统计查询范围与核心来源DTO」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/server/ops/stats-query.ts @3ff0352060b6。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M6-T2": {
+      "contractHash": "2b1827f4b0fa32b227534c7cca75f3392b5107c203f2801ff47f3038f0d038e5",
+      "evidence": [
+        "任务「接入询盘与聊天只读业务计数」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/server/ops/business-source.ts @05f8952e2b61, src/lib/server/ops/stats-service.ts @065003fd84b4。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M6-T3": {
+      "contractHash": "e17807f7e793e644122697b79337ccd55e5298e814ab17d9b758363344f26e1f",
+      "evidence": [
+        "任务「登记存储备份报告与运维采样」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 prisma/schema.prisma @73061b1043e1, src/lib/server/ops/ops-report.ts @39bc3f00bbbc。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M6-T4": {
+      "contractHash": "3ca5f3564d7805739eeda037976242ff3c363c815f052706e6ffb9d41c0c44e9",
+      "evidence": [
+        "任务「交付可导航的核心数据看板页面」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/navigation/routes.ts @29552f7c1747, src/components/admin/AdminShell.tsx @e85f13e92cdf, src/lib/server/admin/layout-gate.ts @7d0360fb1302。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M6-T5": {
+      "contractHash": "8f28eb8d0b3027ade1b977ddf306753790835c81de8c1e0607c5dcfe7581765d",
+      "evidence": [
+        "任务「接入HTTP和邮件可靠性来源」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/contracts/ops.ts @2d3f369b3978, src/lib/server/ops/reliability-source.ts @7290c8015e83。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M6-T6": {
+      "contractHash": "6618fd5109ccd811bd2f1d7a15d267c0ddf1c7cbaaa2d9db79b6e3c19bfb835c",
+      "evidence": [
+        "任务「接通受角色限制的真实统计HTTP入口」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/app/api/admin/stats/route.ts @c1f8a4d51b3e, src/lib/server/ops/stats-service.ts @065003fd84b4。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M6-T7": {
+      "contractHash": "1c8017712fb6c08ed7ab2fc02e53470167c1be6efcf3076a5143e31da104a50f",
+      "evidence": [
+        "任务「完成看板逐源状态与故障呈现」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/components/admin/stats/SourceCard.tsx @28efe35ed554, src/components/admin/stats/StatsContainer.tsx @a1e5168a1888。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T1": {
+      "contractHash": "924943504f8d185c3fd1ae1958d489ee85b3249657c29c831ace8b2b5b43b378",
+      "evidence": [
+        "任务「终验公开媒体与3D访客路径」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 definition, effectivePaths, sections, task；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 .github/workflows/ci.yml @49a5324b29fc, docs/brand-content/source/verify_company_visuals.py @d2f441acab69, docs/brand-media/animation/verify-media-integrity.py @9fe840e6cd20。",
+        "19 节列明 M1-T5、M2-T5、M2-T8，分别提供 company-content、product-inquiry、product-contact；三者状态均已落地。19 节第 87 行与 13 节七个边界核对，17 节第 69–70 行同时要求网页副本和母版校验。第 10 节接口不变，询盘实际使用 productSlug。task-contracts.json 的 integration 阶段、两个交付路径、CI 与旧验证器的支持路径覆盖本轮要求。PR #563 同触 ci.yml，需在推送工作流修改前对照实际 base。此项登记仅复核契约，A3 和来源回归仍待修复。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T10": {
+      "contractHash": "1f1ede186906c7a67d675003e4ddeb30617224976f56edb30969a6bb52416b90",
+      "evidence": [
+        "任务「zod 3→4 迁移并删除扫描豁免」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 package.json @86042bad7dbf, scripts/audit-exceptions.json @b5aac17ff77c, src/app/api/inquiries/route.ts @8190738fdb6a。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T2": {
+      "contractHash": "c491c8751fa726c743aac823d27e8596934935dc4ef978019e0586de691b3c09",
+      "evidence": [
+        "任务「终验真实会话跨路径持久与撤销」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 docs/PackJoyU-开发文档/图谱/任务/M7-T2.md @53e6759b6142。",
+        "补丁前已有待复核或缺失记录；本轮只核共享条款差异。"
+      ],
+      "verdict": "pending"
+    },
+    "M7-T3": {
+      "contractHash": "e4249fa46578097409dd55dfc9aea790a8878b213ba1ee011679fb6fc2c2ab18",
+      "evidence": [
+        "任务「终验同意到分析看板及统计日界线」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 e2e/analytics-integration.spec.ts @342e0e446459。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T4": {
+      "contractHash": "cc2b0a4fbec61f56df46f11658f0f19e1b4b7a57519c755e25c97934af961b45",
+      "evidence": [
+        "任务「终验询盘聊天闭环与容量降级」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 docs/PackJoyU-开发文档/图谱/任务/M7-T4.md @d06604ad0bb1。",
+        "供给方 M7-T1 的版本更新；双方的任务依赖、visitor-media-acceptance 产出和本任务的询盘/聊天接口责任一致。M7-T1 仍在审查，M7-T4 保持未落地。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T5": {
+      "contractHash": "70800715c4f647800c2e292c88c3c98dc7eeb99115c9ec1045be0441b5cf7dac",
+      "evidence": [
+        "任务「终验受限恢复与单管理员兜底」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 docs/PackJoyU-开发文档/图谱/任务/M7-T5.md @653d4925f46d。",
+        "补丁前已有待复核或缺失记录；本轮只核共享条款差异。"
+      ],
+      "verdict": "pending"
+    },
+    "M7-T6": {
+      "contractHash": "c8dcc64d10e6b76bd4a8df5ceec91d9c19c25967a9d139e50cd146352aeb2a4e",
+      "evidence": [
+        "任务「终验新鲜本人授权与忘密码隔离」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 docs/PackJoyU-开发文档/图谱/任务/M7-T6.md @5b0e480e970b。",
+        "补丁前已有待复核或缺失记录；本轮只核共享条款差异。"
+      ],
+      "verdict": "pending"
+    },
+    "M7-T7": {
+      "contractHash": "627638e3b8e32d472798a3ce19fe321d33eba637e9243847509f23ced58500fc",
+      "evidence": [
+        "任务「终验运维来源与通知重启消费」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 e2e/operations-sources-integration.spec.ts @6c4472339e65, e2e/stats-source-states.spec.ts @2266aad07775。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T8": {
+      "contractHash": "e6a5476681dd5e0fc4f816514226b871e4e88127a552fec4529ce1b7da7320fd",
+      "evidence": [
+        "任务「核对恢复候选的当前来源与安全批准」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 docs/PackJoyU-开发文档/图谱/任务/M7-T8.md @10f1fa271dc1。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T9": {
+      "contractHash": "582badfade9d594e53c1d104a40f4bcc1486f5aaf06b046fccdcdc6a4ccc2035",
+      "evidence": [
+        "任务「验收既有分发脚本与隔离备份恢复链」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 docs/PackJoyU-开发文档/图谱/任务/M7-T9.md @7bb8f4c262df。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "MAIN-E2E-FIX": {
+      "contractHash": "9a16ed51a628564b82c08ae5bcf7d0c885dc06b737fd6b853c65938883acfc43",
+      "evidence": [
+        "任务「修复 main 上 analytics 数据库测试的品类规则」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 tests/analytics-ingest.http.db.test.ts @3a426c709402, tests/analytics-ingest.test.ts @3c620271837c, tests/catalog-merge.test.ts @8efdc31b5700。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "POST-LAUNCH-P3": {
+      "contractHash": "956eeee05132cce7977733474b726e5740ffc7f03df059b9607295e8b41d655d",
+      "evidence": [
+        "任务「上线后小任务」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 next.config.ts @96efaffe1f38。",
+        "逐项验证两个已经撤除的公开 GIF 路径，归档 source.path 的 SHA 和 361 帧独立复算通过；现行动态 URL 对应 BRAND_MEDIA.scene 的两档 MP4。"
+      ],
+      "verdict": "pass"
+    },
+    "R3-T09233008": {
+      "contractHash": "8c1b50239b49af1d2a52a2f52f20f50ea08320a58396c7e888a7a62f59ccddce",
+      "evidence": [
+        "任务「在适用平台执行存储权限与符号链接安全验收」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 tests/prod-env-check.test.ts @34519e9b244e。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "R3-T09598683": {
+      "contractHash": "e3379e5626ec3cdeada2b4f7c8b349db991a07663165e17caaa251b5d7603dff",
+      "evidence": [
+        "任务「让首页在扣除公开品牌边距后铺满宽度」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/styles/tokens.css @77e425e12157, src/app/globals.css @fdc27524f7bb。",
+        "检查 src/styles/tokens.css 与 11 节原布局要求；媒体发布格式更新没有改变容器、边距或断点。三视口记录见 docs/acceptance/visitor-media/evidence.json。"
+      ],
+      "verdict": "pass"
+    },
+    "R3-T12074461": {
+      "contractHash": "a16de80a1bea3dabe1b86e516e633ffbef9d212cbfaf067284d4e0dccd4b06bb",
+      "evidence": [
+        "任务「把 11 节首页铺满写成从 1489px 起，并把 48px 与 24px 写成目标值」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 docs/PackJoyU-开发文档/02-设计/11-UI.md @5a8f58e17cd0。",
+        "核对 11 节页面宽度、断点与外边距条款；04、17 的差异只涉及媒体来源、传输和暂停。"
+      ],
+      "verdict": "pass"
+    },
+    "R3-T21757567": {
+      "contractHash": "ca662a96851b7419eaf6859be032f4dd7caa5393d7232df15c2764c829885a44",
+      "evidence": [
+        "任务「让内容导入用例使用实际Python并执行全部保护断言」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 tests/sanity-import.test.ts @49bc14c97f8b。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "R3-T22883505": {
+      "contractHash": "a1453a4eee1786721335c5fe54a61fc01d01cee7149ff95b4dabac217143b9f9",
+      "evidence": [
+        "任务「补齐Linux独立产物与适用后台密度实证」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 .github/workflows/ci.yml @49a5324b29fc。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "R3-T56876634": {
+      "contractHash": "f61860ca6f4db385ab405c34d048b08c052f566a95888c9a073e758e55711f80",
+      "evidence": [
+        "任务「给公司图稿逐件登记选定输入路径、SHA 与用途」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 docs/brand-content/company-visuals.json @75acf56c27b3, tests/company-visuals-selected-input.test.ts @0c06363c57dc。",
+        "公司图稿 selectedInput 绑定现用 logo master，核验源 SVG/Web PNG；tests/company-visuals-selected-input.test.ts 参与本轮 17 项补充检查，全绿。"
+      ],
+      "verdict": "pass"
+    },
+    "R3-T71889698": {
+      "contractHash": "8e838a87fdb4915611c98ecc36c5fcf884b866664beeb9e52ad35f897b1cdd8d",
+      "evidence": [
+        "任务「保留令牌签发审计并修正重置并发测试预期」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 scripts/admin-reset-initial-password-lib.mjs @409165769fc5, tests/admin-reset-initial-password.db.test.ts @ae75783ad8b9。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "R3-T75625096": {
+      "contractHash": "b37744109816dc67439491c24bd527f9519cf035f12fc205e896b21b06730444",
+      "evidence": [
+        "任务「修正已登录后台适用工作面的密度失败」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/app/admin/admin.css @85dd76587fc2, src/components/admin/settings/settings.css @5d477688a62d。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "R3-T86511435": {
+      "contractHash": "dbf5110a5d1bdb669d2d10aef451390fda9ef5a47b78a681dccebab35f45aa32",
+      "evidence": [
+        "任务「在一次性 PostgreSQL 17 上重跑本批数据库验收」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 tests/job-leases.db.test.ts @e9aad3917d5f。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "R3-T87287564": {
+      "contractHash": "9d8bfac9e9cdcff950da0b881a64a42c7e33f139e8dda14ed54443a3e305dade",
+      "evidence": [
+        "任务「统一文件身份比较以通过Windows路径负例」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 scripts/lint-ru-yo.mjs @7544b5346a88。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "R3-T92231765": {
+      "contractHash": "030c8b6a4388099e29b2786d6d9bda8cd12ef790ace79d5a411cbde5ec341aab",
+      "evidence": [
+        "任务「使源码断言与Shell验证在实际检出换行下可靠执行」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 .gitattributes @10d756350571, tests/admin-enroll-hardening-347-348.test.ts @ec3cb93aae3e。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "R4-T16305211": {
+      "contractHash": "aaa1463fa718495722ffa3f15d38b01708d42e529c70bfa50d078122306ecdd5",
+      "evidence": [
+        "任务「对齐 E-20 的独立聊天开关与当前联系页」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/app/[locale]/contact/HumanContactNotice.tsx @97ab1531cb57。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "R4-T64765902": {
+      "contractHash": "148c9a36317c6713c814cd16d3b0ae1656722a8fa5755102b95bafb607c18585",
+      "evidence": [
+        "任务「去掉只被测试引用的 isAdminPath」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/consent.ts @857f2885daaa, src/components/consent/CookieConsent.tsx @c1826c75c755。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "R4-T76958784": {
+      "contractHash": "7390c718321e418646d55c6ba98937c05752e6eb89cc1e4b04604dfde9916842",
+      "evidence": [
+        "任务「在隐私页写明聊天 cookie 的 7 天、30 天与 90 天设计默认」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 messages/en.json @13ef2355a5a9, messages/ru.json @66d51a9b63f0, tests/m4-t15-copy.test.ts @27b428697b8b。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "R4-T78812657": {
+      "contractHash": "5e6f00368cefd89901cfab5fce3283639256698284cb361f949d31a177e0dce2",
+      "evidence": [
+        "任务「对齐普通会话的 12 小时绝对截止与 E-01」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/server/config.ts @9fa4942f0e99, src/lib/server/admin/session-expiry.ts @3d11d696c06e。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "R5-T10248697": {
+      "contractHash": "a9cd2fb9a58f899146ad2bdce7dba8ce3392ca2ec0d958023fa4f54712869f43",
+      "evidence": [
+        "任务「跳过本地午夜的自然日仍能算出左闭右开边界」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/analytics/day-boundaries.ts @c94e8e6641d7。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "R5-T59021355": {
+      "contractHash": "c8cf3af54041e1bbc66d0ae9d328c54aaa1788e596ae3fb8fb9e23d6212c2643",
+      "evidence": [
+        "任务「普通登录拒绝非空恢复码且不建设备会话」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/server/admin/login.ts @5841f9a55623, tests/admin-login-mode.db.test.ts @8fa1035b30b3。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "R7-T14077261": {
+      "contractHash": "16e38c4ad5b29c702ab9c22be54adffdd1cb33fcb7bbda0e5b7af28777eac7e9",
+      "evidence": [
+        "任务「补 M5-T3 E-82 超范围日的非空服务路径与原有数据保留用例」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 tests/analytics-aggregate.db.test.ts @e9ff773d7a21。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "R7-T21418022": {
+      "contractHash": "bd224cea14ce29e7f8835dba080ddc92ca5a6d497c921ab9faf28deccc5a6059",
+      "evidence": [
+        "任务「修复 M5-T3 非 UTC 会话下的聚合时间语义」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/server/analytics/aggregate-repo.ts @cd9e1a710f5d。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "R7-T31416198": {
+      "contractHash": "981e4f8c69fe24b5898bffe695de17af944540657d1046bd434823dd3bb50db5",
+      "evidence": [
+        "任务「补 M5-T3 同一连接内非 UTC 会话的时间边界证据」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 tests/analytics-aggregate.db.test.ts @e9ff773d7a21。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "R9-T71605271": {
+      "contractHash": "ad54f1c69ca56ec216be802604d9fc4a6eeb70637090e98304b488d913640c5f",
+      "evidence": [
+        "任务「contact 布局按确认的 11-UI:217 约束闭合三尺寸验收」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/app/[locale]/contact/page.tsx @7d876a156ddf, src/app/globals.css @fdc27524f7bb, tests/inquiry-a11y-308.test.ts @8f20e3a47c19。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "RETENTION-CLEANUP": {
+      "contractHash": "a3ddf4cc9b26c7bf495fcdac9f70f3092fae891010c33f536a0e36985cd03b61",
+      "evidence": [
+        "任务「保留期清理」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/server/retention.ts @d359438795db。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "SEO-1": {
+      "contractHash": "15d168ad933865ab40be4c87e378c0eb0d34764c6cdcc4f7035679cc5915fcbc",
+      "evidence": [
+        "任务「/about 进入 sitemap 并带 1600 图」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/app/sitemap.ts @45dd830b3d3b, src/lib/seo/sitemapEntries.ts @ce181137db14, src/lib/server/site-settings.ts @8fb5a56f6370。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "SEO-2": {
+      "contractHash": "98be97fd5c40d151b39335e378f4e7c3500b1962732aefb5891a34597d07361f",
+      "evidence": [
+        "任务「静态 /og jpg 的缓存头」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 next.config.ts @96efaffe1f38。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "SEO-3": {
+      "contractHash": "8f452d751695b1569e99e24a899c903f81af9b3ed5d260a53a82cf017056419c",
+      "evidence": [
+        "任务「solutions 与六个行业页去掉 noindex 并进入 sitemap」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/seo/indexnow.ts @dcd412923e83, src/lib/seo/sitemapEntries.ts @ce181137db14, tests/solutions-industry.test.ts @a5b760671965。",
+        "补丁前已有待复核或缺失记录；本轮只核共享条款差异。"
+      ],
+      "verdict": "pending"
+    },
+    "SEO-4": {
+      "contractHash": "289c8513534b7ef6dcae88cd66a5c54b96e61929d081af0204fbaf1b8e2faac7",
+      "evidence": [
+        "任务「生产环境只认 APP_ENV」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/site.ts @34a6ae5f4eee, src/lib/server/security.ts @3b38864d345e, src/lib/seo/mock.ts @87daabc46955。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "SEO-5": {
+      "contractHash": "926aadd939a0b45199302cc5f697187166cae5ee644d4edf718dcc9eb0bc01b1",
+      "evidence": [
+        "任务「404 页只留一个 robots meta」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/app/[locale]/not-found.tsx @c24613cba666, src/app/[locale]/locale-unavailable/not-found.tsx @b3c63e44a383。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    },
+    "SEO-6": {
+      "contractHash": "ac94a5354451759b22ea7ba5be4372a25ab0c064a48c60f9dc3e5e86668b9b8a",
+      "evidence": [
+        "任务「首页城市场景 GIF 改为视频」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/lib/home/brandMedia.ts @282a1d4e05c3, src/components/layout/BrandScene.tsx @4a359a2be226。",
+        "brandMedia.ts:13–14 登记 1384/2000 MP4；两档文件在 main 与 53f8e823 的 SHA-256 相同。BrandScene.tsx:239 的 video 使用 muted、playsInline、loop。"
+      ],
+      "verdict": "pass"
+    },
+    "SEO-7": {
+      "contractHash": "37ffe8a34ae89cc6f926dd2b8b49d66eb7eadf832cd66ae00804424dfe266ffc",
+      "evidence": [
+        "任务「/about 的 sitemap 与页面统一规则」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 03-质量/17-测试策略.md。main 1eba7544 对照文件 src/app/[locale]/about/page.tsx @ef751ec05070, src/app/sitemap.ts @45dd830b3d3b, src/lib/seo/about.ts @0c53a808536c。",
+        "本次差异限于首页工业媒体的归档、发布格式和暂停行为，本任务的接口、产出和实现责任未改变。"
+      ],
+      "verdict": "pass"
+    }
+  },
+  "previousReview": {
+    "commit": "1eba7544732dae820ef188209cee92f32c2373bd",
+    "file": "docs/PackJoyU-开发文档/_run/task-reviews.json",
+    "scope": "本补丁逐任务核对变化条款。上一版证据按同一任务 ID 留存在该提交的复核记录中。"
+  }
+}

@@ -3419,13 +3419,27 @@
           "capability": "company-content"
         },
         {
+          "task": "M2-T5",
+          "capability": "product-inquiry"
+        },
+        {
           "task": "M2-T8",
           "capability": "product-contact"
         }
       ],
       "stage": "integration",
       "wiring": [],
-      "supportPaths": [],
+      "supportPaths": [
+        ".github/workflows/ci.yml",
+        "tests/stats-route.test.ts",
+        "tests/stats-reliability.test.ts",
+        "docs/brand-media/static/verify-static-media.py",
+        "docs/brand-media/static/selected_release_checks.py",
+        "docs/brand-media/static/test_static_media.py",
+        "docs/brand-media/static/test_selected_release.py",
+        "docs/brand-media/animation/verify-media-integrity.py",
+        "docs/brand-content/source/verify_company_visuals.py"
+      ],
       "outputPaths": [
         "e2e/visitor-media-integration.spec.ts",
         "docs/acceptance/visitor-media/"

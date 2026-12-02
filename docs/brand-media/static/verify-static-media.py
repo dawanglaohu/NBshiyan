@@ -14,6 +14,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[3]
 BASE = ROOT / 'docs/brand-media/static'
+LOGO_SOURCE_COMMIT = 'd5f87f45fe2c1f5456d627f3144501b57f19e1d2'
 SELECTED_MODULE = '_packjoyu_selected_release_checks'
 if SELECTED_MODULE not in sys.modules:
     spec = importlib.util.spec_from_file_location(SELECTED_MODULE, BASE / 'selected_release_checks.py')
@@ -51,8 +52,17 @@ def content_digest(path, data):
     return hashlib.sha256(data).hexdigest()
 
 
-def check_hash(row):
-    target = local_path(row['path'])
+@lru_cache(maxsize=32)
+def logo_source_bytes(path):
+    blob = f'{LOGO_SOURCE_COMMIT}:{path}'
+    result = subprocess.run(['git', 'cat-file', 'blob', blob], cwd=ROOT, capture_output=True)
+    require(result.returncode == 0, f'Missing pinned logo source: {blob}')
+    return result.stdout
+
+
+def check_hash(row, *, release_record=False):
+    value = selected_checks.release_evidence_path(ROOT, row['path']) if release_record else row['path']
+    target = local_path(value)
     digest = content_digest(row['path'], target.read_bytes())
     require(digest == row['sha256'], f'Hash mismatch: {row["path"]}')
     return target
@@ -139,9 +149,10 @@ def verify(originals_root=None):
     require(manifest['logoMaster']['sourceFiles'] == audit['sourceFiles'], 'Master source list differs')
     require(manifest['logoMaster']['font'] == audit['font'], 'Master font source differs')
     require(manifest['logoMaster']['styleSources'] == audit['styleSources'], 'Master style sources differ')
-    for row in audit['sourceFiles'] + [audit['export']]:
-        check_hash(row)
-    svg = ET.parse(local_path(audit['export']['path'])).getroot()
+    for row in audit['sourceFiles']:
+        digest = content_digest(row['path'], logo_source_bytes(row['path']))
+        require(digest == row['sha256'], f'Historical logo source hash mismatch: {row["path"]}')
+    svg = ET.parse(check_hash(audit['export'])).getroot()
     require(svg.attrib['viewBox'] == audit['export']['viewBox'], 'SVG viewBox differs')
     require(len(list(svg)) == 8, 'SVG must contain eight outlined letters')
     for node in svg.iter():
@@ -162,7 +173,7 @@ def verify(originals_root=None):
                 require(row[key] == canonical.get(key), f'Registered media {key} differs')
 
     for row in manifest['files']:
-        target = check_hash(row)
+        target = check_hash(row, release_record=True)
         image_paths.add(row['path'])
         metadata = decoded_media(str(target), row['sha256'])
         if target.suffix.lower() == '.gif':
@@ -187,7 +198,7 @@ def verify(originals_root=None):
         require(file_by_path[held_path]['releaseAllowed'] is False, 'Held file was marked releasable')
         actual_images.add(held_path)
     for release_path in manifest['releaseFiles']:
-        local_path(release_path)
+        local_path(selected_checks.release_evidence_path(ROOT, release_path))
         require(release_path in image_paths, f'Release file missing from hash/dimension manifest: {release_path}')
         actual_images.add(release_path)
     for replacement in manifest['jpgReplacements']:
@@ -329,7 +340,10 @@ def verify(originals_root=None):
         require(all(data['releaseAllowed'] is False for data in [manifest, identity, production]),
                 'Incomplete or unverified work was marked releasable')
         require(manifest['releaseFiles'] == [], 'Held media entered release set')
-    return {'integrity': 'pass', 'mediaFilesChecked': len(image_paths),
+    runtime = selected_checks.verify_runtime_media(ROOT) if manifest.get('selectionRecordPath') else []
+    return {'integrity': 'pass', 'logoSourceCommit': LOGO_SOURCE_COMMIT,
+            'archivedGifCopiesChecked': sorted(image_paths & selected_checks.RETIRED_GIF_COPIES.keys()),
+            'runtimeFilesChecked': runtime, 'mediaFilesChecked': len(image_paths),
             'imageFilesChecked': sum(not path.endswith('.mp4') for path in image_paths),
             'originalsReRead': bool(originals_root), 'releaseAllowed': not blockers,
             'taskStatus': manifest['taskStatus'], 'releaseBlockers': blockers}
