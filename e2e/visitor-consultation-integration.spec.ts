@@ -43,7 +43,13 @@ async function catalog(page: Page, locale: View['locale']) {
   const [consent] = await Promise.all([waitFor(page, 'POST', '/api/analytics/consent'), reject.click()]);
   expect(consent.status()).toBe(200);
   await expect(reject).toBeHidden();
-  await act(page, page.locator('.hero a[href$="/products"]'));
+  const [availability] = await Promise.all([
+    waitFor(page, 'GET', '/site/chat-availability.txt'),
+    act(page, page.locator('.hero a[href$="/products"]')),
+  ]);
+  expect(availability.status()).toBe(200);
+  expect(availability.headers()['cache-control']).toContain('no-store');
+  expect(await availability.text()).toBe(process.env.M7T4_DEPLOY_MODE === 'disabled' ? '0' : '1');
   await expect(page).toHaveURL('/' + locale + '/products');
   const card = page.locator('article#' + SLUG);
   await expect(card).toBeVisible();

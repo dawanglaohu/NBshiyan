@@ -1,33 +1,57 @@
 {
   "scope": "task-contract",
   "tasks": {
-    "M7-T10": {
-      "contractHash": "2b5dfd80aa6eeff106472eb00136021db4222aac525e2638ae8cfd845be64257",
+    "M3-T13": {
+      "contractHash": "2421c99c90bc781c8773cd672f38e1a29e719eba2c21c38eee6e95d77d4c7b7d",
       "evidence": [
-        "M7-T10 的完整 context 与有效路径在补丁前后一致，仅传播上游提供者哈希。已与 origin/main 比对 package.json、pnpm-lock.yaml、scripts/audit-exceptions.json、src/lib/contracts 与 tests/contracts-foundation.test.ts 无差异。专项咨询测试仍导入共享聊天 schema。"
+        "与 f7304f7f 的任务契约及路径逐项相同。",
+        "19 节 M3-T13 的三个前置分别提供设备页、本人验证对话框和退出全部设备 API。任务仍为 integration，从首页页脚经登录、个人信息到设备页；13 节 E-03、E-73、E-74 和 17 节真实浏览器与 PostgreSQL 验收保持原要求。",
+        "已比对主干的后台设备页组件、全设备退出端到端用例。英俄翻译冲突面仅追加 Chat.deploymentUnavailable。"
       ],
       "verdict": "pass"
+    },
+    "M7-T10": {
+      "contractHash": "d9029d9375ac58e9c98e0a7126d09da5ba56a09576daa4af8f28161897c79412",
+      "evidence": [
+        "M7-T10 的任务 context、交付边界和有效路径未变。仅合并 M3-T13 与 M7-T4 两条上游契约哈希。M7-T8 的来源核验、M7-T9 的隔离交付、M7-T10 的 Zod 与扫描要求分别沿用主干原条款。",
+        "对比 f7304f7f 的 Zod 版本、锁文件、扫描豁免、共享 contracts 和 contracts-foundation 用例均相同。新增 R1 验收沿用现有聊天 DTO 和 service_unavailable。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T2": {
+      "contractHash": "bfb9f5df6d75542a5115cd47505acff4806af80bb52661d952f2e64a74e55761",
+      "evidence": [],
+      "verdict": "pending"
     },
     "M7-T4": {
-      "contractHash": "b8b7eb7b616729e234f45f96a2ae95afaf48aec6b2cf7be73261e5ad6bd81ae8",
+      "contractHash": "b679fd0f973a986e968f17de26033009e2aed4a2e6bca7b39d80c845bfcb8978",
       "evidence": [
-        "19-模块任务拆分.md 的 M7-T4 行与第13节 E-20、第17节必要聊天的实测约束一致。前置 M7-T1、M4-T6/T7/T14/T12/T13 保留。专项套件通过独立 Playwright 配置实际执行，默认 A3 的收集数量不作本套件的运行证据。",
-        "e2e/visitor-consultation-integration.spec.ts:237 使用共享 ConversationReceivedDTO，运营侧在 afterSeq=1 核对人工回复。生产支持路径限于集中配置/启动、访客会话/首条/追加写入、产品和联系入口、双语状态文案及定向回归。messages/en.json 和 ru.json 只涉及聊天/联系文案，与账号任务分区修改。",
-        "契约具备实施条件。当前容量探针 closedSwitchMeasured=false，联系页本地开关无法停止接单，E-20 实现待验。"
+        "13节 E-20、17节与19节继续要求真实部署开关、产品询盘与两态实测。联系页按请求读取配置。目录遵守 60 秒 ISR，所有产品卡共用一份不带凭据、不缓存的 /site/chat-availability.txt 读取；未配置或 1 启用，0 停用，非法值启动失败。三类访客 POST 在写入前返回统一错误。",
+        "42b92c9d 的源码、原始 Playwright 结果和容量 JSON 对应一致。停用浏览器核对三类写入 503、旧会话读取 200、四表零增量和邮箱入口真实询盘 201。启用四项均通过；1/8/24 并发每态各 660 请求。"
       ],
       "verdict": "pass"
     },
+    "M7-T5": {
+      "contractHash": "0ae539b402ce9ddc766f5f6505fb3638916517f06426eaedc36d0be7ff0bbf47",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M7-T6": {
+      "contractHash": "6ba738ff5315182a692cf2c81d2c6afd1c5b9d7aedc7889f756a7088ec14b178",
+      "evidence": [],
+      "verdict": "pending"
+    },
     "M7-T8": {
-      "contractHash": "b1c7de1e732e19409b20f4f389d570e0bb8c0506ab64f2218737b573860896ea",
+      "contractHash": "038b5aaf96075348758da41ae949c2bc04382561be499f7b513ca8a05b634b63",
       "evidence": [
-        "补丁前后 M7-T8 的 context、前置能力、范围与第13/17/19节要求相同。仅 M7-T4 提供者哈希变化。M7-T8 仍核对来源、head、批准与可追溯证据，M7-T4 停用态未通过时不可记作完成。"
+        "M7-T8 的任务 context、交付边界和有效路径未变。仅合并 M3-T13 与 M7-T4 两条上游契约哈希。M7-T8 的来源核验、M7-T9 的隔离交付、M7-T10 的 Zod 与扫描要求分别沿用主干原条款。"
       ],
       "verdict": "pass"
     },
     "M7-T9": {
-      "contractHash": "baf511e15c69b5b6f6f4b307d54d96a650062254b0a8c6577cb78cb6bbfd072a",
+      "contractHash": "57c0a5f38a5c0ebc7910d128f92a275322fcacdc3ec7bdcae9702f26d866eb21",
       "evidence": [
-        "补丁前后 M7-T9 的 context 完全相同，仅上游提供者哈希变化。M7-T9 保留基于已核 main SHA 的隔离构建、导入、schema 和恢复验证，不因本次增加 M7-T4 支持路径而改变。"
+        "M7-T9 的任务 context、交付边界和有效路径未变。仅合并 M3-T13 与 M7-T4 两条上游契约哈希。M7-T8 的来源核验、M7-T9 的隔离交付、M7-T10 的 Zod 与扫描要求分别沿用主干原条款。"
       ],
       "verdict": "pass"
     }

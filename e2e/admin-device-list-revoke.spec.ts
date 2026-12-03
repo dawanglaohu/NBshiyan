@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { expect, test, type Locator, type Page } from '@playwright/test';
@@ -236,6 +236,16 @@ for (const flow of [
         for (const item of pages.slice(1).flatMap(({ items }) => items)) await expectRow(page, item);
 
         const button = page.getByTestId('device-revoke-' + target.id);
+        const targetLabel = await page.getByTestId('device-row-' + target.id).getByRole('heading').innerText();
+        await expect(button).toHaveAccessibleName(`Sign out this device ${targetLabel}`);
+        if (!touch) {
+          await button.focus();
+          await button.press('Enter');
+          await expect(page.getByTestId('reauth-dialog')).toBeVisible();
+          await page.keyboard.press('Escape');
+          await expect(page.getByTestId('reauth-dialog')).toHaveCount(0);
+          await expect(button).toBeFocused();
+        }
         if (touch) await checkTouchSize(button);
         await click(button);
         const dialog = page.getByRole('dialog', { name: 'Verify your identity' });
@@ -264,19 +274,31 @@ for (const flow of [
         expect(reauth.status()).toBe(200);
         const { purpose, targetId } = reauth.request().postDataJSON();
         expect({ purpose, targetId }).toEqual({ purpose: 'DEVICE_REVOKE', targetId: target.id });
-        const grant = ActionGrantDTOSchema.parse(await reauth.json());
+        const issued = await db.adminActionGrant.findMany({
+          where: { userId: actor.user.id, deviceSessionId: current.id, purpose, targetId, usedAt: null },
+          select: { tokenHash: true },
+        });
+        expect(issued).toHaveLength(1);
         const confirm = dialog.getByTestId('reauth-confirm');
         await expect(confirm).toBeFocused();
         await frame(page, '03-confirm');
 
         const revokePath = devicesApi + '/' + target.id + '/revoke';
-        const wrongTarget = devicesApi + '/' + current.id + '/revoke';
-        const body = { actionGrant: grant.token };
-        const requestOptions = { data: body, headers: { origin: new URL(page.url()).origin } };
+        const headers = { origin: new URL(page.url()).origin };
         if (other) {
-          const mismatch = await page.request.post(wrongTarget, requestOptions);
+          const approval = await page.request.post(api + '/reauth', {
+            headers, data: { purpose, targetId, password, totp: await nextCode(actor) },
+          });
+          expect(approval.status()).toBe(200);
+          const grant = ActionGrantDTOSchema.parse(await approval.json());
+          const wrongTarget = devicesApi + '/' + current.id + '/revoke';
+          const mismatch = await page.request.post(wrongTarget, { headers, data: { actionGrant: grant.token } });
           expect(mismatch.status()).toBe(401);
           expect(await mismatch.json()).toMatchObject({ error: 'action_grant_invalid' });
+          const probeGrant = await db.adminActionGrant.findUniqueOrThrow({
+            where: { tokenHash: createHash('sha256').update(grant.token).digest('hex') }, select: { usedAt: true },
+          });
+          expect(probeGrant.usedAt).toBeNull();
           expect(await db.adminDeviceSession.findUniqueOrThrow({ where: { id: current.id } })).toMatchObject({ revokedAt: null });
           expect(await db.adminDeviceSession.findUniqueOrThrow({ where: { id: target.id } })).toMatchObject({ revokedAt: null });
         }
@@ -285,14 +307,15 @@ for (const flow of [
           click(confirm),
         ]);
         expect(response.status()).toBe(200);
-        expect(response.request().postDataJSON().actionGrant === grant.token).toBe(true);
+        const submitted = response.request().postDataJSON().actionGrant;
+        expect(createHash('sha256').update(submitted).digest('hex')).toBe(issued[0].tokenHash);
         const revoked = await db.adminDeviceSession.findUniqueOrThrow({ where: { id: target.id } });
         expect(revoked.revokedAt).not.toBeNull();
 
         if (targetContext) {
           expect((await targetContext.request.get(api)).status()).toBe(401);
           expect((await page.request.get(api)).status()).toBe(200);
-          const replay = await page.request.post(revokePath, requestOptions);
+          const replay = await page.request.post(revokePath, { headers, data: { actionGrant: submitted } });
           expect(replay.status()).toBe(401);
           expect(await replay.json()).toMatchObject({ error: 'action_grant_invalid' });
           expect(await db.adminDeviceSession.findUniqueOrThrow({ where: { id: target.id } }))

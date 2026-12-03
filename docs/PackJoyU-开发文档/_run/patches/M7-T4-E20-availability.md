@@ -7,8 +7,12 @@
 
 ## 差异与复验范围
 
+- M3-T13：definition、effectivePaths
 - M7-T10：上游契约变化或本次审查目标
+- M7-T2：上游契约变化或本次审查目标
 - M7-T4：definition、effectivePaths、task
+- M7-T5：上游契约变化或本次审查目标
+- M7-T6：上游契约变化或本次审查目标
 - M7-T8：上游契约变化或本次审查目标
 - M7-T9：上游契约变化或本次审查目标
 
@@ -33,7 +37,20 @@
 ````diff
 --- before/_run/task-contracts.json
 +++ after/_run/task-contracts.json
-@@ -3581,7 +3581,23 @@
+@@ -1401,7 +1401,11 @@
+         "src/lib/client/account.ts",
+         "messages/en.json",
+         "messages/ru.json",
+-        "e2e/admin-signout-all.spec.ts"
++        "e2e/admin-signout-all.spec.ts",
++        "src/components/admin/account/ReauthDialog.tsx",
++        ".github/workflows/ci.yml",
++        "tests/stats-route.test.ts",
++        "tests/stats-reliability.test.ts"
+       ],
+       "outputPaths": [
+         "src/components/admin/account/SignOutAllDevices.tsx"
+@@ -3581,7 +3585,24 @@
        ],
        "stage": "integration",
        "wiring": [],
@@ -53,7 +70,8 @@
 +        "messages/en.json",
 +        "messages/ru.json",
 +        "tests/prod-env-check.test.ts",
-+        "e2e/contact-chat-switch.spec.ts"
++        "e2e/contact-chat-switch.spec.ts",
++        "src/app/site/chat-availability.txt/route.ts"
 +      ],
        "outputPaths": [
          "e2e/visitor-consultation-integration.spec.ts",
@@ -66,7 +84,7 @@
 
 # 继续原任务 M7-T4：终验询盘聊天闭环与容量降级
 沿用分支 task/M7-T4、现有工作树和原 PR；不要创建新任务或重新初始化分支。
-任务契约版本：b8b7eb7b616729e234f45f96a2ae95afaf48aec6b2cf7be73261e5ad6bd81ae8
+任务契约版本：b679fd0f973a986e968f17de26033009e2aed4a2e6bca7b39d80c845bfcb8978
 读取 _run/patches/ 中本次补丁的差异和复验清单，只处理列出的条目及其直接影响。没有差异说明时先核对现有 PR 的返工记录，不按完整实施流程重做。
 修正后的验收：
 1) 从产品可见联系入口提交真实POST /api/inquiries及POST /api/chat/conversations，核productSlug/持久且不变消息ID
@@ -88,6 +106,7 @@ src/app/[locale]/products/page.tsx
 src/app/api/chat/conversations/[id]/messages/route.ts
 src/app/api/chat/conversations/route.ts
 src/app/api/chat/session/post.ts
+src/app/site/chat-availability.txt/route.ts
 src/components/chat/ContactChatEntry.tsx
 src/components/chat/ProductChatEntry.tsx
 src/components/three/ProductGallery.tsx

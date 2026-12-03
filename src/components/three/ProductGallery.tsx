@@ -62,11 +62,10 @@ function CatalogLink({ href, className, testId, children }: { href: string; clas
 
 type Labels = { learnMore: string; specsLabel: string; tap: string; drag: string; loading: string; add: string; inquire?: string; details: string; done: string; views: Record<BoxView, string>; viewsLabel: string };
 
-export default function ProductGallery({ items, labels, enableProductChat = false, chatAvailable = true, onModelResult }: {
+export default function ProductGallery({ items, labels, enableProductChat = false, onModelResult }: {
   items: Item[];
   labels: Labels;
   enableProductChat?: boolean;
-  chatAvailable?: boolean;
   onModelResult?: (result: ModelLoadResult) => void;
 }) {
   const locale = useLocale();
@@ -118,6 +117,25 @@ export default function ProductGallery({ items, labels, enableProductChat = fals
   const [webgl, setWebgl] = useState<'unknown' | 'ok' | 'unavailable'>('unknown');
   const [contextLost, setContextLost] = useState(false);
   const [active, setActive] = useState<string | null>(null);
+  const [chatAvailable, setChatAvailable] = useState<boolean | null>(null);
+  useEffect(() => {
+    if (!enableProductChat) return;
+    const controller = new AbortController();
+    async function readAvailability() {
+      let available = false;
+      try {
+        const response = await fetch('/site/chat-availability.txt', {
+          cache: 'no-store', credentials: 'omit', signal: controller.signal,
+        });
+        available = response.ok && (await response.text()) === '1';
+      } catch {
+        // Without a current deployment value, only the original contact channels are offered.
+      }
+      if (!controller.signal.aborted) setChatAvailable(available);
+    }
+    void readAvailability();
+    return () => controller.abort();
+  }, [enableProductChat]);
   const [chatProductSlug, setChatProductSlug] = useState<string | null>(null);
   const [views, setViews] = useState<Record<string, BoxView>>({});
   const [pointer, dispatch] = useReducer(reduceModelPointer, false, createModelPointerState);
@@ -473,7 +491,7 @@ export default function ProductGallery({ items, labels, enableProductChat = fals
                 <InquireProductLink slug={p.slug} name={p.name} label={labels.inquire ?? labels.add} />
                 {linked && <CatalogLink href={catalogHref} className="category-link" testId="category-link">{labels.learnMore}<span className="sr-only"> {p.name}</span></CatalogLink>}
               </div>
-              {enableProductChat && (
+              {enableProductChat && chatAvailable !== null && (
                 <ProductChatEntry available={chatAvailable} slug={p.slug} name={p.name} open={chatProductSlug === p.slug} onOpenChange={setChatProductSlug} />
               )}
             </div>

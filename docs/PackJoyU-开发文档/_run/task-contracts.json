@@ -1401,7 +1401,11 @@
         "src/lib/client/account.ts",
         "messages/en.json",
         "messages/ru.json",
-        "e2e/admin-signout-all.spec.ts"
+        "e2e/admin-signout-all.spec.ts",
+        "src/components/admin/account/ReauthDialog.tsx",
+        ".github/workflows/ci.yml",
+        "tests/stats-route.test.ts",
+        "tests/stats-reliability.test.ts"
       ],
       "outputPaths": [
         "src/components/admin/account/SignOutAllDevices.tsx"
@@ -3596,7 +3600,8 @@
         "messages/en.json",
         "messages/ru.json",
         "tests/prod-env-check.test.ts",
-        "e2e/contact-chat-switch.spec.ts"
+        "e2e/contact-chat-switch.spec.ts",
+        "src/app/site/chat-availability.txt/route.ts"
       ],
       "outputPaths": [
         "e2e/visitor-consultation-integration.spec.ts",
