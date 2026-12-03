@@ -205,7 +205,7 @@ async function organization(page: Page, tag: string, info: TestInfo) {
   await expect(confirm).toHaveCSS('outline-color', 'rgb(180, 87, 0)');
   await frame(page, '04-confirm-refresh', info);
   await page.keyboard.press('Escape');
-  await expect(refresh).toBeFocused();
+  await expect.soft(refresh).toBeFocused();
   await expect(name).toHaveValue('Unsubmitted draft');
   await refresh.click();
   await dialog.getByRole('button', { name: '丢弃并刷新' }).click();
@@ -241,7 +241,7 @@ async function users(page: Page, tag: string, info: TestInfo) {
   const duplicate = response(page, 'POST', '/api/admin/users');
   await form.getByRole('button', { name: '创建' }).click();
   expect((await duplicate).status()).toBe(409);
-  await expect(page.getByRole('alert')).toContainText('这个邮箱已经有账号了');
+  await expect(page.locator('.st-users').getByRole('alert')).toContainText('这个邮箱已经有账号了');
   await expect(form.getByLabel('姓名')).toHaveValue('Retained draft');
   const row = page.getByRole('row').filter({ hasText: email });
   const role = row.getByRole('combobox');
@@ -260,7 +260,7 @@ async function users(page: Page, tag: string, info: TestInfo) {
   const refused = page.waitForResponse(r => new URL(r.url()).pathname.startsWith('/api/admin/users/') && r.request().method() === 'PATCH');
   await self.getByRole('combobox').selectOption('EDITOR');
   expect((await refused).ok()).toBe(false);
-  await expect(page.getByRole('alert')).toContainText('不能修改自己的账号');
+  await expect(page.locator('.st-users').getByRole('alert')).toContainText('不能修改自己的账号');
   await expect(self.getByRole('combobox')).toHaveValue('ADMIN');
   await page.evaluate(() => window.scrollTo(0, 0));
   await measure(page, 'users', info);

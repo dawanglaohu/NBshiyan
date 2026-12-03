@@ -34,7 +34,12 @@ export default function OrgSettings({ siteUrl, descriptionPlaceholder, api = org
   const errAlertRef = useRef<HTMLParagraphElement>(null);
 
   // UX #375 P2：冲突横幅 / 顶部错误条出现时滚进视野并聚焦
-  useEffect(() => { if (conflict === 'conflict') revealAlert(conflictBannerRef.current); }, [conflict]);
+  useEffect(() => {
+    // 取消确认框会把焦点还给横幅内的刷新按钮。
+    if (conflict === 'conflict' && !conflictBannerRef.current?.contains(document.activeElement)) {
+      revealAlert(conflictBannerRef.current);
+    }
+  }, [conflict]);
   useEffect(() => { if (notice?.kind === 'err') revealAlert(errAlertRef.current); }, [notice]);
 
   useEffect(() => {
