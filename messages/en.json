@@ -228,6 +228,26 @@
     "loadError": "Could not read the account.",
     "tryAgain": "Try again"
   },
+  "AdminDevices": {
+    "title": "Signed-in devices",
+    "back": "Personal information",
+    "unknownDevice": "Unknown device",
+    "currentDevice": "This device",
+    "expiresAt": "Session expires (UTC)",
+    "revokedAt": "Signed out (UTC)",
+    "revoke": "Sign out this device",
+    "revokeCurrentDescription": "Sign out this device. You will return to the sign-in page.",
+    "revokeOtherDescription": "Sign out the selected device. The current session will stay signed in.",
+    "revoked": "Device signed out",
+    "revokedNotice": "The device will need to sign in again.",
+    "loading": "Loading devices",
+    "loadingDetail": "Reading your signed-in devices…",
+    "loadError": "Could not load devices.",
+    "empty": "No devices",
+    "emptyDetail": "Your account has no device sessions to display.",
+    "retry": "Try again",
+    "more": "Load more devices"
+  },
   "AdminRecovery": {
     "metaTitle": "Recover administrator access · PackJoyU",
     "title": "Recover administrator access",

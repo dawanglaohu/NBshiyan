@@ -5,6 +5,9 @@ import {
   AccountDTOSchema,
   AccountModeDTOSchema,
   ActionGrantDTOSchema,
+  DevicePageDTOSchema,
+  DeviceRevokeDTOSchema,
+  type DeviceRevokeRequest,
   PasswordChangeDTOSchema,
   TotpResetDTOSchema,
   type AccountModeRequest,
@@ -94,5 +97,20 @@ export function resetAccountTotp(
   return requestApi({
     ...options, path: '/api/admin/account/2fa/reset', method: 'POST', body,
     schema: TotpResetDTOSchema, audience: 'admin',
+  });
+}
+
+export function getAccountDevices(cursor?: string, options: AccountRequestOptions = {}) {
+  const query = cursor ? `?${new URLSearchParams({ cursor })}` : '';
+  return requestApi({
+    ...options, path: `/api/admin/account/devices${query}`, method: 'GET',
+    schema: DevicePageDTOSchema, audience: 'admin',
+  });
+}
+
+export function revokeAccountDevice(id: string, body: DeviceRevokeRequest, options: AccountRequestOptions = {}) {
+  return requestApi({
+    ...options, path: `/api/admin/account/devices/${encodeURIComponent(id)}/revoke`, method: 'POST', body,
+    schema: DeviceRevokeDTOSchema, audience: 'admin',
   });
 }
