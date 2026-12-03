@@ -1,0 +1,15 @@
+{
+  "scope": "task-contract",
+  "tasks": {
+    "M3-T8": {
+      "contractHash": "bb2027cf1e5d4f5f89be81c31e1d30de365d2d8212bedb8402731d5d0d04bae0",
+      "evidence": [
+        "PR #599 第二轮复核提交 836e8eb00fdbdbd56726592bd8daf859a0055396。M3-T12 的共享 ReauthDialog 与 M3-T17 的设备列表及目标撤销 API 继续提供第 07/10/13/17/19 节与 E-70/E-73 约定的本人入口、分页、会话校验、事务授权核销。前轮浏览器验收记录 https://github.com/dawanglaohu/NBshiyan/pull/599#issuecomment-7366776343。",
+        "R1：src/lib/server/admin/layout-gate.ts:16 以 ADMIN_ROUTES.devices.path 登记三个后台角色并列入 EXACT_ONLY；src/app/admin/layout.tsx:29 统一调用 adminGate，设备页仍独立 enforceAdminPage。GitHub Unit tests 角色回跳用例通过，三角色可见入口均在 A3 执行。",
+        "R2：tests/admin-page-outage.test.ts:32、147 将设备页纳入扫描和真实渲染矩阵。503/500 扫描和对应数据库不可用/内部错误渲染断言通过。https://github.com/dawanglaohu/NBshiyan/actions/runs/47031901545/job/143998551465",
+        "R3：.github/workflows/ci.yml:943、1113 校验 A3 分区、并集及普通主段执行分母。两份计数回归通过，托管收集 all=304、main=273、普通主段 244；四个设备用例的身份与收集匹配，均首跑通过，0 跳过或重试。https://github.com/dawanglaohu/NBshiyan/actions/runs/47031901545/job/143998551623"
+      ],
+      "verdict": "pass"
+    }
+  }
+}

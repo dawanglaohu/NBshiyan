@@ -736,11 +736,12 @@
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
     "contractHash": "bb2027cf1e5d4f5f89be81c31e1d30de365d2d8212bedb8402731d5d0d04bae0",
     "evidence": [
-      "第 07 节逐路由入口表、19 节 M3-T8 及图谱 E-70、E-73 核对一致。M3-T12 提供 ReauthDialog，M3-T17 提供本人设备 API；第 10 节 DevicePageDTO/DeviceRevokeDTO 与 src/lib/client/account.ts:103、111 的同源契约相符。",
-      "PR #599 应用提交 3ee91e5f。个人页入口在 src/app/admin/account/page.tsx:22，设备页独立守卫在 src/app/admin/account/devices/page.tsx:9，列表合并和共享验证在 DevicesContainer.tsx:54、128。第 17 节的真实浏览器、数据库及三尺寸集成验收由 e2e/admin-device-list-revoke.spec.ts:174、326 与前置 HTTP/数据库用例承担。",
-      "该补丁仅增加 5 个支持路径：后台角色表、故障页覆盖、A3 分区工作流及两份固定分母的回归。逐字段比较表明原任务验收、边界、能力与阶段一致。CI 在应用提交上报告角色表登记和 503 页面清单失败，浏览器收集 304/273 与 .github/workflows/ci.yml:943 的 300/269 冲突；代码验收留在 PR #599 返工。"
+      "PR #599 第二轮复核提交 836e8eb00fdbdbd56726592bd8daf859a0055396。M3-T12 的共享 ReauthDialog 与 M3-T17 的设备列表及目标撤销 API 继续提供第 07/10/13/17/19 节与 E-70/E-73 约定的本人入口、分页、会话校验、事务授权核销。前轮浏览器验收记录 https://github.com/dawanglaohu/NBshiyan/pull/599#issuecomment-7366776343。",
+      "R1：src/lib/server/admin/layout-gate.ts:16 以 ADMIN_ROUTES.devices.path 登记三个后台角色并列入 EXACT_ONLY；src/app/admin/layout.tsx:29 统一调用 adminGate，设备页仍独立 enforceAdminPage。GitHub Unit tests 角色回跳用例通过，三角色可见入口均在 A3 执行。",
+      "R2：tests/admin-page-outage.test.ts:32、147 将设备页纳入扫描和真实渲染矩阵。503/500 扫描和对应数据库不可用/内部错误渲染断言通过。https://github.com/dawanglaohu/NBshiyan/actions/runs/47031901545/job/143998551465",
+      "R3：.github/workflows/ci.yml:943、1113 校验 A3 分区、并集及普通主段执行分母。两份计数回归通过，托管收集 all=304、main=273、普通主段 244；四个设备用例的身份与收集匹配，均首跑通过，0 跳过或重试。https://github.com/dawanglaohu/NBshiyan/actions/runs/47031901545/job/143998551623"
     ],
-    "reviewed": "2026-12-03T03:32:33.511772+00:00",
+    "reviewed": "2026-12-03T06:43:32.609714+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
