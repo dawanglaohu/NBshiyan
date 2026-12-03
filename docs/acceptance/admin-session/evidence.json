@@ -1,0 +1,608 @@
+{
+  "builtApplicationCommit": "49bd70ac553b70991d2229857990a14beb475029",
+  "authJs": "5.0.0-beta.32",
+  "next": "15.5.28",
+  "node": "22.17.0",
+  "postgres": "17.5",
+  "environment": "WSL isolated Next standalone HTTP and headless Chromium",
+  "browserOrigin": "http://localhost:3155",
+  "browserStartedAt": "2026-12-03T16:50:12.064Z",
+  "http": {
+    "counts": {
+      "tests": 13,
+      "pass": 13,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "cases": [
+      "E-01/E-69/E-71: ordinary login, read-only SSR, HTTP activity and the 12h cap",
+      "E-01/E-02/E-69: ordinary 2h and remembered 7d idle cutoffs reject equality and later",
+      "E-01/E-69: remembered activity repeatedly renews and stays within 30 days",
+      "E-03/E-70/E-71: password changes the next protected request for the original cookie",
+      "E-03/E-70/E-71: 2fa/reset changes the next protected request for the original cookie",
+      "E-03/E-70/E-71: logout-all changes the next protected request for the original cookie",
+      "E-03/E-70/E-71: device-revoke changes the next protected request for the original cookie",
+      "E-03/E-70/E-71: signout changes the next protected request for the original cookie",
+      "E-03/E-70/E-71: disabled changes the next protected request for the original cookie",
+      "E-03/E-70/E-71: version changes the next protected request for the original cookie",
+      "E-96: invalid mode, unenabled TOTP and recovery code share the same generic Credentials response",
+      "E-96: configured Credentials rate limit rejects a correct code without consuming it",
+      "E-70: a real database disconnect fails closed with a still-valid JWT"
+    ]
+  },
+  "browser": {
+    "counts": {
+      "expected": 5,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "cases": [
+      {
+        "name": "M7-T2 E-01/E-04/E-71: remembered Chromium profile survives relaunch at 1920×1080",
+        "status": "passed",
+        "durationMs": 13707,
+        "browserVersion": "156.0.8078.4",
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "login": {
+          "probe": "density",
+          "version": 2,
+          "url": "http://localhost:3155/admin-login",
+          "type": "card",
+          "contract": {
+            "density": 7,
+            "gutter": 16,
+            "gap": 16,
+            "pad": 16
+          },
+          "viewport": {
+            "width": 1920,
+            "height": 1080
+          },
+          "mobile": false,
+          "main": "html.__variable_f8ec6e > body > main.lg-wrap > form.lg-card",
+          "rail": null,
+          "avail": {
+            "left": 0,
+            "right": 1920,
+            "width": 1920
+          },
+          "contentFound": true,
+          "fill": 0.252,
+          "leftGap": 718,
+          "rightGap": 718,
+          "interiorBand": {
+            "px": 0,
+            "ratio": 0
+          },
+          "overflowX": 0,
+          "bars": 0,
+          "growth": [],
+          "emptyTracks": [],
+          "gapOffenders": [],
+          "padOffenders": [],
+          "sparseBlocks": [],
+          "centeredCaps": [],
+          "counts": {
+            "growth": 0,
+            "emptyTracks": 0,
+            "gapOffenders": 0,
+            "padOffenders": 0,
+            "sparseBlocks": 0,
+            "centeredCaps": 0
+          },
+          "verdict": {
+            "D1": "pass",
+            "D2": "n/a",
+            "D3": "pass",
+            "D4": "pass",
+            "D5": "pass",
+            "D6": "n/a",
+            "overflow": "pass",
+            "pass": true
+          }
+        },
+        "devices": {
+          "probe": "density",
+          "version": 2,
+          "url": "http://localhost:3155/admin/account/devices",
+          "type": "work",
+          "contract": {
+            "density": 7,
+            "gutter": 16,
+            "gap": 16,
+            "pad": 16
+          },
+          "viewport": {
+            "width": 1920,
+            "height": 1080
+          },
+          "mobile": false,
+          "main": "html.__variable_f8ec6e > body > div.adm > main.adm-main",
+          "rail": {
+            "path": "nav#adm-nav",
+            "width": 200
+          },
+          "avail": {
+            "left": 200,
+            "right": 1920,
+            "width": 1720
+          },
+          "contentFound": true,
+          "fill": 0.958,
+          "leftGap": 36,
+          "rightGap": 36,
+          "interiorBand": {
+            "px": 0,
+            "ratio": 0
+          },
+          "overflowX": 0,
+          "bars": 2,
+          "growth": [],
+          "emptyTracks": [],
+          "gapOffenders": [],
+          "padOffenders": [],
+          "sparseBlocks": [],
+          "centeredCaps": [],
+          "counts": {
+            "growth": 0,
+            "emptyTracks": 0,
+            "gapOffenders": 0,
+            "padOffenders": 0,
+            "sparseBlocks": 0,
+            "centeredCaps": 0
+          },
+          "verdict": {
+            "D1": "pass",
+            "D2": "pass",
+            "D3": "pass",
+            "D4": "pass",
+            "D5": "pass",
+            "D6": "pass",
+            "overflow": "pass",
+            "pass": true
+          }
+        },
+        "style": {
+          "card": {
+            "width": 520,
+            "gap": "16px",
+            "pad": "16px",
+            "background": "rgb(255, 255, 255)",
+            "foreground": "rgb(0, 0, 0)",
+            "border": "2px",
+            "radius": "0px",
+            "shadow": "none"
+          },
+          "submitHeight": 36
+        },
+        "loginStatus": 200,
+        "authJsBeta": "5.0.0-beta.32",
+        "initial": {
+          "expiresMs": 1796921429000,
+          "browserExpiresMs": 1796921429050.2751,
+          "effective": "2026-12-10T16:50:30.024Z",
+          "absolute": "2027-01-02T16:50:30.024Z"
+        },
+        "activity": {
+          "status": 200,
+          "expiresMs": 1796921432000,
+          "browserExpiresMs": 1796921432075.552,
+          "effectiveExpiresAt": "2026-12-10T16:50:33.054Z",
+          "absoluteExpiresAt": "2027-01-02T16:34:30.024Z"
+        },
+        "ssr": {
+          "status": 200,
+          "sessionSetCookie": false,
+          "wroteActivity": false
+        },
+        "sameDiskProfile": true,
+        "restore": {
+          "status": 200,
+          "protectedStatus": 200,
+          "writes": 0
+        },
+        "signout": {
+          "status": 200,
+          "cleared": true,
+          "reason": "sign_out",
+          "oldCookieStatus": 401
+        }
+      },
+      {
+        "name": "M7-T2 E-01/E-04/E-71: remembered Chromium profile survives relaunch at 1440×900",
+        "status": "passed",
+        "durationMs": 9500,
+        "browserVersion": "156.0.8078.4",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "login": {
+          "probe": "density",
+          "version": 2,
+          "url": "http://localhost:3155/admin-login",
+          "type": "card",
+          "contract": {
+            "density": 7,
+            "gutter": 16,
+            "gap": 16,
+            "pad": 16
+          },
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "mobile": false,
+          "main": "html.__variable_f8ec6e > body > main.lg-wrap > form.lg-card",
+          "rail": null,
+          "avail": {
+            "left": 0,
+            "right": 1440,
+            "width": 1440
+          },
+          "contentFound": true,
+          "fill": 0.336,
+          "leftGap": 478,
+          "rightGap": 478,
+          "interiorBand": {
+            "px": 0,
+            "ratio": 0
+          },
+          "overflowX": 0,
+          "bars": 0,
+          "growth": [],
+          "emptyTracks": [],
+          "gapOffenders": [],
+          "padOffenders": [],
+          "sparseBlocks": [],
+          "centeredCaps": [],
+          "counts": {
+            "growth": 0,
+            "emptyTracks": 0,
+            "gapOffenders": 0,
+            "padOffenders": 0,
+            "sparseBlocks": 0,
+            "centeredCaps": 0
+          },
+          "verdict": {
+            "D1": "pass",
+            "D2": "n/a",
+            "D3": "pass",
+            "D4": "pass",
+            "D5": "pass",
+            "D6": "n/a",
+            "overflow": "pass",
+            "pass": true
+          }
+        },
+        "devices": {
+          "probe": "density",
+          "version": 2,
+          "url": "http://localhost:3155/admin/account/devices",
+          "type": "work",
+          "contract": {
+            "density": 7,
+            "gutter": 16,
+            "gap": 16,
+            "pad": 16
+          },
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "mobile": false,
+          "main": "html.__variable_f8ec6e > body > div.adm > main.adm-main",
+          "rail": {
+            "path": "nav#adm-nav",
+            "width": 200
+          },
+          "avail": {
+            "left": 200,
+            "right": 1440,
+            "width": 1240
+          },
+          "contentFound": true,
+          "fill": 0.942,
+          "leftGap": 36,
+          "rightGap": 36,
+          "interiorBand": {
+            "px": 0,
+            "ratio": 0
+          },
+          "overflowX": 0,
+          "bars": 2,
+          "growth": [],
+          "emptyTracks": [],
+          "gapOffenders": [],
+          "padOffenders": [],
+          "sparseBlocks": [],
+          "centeredCaps": [],
+          "counts": {
+            "growth": 0,
+            "emptyTracks": 0,
+            "gapOffenders": 0,
+            "padOffenders": 0,
+            "sparseBlocks": 0,
+            "centeredCaps": 0
+          },
+          "verdict": {
+            "D1": "pass",
+            "D2": "pass",
+            "D3": "pass",
+            "D4": "pass",
+            "D5": "pass",
+            "D6": "pass",
+            "overflow": "pass",
+            "pass": true
+          }
+        },
+        "style": {
+          "card": {
+            "width": 520,
+            "gap": "16px",
+            "pad": "16px",
+            "background": "rgb(255, 255, 255)",
+            "foreground": "rgb(0, 0, 0)",
+            "border": "2px",
+            "radius": "0px",
+            "shadow": "none"
+          },
+          "submitHeight": 36
+        },
+        "loginStatus": 200,
+        "authJsBeta": "5.0.0-beta.32",
+        "initial": {
+          "expiresMs": 1796921438000,
+          "browserExpiresMs": 1796921438785.032,
+          "effective": "2026-12-10T16:50:39.764Z",
+          "absolute": "2027-01-02T16:50:39.764Z"
+        },
+        "activity": {
+          "status": 200,
+          "expiresMs": 1796921441000,
+          "browserExpiresMs": 1796921441331.141,
+          "effectiveExpiresAt": "2026-12-10T16:50:42.313Z",
+          "absoluteExpiresAt": "2027-01-02T16:34:39.764Z"
+        },
+        "ssr": {
+          "status": 200,
+          "sessionSetCookie": false,
+          "wroteActivity": false
+        },
+        "sameDiskProfile": true,
+        "restore": {
+          "status": 200,
+          "protectedStatus": 200,
+          "writes": 0
+        },
+        "signout": {
+          "status": 200,
+          "cleared": true,
+          "reason": "sign_out",
+          "oldCookieStatus": 401
+        }
+      },
+      {
+        "name": "M7-T2 E-01/E-04/E-71: remembered Chromium profile survives relaunch at 390×844",
+        "status": "passed",
+        "durationMs": 9027,
+        "browserVersion": "156.0.8078.4",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "login": {
+          "probe": "density",
+          "version": 2,
+          "url": "http://localhost:3155/admin-login",
+          "type": "card",
+          "contract": {
+            "density": 7,
+            "gutter": 16,
+            "gap": 16,
+            "pad": 16
+          },
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "mobile": true,
+          "main": "html.__variable_f8ec6e > body > main.lg-wrap > form.lg-card",
+          "rail": null,
+          "avail": {
+            "left": 0,
+            "right": 390,
+            "width": 390
+          },
+          "contentFound": true,
+          "fill": 0.826,
+          "leftGap": 34,
+          "rightGap": 34,
+          "interiorBand": {
+            "px": 0,
+            "ratio": 0
+          },
+          "overflowX": 0,
+          "bars": 0,
+          "growth": [],
+          "emptyTracks": [],
+          "gapOffenders": [],
+          "padOffenders": [],
+          "sparseBlocks": [],
+          "centeredCaps": [],
+          "counts": {
+            "growth": 0,
+            "emptyTracks": 0,
+            "gapOffenders": 0,
+            "padOffenders": 0,
+            "sparseBlocks": 0,
+            "centeredCaps": 0
+          },
+          "verdict": {
+            "D1": "n/a",
+            "D2": "n/a",
+            "D3": "pass",
+            "D4": "n/a",
+            "D5": "n/a",
+            "D6": "n/a",
+            "overflow": "pass",
+            "pass": true
+          }
+        },
+        "devices": {
+          "probe": "density",
+          "version": 2,
+          "url": "http://localhost:3155/admin/account/devices",
+          "type": "work",
+          "contract": {
+            "density": 7,
+            "gutter": 16,
+            "gap": 16,
+            "pad": 16
+          },
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "mobile": true,
+          "main": "html.__variable_f8ec6e > body > div.adm > main.adm-main",
+          "rail": null,
+          "avail": {
+            "left": 0,
+            "right": 390,
+            "width": 390
+          },
+          "contentFound": true,
+          "fill": 0.908,
+          "leftGap": 18,
+          "rightGap": 18,
+          "interiorBand": {
+            "px": 0,
+            "ratio": 0
+          },
+          "overflowX": 0,
+          "bars": 1,
+          "growth": [],
+          "emptyTracks": [],
+          "gapOffenders": [],
+          "padOffenders": [],
+          "sparseBlocks": [],
+          "centeredCaps": [],
+          "counts": {
+            "growth": 0,
+            "emptyTracks": 0,
+            "gapOffenders": 0,
+            "padOffenders": 0,
+            "sparseBlocks": 0,
+            "centeredCaps": 0
+          },
+          "verdict": {
+            "D1": "n/a",
+            "D2": "n/a",
+            "D3": "pass",
+            "D4": "n/a",
+            "D5": "n/a",
+            "D6": "n/a",
+            "overflow": "pass",
+            "pass": true
+          }
+        },
+        "style": {
+          "card": {
+            "width": 358,
+            "gap": "16px",
+            "pad": "16px",
+            "background": "rgb(255, 255, 255)",
+            "foreground": "rgb(0, 0, 0)",
+            "border": "2px",
+            "radius": "0px",
+            "shadow": "none"
+          },
+          "submitHeight": 44
+        },
+        "loginStatus": 200,
+        "authJsBeta": "5.0.0-beta.32",
+        "initial": {
+          "expiresMs": 1796921447000,
+          "browserExpiresMs": 1796921447991.8389,
+          "effective": "2026-12-10T16:50:48.970Z",
+          "absolute": "2027-01-02T16:50:48.970Z"
+        },
+        "activity": {
+          "status": 200,
+          "expiresMs": 1796921450000,
+          "browserExpiresMs": 1796921450608.64,
+          "effectiveExpiresAt": "2026-12-10T16:50:51.591Z",
+          "absoluteExpiresAt": "2027-01-02T16:34:48.970Z"
+        },
+        "ssr": {
+          "status": 200,
+          "sessionSetCookie": false,
+          "wroteActivity": false
+        },
+        "sameDiskProfile": true,
+        "restore": {
+          "status": 200,
+          "protectedStatus": 200,
+          "writes": 0
+        },
+        "signout": {
+          "status": 200,
+          "cleared": true,
+          "reason": "sign_out",
+          "oldCookieStatus": 401
+        }
+      },
+      {
+        "name": "M7-T2 E-04/E-70: Chromium reopens with an original expired session and the server rejects it",
+        "status": "passed",
+        "durationMs": 8226,
+        "invalid": "expired",
+        "sameDiskProfile": true,
+        "originalCookieStillLiveAtClient": true,
+        "protectedStatus": 401,
+        "cleared": true,
+        "page": "/admin-login"
+      },
+      {
+        "name": "M7-T2 E-04/E-70: Chromium reopens with an original revoked session and the server rejects it",
+        "status": "passed",
+        "durationMs": 7495,
+        "invalid": "revoked",
+        "sameDiskProfile": true,
+        "originalCookieStillLiveAtClient": true,
+        "protectedStatus": 401,
+        "cleared": true,
+        "page": "/admin-login"
+      }
+    ]
+  },
+  "predecessorHttp": {
+    "tests": 84,
+    "pass": 84,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "playwrightCollection": {
+    "default": 315,
+    "m7t2": 5
+  },
+  "gif": {
+    "bytes": 270159,
+    "durationSeconds": 8.51,
+    "encodedFrames": 68,
+    "fps": 8,
+    "height": 750,
+    "sourceFrames": 4,
+    "width": 1200,
+    "sha256": "8be01ef73db1589e927c9371c8fdc36e5da83a566bfe19f9b4fbe1bb442eb12a"
+  }
+}
