@@ -49,13 +49,27 @@ async function measure(page: Page, area: 'about' | 'org' | 'users', info: TestIn
         width: el.getBoundingClientRect().width, height: el.getBoundingClientRect().height };
     });
   }, users);
+  const layout = await page.locator(main).evaluate((root, users) => {
+    const rect = (element: Element) => element.getBoundingClientRect();
+    const shell = root.closest('.adm-main')!;
+    const area = users ? root : root.querySelector('.st-grid')!;
+    const card = root.querySelector(users ? '.adm-user-form' : '.st-card')!;
+    return {
+      gutter: getComputedStyle(shell).paddingLeft, gap: getComputedStyle(area).rowGap,
+      pad: getComputedStyle(card).paddingLeft, inset: rect(area).left - rect(shell).left,
+      workWidth: rect(area).width, available: shell.clientWidth - 2 * parseFloat(getComputedStyle(shell).paddingLeft),
+    };
+  }, users);
+  expect(layout).toMatchObject({ gutter: '16px', gap: '16px', pad: '16px' });
+  expect(layout.inset).toBeLessThanOrEqual(40);
+  if (users) expect(Math.abs(layout.available - layout.workWidth)).toBeLessThanOrEqual(1);
   const density = await page.evaluate(({ source, main, type }) => {
     const probe = (0, eval)(source + '; densityProbe;');
     return probe({ main, rail: '.adm-side', type, density: 7, gutter: 16, gap: 16, pad: 16 });
   }, { source: probeSource, main, type: users ? 'work' : 'form' });
   const report = info.outputPath(area + '-layout.json');
   mkdirSync(path.dirname(report), { recursive: true });
-  writeFileSync(report, JSON.stringify({ url: page.url(), density, styles }, null, 2));
+  writeFileSync(report, JSON.stringify({ url: page.url(), density, styles, layout }, null, 2));
   await info.attach(area + '-layout', { path: report, contentType: 'application/json' });
   expect(density.verdict, JSON.stringify(density)).toMatchObject({ pass: true, overflow: 'pass' });
   expect(density.overflowX).toBe(0);
@@ -152,8 +166,15 @@ async function about(page: Page, tag: string, info: TestInfo) {
 
 async function organization(page: Page, tag: string, info: TestInfo) {
   const endpoint = settings + '/organization';
+  const documentRead = page.waitForResponse(r => r.request().resourceType() === 'document' && new URL(r.url()).search === '?section=org');
   const loaded = response(page, 'GET', endpoint);
   await page.getByRole('link', { name: '组织信息' }).click();
+  const initialHTML = await (await documentRead).text();
+  const initialStatus = await page.evaluate(html => {
+    const initial = new DOMParser().parseFromString(html, 'text/html');
+    return initial.querySelector('.st-page [role=status][data-tone=loading]')?.textContent;
+  }, initialHTML);
+  expect(initialStatus).toContain('加载中');
   expect((await loaded).ok()).toBe(true);
   await expect(page).toHaveURL(/\/admin\/settings\?section=org$/);
   const name = page.locator('#st-org-name');
