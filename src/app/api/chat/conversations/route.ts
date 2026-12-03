@@ -30,6 +30,7 @@ import {
   readChatVisitorCookie,
 } from '@/lib/server/chat/visitor-session';
 import { createChatServices, type ChatServices } from '@/lib/server/composition';
+import { getServerConfig } from '@/lib/server/config';
 import { AppError, classifyThrown } from '@/lib/server/http/errors';
 import { hitRateLimit, rateLimitKeyHash, readBody } from '@/lib/server/security';
 
@@ -84,12 +85,17 @@ export async function POST(request: Request) {
   };
 
   try {
-    services = createChatServices();
+    if (getServerConfig().chatAvailable) services = createChatServices();
 
     const origin = assertSameOrigin(request, env);
     if (origin) {
       await discardBody(request);
       return fail(new AppError('forbidden_origin'));
+    }
+
+    if (!services) {
+      await discardBody(request);
+      return fail(new AppError('service_unavailable'));
     }
 
     const raw = await readBody(request, CHAT_BODY_MAX_BYTES);

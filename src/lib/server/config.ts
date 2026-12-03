@@ -50,7 +50,8 @@ const ServerPolicySchema = z.object({
 
 export type ServerPolicy = z.infer<typeof ServerPolicySchema>;
 
-export type ServerConfig = ServerPolicy & { readonly production: boolean };
+export type ServerConfig = ServerPolicy & { readonly production: boolean; readonly chatAvailable?: boolean };
+type RuntimeServerConfig = ServerConfig & { readonly chatAvailable: boolean };
 
 const DEFAULT_POLICY = {
   session: ADMIN_SESSION_POLICY,
@@ -100,6 +101,19 @@ export function policyConfigProblems(): string[] {
   return parsed.success ? [] : problemsFromUnknown(parsed.error);
 }
 
+const ChatAvailabilitySchema = z.enum(['0', '1']).default('1');
+const CHAT_AVAILABILITY_PROBLEM = 'CHAT_AVAILABLE 必须是 0 或 1';
+
+export function parseChatAvailability(env: Record<string, string | undefined>): boolean {
+  const parsed = ChatAvailabilitySchema.safeParse(env.CHAT_AVAILABLE);
+  if (!parsed.success) throw new ServerConfigError([CHAT_AVAILABILITY_PROBLEM]);
+  return parsed.data === '1';
+}
+
+export function chatAvailabilityProblems(env: Record<string, string | undefined>): string[] {
+  return ChatAvailabilitySchema.safeParse(env.CHAT_AVAILABLE).success ? [] : [CHAT_AVAILABILITY_PROBLEM];
+}
+
 function productionSecurityProblems(env: Record<string, string | undefined>): string[] {
   const problems: string[] = [];
   for (const name of PRODUCTION_SECRET_NAMES) {
@@ -115,29 +129,29 @@ function productionSecurityProblems(env: Record<string, string | undefined>): st
 }
 
 /** 非生产只冻结内置策略。生产再核对本轮要交给新代码的既有秘密，缺必需值拒绝。 */
-export function loadServerConfig(env: Record<string, string | undefined> = process.env): ServerConfig {
+export function loadServerConfig(env: Record<string, string | undefined> = process.env): RuntimeServerConfig {
   try {
     const policy = parseServerPolicy(DEFAULT_POLICY);
     if (isProdEnvFrom(env)) {
       const problems = productionSecurityProblems(env);
       if (problems.length) throw new ServerConfigError(problems);
     }
-    return deepFreeze({ ...policy, production: isProdEnvFrom(env) });
+    return deepFreeze({ ...policy, production: isProdEnvFrom(env), chatAvailable: parseChatAvailability(env) });
   } catch (error) {
     if (error instanceof ServerConfigError) throw error;
     throw new ServerConfigError(problemsFromUnknown(error));
   }
 }
 
-let frozen: ServerConfig | undefined;
+let frozen: RuntimeServerConfig | undefined;
 
 /** 进程内只解析一次。改环境后要重启，不能热改已经冻结的策略。 */
-export function freezeServerConfig(env: Record<string, string | undefined> = process.env): ServerConfig {
+export function freezeServerConfig(env: Record<string, string | undefined> = process.env): RuntimeServerConfig {
   if (!frozen) frozen = loadServerConfig(env);
   return frozen;
 }
 
-export function getServerConfig(): ServerConfig {
+export function getServerConfig(): RuntimeServerConfig {
   return freezeServerConfig();
 }
 

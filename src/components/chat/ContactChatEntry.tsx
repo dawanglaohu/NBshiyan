@@ -10,7 +10,7 @@ import type { ClientLocale } from '@/lib/client/api-errors';
 import { resolveChatProductSlug, sanitizeChatSourcePath } from '@/lib/client/chat';
 import ChatContainer, { type PersistedChatThreadState } from './ChatContainer';
 
-export default function ContactChatEntry() {
+export default function ContactChatEntry({ available }: { available: boolean }) {
   const t = useTranslations('Chat');
   const locale = (useLocale() === 'ru' ? 'ru' : 'en') as ClientLocale;
   const pathname = usePathname();
@@ -28,6 +28,10 @@ export default function ContactChatEntry() {
   }, [quote.items]);
 
   const sourcePath = sanitizeChatSourcePath(locale, pathname);
+
+  if (!available) {
+    return <p role="status" data-testid="contact-chat-unavailable">{t('deploymentUnavailable')}</p>;
+  }
 
   return (
     <div className="pj-chat-entry-wrap">
