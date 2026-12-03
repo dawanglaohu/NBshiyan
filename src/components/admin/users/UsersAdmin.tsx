@@ -193,7 +193,7 @@ export default function UsersAdmin({ selfId, locale = 'en' }: { selfId?: string;
       {!items && !err && <p>加载中…</p>}
       {target && (
         <ReauthDialog key={target.id} locale={locale} purpose="RECOVERY_AUTHORIZE" targetId={target.id}
-          description={copy.description.replace('{email}', () => target.email)} onClose={() => setTarget(undefined)}
+          description={copy.description.replace('{account}', () => target.email)} onClose={() => setTarget(undefined)}
           rateLimit={rateLimit} onRateLimitChange={setRateLimit}
           onSessionLost={() => {
             setTarget(undefined);

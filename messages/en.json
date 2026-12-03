@@ -230,7 +230,7 @@
   },
   "AdminTargetRecovery": {
     "authorize": "Authorize recovery",
-    "description": "Verify your identity to issue a one-time recovery permit for {email}. Their current sign-in methods stay active.",
+    "description": "Verify your identity to issue a one-time recovery permit for {account}. Their current sign-in methods stay active.",
     "reason": "Reason for recovery",
     "reasonInvalid": "Enter a recovery reason between 1 and 500 characters.",
     "issued": "Recovery permit issued",
