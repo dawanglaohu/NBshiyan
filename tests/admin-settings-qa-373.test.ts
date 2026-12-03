@@ -7,7 +7,6 @@ import { bodyTooShortNote, draftChecklist, draftCompleteness, emptyDraft, mapAbo
 // UX #373 视觉验收（issue #350 评论 6247346735）对 /admin/settings 的修正
 const d = (o: Partial<AboutDraft>): AboutDraft => ({ ...emptyDraft(), ...o });
 const long = `<p>${'a'.repeat(50)}</p>`;
-const css = readFileSync('src/components/admin/settings/settings.css', 'utf8');
 const about = readFileSync('src/components/admin/settings/AboutSettings.tsx', 'utf8');
 
 test('P2-2 标签写清楚缺什么：缺标题 / 缺正文 / 缺标题、正文；完整、未填写不变', () => {
@@ -32,19 +31,14 @@ test('P2-2 正文 1–49 字：字段下方说明前台不会显示（不阻止�
   assert.equal(bodyTooShortNote(d({ bodyHtml: long })), null);
 });
 
-test('前台链接（UX 定稿）：「查看前台已发布页 ↗」只在当前语言前台可见时出现（target=_blank rel=noopener，无 title）；否则灰字「尚未发布，前台不可见」', () => {
+test('前台链接（UX 定稿）：「查看前台已发布页 ↗」只在当前语言前台可见时出现（target=_blank rel=noopener，无 title）；否则显示「尚未发布，前台不可见」', () => {
   assert.equal(SETTINGS_TEXT.preview, '查看前台已发布页 ↗');
   assert.equal(SETTINGS_TEXT.unpublished, '尚未发布，前台不可见');
   assert.match(about, /\{shownLocales\.includes\(tab\)\s*\? <a className="adm-btn st-preview" href=\{`\/\$\{tab\}\/about`\} target="_blank" rel="noopener">\{T\.preview\}<\/a>\s*: <span className="st-unpub">\{T\.unpublished\}<\/span>\}/);
   assert.doesNotMatch(about, /previewNote|在新窗口预览/);
-  assert.match(css, /\.st-unpub\{font-size:13px;color:var\(--ink-2\)/);
 });
 
-test('P3-1 编辑器链接颜色用 --accent-text', () => {
-  assert.match(css, /\.st-rich a\{color:var\(--accent-text\)\}/);
-});
-
-test('P3-2 冲突期间保存栏：状态文字两行（冲突文案在第二行），保存灰色禁用，放弃修改也禁用（about 和组织信息都一样）', () => {
+test('P3-2 冲突期间保存栏：状态文字两行（冲突文案在第二行），保存与放弃修改禁用（about 和组织信息都一样）', () => {
   assert.equal(SETTINGS_TEXT.conflictBar, '内容冲突，请在上方提示条中刷新');
   for (const f of ['AboutSettings.tsx', 'OrgSettings.tsx']) {
     const src = readFileSync(`src/components/admin/settings/${f}`, 'utf8');
@@ -54,26 +48,11 @@ test('P3-2 冲突期间保存栏：状态文字两行（冲突文案在第二行
     assert.match(src, /disabled=\{busy \|\| conflict !== 'none'\} onClick=\{discard\}/, f);
     assert.match(src, /title=\{conflict !== 'none' \? T\.conflictSaveTitle : undefined\}/, f);
   }
-  assert.match(css, /\.st-bar \.adm-btn\.primary:disabled\{background:var\(--line\);border-color:var\(--line\);color:var\(--ink-2\);opacity:1/);
-  assert.match(css, /\.st-bar-msg\{flex:1;min-width:0/);
-  assert.match(css, /-webkit-line-clamp:2/);
-  assert.match(css, /\.st-bar \.adm-btn\{white-space:nowrap;flex-shrink:0;min-height:44px\}/);
 });
 
-test('P3-3 工具栏：平的按钮（没有 adm-btn 边框方块），组之间有分隔线（spec v1.0.11 起分三组），加粗 / 斜体有 aria-pressed', () => {
-  assert.doesNotMatch(about, /className="adm-btn sq" aria-label=\{name\}/);
+test('P3-3 工具栏：按钮组有分隔线（spec v1.0.11 起分三组），加粗 / 斜体有 aria-pressed', () => {
   assert.match(about, /className="st-tb-btn"/);
   assert.match(about, /<span className="sep" aria-hidden="true" \/>/);
-  assert.match(css, /\.st-tb-btn\{font:inherit;font-size:13px;min-width:34px;height:32px;border:1px solid transparent;border-radius:6px;background:none/);
-  assert.match(css, /\.st-tools\{display:flex;gap:2px;flex-wrap:wrap;padding:4px;border-bottom:1px solid var\(--line\);background:#FCFAF6/);
-});
-
-test('P2-3 390 下点击区域 ≥ 44px：按钮、输入框、下拉、标签页、分区链接、工具栏、开关', () => {
-  const mobile = css.slice(css.indexOf('@media (max-width:767px)'));
-  for (const rule of ['.st-page .adm-btn{min-height:44px}', '.st-page .adm-btn.sq{min-width:44px}', '.st-f input,.st-f select,.st-link input{min-height:44px}', '.st-tb-btn{min-width:44px;height:44px}', '.st-tabs [role=tab]{min-height:44px}', '.st-sections a{min-height:44px']) {
-    assert.ok(mobile.includes(rule), rule);
-  }
-  assert.match(css, /\.st-switch\{width:52px;height:44px;/);
 });
 
 test('关于页 400 / 422：能对上字段的进字段下方，对不上的进顶部错误条（复用 saveFailureView）', async () => {

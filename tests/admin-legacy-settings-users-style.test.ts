@@ -17,6 +17,12 @@ test('settings and image surfaces use shared colors and square borders', () => {
   }
 });
 
+test('settings text and editor links use the shared foreground and accent', () => {
+  const [settings] = styles;
+  assert.match(settings, /\.st-unpub[^{}]*\{[^}]*color:\s*var\(--pj-fg\)/);
+  assert.match(settings, /\.st-rich a[^{}]*\{[^}]*color:\s*var\(--pj-accent\)/);
+});
+
 test('ordinary settings links round-trip the original routes, with About as the default', () => {
   assert.deepEqual(SETTINGS_SECTIONS.map(s => s.href), ['/admin/settings', '/admin/settings?section=org', '/admin/settings?section=analytics']);
   for (const s of SETTINGS_SECTIONS) {

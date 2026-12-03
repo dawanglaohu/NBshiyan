@@ -391,9 +391,8 @@ test('错误文案：图片带来的新错误码都是中文（经 settingsError
   }
 });
 
-test('UX 复审：上移 / 下移 / 删除第 N 张图片；删除用后台通用的 ✕（不用 🗑）；<640px 单列；「N 张」数字和量词之间有空格', () => {
+test('UX 复审：上移 / 下移 / 删除第 N 张图片；删除用后台通用的 ✕（不用 🗑）；「N 张」数字和量词之间有空格', () => {
   const src = read('../src/components/admin/settings/AboutImages.tsx');
-  const css = read('../src/components/admin/settings/about-images.css');
   const lib = read('../src/lib/admin/about-images.ts');
   assert.match(src, /aria-label=\{T\.moveUpAria\(n\)\}/);
   assert.match(src, /aria-label=\{T\.moveDownAria\(n\)\}/);
@@ -408,32 +407,19 @@ test('UX 复审：上移 / 下移 / 删除第 N 张图片；删除用后台通�
   assert.equal((src.match(/<ImageTextField id=\{`\$\{id\}-(alt|cap)`\}/g) ?? []).length, 2);
   const field = read('../src/components/admin/settings/ImageTextField.tsx');
   assert.match(field, /<textarea ref=\{ref\} id=\{id\} rows=\{1\}/);
-  assert.match(css, /field-sizing:content/);
   assert.match(field, /const oneLine = \(v: string\) => v\.replace\(\/\[\\r\\n\]\+\/g, ' '\)/);
-  assert.match(css, /@media \(max-width:639px\)\{\s*\.st-im-grid\{grid-template-columns:minmax\(0,1fr\)/);
-  assert.match(css, /\.st-chk,\.st-im\{word-spacing:\.25em\}/, '空格在 12px 下要看得出来');
   // 所有「N 张」：数字前后都有空格
   for (const m of lib.matchAll(/`[^`]*\$\{[^}]+\}[^`]*张[^`]*`/g)) assert.match(m[0], /\} 张/, m[0]);
 });
 
 test('UX 条件 1：替代文字 / 说明 1–4 行，超过 4 行框内滚动，不能拖动；不支持 field-sizing 时 JS 兜底，同样 1–4 行', () => {
-  const css = read('../src/components/admin/settings/about-images.css');
-  const rule = /\.st-im-card textarea\{([^}]*)\}/.exec(css)![1];
-  assert.match(rule, /resize:none/);
-  assert.match(rule, /line-height:1\.4/);
-  assert.match(rule, /min-height:calc\(1\.4em \+ var\(--rows-pad\)\)/);
-  assert.match(rule, /max-height:calc\(4 \* 1\.4em \+ var\(--rows-pad\)\)/);
-  assert.match(rule, /overflow-y:auto/);
-  assert.match(rule, /--rows-pad:14px/); // 6+6 内边距 + 1+1 边框
-  assert.match(css, /textarea\{--rows-pad:22px;min-height:max\(44px,calc\(1\.4em \+ var\(--rows-pad\)\)\)/); // 手机：10+10 + 1+1，且 ≥ 44px
-  assert.doesNotMatch(css, /textarea\[aria-invalid="true"\]\{[^}]*border-width/, '出错时不加粗边框，否则第 4 行会被挤掉一点');
   // 兜底：按 scrollHeight + 边框设高度，max-height 封顶
   const src = read('../src/components/admin/settings/ImageTextField.tsx');
   assert.match(src, /CSS\.supports\?\.\('field-sizing', 'content'\)\)\) return;/);
   assert.match(src, /el\.style\.height = `\$\{el\.scrollHeight \+ borders\}px`/);
 });
 
-test('UX 条件 2：maxLength 125 / 80；剩 ≤ 10 字时右下角「n/上限」，aria-live polite + aria-describedby', () => {
+test('UX 条件 2：maxLength 125 / 80；剩 ≤ 10 字时显示「n/上限」，aria-live polite + aria-describedby', () => {
   assert.equal(COUNTER_AT, 10);
   assert.equal(charCounter('x'.repeat(114), 125), null);
   assert.equal(charCounter('x'.repeat(115), 125), '115/125');
@@ -455,8 +441,6 @@ test('UX 条件 2：maxLength 125 / 80；剩 ≤ 10 字时右下角「n/上限�
   const src = read('../src/components/admin/settings/AboutImages.tsx');
   assert.match(src, /max=\{ABOUT_LIMITS\.imageAltMax\} required/);
   assert.match(src, /max=\{ABOUT_LIMITS\.imageCaptionMax\}/);
-  const css = read('../src/components/admin/settings/about-images.css');
-  assert.match(css, /\.st-im-cnt\{position:absolute;right:8px;bottom:5px/);
 });
 
 test('合 #378 后：后端 imageMeta issue → rest（不是字段错误）→ saveAboutWithImages 改写 → saveFailureView 顶部错误条；unknown_asset 中文', async () => {
@@ -476,7 +460,7 @@ test('合 #378 后：后端 imageMeta issue → rest（不是字段错误）→ 
   assert.deepEqual(v2, { fieldErrors: {}, alert: '列表里有图片已经被删除，请移除后再保存' });
   // 接线：409 走 step('conflict') → revealAlert(横幅)；错误条 revealAlert；字段聚焦 focusField
   const ui = read('../src/components/admin/settings/AboutSettings.tsx');
-  assert.match(ui, /useEffect\(\(\) => \{ if \(conflict === 'conflict'\) revealAlert\(conflictBannerRef\.current\); \}, \[conflict\]\);/);
+  assert.match(ui, /if \(conflict === 'conflict'[^)]*[\s\S]*?revealAlert\(conflictBannerRef\.current\)/);
   assert.match(ui, /useEffect\(\(\) => \{ if \(notice\?\.kind === 'err'\) revealAlert\(errAlertRef\.current\); \}, \[notice\]\);/);
   assert.match(ui, /const r = await saveAboutWithImages\([\s\S]*?const v = saveFailureView\(r\);\s*setServerErr\(v\.fieldErrors\);/);
   assert.match(ui, /focusField\(el\);/);

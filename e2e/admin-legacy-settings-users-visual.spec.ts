@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { expect, test, type Page, type TestInfo } from '@playwright/test';
+import { expect, test, type Locator, type Page, type TestInfo } from '@playwright/test';
 import { PrismaClient } from '@prisma/client';
 import { authenticator } from 'otplib';
 import sharp from 'sharp';
@@ -82,6 +82,68 @@ async function measure(page: Page, area: 'about' | 'org' | 'users', info: TestIn
   }
 }
 
+async function expectFlatBorder(control: Locator) {
+  await expect(control).toHaveCSS('border-top-width', '2px');
+  await expect(control).toHaveCSS('border-top-color', 'rgb(0, 0, 0)');
+  await expect(control).toHaveCSS('border-radius', '0px');
+  await expect(control).toHaveCSS('box-shadow', 'none');
+  await expect(control).toHaveCSS('background-image', 'none');
+}
+
+async function expectToolbar(page: Page) {
+  const toolbar = page.getByRole('toolbar', { name: '正文格式' });
+  const bold = toolbar.getByRole('button', { name: '加粗' });
+  await expectFlatBorder(bold);
+  const geometry = await toolbar.evaluate(el => {
+    const rows = [...el.querySelectorAll('button')].map(button => button.getBoundingClientRect());
+    return {
+      rowCount: new Set(rows.map(row => row.top)).size,
+      minWidth: Math.min(...rows.map(row => row.width)),
+      minHeight: Math.min(...rows.map(row => row.height)),
+      overflow: el.scrollWidth - el.clientWidth,
+    };
+  });
+  expect(geometry.rowCount).toBe(1);
+  if (page.viewportSize()?.width === 390) {
+    expect(geometry.minWidth).toBeGreaterThanOrEqual(44);
+    expect(geometry.minHeight).toBeGreaterThanOrEqual(44);
+    expect(geometry.overflow).toBeGreaterThan(0);
+    await expect(page.locator('.st-tools-wrap')).toHaveClass(/fade-r/);
+    const indicator = await page.locator('.st-tools-wrap').evaluate(el => {
+      const style = getComputedStyle(el, '::after');
+      return { width: style.width, color: style.backgroundColor, image: style.backgroundImage, opacity: style.opacity };
+    });
+    expect(indicator).toEqual({ width: '2px', color: 'rgb(180, 87, 0)', image: 'none', opacity: '1' });
+  } else {
+    expect(geometry.overflow).toBe(0);
+  }
+}
+
+async function expectImageLayout(card: Locator, portrait: boolean) {
+  const image = card.locator('.th img');
+  await expect(image).toHaveCSS('object-fit', 'cover');
+  await expect(image).toHaveCSS('object-position', '50% 50%');
+  const thumb = (await card.locator('.th').boundingBox())!;
+  expect(Math.abs(thumb.width - thumb.height * 4 / 3)).toBeLessThanOrEqual(3);
+  const alt = card.getByLabel(/替代文字/);
+  const width = await alt.evaluate(el => {
+    const body = el.closest('.bd')!;
+    const style = getComputedStyle(body);
+    return { field: el.getBoundingClientRect().width, available: body.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) };
+  });
+  expect(Math.abs(width.field - width.available)).toBeLessThanOrEqual(1);
+  if (portrait) await expect(card.locator('.st-im-portrait')).toHaveCSS('color', 'rgb(180, 87, 0)');
+
+  await alt.fill('a'.repeat(116));
+  const counter = card.getByText('116/125', { exact: true });
+  await expect(counter).toBeVisible();
+  const [field, label] = [(await alt.boundingBox())!, (await counter.boundingBox())!];
+  expect(label.x + label.width).toBeLessThanOrEqual(field.x + field.width);
+  expect(label.y + label.height).toBeLessThanOrEqual(field.y + field.height);
+  expect(label.x).toBeGreaterThan(field.x + field.width / 2);
+  expect(label.y).toBeGreaterThan(field.y + field.height / 2);
+}
+
 async function nav(page: Page, label: string) {
   if (page.viewportSize()!.width < 768) await page.getByRole('button', { name: '打开导航菜单' }).click();
   await page.locator('.adm-side').getByRole('link', { name: label, exact: true }).click();
@@ -104,6 +166,7 @@ async function about(page: Page, tag: string, info: TestInfo) {
   const title = page.locator('#st-title');
   await expect(title).toBeVisible();
   await measure(page, 'about', info);
+  await expectToolbar(page);
   await frame(page, '01-settings', info);
   const originalTitle = await title.inputValue();
   await title.fill('Sample ' + tag);
@@ -111,19 +174,22 @@ async function about(page: Page, tag: string, info: TestInfo) {
   const before = await cards.count();
   const ids: string[] = [];
   for (const [index, color] of [tag.slice(0, 6), tag.slice(2)].entries()) {
-    const file = await sharp({ create: { width: 1200 + index, height: 800, channels: 3, background: `#${color}` } }).png().toBuffer();
+    const portrait = index === 1;
+    const file = await sharp({ create: { width: portrait ? 800 : 1200, height: portrait ? 1200 : 800, channels: 3, background: `#${color}` } }).png().toBuffer();
     const uploaded = response(page, 'POST', settings + '/assets');
     await page.locator('.st-im-file').setInputFiles({ name: `sample-${index}.png`, mimeType: 'image/png', buffer: file });
     const upload = await uploaded;
     expect(upload.status()).toBe(201);
     await expect(cards).toHaveCount(before + index + 1);
-    const alt = cards.nth(before + index).getByLabel(/替代文字/);
+    const card = cards.nth(before + index);
+    const alt = card.getByLabel(/替代文字/);
     await expect(alt).toHaveAttribute('aria-invalid', 'true');
     await expect(page.locator('.st-bar .primary')).toBeDisabled();
     await expect(page.locator('.st-bar .primary')).toHaveCSS('border-top-style', 'dashed');
     await expect(alt).toHaveCSS('border-top-color', 'rgb(180, 87, 0)');
     if (index === 0) await frame(page, '02-required-alt', info);
     ids.push((await alt.getAttribute('id'))!.slice('st-im-'.length, -'-alt'.length));
+    await expectImageLayout(card, portrait);
     await alt.fill('Sample image ' + index);
   }
   await cards.last().getByRole('button', { name: /上移/ }).click();
@@ -158,7 +224,12 @@ async function about(page: Page, tag: string, info: TestInfo) {
     const row = page.locator('.st-im-libl li').filter({ has: page.locator(`img[src*="${id}"]`) });
     await row.getByRole('button', { name: '删除', exact: true }).click();
     const deleted = response(page, 'DELETE', settings + '/assets/' + id);
-    await page.getByRole('alertdialog').getByRole('button', { name: '删除', exact: true }).click();
+    const confirm = page.getByRole('alertdialog', { name: '删除这张图片？' }).getByRole('button', { name: '删除', exact: true });
+    await page.mouse.move(1, 1);
+    await expectFlatBorder(confirm);
+    await expect(confirm).toHaveCSS('background-color', 'rgb(0, 0, 0)');
+    await expect(confirm).toHaveCSS('text-decoration-line', 'underline');
+    await confirm.click();
     expect((await deleted).ok()).toBe(true);
     await expect(row).toHaveCount(0);
   }
@@ -195,6 +266,11 @@ async function organization(page: Page, tag: string, info: TestInfo) {
   expect((await conflict).status()).toBe(409);
   await expect(name).toHaveValue('Unsubmitted draft');
   await expect(save).toBeDisabled();
+  await expect(save).toHaveCSS('border-top-style', 'dashed');
+  await expect(save).toHaveCSS('opacity', '1');
+  const saving = page.getByRole('region', { name: '保存' });
+  await expect(saving.getByRole('button', { name: '放弃修改' })).toBeDisabled();
+  await expect(saving.locator('.st-bar-msg small')).toHaveCSS('display', 'block');
   const refresh = page.getByRole('button', { name: '刷新', exact: true });
   await refresh.click();
   const dialog = page.getByRole('alertdialog');
@@ -241,7 +317,11 @@ async function users(page: Page, tag: string, info: TestInfo) {
   const duplicate = response(page, 'POST', '/api/admin/users');
   await form.getByRole('button', { name: '创建' }).click();
   expect((await duplicate).status()).toBe(409);
-  await expect(page.locator('.st-users').getByRole('alert')).toContainText('这个邮箱已经有账号了');
+  const error = page.locator('.st-users').getByRole('alert');
+  await expect(error).toContainText('这个邮箱已经有账号了');
+  await expect(error).toHaveCSS('border-top-color', 'rgb(180, 87, 0)');
+  await expect(error).toHaveCSS('border-top-width', '2px');
+  await expect(error).toHaveCSS('background-color', 'rgb(255, 255, 255)');
   await expect(form.getByLabel('姓名')).toHaveValue('Retained draft');
   const row = page.getByRole('row').filter({ hasText: email });
   const role = row.getByRole('combobox');
@@ -264,6 +344,11 @@ async function users(page: Page, tag: string, info: TestInfo) {
   await expect(self.getByRole('combobox')).toHaveValue('ADMIN');
   await page.evaluate(() => window.scrollTo(0, 0));
   await measure(page, 'users', info);
+  const accounts = page.getByRole('region', { name: '账号列表' });
+  await expect(accounts.getByRole('table', { name: '账号权限' })).toBeVisible();
+  if (page.viewportSize()?.width === 390) {
+    expect(await accounts.evaluate(el => el.scrollWidth > el.clientWidth)).toBe(true);
+  }
   await frame(page, '06-users', info);
   const enable = row.getByRole('button', { name: '启用' });
   await enable.scrollIntoViewIfNeeded();
