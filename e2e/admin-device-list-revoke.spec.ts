@@ -236,6 +236,16 @@ for (const flow of [
         for (const item of pages.slice(1).flatMap(({ items }) => items)) await expectRow(page, item);
 
         const button = page.getByTestId('device-revoke-' + target.id);
+        const targetLabel = await page.getByTestId('device-row-' + target.id).getByRole('heading').innerText();
+        await expect(button).toHaveAccessibleName(`Sign out this device ${targetLabel}`);
+        if (!touch) {
+          await button.focus();
+          await button.press('Enter');
+          await expect(page.getByTestId('reauth-dialog')).toBeVisible();
+          await page.keyboard.press('Escape');
+          await expect(page.getByTestId('reauth-dialog')).toHaveCount(0);
+          await expect(button).toBeFocused();
+        }
         if (touch) await checkTouchSize(button);
         await click(button);
         const dialog = page.getByRole('dialog', { name: 'Verify your identity' });

@@ -35,7 +35,8 @@ export default function DeviceRow({ device, copy, formatDate, busy, onRevoke }: 
         </dl>
       </div>
       {!device.revokedAt && (
-        <Button variant="secondary" disabled={busy} aria-describedby={heading} data-testid={`device-revoke-${device.id}`}
+        <Button id={heading + '-revoke'} variant="secondary" disabled={busy}
+          aria-labelledby={`${heading}-revoke ${heading}`} data-testid={`device-revoke-${device.id}`}
           onClick={() => onRevoke(device)}>{copy.revoke}</Button>
       )}
     </li>
