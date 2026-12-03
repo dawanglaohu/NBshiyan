@@ -1,0 +1,35 @@
+{
+  "scope": "task-contract",
+  "tasks": {
+    "M7-T10": {
+      "contractHash": "2b5dfd80aa6eeff106472eb00136021db4222aac525e2638ae8cfd845be64257",
+      "evidence": [
+        "M7-T10 的完整 context 与有效路径在补丁前后一致，仅传播上游提供者哈希。已与 origin/main 比对 package.json、pnpm-lock.yaml、scripts/audit-exceptions.json、src/lib/contracts 与 tests/contracts-foundation.test.ts 无差异。专项咨询测试仍导入共享聊天 schema。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T4": {
+      "contractHash": "b8b7eb7b616729e234f45f96a2ae95afaf48aec6b2cf7be73261e5ad6bd81ae8",
+      "evidence": [
+        "19-模块任务拆分.md 的 M7-T4 行与第13节 E-20、第17节必要聊天的实测约束一致。前置 M7-T1、M4-T6/T7/T14/T12/T13 保留。专项套件通过独立 Playwright 配置实际执行，默认 A3 的收集数量不作本套件的运行证据。",
+        "e2e/visitor-consultation-integration.spec.ts:237 使用共享 ConversationReceivedDTO，运营侧在 afterSeq=1 核对人工回复。生产支持路径限于集中配置/启动、访客会话/首条/追加写入、产品和联系入口、双语状态文案及定向回归。messages/en.json 和 ru.json 只涉及聊天/联系文案，与账号任务分区修改。",
+        "契约具备实施条件。当前容量探针 closedSwitchMeasured=false，联系页本地开关无法停止接单，E-20 实现待验。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T8": {
+      "contractHash": "b1c7de1e732e19409b20f4f389d570e0bb8c0506ab64f2218737b573860896ea",
+      "evidence": [
+        "补丁前后 M7-T8 的 context、前置能力、范围与第13/17/19节要求相同。仅 M7-T4 提供者哈希变化。M7-T8 仍核对来源、head、批准与可追溯证据，M7-T4 停用态未通过时不可记作完成。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T9": {
+      "contractHash": "baf511e15c69b5b6f6f4b307d54d96a650062254b0a8c6577cb78cb6bbfd072a",
+      "evidence": [
+        "补丁前后 M7-T9 的 context 完全相同，仅上游提供者哈希变化。M7-T9 保留基于已核 main SHA 的隔离构建、导入、schema 和恢复验证，不因本次增加 M7-T4 支持路径而改变。"
+      ],
+      "verdict": "pass"
+    }
+  }
+}

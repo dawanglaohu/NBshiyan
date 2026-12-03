@@ -3581,7 +3581,23 @@
       ],
       "stage": "integration",
       "wiring": [],
-      "supportPaths": [],
+      "supportPaths": [
+        "src/lib/server/config.ts",
+        "prod-env-check.ts",
+        "src/app/api/chat/session/post.ts",
+        "src/app/api/chat/conversations/route.ts",
+        "src/app/api/chat/conversations/[id]/messages/route.ts",
+        "src/app/[locale]/contact/page.tsx",
+        "src/app/[locale]/contact/HumanContactNotice.tsx",
+        "src/app/[locale]/products/page.tsx",
+        "src/components/three/ProductGallery.tsx",
+        "src/components/chat/ProductChatEntry.tsx",
+        "src/components/chat/ContactChatEntry.tsx",
+        "messages/en.json",
+        "messages/ru.json",
+        "tests/prod-env-check.test.ts",
+        "e2e/contact-chat-switch.spec.ts"
+      ],
       "outputPaths": [
         "e2e/visitor-consultation-integration.spec.ts",
         "docs/acceptance/consultation/"

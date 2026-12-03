@@ -1144,12 +1144,11 @@
   },
   "M7-T10": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "c5306a4da034c5027e9f97379ffeddb7326189a286c4b275ca462502cbf1f20e",
+    "contractHash": "2b5dfd80aa6eeff106472eb00136021db4222aac525e2638ae8cfd845be64257",
     "evidence": [
-      "M7-T10 的补丁前后 context、effectivePaths 与其余契约字段逐项相同；变更仅由上游契约哈希传播。核对 19 节任务行、前置能力、交付阶段及 13/17 要求，继续沿用原验收条款。",
-      "revalidation 标记只含 providers；与 origin/main 对比 package.json:43 的 Zod 版本、锁文件、空豁免表、严格契约和 tests/contracts-foundation.test.ts 的文件无差异。M3-T9 继续从共享契约导入 RecoveryAuthorizationRequestSchema 和 RecoveryPermitDTOSchema。"
+      "M7-T10 的完整 context 与有效路径在补丁前后一致，仅传播上游提供者哈希。已与 origin/main 比对 package.json、pnpm-lock.yaml、scripts/audit-exceptions.json、src/lib/contracts 与 tests/contracts-foundation.test.ts 无差异。专项咨询测试仍导入共享聊天 schema。"
     ],
-    "reviewed": "2026-12-03T08:48:53.852520+00:00",
+    "reviewed": "2026-12-03T10:39:13.622283+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
@@ -1181,14 +1180,13 @@
   },
   "M7-T4": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "c056ca451acc764c5efee35f082f07cae9ac94fea5f114eb23000d749594bd57",
+    "contractHash": "b8b7eb7b616729e234f45f96a2ae95afaf48aec6b2cf7be73261e5ad6bd81ae8",
     "evidence": [
-      "任务「终验询盘聊天闭环与容量降级」；已逐字段比较补丁前后任务、边界、有效路径、阶段、接线及所引章节。变化字段 sections；共享章节 01-约束/04-开发条件.md, 03-质量/17-测试策略.md。main 1eba7544 对照文件 docs/PackJoyU-开发文档/图谱/任务/M7-T4.md @d06604ad0bb1。",
-      "供给方 M7-T1 的版本更新；双方的任务依赖、visitor-media-acceptance 产出和本任务的询盘/聊天接口责任一致。M7-T1 仍在审查，M7-T4 保持未落地。",
-      "「终验询盘聊天闭环与容量降级」的任务、阶段、依赖、边界、验收和有效路径逐字段与补丁前一致。变化仅来自 M7-T1 的两个 CI 测试支持路径；其 visitor-media-acceptance 产出及接口保持上一版。",
-      "对照 main 54ed5fe4 的 M3-T12 和 M7-T1 修复提交 61958f6f。相同 14 个测试与六份真实 Playwright 收集报告通过；合并两组默认用例后 all=300、main=269，普通段 240，个人安全 7 条独立执行，四条访客用例继续在普通主段执行。该任务的本地契约、有效路径与验收未变，两个上游的供给接口和依赖关系保持一致。"
+      "19-模块任务拆分.md 的 M7-T4 行与第13节 E-20、第17节必要聊天的实测约束一致。前置 M7-T1、M4-T6/T7/T14/T12/T13 保留。专项套件通过独立 Playwright 配置实际执行，默认 A3 的收集数量不作本套件的运行证据。",
+      "e2e/visitor-consultation-integration.spec.ts:237 使用共享 ConversationReceivedDTO，运营侧在 afterSeq=1 核对人工回复。生产支持路径限于集中配置/启动、访客会话/首条/追加写入、产品和联系入口、双语状态文案及定向回归。messages/en.json 和 ru.json 只涉及聊天/联系文案，与账号任务分区修改。",
+      "契约具备实施条件。当前容量探针 closedSwitchMeasured=false，联系页本地开关无法停止接单，E-20 实现待验。"
     ],
-    "reviewed": "2026-12-02T13:48:07.895698+00:00",
+    "reviewed": "2026-12-03T10:37:15.584617+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
@@ -1225,21 +1223,21 @@
   },
   "M7-T8": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "1a84d6e8c59f40ea1cf172c639f6cb084e7d330fc66a7e79d5df6713cd625aac",
+    "contractHash": "b1c7de1e732e19409b20f4f389d570e0bb8c0506ab64f2218737b573860896ea",
     "evidence": [
-      "M7-T8 的补丁前后 context、effectivePaths 与其余契约字段逐项相同；变更仅由上游契约哈希传播。核对 19 节任务行、前置能力、交付阶段及 13/17 要求，继续沿用原验收条款。"
+      "补丁前后 M7-T8 的 context、前置能力、范围与第13/17/19节要求相同。仅 M7-T4 提供者哈希变化。M7-T8 仍核对来源、head、批准与可追溯证据，M7-T4 停用态未通过时不可记作完成。"
     ],
-    "reviewed": "2026-12-03T08:47:52.475313+00:00",
+    "reviewed": "2026-12-03T10:37:49.961751+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M7-T9": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "e4b09d23efd1e1edc5dfcb8124a5ed47b70bb18d599d1e302bdac0d639af08fe",
+    "contractHash": "baf511e15c69b5b6f6f4b307d54d96a650062254b0a8c6577cb78cb6bbfd072a",
     "evidence": [
-      "M7-T9 的补丁前后 context、effectivePaths 与其余契约字段逐项相同；变更仅由上游契约哈希传播。核对 19 节任务行、前置能力、交付阶段及 13/17 要求，继续沿用原验收条款。"
+      "补丁前后 M7-T9 的 context 完全相同，仅上游提供者哈希变化。M7-T9 保留基于已核 main SHA 的隔离构建、导入、schema 和恢复验证，不因本次增加 M7-T4 支持路径而改变。"
     ],
-    "reviewed": "2026-12-03T08:47:52.475313+00:00",
+    "reviewed": "2026-12-03T10:38:36.147602+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
