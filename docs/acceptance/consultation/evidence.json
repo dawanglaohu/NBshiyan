@@ -1,0 +1,1464 @@
+{
+  "applicationBase": "99919cdf6e32aeebbcc04525b5c138e759f9b505",
+  "browser": "Chrome for Testing 156.0.8078.4 / Playwright 1.64.0",
+  "turnstile": "Dedicated loopback challenge and siteverify fixture on port 3984; inquiry HTTP and DB are real",
+  "smtp": "Loopback 465 listener presenting untrusted certificate; application TLS verification remained enabled",
+  "browserRuns": [
+    {
+      "stats": {
+        "startTime": "2026-12-03T08:28:40.240Z",
+        "duration": 383842.343,
+        "expected": 3,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "tests": [
+        {
+          "title": "visitor-consultation-integration.spec.ts > lost receipt reuses the saved UUID and SMTP failure preserves operator receipt",
+          "file": "visitor-consultation-integration.spec.ts",
+          "line": 296,
+          "status": "unexpected",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "failed",
+              "duration": 52206
+            }
+          ],
+          "faultEvidence": []
+        },
+        {
+          "title": "visitor-consultation-integration.spec.ts > en 1920 > product inquiry and ADMIN reply reach the same visitor",
+          "file": "visitor-consultation-integration.spec.ts",
+          "line": 208,
+          "status": "expected",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration": 109971
+            }
+          ],
+          "faultEvidence": []
+        },
+        {
+          "title": "visitor-consultation-integration.spec.ts > ru 1440 > product inquiry and SALES reply reach the same visitor",
+          "file": "visitor-consultation-integration.spec.ts",
+          "line": 208,
+          "status": "expected",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration": 116914
+            }
+          ],
+          "faultEvidence": []
+        },
+        {
+          "title": "visitor-consultation-integration.spec.ts > ru 390 > product inquiry and SALES reply reach the same visitor",
+          "file": "visitor-consultation-integration.spec.ts",
+          "line": 208,
+          "status": "expected",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration": 52068
+            }
+          ],
+          "faultEvidence": []
+        }
+      ]
+    },
+    {
+      "stats": {
+        "startTime": "2026-12-03T08:37:50.885Z",
+        "duration": 76762.92,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "tests": [
+        {
+          "title": "visitor-consultation-integration.spec.ts > lost receipt reuses the saved UUID and SMTP failure preserves operator receipt",
+          "file": "visitor-consultation-integration.spec.ts",
+          "line": 296,
+          "status": "expected",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration": 62022
+            }
+          ],
+          "faultEvidence": [
+            {
+              "id": "ed857bee-35f9-44e9-bf1f-4c213b6320aa",
+              "messageId": "42c58e24-e880-464b-9b05-929e0d10bb97",
+              "sendStatus": 200,
+              "retryStatus": 200,
+              "replayed": true,
+              "firstAttempts": 4,
+              "notices": [
+                {
+                  "status": "FAILED",
+                  "attempts": 1,
+                  "lastErrorCode": "CHAT_SMTP_TLS"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "verifiedBrowserCases": [
+    {
+      "title": "visitor-consultation-integration.spec.ts > en 1920 > product inquiry and ADMIN reply reach the same visitor",
+      "file": "visitor-consultation-integration.spec.ts",
+      "line": 208,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration": 109971
+        }
+      ],
+      "faultEvidence": []
+    },
+    {
+      "title": "visitor-consultation-integration.spec.ts > ru 1440 > product inquiry and SALES reply reach the same visitor",
+      "file": "visitor-consultation-integration.spec.ts",
+      "line": 208,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration": 116914
+        }
+      ],
+      "faultEvidence": []
+    },
+    {
+      "title": "visitor-consultation-integration.spec.ts > ru 390 > product inquiry and SALES reply reach the same visitor",
+      "file": "visitor-consultation-integration.spec.ts",
+      "line": 208,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration": 52068
+        }
+      ],
+      "faultEvidence": []
+    },
+    {
+      "title": "visitor-consultation-integration.spec.ts > lost receipt reuses the saved UUID and SMTP failure preserves operator receipt",
+      "file": "visitor-consultation-integration.spec.ts",
+      "line": 296,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration": 62022
+        }
+      ],
+      "faultEvidence": [
+        {
+          "id": "ed857bee-35f9-44e9-bf1f-4c213b6320aa",
+          "messageId": "42c58e24-e880-464b-9b05-929e0d10bb97",
+          "sendStatus": 200,
+          "retryStatus": 200,
+          "replayed": true,
+          "firstAttempts": 4,
+          "notices": [
+            {
+              "status": "FAILED",
+              "attempts": 1,
+              "lastErrorCode": "CHAT_SMTP_TLS"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "viewports": [
+    {
+      "view": {
+        "width": 1920,
+        "height": 1080,
+        "locale": "en",
+        "role": "ADMIN"
+      },
+      "inquiry": {
+        "ref": "PJ-2612-KXRXL3",
+        "status": 201,
+        "productSlug": "corrugated-boxes"
+      },
+      "chat": {
+        "id": "14339b61-b898-43cf-a2a3-3ebbda030ef7",
+        "messageId": "6686b616-1f0b-4d1e-9d67-01180957a3dc",
+        "replyId": "f7dd5803-f15f-4029-a708-d974fb8c0655",
+        "afterSeq": 1
+      },
+      "entryStyle": {
+        "border": "2px solid rgb(0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "height": 44
+      },
+      "replyStyle": {
+        "border": "2px solid rgb(0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "height": 36
+      },
+      "inboxDensity": {
+        "probe": "density",
+        "version": 2,
+        "url": "http://localhost:3184/admin/chat",
+        "type": "work",
+        "contract": {
+          "density": 7,
+          "gutter": 16,
+          "gap": 16,
+          "pad": 16
+        },
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "mobile": false,
+        "main": "body > div.adm > main.adm-main > section.operator-chat",
+        "rail": {
+          "path": "nav#adm-nav",
+          "width": 200
+        },
+        "avail": {
+          "left": 200,
+          "right": 1920,
+          "width": 1720
+        },
+        "contentFound": true,
+        "fill": 0.979,
+        "leftGap": 18,
+        "rightGap": 18,
+        "interiorBand": {
+          "px": 0,
+          "ratio": 0
+        },
+        "overflowX": 0,
+        "bars": 2,
+        "growth": [],
+        "emptyTracks": [],
+        "gapOffenders": [],
+        "padOffenders": [],
+        "sparseBlocks": [],
+        "centeredCaps": [],
+        "counts": {
+          "growth": 0,
+          "emptyTracks": 0,
+          "gapOffenders": 0,
+          "padOffenders": 0,
+          "sparseBlocks": 0,
+          "centeredCaps": 0
+        },
+        "verdict": {
+          "D1": "pass",
+          "D2": "pass",
+          "D3": "pass",
+          "D4": "pass",
+          "D5": "pass",
+          "D6": "pass",
+          "overflow": "pass",
+          "pass": true
+        }
+      },
+      "threadDensity": {
+        "probe": "density",
+        "version": 2,
+        "url": "http://localhost:3184/admin/chat/14339b61-b898-43cf-a2a3-3ebbda030ef7",
+        "type": "work",
+        "contract": {
+          "density": 7,
+          "gutter": 16,
+          "gap": 16,
+          "pad": 16
+        },
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "mobile": false,
+        "main": "body > div.adm > main.adm-main > section.operator-chat",
+        "rail": {
+          "path": "nav#adm-nav",
+          "width": 200
+        },
+        "avail": {
+          "left": 200,
+          "right": 1920,
+          "width": 1720
+        },
+        "contentFound": true,
+        "fill": 0.979,
+        "leftGap": 18,
+        "rightGap": 18,
+        "interiorBand": {
+          "px": 0,
+          "ratio": 0
+        },
+        "overflowX": 0,
+        "bars": 2,
+        "growth": [],
+        "emptyTracks": [],
+        "gapOffenders": [],
+        "padOffenders": [],
+        "sparseBlocks": [],
+        "centeredCaps": [],
+        "counts": {
+          "growth": 0,
+          "emptyTracks": 0,
+          "gapOffenders": 0,
+          "padOffenders": 0,
+          "sparseBlocks": 0,
+          "centeredCaps": 0
+        },
+        "verdict": {
+          "D1": "pass",
+          "D2": "pass",
+          "D3": "pass",
+          "D4": "pass",
+          "D5": "pass",
+          "D6": "pass",
+          "overflow": "pass",
+          "pass": true
+        }
+      },
+      "overflow": 0
+    },
+    {
+      "view": {
+        "width": 1440,
+        "height": 900,
+        "locale": "ru",
+        "role": "SALES"
+      },
+      "inquiry": {
+        "ref": "PJ-2612-TJSRZP",
+        "status": 201,
+        "productSlug": "corrugated-boxes"
+      },
+      "chat": {
+        "id": "2bc6e133-1979-44d2-a438-38e8c507153a",
+        "messageId": "bc58e594-d5e6-46d3-8802-c701cc7e3298",
+        "replyId": "0dd23d29-d721-4e99-a7d6-ad2c0dd7a975",
+        "afterSeq": 1
+      },
+      "entryStyle": {
+        "border": "2px solid rgb(0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "height": 44
+      },
+      "replyStyle": {
+        "border": "2px solid rgb(0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "height": 36
+      },
+      "inboxDensity": {
+        "probe": "density",
+        "version": 2,
+        "url": "http://localhost:3184/admin/chat",
+        "type": "work",
+        "contract": {
+          "density": 7,
+          "gutter": 16,
+          "gap": 16,
+          "pad": 16
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "mobile": false,
+        "main": "body > div.adm > main.adm-main > section.operator-chat",
+        "rail": {
+          "path": "nav#adm-nav",
+          "width": 200
+        },
+        "avail": {
+          "left": 200,
+          "right": 1440,
+          "width": 1240
+        },
+        "contentFound": true,
+        "fill": 0.971,
+        "leftGap": 18,
+        "rightGap": 18,
+        "interiorBand": {
+          "px": 0,
+          "ratio": 0
+        },
+        "overflowX": 0,
+        "bars": 2,
+        "growth": [],
+        "emptyTracks": [],
+        "gapOffenders": [],
+        "padOffenders": [],
+        "sparseBlocks": [],
+        "centeredCaps": [],
+        "counts": {
+          "growth": 0,
+          "emptyTracks": 0,
+          "gapOffenders": 0,
+          "padOffenders": 0,
+          "sparseBlocks": 0,
+          "centeredCaps": 0
+        },
+        "verdict": {
+          "D1": "pass",
+          "D2": "pass",
+          "D3": "pass",
+          "D4": "pass",
+          "D5": "pass",
+          "D6": "pass",
+          "overflow": "pass",
+          "pass": true
+        }
+      },
+      "threadDensity": {
+        "probe": "density",
+        "version": 2,
+        "url": "http://localhost:3184/admin/chat/2bc6e133-1979-44d2-a438-38e8c507153a",
+        "type": "work",
+        "contract": {
+          "density": 7,
+          "gutter": 16,
+          "gap": 16,
+          "pad": 16
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "mobile": false,
+        "main": "body > div.adm > main.adm-main > section.operator-chat",
+        "rail": {
+          "path": "nav#adm-nav",
+          "width": 200
+        },
+        "avail": {
+          "left": 200,
+          "right": 1440,
+          "width": 1240
+        },
+        "contentFound": true,
+        "fill": 0.971,
+        "leftGap": 18,
+        "rightGap": 18,
+        "interiorBand": {
+          "px": 0,
+          "ratio": 0
+        },
+        "overflowX": 0,
+        "bars": 1,
+        "growth": [],
+        "emptyTracks": [],
+        "gapOffenders": [],
+        "padOffenders": [],
+        "sparseBlocks": [],
+        "centeredCaps": [],
+        "counts": {
+          "growth": 0,
+          "emptyTracks": 0,
+          "gapOffenders": 0,
+          "padOffenders": 0,
+          "sparseBlocks": 0,
+          "centeredCaps": 0
+        },
+        "verdict": {
+          "D1": "pass",
+          "D2": "pass",
+          "D3": "pass",
+          "D4": "pass",
+          "D5": "pass",
+          "D6": "pass",
+          "overflow": "pass",
+          "pass": true
+        }
+      },
+      "overflow": 0
+    },
+    {
+      "view": {
+        "width": 390,
+        "height": 844,
+        "locale": "ru",
+        "role": "SALES"
+      },
+      "inquiry": {
+        "ref": "PJ-2612-AJMSYL",
+        "status": 201,
+        "productSlug": "corrugated-boxes"
+      },
+      "chat": {
+        "id": "40ad5d73-870e-42ca-88a4-73000229fe79",
+        "messageId": "c4d799c0-e89e-4c92-927e-33873fa025bd",
+        "replyId": "6206b201-4f59-4b95-acde-0504a852b363",
+        "afterSeq": 1
+      },
+      "entryStyle": {
+        "border": "2px solid rgb(0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "height": 44
+      },
+      "replyStyle": {
+        "border": "2px solid rgb(0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "height": 44
+      },
+      "inboxDensity": {
+        "probe": "density",
+        "version": 2,
+        "url": "http://localhost:3184/admin/chat",
+        "type": "work",
+        "contract": {
+          "density": 7,
+          "gutter": 16,
+          "gap": 16,
+          "pad": 16
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "mobile": true,
+        "main": "body > div.adm > main.adm-main > section.operator-chat",
+        "rail": null,
+        "avail": {
+          "left": 0,
+          "right": 390,
+          "width": 390
+        },
+        "contentFound": true,
+        "fill": 0.908,
+        "leftGap": 18,
+        "rightGap": 18,
+        "interiorBand": {
+          "px": 0,
+          "ratio": 0
+        },
+        "overflowX": 0,
+        "bars": 1,
+        "growth": [],
+        "emptyTracks": [],
+        "gapOffenders": [],
+        "padOffenders": [],
+        "sparseBlocks": [],
+        "centeredCaps": [],
+        "counts": {
+          "growth": 0,
+          "emptyTracks": 0,
+          "gapOffenders": 0,
+          "padOffenders": 0,
+          "sparseBlocks": 0,
+          "centeredCaps": 0
+        },
+        "verdict": {
+          "D1": "n/a",
+          "D2": "n/a",
+          "D3": "pass",
+          "D4": "n/a",
+          "D5": "n/a",
+          "D6": "n/a",
+          "overflow": "pass",
+          "pass": true
+        }
+      },
+      "threadDensity": {
+        "probe": "density",
+        "version": 2,
+        "url": "http://localhost:3184/admin/chat/40ad5d73-870e-42ca-88a4-73000229fe79",
+        "type": "work",
+        "contract": {
+          "density": 7,
+          "gutter": 16,
+          "gap": 16,
+          "pad": 16
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "mobile": true,
+        "main": "body > div.adm > main.adm-main > section.operator-chat",
+        "rail": null,
+        "avail": {
+          "left": 0,
+          "right": 390,
+          "width": 390
+        },
+        "contentFound": true,
+        "fill": 0.908,
+        "leftGap": 18,
+        "rightGap": 18,
+        "interiorBand": {
+          "px": 0,
+          "ratio": 0
+        },
+        "overflowX": 0,
+        "bars": 2,
+        "growth": [],
+        "emptyTracks": [],
+        "gapOffenders": [],
+        "padOffenders": [],
+        "sparseBlocks": [],
+        "centeredCaps": [],
+        "counts": {
+          "growth": 0,
+          "emptyTracks": 0,
+          "gapOffenders": 0,
+          "padOffenders": 0,
+          "sparseBlocks": 0,
+          "centeredCaps": 0
+        },
+        "verdict": {
+          "D1": "n/a",
+          "D2": "n/a",
+          "D3": "pass",
+          "D4": "n/a",
+          "D5": "n/a",
+          "D6": "n/a",
+          "overflow": "pass",
+          "pass": true
+        }
+      },
+      "overflow": 0
+    }
+  ],
+  "unitTapSummary": {
+    "tests": 115,
+    "pass": 115,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "a3Collection": {
+    "all": 304,
+    "main": 273,
+    "dedicated": 4
+  },
+  "capacity": {
+    "startedAt": "2026-12-03T08:39:11.585Z",
+    "finishedAt": "2026-12-03T08:39:22.880Z",
+    "node": "v22.17.0",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "logicalCpus": 8,
+    "origin": "http://localhost:3184",
+    "memoryMax": "max",
+    "postgresVersion": "17.5",
+    "connectionLimit": "5",
+    "poolTimeout": "10",
+    "closedSwitchMeasured": false,
+    "results": [
+      {
+        "workload": "contact-only-chat-still-enabled",
+        "concurrency": 1,
+        "waves": 5,
+        "startMemory": {
+          "appRssKiB": 362600,
+          "postgresPostmasterRssKiB": 22100,
+          "systemAvailableKiB": 5200044,
+          "systemTotalKiB": 12248724
+        },
+        "endMemory": {
+          "appRssKiB": 362820,
+          "postgresPostmasterRssKiB": 22100,
+          "systemAvailableKiB": 5198376,
+          "systemTotalKiB": 12248724
+        },
+        "appRssPeakKiB": 362820,
+        "postmasterRssPeakKiB": 22100,
+        "systemAvailableMinimumKiB": 5198376,
+        "endpoints": {
+          "GET /contact?product": {
+            "samples": 5,
+            "invalid": 0,
+            "statuses": {
+              "200": 5
+            },
+            "p50Ms": 14.1,
+            "p95Ms": 15.2,
+            "p99Ms": 15.2,
+            "maxMs": 15.2
+          }
+        }
+      },
+      {
+        "workload": "contact-plus-chat",
+        "concurrency": 1,
+        "waves": 5,
+        "startMemory": {
+          "appRssKiB": 362820,
+          "postgresPostmasterRssKiB": 22100,
+          "systemAvailableKiB": 5198376,
+          "systemTotalKiB": 12248724
+        },
+        "endMemory": {
+          "appRssKiB": 363136,
+          "postgresPostmasterRssKiB": 22100,
+          "systemAvailableKiB": 5196564,
+          "systemTotalKiB": 12248724
+        },
+        "appRssPeakKiB": 363136,
+        "postmasterRssPeakKiB": 22100,
+        "systemAvailableMinimumKiB": 5196564,
+        "endpoints": {
+          "GET /contact?product": {
+            "samples": 5,
+            "invalid": 0,
+            "statuses": {
+              "200": 5
+            },
+            "p50Ms": 12,
+            "p95Ms": 17.6,
+            "p99Ms": 17.6,
+            "maxMs": 17.6
+          },
+          "POST /chat/session": {
+            "samples": 5,
+            "invalid": 0,
+            "statuses": {
+              "200": 5
+            },
+            "p50Ms": 30,
+            "p95Ms": 82.6,
+            "p99Ms": 82.6,
+            "maxMs": 82.6
+          },
+          "POST /chat/conversations": {
+            "samples": 5,
+            "invalid": 0,
+            "statuses": {
+              "200": 5
+            },
+            "p50Ms": 85,
+            "p95Ms": 133.5,
+            "p99Ms": 133.5,
+            "maxMs": 133.5
+          },
+          "GET /chat/conversations/:id": {
+            "samples": 5,
+            "invalid": 0,
+            "statuses": {
+              "200": 5
+            },
+            "p50Ms": 26.4,
+            "p95Ms": 27.3,
+            "p99Ms": 27.3,
+            "maxMs": 27.3
+          }
+        }
+      },
+      {
+        "workload": "contact-only-chat-still-enabled",
+        "concurrency": 8,
+        "waves": 5,
+        "startMemory": {
+          "appRssKiB": 363136,
+          "postgresPostmasterRssKiB": 22100,
+          "systemAvailableKiB": 5196564,
+          "systemTotalKiB": 12248724
+        },
+        "endMemory": {
+          "appRssKiB": 363196,
+          "postgresPostmasterRssKiB": 22100,
+          "systemAvailableKiB": 5187904,
+          "systemTotalKiB": 12248724
+        },
+        "appRssPeakKiB": 363196,
+        "postmasterRssPeakKiB": 22100,
+        "systemAvailableMinimumKiB": 5187904,
+        "endpoints": {
+          "GET /contact?product": {
+            "samples": 40,
+            "invalid": 0,
+            "statuses": {
+              "200": 40
+            },
+            "p50Ms": 65.7,
+            "p95Ms": 68.6,
+            "p99Ms": 68.8,
+            "maxMs": 68.8
+          }
+        }
+      },
+      {
+        "workload": "contact-plus-chat",
+        "concurrency": 8,
+        "waves": 5,
+        "startMemory": {
+          "appRssKiB": 363196,
+          "postgresPostmasterRssKiB": 22100,
+          "systemAvailableKiB": 5187904,
+          "systemTotalKiB": 12248724
+        },
+        "endMemory": {
+          "appRssKiB": 386668,
+          "postgresPostmasterRssKiB": 22100,
+          "systemAvailableKiB": 5157988,
+          "systemTotalKiB": 12248724
+        },
+        "appRssPeakKiB": 386668,
+        "postmasterRssPeakKiB": 22100,
+        "systemAvailableMinimumKiB": 5157988,
+        "endpoints": {
+          "GET /contact?product": {
+            "samples": 40,
+            "invalid": 0,
+            "statuses": {
+              "200": 40
+            },
+            "p50Ms": 66.7,
+            "p95Ms": 71.3,
+            "p99Ms": 73,
+            "maxMs": 73
+          },
+          "POST /chat/session": {
+            "samples": 40,
+            "invalid": 0,
+            "statuses": {
+              "200": 40
+            },
+            "p50Ms": 87.2,
+            "p95Ms": 150.7,
+            "p99Ms": 174.3,
+            "maxMs": 174.3
+          },
+          "POST /chat/conversations": {
+            "samples": 40,
+            "invalid": 0,
+            "statuses": {
+              "200": 40
+            },
+            "p50Ms": 183.3,
+            "p95Ms": 251.6,
+            "p99Ms": 265.8,
+            "maxMs": 265.8
+          },
+          "GET /chat/conversations/:id": {
+            "samples": 40,
+            "invalid": 0,
+            "statuses": {
+              "200": 40
+            },
+            "p50Ms": 60.2,
+            "p95Ms": 115.6,
+            "p99Ms": 124,
+            "maxMs": 124
+          }
+        }
+      },
+      {
+        "workload": "contact-only-chat-still-enabled",
+        "concurrency": 24,
+        "waves": 5,
+        "startMemory": {
+          "appRssKiB": 386668,
+          "postgresPostmasterRssKiB": 22100,
+          "systemAvailableKiB": 5157988,
+          "systemTotalKiB": 12248724
+        },
+        "endMemory": {
+          "appRssKiB": 389500,
+          "postgresPostmasterRssKiB": 22100,
+          "systemAvailableKiB": 5116808,
+          "systemTotalKiB": 12248724
+        },
+        "appRssPeakKiB": 389500,
+        "postmasterRssPeakKiB": 22100,
+        "systemAvailableMinimumKiB": 5116808,
+        "endpoints": {
+          "GET /contact?product": {
+            "samples": 120,
+            "invalid": 0,
+            "statuses": {
+              "200": 120
+            },
+            "p50Ms": 168.8,
+            "p95Ms": 191.8,
+            "p99Ms": 195.4,
+            "maxMs": 195.5
+          }
+        }
+      },
+      {
+        "workload": "contact-plus-chat",
+        "concurrency": 24,
+        "waves": 5,
+        "startMemory": {
+          "appRssKiB": 389500,
+          "postgresPostmasterRssKiB": 22100,
+          "systemAvailableKiB": 5116808,
+          "systemTotalKiB": 12248724
+        },
+        "endMemory": {
+          "appRssKiB": 403860,
+          "postgresPostmasterRssKiB": 22100,
+          "systemAvailableKiB": 5102868,
+          "systemTotalKiB": 12248724
+        },
+        "appRssPeakKiB": 403860,
+        "postmasterRssPeakKiB": 22100,
+        "systemAvailableMinimumKiB": 5102164,
+        "endpoints": {
+          "GET /contact?product": {
+            "samples": 120,
+            "invalid": 0,
+            "statuses": {
+              "200": 120
+            },
+            "p50Ms": 182.3,
+            "p95Ms": 229.1,
+            "p99Ms": 234.5,
+            "maxMs": 235.3
+          },
+          "POST /chat/session": {
+            "samples": 120,
+            "invalid": 0,
+            "statuses": {
+              "200": 120
+            },
+            "p50Ms": 216.7,
+            "p95Ms": 340.2,
+            "p99Ms": 366.7,
+            "maxMs": 368.1
+          },
+          "POST /chat/conversations": {
+            "samples": 120,
+            "invalid": 0,
+            "statuses": {
+              "200": 120
+            },
+            "p50Ms": 535.2,
+            "p95Ms": 633.6,
+            "p99Ms": 660.2,
+            "maxMs": 701.2
+          },
+          "GET /chat/conversations/:id": {
+            "samples": 120,
+            "invalid": 0,
+            "statuses": {
+              "200": 120
+            },
+            "p50Ms": 235.6,
+            "p95Ms": 364.5,
+            "p99Ms": 402,
+            "maxMs": 417.4
+          }
+        }
+      }
+    ]
+  },
+  "legacySwitchProbe": [
+    {
+      "ariaChecked": "false",
+      "status": "Chat is off. The inquiry form and email still work.",
+      "inquiryVisible": true,
+      "emailVisible": true,
+      "sessionPost": 200,
+      "composerEditable": true
+    },
+    {
+      "ariaChecked": "true",
+      "status": "Live chat isn't available right now. Please use the inquiry form or email us.",
+      "inquiryVisible": true,
+      "emailVisible": true,
+      "sessionPost": 200,
+      "composerEditable": true
+    }
+  ],
+  "judgments": [
+    {
+      "ts": "2026-12-02T23:58:16",
+      "template": "adjudicate",
+      "model": "jev-1.14.0",
+      "state_sha256": "0b62a14dd4278b5d",
+      "label": "M7-T4:impl:availability",
+      "verdicts": {
+        "pick": {
+          "choice": "A",
+          "confidence": 0.58,
+          "band": "medium",
+          "probabilities": {
+            "A": 0.79,
+            "B": 0.21
+          }
+        },
+        "spec_change": {
+          "p": 0.28,
+          "verdict": "no"
+        },
+        "outside_stack": {
+          "p": 0.24,
+          "verdict": "no"
+        },
+        "needs_owner": {
+          "p": 0.25,
+          "verdict": "no"
+        },
+        "reversible": {
+          "p": 0.67,
+          "verdict": "yes"
+        },
+        "adopt": {
+          "action": "take",
+          "option": "A",
+          "confidence": "medium",
+          "why": "Jev 选 A（medium）"
+        }
+      },
+      "usage": {
+        "input_tokens": 974,
+        "output_tokens": 101
+      },
+      "options": {
+        "A": "Complete and record enabled-path evidence; collect a repeatable baseline; mark switch and disabled comparison as an acceptance blocker and request a narrow reviewer-led support-path correction for an actual server-controlled flag and its visible entry/API wiring.",
+        "B": "Demonstrate infrastructure fallback by routing visitor chat to unavailable only on the isolated reverse proxy while retaining inquiry and contact, and record explicitly that a native independent product switch remains a separate required correction."
+      }
+    },
+    {
+      "ts": "2026-12-02T23:58:17",
+      "template": "adjudicate",
+      "model": "jev-1.14.0",
+      "state_sha256": "e9b03b61e03cf9ff",
+      "label": "M7-T4:impl:ci",
+      "verdicts": {
+        "pick": {
+          "choice": "B",
+          "confidence": 0.28,
+          "band": "low",
+          "probabilities": {
+            "A": 0.36,
+            "B": 0.64
+          }
+        },
+        "spec_change": {
+          "p": 0.52,
+          "verdict": "unsure"
+        },
+        "outside_stack": {
+          "p": 0.29,
+          "verdict": "no"
+        },
+        "needs_owner": {
+          "p": 0.11,
+          "verdict": "no"
+        },
+        "reversible": {
+          "p": 0.85,
+          "verdict": "yes"
+        },
+        "adopt": {
+          "action": "take",
+          "option": "B",
+          "confidence": "low",
+          "why": "Jev 选 B（low）"
+        }
+      },
+      "usage": {
+        "input_tokens": 905,
+        "output_tokens": 101
+      },
+      "options": {
+        "A": "Keep regular discovery of the named spec, reproduce the A3 mismatch, and request reviewer correction for the workflow and assertions before submitting the branch.",
+        "B": "Use a committed isolated Playwright configuration under the allowed acceptance directory for opt-in execution, document the suite as a manual acceptance run, and ask the reviewer to explicitly accept that collection separation via a task contract correction."
+      }
+    },
+    {
+      "ts": "2026-12-03T00:08:35",
+      "template": "adjudicate",
+      "model": "jev-1.14.0",
+      "state_sha256": "3924f3e3caa9850c",
+      "label": "M7-T4:impl:handoff",
+      "verdicts": {
+        "pick": {
+          "choice": "A",
+          "confidence": 0.76,
+          "band": "high",
+          "probabilities": {
+            "A": 0.88,
+            "B": 0.12
+          }
+        },
+        "spec_change": {
+          "p": 0.33,
+          "verdict": "no"
+        },
+        "outside_stack": {
+          "p": 0.12,
+          "verdict": "no"
+        },
+        "needs_owner": {
+          "p": 0.15,
+          "verdict": "no"
+        },
+        "reversible": {
+          "p": 0.8,
+          "verdict": "yes"
+        },
+        "adopt": {
+          "action": "take",
+          "option": "A",
+          "confidence": "high",
+          "why": "Jev 选 A（high）"
+        }
+      },
+      "usage": {
+        "input_tokens": 928,
+        "output_tokens": 101
+      },
+      "options": {
+        "A": "If the scoped runnable checks are green, submit the verified in-scope evidence in a draft PR. Disclose the E-20 blocker and requested scoped contract correction in the body; keep the task incomplete.",
+        "B": "Keep the verified result committed locally and report the exact dossier and support paths without publishing a PR until E-20 is repaired; keep the task incomplete."
+      }
+    }
+  ],
+  "recordings": [
+    {
+      "file": "consultation-1440.gif",
+      "bytes": 454708,
+      "sha256": "4ab27f180636aa4569b8f56626eb89b76bf91dca49f7fc6cd7c8e0e70f22aa45"
+    },
+    {
+      "file": "consultation-1920.gif",
+      "bytes": 343493,
+      "sha256": "8e084c313d2778b6e6d077b8bcf2a6ebe6cf0b3e4bb924be095a55cc83f42631"
+    },
+    {
+      "file": "consultation-390.gif",
+      "bytes": 194381,
+      "sha256": "23a30753a759f90fb9088c6b80d314638c37436a8fb37d21f7516d1d6a0c6a46"
+    }
+  ],
+  "upstreamRuns": [
+    {
+      "stats": {
+        "startTime": "2026-12-03T08:39:27.007Z",
+        "duration": 630387.7239999999,
+        "expected": 4,
+        "skipped": 0,
+        "unexpected": 3,
+        "flaky": 0
+      },
+      "tests": [
+        {
+          "title": "contact-chat-switch.spec.ts > 联系页聊天开关 > 1280 指针留在开关上时，底色和 On/Off 跟 aria-checked",
+          "file": "contact-chat-switch.spec.ts",
+          "line": 103,
+          "status": "expected",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration": 3136
+            }
+          ],
+          "faultEvidence": []
+        },
+        {
+          "title": "contact-chat-switch.spec.ts > 联系页聊天开关 > 390 触屏 > 点按后底色跟 aria-checked，英俄状态句不超过两行",
+          "file": "contact-chat-switch.spec.ts",
+          "line": 135,
+          "status": "expected",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration": 4895
+            }
+          ],
+          "faultEvidence": []
+        },
+        {
+          "title": "product-contact.spec.ts > M2-T8 real product consultation and human reply en 1920",
+          "file": "product-contact.spec.ts",
+          "line": 171,
+          "status": "expected",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration": 80776
+            }
+          ],
+          "faultEvidence": []
+        },
+        {
+          "title": "product-contact.spec.ts > M2-T8 real product consultation and human reply ru 1440",
+          "file": "product-contact.spec.ts",
+          "line": 171,
+          "status": "expected",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration": 93719
+            }
+          ],
+          "faultEvidence": []
+        },
+        {
+          "title": "product-contact.spec.ts > M2-T8 real product consultation and human reply ru 390",
+          "file": "product-contact.spec.ts",
+          "line": 171,
+          "status": "unexpected",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "failed",
+              "duration": 74103
+            }
+          ],
+          "faultEvidence": []
+        },
+        {
+          "title": "product-contact.spec.ts > M2-T8 lost response reuses the first receipt after closing and changing cards",
+          "file": "product-contact.spec.ts",
+          "line": 271,
+          "status": "unexpected",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "timedOut",
+              "duration": 182550
+            }
+          ],
+          "faultEvidence": []
+        },
+        {
+          "title": "product-contact.spec.ts > M2-T8 real database rejection has no receipt and retains the draft until manual retry",
+          "file": "product-contact.spec.ts",
+          "line": 335,
+          "status": "unexpected",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "failed",
+              "duration": 49874
+            }
+          ],
+          "faultEvidence": []
+        }
+      ]
+    },
+    {
+      "stats": {
+        "startTime": "2026-12-03T08:50:31.228Z",
+        "duration": 360044.474,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "tests": [
+        {
+          "title": "product-contact.spec.ts > M2-T8 real product consultation and human reply ru 390",
+          "file": "product-contact.spec.ts",
+          "line": 171,
+          "status": "unexpected",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "failed",
+              "duration": 77492
+            }
+          ],
+          "faultEvidence": []
+        },
+        {
+          "title": "product-contact.spec.ts > M2-T8 lost response reuses the first receipt after closing and changing cards",
+          "file": "product-contact.spec.ts",
+          "line": 271,
+          "status": "expected",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration": 75229
+            }
+          ],
+          "faultEvidence": []
+        }
+      ]
+    },
+    {
+      "stats": {
+        "startTime": "2026-12-03T08:57:13.608Z",
+        "duration": 190069.28399999999,
+        "expected": 3,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "tests": [
+        {
+          "title": "product-contact.spec.ts > M2-T8 real product consultation and human reply ru 390",
+          "file": "product-contact.spec.ts",
+          "line": 171,
+          "status": "expected",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration": 45393
+            }
+          ],
+          "faultEvidence": []
+        },
+        {
+          "title": "product-contact.spec.ts > M2-T8 lost response reuses the first receipt after closing and changing cards",
+          "file": "product-contact.spec.ts",
+          "line": 271,
+          "status": "expected",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration": 41761
+            }
+          ],
+          "faultEvidence": []
+        },
+        {
+          "title": "product-contact.spec.ts > M2-T8 real database rejection has no receipt and retains the draft until manual retry",
+          "file": "product-contact.spec.ts",
+          "line": 335,
+          "status": "expected",
+          "attempts": [
+            {
+              "retry": 0,
+              "status": "passed",
+              "duration": 81195
+            }
+          ],
+          "faultEvidence": []
+        }
+      ]
+    }
+  ],
+  "upstreamRerunConditions": "Fresh schema, 30-second default Playwright expectation window, test-local real login and seeds, no suite-wide auth seed, captured first-run and focused statuses.",
+  "upstreamVerifiedCases": [
+    {
+      "title": "contact-chat-switch.spec.ts > 联系页聊天开关 > 1280 指针留在开关上时，底色和 On/Off 跟 aria-checked",
+      "file": "contact-chat-switch.spec.ts",
+      "line": 103,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration": 3136
+        }
+      ],
+      "faultEvidence": []
+    },
+    {
+      "title": "contact-chat-switch.spec.ts > 联系页聊天开关 > 390 触屏 > 点按后底色跟 aria-checked，英俄状态句不超过两行",
+      "file": "contact-chat-switch.spec.ts",
+      "line": 135,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration": 4895
+        }
+      ],
+      "faultEvidence": []
+    },
+    {
+      "title": "product-contact.spec.ts > M2-T8 real product consultation and human reply en 1920",
+      "file": "product-contact.spec.ts",
+      "line": 171,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration": 80776
+        }
+      ],
+      "faultEvidence": []
+    },
+    {
+      "title": "product-contact.spec.ts > M2-T8 real product consultation and human reply ru 1440",
+      "file": "product-contact.spec.ts",
+      "line": 171,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration": 93719
+        }
+      ],
+      "faultEvidence": []
+    },
+    {
+      "title": "product-contact.spec.ts > M2-T8 real product consultation and human reply ru 390",
+      "file": "product-contact.spec.ts",
+      "line": 171,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration": 45393
+        }
+      ],
+      "faultEvidence": []
+    },
+    {
+      "title": "product-contact.spec.ts > M2-T8 lost response reuses the first receipt after closing and changing cards",
+      "file": "product-contact.spec.ts",
+      "line": 271,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration": 41761
+        }
+      ],
+      "faultEvidence": []
+    },
+    {
+      "title": "product-contact.spec.ts > M2-T8 real database rejection has no receipt and retains the draft until manual retry",
+      "file": "product-contact.spec.ts",
+      "line": 335,
+      "status": "expected",
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration": 81195
+        }
+      ],
+      "faultEvidence": []
+    }
+  ],
+  "upstreamUnresolvedCases": []
+}
