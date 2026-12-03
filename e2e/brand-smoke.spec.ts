@@ -318,7 +318,7 @@ test.describe('standalone 主冒烟', () => {
 
     const probes: ProbeSlim[] = [];
     probes.push(...await measure(page, '询盘', 'work', /询盘管理/));
-    await nav.getByRole('link', { name: '账号权限' }).click();
+    await nav.getByTestId('admin-users-link').click();
     await expect(page).toHaveURL(/\/admin\/users$/);
     probes.push(...await measure(page, '账号权限', 'work', '账号权限'));
     await nav.getByRole('link', { name: '产品规格' }).click();

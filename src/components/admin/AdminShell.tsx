@@ -21,7 +21,8 @@ const NAV: { href: string; label: string; ready?: boolean; adminOnly?: boolean; 
   { href: '/admin/samples', label: '样品申请' }, { href: '/admin/models/new', label: '3D 模型', ready: true },
   { href: '/admin/specs', label: '产品规格', ready: true }, { href: '/admin/content', label: '内容' },
   { href: ADMIN_ROUTES.stats.path, label: '数据看板', ready: true, testId: ADMIN_ROUTES.stats.entryId, prefetch: false },
-  { href: '/admin/settings', label: '站点设置', ready: true, adminOnly: true }, { href: '/admin/users', label: '账号权限', ready: true }
+  { href: '/admin/settings', label: '站点设置', ready: true, adminOnly: true },
+  { href: '/admin/users', label: 'Account permissions', ready: true, adminOnly: true, testId: 'admin-users-link' }
 ];
 
 /** role：layout 从服务端会话读出；只用于决定是否显示仅 ADMIN 的入口，权限仍由服务端页面 / 接口判断 */

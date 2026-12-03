@@ -1,9 +1,9 @@
-// #347 前端完整页面：绑定页状态（UX spec v1.0–v1.0.4）、账号页重置 2FA（v1.0.5 / v1.0.6 验收）、离开确认框规则
+// #347 前端完整页面：绑定页状态（UX spec v1.0–v1.0.4）、账号行恢复授权、离开确认框规则
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  ENROLL_CREDENTIALS_HINT, errorText, KEEP_PAGE_HINT, RESET_2FA_CONFIRM, SIGNIN_HREF, takeEnrollToken,
+  ENROLL_CREDENTIALS_HINT, errorText, KEEP_PAGE_HINT, SIGNIN_HREF, takeEnrollToken,
 } from '../src/lib/admin/enroll';
 
 const read = (f: string) => readFileSync(f, 'utf8');
@@ -62,28 +62,17 @@ test('账号页：一个面板服务新建；reset-2fa 不再消费一次性 enr
   assert.doesNotMatch(src, /setIssued|issued &&|enrollLink: string/);
   // 旧 UI 直接 POST 无 body 并期待 enrollLink 响应，已被 E-13 否定。
   assert.doesNotMatch(src, /pickEnrollLink\(await api<unknown>\(`\/\$\{u\.id\}\/reset-2fa`/);
-  assert.match(src, /body: JSON\.stringify\(\{ reason: '目标账号 2FA 恢复授权申请' \}\)/);
+  assert.doesNotMatch(src, /reset-2fa/);
   assert.equal((src.match(/<EnrollLinkPanel /g) ?? []).length, 1);
   assert.ok(src.indexOf('<EnrollLinkPanel ') < src.indexOf('<form '), '面板在页面顶部（表单和表格之前），新建账号仍看得到');
 });
 
-test('账号页「重置 2FA」：危险样式、行内最后一个、和其他按钮隔开；自己那一行不显示；确认框文案是后端的 RESET_2FA_CONFIRM', () => {
+test('账号权限保留停用与解锁，只在他人行提供恢复授权', () => {
   const src = code(USERS);
-  const cell = src.slice(src.lastIndexOf('<td>', src.indexOf('重置 2FA</button>')), src.indexOf('</td>', src.indexOf('重置 2FA</button>')));
-  const parts = cell.split('<button ').slice(1);
-  assert.ok(parts.length >= 3, '停用/启用、解锁、重置 2FA');
-  assert.match(parts.at(-1)!, /重置 2FA<\/button>/, '「重置 2FA」是最后一个');
-  for (const p of parts.slice(0, -1)) assert.doesNotMatch(p, /重置 2FA|danger/);
-  assert.match(parts.at(-1)!, /className="adm-btn danger adm-row-last"/);
-  assert.match(cell, /\{u\.id !== selfId && <button className="adm-btn danger adm-row-last"/);
-  assert.doesNotMatch(cell, /编辑/);
-  assert.match(src, /<ConfirmDialog title=\{RESET_2FA_CONFIRM\(resetTarget\.email\)\} confirmLabel="重置 2FA" danger onCancel=\{\(\) => setResetTarget\(null\)\}/);
-  assert.match(RESET_2FA_CONFIRM('a@x.com'), /之前发出的绑定链接会立即失效，同时会解除这个账号的登录锁定。重置后，对方可能还要等最多 10 分钟才能重新登录。$/);
-  assert.doesNotMatch(RESET_2FA_CONFIRM('a@x.com'), /按真实 IP 计的登录限流/);
-  const page = code('src/app/admin/users/page.tsx');
-  assert.match(page, /<UsersAdmin selfId=\{c\.ok \? c\.user\.id : undefined\} \/>/);
-  const css = read('src/app/admin/admin.css');
-  assert.match(css, /\.adm-btn\.danger\{[^}]*color:var\(--err\)/);
+  assert.ok(src.includes('patch(u.id, { disabled: !u.disabled })'));
+  assert.ok(src.includes('patch(u.id, { unlock: true })'));
+  assert.match(src, /selfId && u\.id !== selfId && \(\s*<Button[^>]*user-authorize-recovery/);
+  assert.ok(src.includes('<ReauthDialog'));
 });
 
 test('site_url_invalid 提示：后台错误样式（红底红边）+ role="alert"，位置不变（标题下方）', () => {
@@ -92,7 +81,7 @@ test('site_url_invalid 提示：后台错误样式（红底红边）+ role="aler
   assert.match(read('src/app/admin/admin.css'), /\.adm-msg\.err\{background:var\(--errb\);border-color:[^;]+;color:var\(--err\)/);
 });
 
-test('离开确认框 / 重置确认框：复用 ConfirmDialog（「离开」/「重置 2FA」为危险按钮，初始焦点在「取消」，Esc = 取消）', () => {
+test('绑定链接离开确认框的危险按钮、取消焦点和 Esc 行为', () => {
   assert.match(code(PANEL), /<ConfirmDialog title=\{PANEL_TEXT\.leave\} confirmLabel=\{PANEL_TEXT\.leaveOk\} onCancel=\{\(\) => setPending\(null\)\} onConfirm=\{leave\} danger>/);
   const dlg = code('src/components/admin/settings/ConfirmDialog.tsx');
   assert.match(dlg, /cancelRef\.current\?\.focus\(\);/, '打开时焦点在「取消」');
