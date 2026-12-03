@@ -6,12 +6,17 @@ import { PrismaClient } from '@prisma/client';
 import { authenticator } from 'otplib';
 import sharp from 'sharp';
 import { encrypt, hashSecret } from '../src/lib/server/admin/crypto';
+import { E2E_EDGE_AUTH_SECRET } from './edge-test-ip';
 
 const db = new PrismaClient();
 const password = 'Disposable-test-account-25!';
 const settings = '/api/admin/site-settings';
 const probeSource = readFileSync('docs/PackJoyU-开发文档/_run/density_probe.js', 'utf8');
-const sizes = [{ width: 1920, height: 1080 }, { width: 1440, height: 900 }, { width: 390, height: 844 }];
+const views = [
+  { viewport: { width: 1920, height: 1080 }, ip: '198.18.25.1' },
+  { viewport: { width: 1440, height: 900 }, ip: '198.18.25.2' },
+  { viewport: { width: 390, height: 844 }, ip: '198.18.25.3' },
+];
 test.afterAll(() => db.$disconnect());
 test.use({ trace: 'off', screenshot: 'off', video: 'off' });
 
@@ -360,9 +365,14 @@ async function users(page: Page, tag: string, info: TestInfo) {
   await frame(page, '07-recovery-verification', info);
 }
 
-for (const viewport of sizes) {
+for (const { viewport, ip } of views) {
   test.describe(`${viewport.width}×${viewport.height}`, () => {
-    test.use({ viewport, hasTouch: viewport.width === 390 });
+    test.use({
+      viewport,
+      hasTouch: viewport.width === 390,
+      // Site-settings writes share a per-client limit in the same A3 process.
+      extraHTTPHeaders: { 'x-edge-auth': E2E_EDGE_AUTH_SECRET, 'cf-connecting-ip': ip },
+    });
     test('ADMIN settings, image library, conflict and account controls', async ({ page }, info) => {
       test.setTimeout(180_000);
       const tag = randomUUID().slice(0, 8);
