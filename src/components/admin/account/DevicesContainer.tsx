@@ -12,6 +12,7 @@ import accountStyles from '@/app/admin/account/account.module.css';
 import styles from '@/app/admin/account/devices/devices.module.css';
 import DeviceRow from './DeviceRow';
 import ReauthDialog, { type ReauthRateLimit } from './ReauthDialog';
+import SignOutAllDevices from './SignOutAllDevices';
 
 export default function DevicesContainer({ locale }: { locale: ClientLocale }) {
   const copy = (locale === 'ru' ? ruMessages : enMessages).AdminDevices;
@@ -106,6 +107,8 @@ export default function DevicesContainer({ locale }: { locale: ClientLocale }) {
         <a className="pj-button" data-variant="secondary" href={ADMIN_ROUTES.account.path}>{copy.back}</a>
       </div>
       <section className={styles.panel} aria-label={copy.title} data-testid="device-list-panel">
+        <SignOutAllDevices locale={locale} disabled={loading || !devices || !!intent}
+          onSessionLost={goToLogin} rateLimit={rateLimit} onRateLimitChange={setRateLimit} />
         {revoked && <div ref={resultStatus} tabIndex={-1}><Status tone="success" prefix={copy.revoked}>{copy.revokedNotice}</Status></div>}
         {loading && !devices && <Status tone="loading" prefix={copy.loading}>{copy.loadingDetail}</Status>}
         {error && <Status tone="error" prefix={copy.loadError} urgent>{error.text}</Status>}
