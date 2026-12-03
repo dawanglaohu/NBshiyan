@@ -20,6 +20,7 @@ import {
   type AccountDTO,
   type SessionActivityDTO,
 } from '@/lib/contracts/account';
+import { RecoveryPermitDTOSchema, type RecoveryAuthorizationRequest } from '@/lib/contracts/recovery';
 
 /**
  * 后台账号的客户端请求基础（M3-T7）。
@@ -81,6 +82,13 @@ export function logoutAllDevices(body: LogoutAllRequest, options: AccountRequest
   return requestApi({
     ...options, path: '/api/admin/account/logout-all', method: 'POST', body,
     schema: SignedOutDTOSchema, audience: 'admin',
+  });
+}
+
+export function authorizeAccountRecovery(body: RecoveryAuthorizationRequest, options: AccountRequestOptions = {}) {
+  return requestApi({
+    ...options, path: '/api/admin/account/recovery-authorizations', method: 'POST', body,
+    schema: RecoveryPermitDTOSchema, audience: 'admin',
   });
 }
 

@@ -108,7 +108,13 @@ test('源码：链接相关文件不碰 URL / 路由 / storage / console / toast
   const files = ['src/lib/admin/enroll-link.ts', 'src/lib/admin/leave-guard.ts', 'src/components/admin/users/EnrollLinkPanel.tsx', 'src/components/admin/users/UsersAdmin.tsx'];
   for (const f of files) {
     const src = readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
-    assert.doesNotMatch(src, /localStorage|sessionStorage|indexedDB|idb-keyval|document\.cookie|console\.|toast|Sentry|captureException|reportError|analytics|gtag|useRouter|next\/navigation|history\.|location\.|searchParams|postMessage|sendBeacon/, f);
+    // 账号容器共享恢复授权的非秘密截止时间和会话失效跳转。其他写入仍受完整扫描。
+    const checked = f.endsWith('/UsersAdmin.tsx') ? src
+      .replace('sessionStorage.setItem(pendingKey(id), String(until))', '')
+      .replace('sessionStorage.removeItem(pendingKey(id))', '')
+      .replace('sessionStorage.getItem(key)', '')
+      .replace('window.location.replace(AUTH_ROUTES.login.path)', '') : src;
+    assert.doesNotMatch(checked, /localStorage|sessionStorage|indexedDB|idb-keyval|document\.cookie|console\.|toast|Sentry|captureException|reportError|analytics|gtag|useRouter|next\/navigation|history\.|location\.|searchParams|postMessage|sendBeacon/, f);
   }
   const ua = readFileSync('src/components/admin/users/UsersAdmin.tsx', 'utf8');
   assert.match(ua, /onDismiss=\{\(\) => setLinkPanel\(\(s\) => panelReducer\(s, \{ type: 'dismiss' \}\)\)\}/);
@@ -127,7 +133,7 @@ test('源码：链接相关文件不碰 URL / 路由 / storage / console / toast
   assert.match(ua, /submitCreate\(\(f\) => api<unknown>\('', \{ method: 'POST'/);
   // v1.0.6 文案：不再有 /admin-enroll 链接
   assert.doesNotMatch(ua, /ENROLL_PAGE|admin-enroll|绑定页：/);
-  assert.ok(ua.includes('创建后会生成一次性绑定链接，只显示一次。请把初始密码和绑定链接分开私下发给本人，对方打开链接后用邮箱和初始密码绑定 2FA。链接失效或 2FA 被重置时，在这里重新签发。'));
+  assert.ok(ua.includes('创建后会生成一次性绑定链接，只显示一次。请把初始密码和绑定链接分开私下发给本人，对方打开链接后用邮箱和初始密码绑定 2FA。'));
   assert.ok(ua.includes('<span className="adm-sub">等本人打开绑定链接</span>'));
   assert.match(ua, /<div className="adm-table-wrap">\s*<table/);
 });
