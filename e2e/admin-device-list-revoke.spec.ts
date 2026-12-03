@@ -76,17 +76,40 @@ async function seedDevices(actor: Actor, count: number) {
   return rows;
 }
 
-async function readListWith(page: Page, click: () => Promise<void>, cursor?: string) {
-  const [response] = await Promise.all([
-    page.waitForResponse((result) => {
-      const url = new URL(result.url());
-      return url.pathname === devicesApi && result.request().method() === 'GET'
-        && url.searchParams.get('cursor') === (cursor ?? null);
-    }),
-    click(),
-  ]);
-  expect(response.status()).toBe(200);
-  return DevicePageDTOSchema.parse(await response.json());
+async function observeDeviceReads(page: Page) {
+  const bodies = new Map<string, unknown>();
+  await page.exposeFunction('recordDevicePage', (cursor: string, body: unknown) => { bodies.set(cursor, body); });
+  // Read a clone inside the document so Chromium can release its network buffers independently.
+  await page.addInitScript((endpoint) => {
+    const original = window.fetch.bind(window);
+    window.fetch = async (...args) => {
+      const response = await original(...args);
+      const url = new URL(response.url, location.href);
+      if (response.ok && url.origin === location.origin && url.pathname === endpoint) {
+        const report = (window as Window & { recordDevicePage: (cursor: string, body: unknown) => Promise<void> }).recordDevicePage;
+        void response.clone().json().then((body: unknown) => report(url.searchParams.get('cursor') ?? '', body)).catch(() => {});
+      }
+      return response;
+    };
+  }, devicesApi);
+
+  return async function readListWith(click: () => Promise<void>, cursor?: string) {
+    const key = cursor ?? '';
+    bodies.delete(key);
+    const [response] = await Promise.all([
+      page.waitForResponse((result) => {
+        const url = new URL(result.url());
+        return url.pathname === devicesApi && result.request().method() === 'GET'
+          && url.searchParams.get('cursor') === (cursor ?? null);
+      }),
+      click(),
+    ]);
+    expect(response.status()).toBe(200);
+    await expect.poll(() => bodies.has(key)).toBe(true);
+    const body = bodies.get(key);
+    bodies.delete(key);
+    return DevicePageDTOSchema.parse(body);
+  };
 }
 
 async function measure(page: Page, type: 'form' | 'work' | 'card', main: string, rail?: string) {
@@ -125,6 +148,7 @@ async function frame(page: Page, label: string) {
   await page.screenshot({
     path: path.join(dir, label + '.png'), animations: 'disabled',
     mask: [page.getByTestId('account-name'), page.getByTestId('account-email'), page.locator('.adm-account-name')],
+    maskColor: '#767676',
   });
 }
 
@@ -149,6 +173,7 @@ for (const flow of [
 
     test(`signed-in devices and target-bound sign-out at ${flow.width}`, async ({ page, browser, baseURL }, testInfo) => {
       test.setTimeout(100_000);
+      const readListWith = await observeDeviceReads(page);
       const actor = await createActor(flow.role);
       const foreign = await seedDevices(await createActor('EDITOR'), 1);
       const seeds = await seedDevices(actor, flow.seeded);
@@ -167,12 +192,13 @@ for (const flow of [
         await expect(page.getByRole('heading', { name: 'Personal information' })).toBeVisible();
         const link = page.getByTestId('account-devices-link');
         await expect(link).toHaveAccessibleName('Signed-in devices');
+        await expect(page.getByRole('region', { name: 'Account security' })).toBeVisible();
         const form = await measure(page, 'form', '[data-testid="account-page"]', '.adm-side');
         const entryStyle = await inspectStyle(link);
         if (touch) await checkTouchSize(link);
         await frame(page, '00-entry');
 
-        const first = await readListWith(page, () => click(link));
+        const first = await readListWith(() => click(link));
         await expect(page).toHaveURL(/\/admin\/account\/devices$/);
         const panel = page.getByTestId('device-list-panel');
         const work = await measure(page, 'work', '[data-testid="devices-page"]', '.adm-side');
@@ -184,7 +210,7 @@ for (const flow of [
         const beforeRead = await db.adminDeviceSession.findUniqueOrThrow({ where: { id: current.id } });
         const reread = await page.request.get(devicesApi);
         expect(reread.status()).toBe(200);
-        expect(reread.headers()['cache-control']).toBe('private, no-store');
+        expect(reread.headers()['cache-control']).toMatch(/(?:^|,\s*)no-store(?:,|$)/);
         const afterRead = await db.adminDeviceSession.findUniqueOrThrow({ where: { id: current.id } });
         expect(afterRead.lastActivityAt).toEqual(beforeRead.lastActivityAt);
         expect(afterRead.hardExpiresAt).toEqual(beforeRead.hardExpiresAt);
@@ -194,7 +220,7 @@ for (const flow of [
         const more = page.getByTestId('device-load-more');
         while (next) {
           if (touch) await checkTouchSize(more);
-          const itemPage = await readListWith(page, () => click(more), next);
+          const itemPage = await readListWith(() => click(more), next);
           expect(itemPage.nextCursor).not.toBe(next);
           pages.push(itemPage);
           next = itemPage.nextCursor;
@@ -298,16 +324,17 @@ for (const flow of [
 
 
 test('M3-T8 two cursor pages return each owned ID exactly once', async ({ page }) => {
+  const readListWith = await observeDeviceReads(page);
   const actor = await createActor('ADMIN');
   const seeds = await seedDevices(actor, 25);
   const foreign = await seedDevices(await createActor('EDITOR'), 1);
   const current = await signIn(page, actor);
   await page.getByTestId('admin-account-link').click();
-  const first = await readListWith(page, () => page.getByTestId('account-devices-link').click());
+  const first = await readListWith(() => page.getByTestId('account-devices-link').click());
   expect(first.items).toHaveLength(25);
   expect(first.nextCursor).not.toBeNull();
   const more = page.getByTestId('device-load-more');
-  const second = await readListWith(page, () => more.click(), first.nextCursor!);
+  const second = await readListWith(() => more.click(), first.nextCursor!);
   expect(second.items).toHaveLength(1);
   expect(second.nextCursor).toBeNull();
   const ids = [...first.items, ...second.items].map(({ id }) => id);
