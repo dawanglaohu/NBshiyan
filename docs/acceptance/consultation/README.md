@@ -1,63 +1,64 @@
 # M7-T4 询盘与人工咨询终验
 
+## 独立部署开关
+
+`CHAT_AVAILABLE` 是服务端运行时配置。未设置或设为 `1` 时启用，`0` 时停用。其他值拒绝启动。修改后重启部署实例，同一个 standalone 构建可以在两态运行。
+
+产品目录和联系页在请求时读取启动配置。停用时，产品卡和联系页显示人工咨询不可用。产品询盘和联系页的邮箱入口仍可操作。页内原开关仅在启用态显示。已经打开的标签页需要刷新来更新页面提示，服务端写入口按当前部署配置执行。
+
+停用时，访客会话、咨询首条消息及已有会话追加的 POST 返回 `503 service_unavailable` 与 `Cache-Control: private, no-store`。部署门禁在会话、限流及写入业务前执行，旧 cookie 不能继续写消息或产生出箱。已有会话可读，运营和已入队通知仍沿各自原来的入口处理。
+
 ## 验收入口
 
-从英文或俄文首页的可见产品入口打开 3D 产品目录，在 `corrugated-boxes` 产品卡提交 **询盘** 和 **人工咨询**。访客通过真实同意界面拒绝分析。运营从页脚登录，经后台收件箱进入该咨询。浏览器覆盖 1920×1080、1440×900 和 390×844，涵盖 ADMIN 与 SALES。
+从英文或俄文首页的可见产品入口打开 3D 目录，在 `corrugated-boxes` 卡进入询盘或人工咨询。启用态使用真实拒绝同意、Auth.js 登录及 ADMIN/SALES 收件箱操作，覆盖 1920×1080、1440×900 和 390×844。另跑丢失回执、同 UUID 重放及 TLS 拒绝通知。
 
-[浏览器套件](../../../e2e/visitor-consultation-integration.spec.ts)关联真实 HTTP 响应、PostgreSQL 持久行和页面状态。容量探针使用同一 standalone 的真实 HTTP 接口。
-
-| 边界 | 可核查的行为 |
-| --- | --- |
-| E-16、E-31 | 两个产品动作保留同一 slug。收到首条消息后显示服务端回执。运营持久化回复后，页面通过 `afterSeq=1` 得到 seq 2 的人工消息。 |
-| E-18、E-37 | 浏览器在服务端真实提交成功后丢弃首次响应。当前标签页保留正文和 UUID，重试取得原回执。库中保留一条消息及一条通知记录，收件箱保留一行。 |
-| E-31 | 隔离 TLS 接收端拒绝通知，真实 operations 作业记录 `FAILED`，两个界面仍显示同一消息的收件状态。前置产品咨询套件另验证数据库拒写时无回执。 |
-| E-40 | 拒绝分析后仍可咨询。检查必要 HttpOnly cookie、浏览器存储、分析网络请求和第三方聊天域名。 |
-| E-20 | 容量结果涵盖当前服务上的无聊天负载和有聊天负载。真实部署级聊天停用、停用容量和停用后的业务路径仍待验证。 |
-
-## 实测结果
-
-生产构建来自 `99919cdf6e32` 的应用源码。真实 standalone、Chromium 156 和隔离 PostgreSQL 17.5 在 WSL2 运行。验证码使用仓库本机 Turnstile 夹具，SMTP 故障来自独立本机 TLS 端口。
-
-- M7-T4 浏览器核对 4/4。三视口闭环在同一次执行通过。丢回执用例首次在自动重放未结束时超时，修正观察窗口后定点复跑通过。所有最终成功用例的 Playwright retry 均为 0。
-- 定向 Node / PostgreSQL 测试通过 115/115。默认 A3 实际收集为 304 条，全量集合的主分区为 273 条，专用配置独立收集 4 条。
-- 仓库 lint、新增文件 lint、专用 TypeScript 检查和 `pnpm build` 通过。仓库原有 lint warnings 见构建日志。
-- 前置产品咨询与联系页开关回归验证 7/7，仍未通过 0。首轮有 3 项超时。定点复跑使用独立 schema、用例自己的真实登录和 30 秒默认断言等待，保留各次状态。
-
-共采集 825 个 HTTP 样本，无效 0 个。WSL 提供 8 个逻辑 CPU，应用 cgroup 无独立内存上限，压测期间 WSL 可用内存最低 4.87 GiB。
-
-[执行证据](evidence.json)记录完整状态、样本和 p50/p95/p99。表中每一档同一进程先测联系页，再测加入聊天流量。
-
-| 并发客户端 | 联系页单独 p95（ms） | 联系页加聊天 p95（ms） | 聊天首消息 p95（ms） | 应用峰值 RSS（仅联系 / 加聊，MiB） |
-| --- | --- | --- | --- | --- |
-| 1 | 15.2 | 17.6 | 133.5 | 354.3 / 354.6 |
-| 8 | 68.6 | 71.3 | 251.6 | 354.7 / 377.6 |
-| 24 | 191.8 | 229.1 | 633.6 | 380.4 / 394.4 |
-
-旧开关两态现场验证为 `aria-checked=false` 时 POST 200, `aria-checked=true` 时 POST 200。两次均出现可编辑聊天框，询盘和邮箱入口同时可见。
+停用态先用启用部署签发的 cookie 读取原会话，再尝试三类写入并核对数据库。浏览器从产品卡进入联系页，通过原邮箱入口聚焦邮箱字段，提交真实询盘并核对同一产品 slug。
 
 ## 复现
 
-从仓库根目录运行。使用 Node 22、冻结 pnpm 安装和隔离 PostgreSQL 17，数据库名为 `m7t4_consultation_e2e`，数据库地址及站点地址使用 loopback。沿现有 E2E 约定设置合成 Auth.js 密钥和 `ADMIN_TOTP_KEY`，`AUTH_URL` 与 `APP_ORIGIN` 指向 `http://localhost:$E2E_PORT`。`CRON_SECRET` 使用独立合成值。专用配置的 Turnstile 夹具默认在 3984，可通过 M7T4_TURNSTILE_PORT 改端口。已单独启动的 standalone 应使用相同的 TURNSTILE_VERIFY_URL。构建时使用测试站点 key，询盘 POST 和数据库写入仍走应用。
+在仓库根目录，使用 Node 22、冻结 pnpm 依赖、Chromium 和隔离 PostgreSQL 17。数据库名为 `m7t4_consultation_e2e`，应用及数据库地址使用 loopback。沿仓库 E2E 约定设置合成 Auth.js、TOTP、CRON 和 Turnstile 配置。独立 Turnstile 夹具默认使用 3984，单独启动 standalone 时将 `TURNSTILE_VERIFY_URL` 指向同端口。构建时使用测试 Turnstile site key。
 
-通知故障套件需要为 standalone 配置本机 SMTP 域名、465 端口、合成发件配置和 `CHAT_NOTIFICATION_TO`。将该域名仅在应用进程环境中解析到隔离 TLS 监听器，由未信任证书触发真实 SMTP 握手失败。保留证书校验。邮件中的咨询链接使用合成 HTTPS `NEXT_PUBLIC_SITE_URL`，浏览器和 Auth.js 仍使用隔离 HTTP origin。
+SMTP 故障用例需要独立本机 TLS 接收端、合成发件配置与 `CHAT_NOTIFICATION_TO`。接收端出示未受信的证书，应用按正常路径校验证书并记录拒绝。通知链接使用合成 HTTPS 站点，Auth.js 和浏览器仍使用隔离 HTTP origin。
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm exec prisma db push --skip-generate
 pnpm exec playwright install chromium --only-shell
 pnpm build
-pnpm test:e2e --config docs/acceptance/consultation/playwright.config.ts
+CHAT_AVAILABLE=1 pnpm test:e2e --config docs/acceptance/consultation/playwright.config.ts
 ```
 
-配置使用仓库现有 standalone 启动器并选择专用测试文件。可设置 `M7T4_EVIDENCE_DIR` 导出三视口的可见状态截图、密度 D1–D6 指标、控件样式和精确消息 ID。故障案例只在专用数据库和 SMTP 环境执行。应单独查看四条用例的执行结果，默认 A3 的收集和执行范围不包含这一专用套件。
-
-## 容量与降级
-
-在 Linux 启动同一构建的 standalone 和隔离数据库。提供实际进程 PID 和数据库版本，使用 `connection_limit=5&pool_timeout=10`。探针从 `E2E_PORT` 读取端口，在相同进程下为每档并发先测产品联系页 GET，再测相同 GET 加聊天会话、首消息与回读。每档 5 波，单次请求上限 15 秒。JSON 记录状态、无效样本、p50/p95/p99、RSS 和系统可用内存。数据库 postmaster RSS 仅衡量主进程。结果反映 loopback 的合成用户请求，生产体量、真实旺季流量、运营轮询、媒体传输和 SMTP 连续失败容量需要单独实测。
+容量测量先在启用态运行 `M7T4_CAPACITY_MODE=seed`，通过真实 HTTP 得到 33 个访客会话与持久消息。将 `M7T4_CAPACITY_SESSIONS` 指向仓库外私有目录中的新文件，文件含短期测试 cookie，完成后由测试环境回收。
 
 ```sh
-M7T4_APP_PID=<app-pid> M7T4_PG_PID=<postmaster-pid> M7T4_PG_VERSION=<version> \
-  node --import tsx docs/acceptance/consultation/capacity.ts > consultation-capacity.json
+M7T4_CAPACITY_MODE=seed node --import tsx docs/acceptance/consultation/capacity.ts
 ```
 
-E-20 待补生产支持路径。联系页的 `HumanContactNotice` 只切换本地状态与说明，联系页始终单独渲染 `ContactChatEntry`，产品卡有自己的 `ProductChatEntry`。访客会话与首消息处理器均未读取部署级可用性配置。仅操作该本地按钮无法关闭访客聊天 HTTP 路径。后续终验需用已有部署配置流程接入独立开关，覆盖真实可用性反馈与访客端新增工作门禁，再在同等负载下重跑启用与关闭两组，确认产品询盘和原联系方式依然可达。
+复用同一 standalone 构建及数据库，先启动 `CHAT_AVAILABLE=0` 测停用，确认所有咨询表计数为零增量，再重启 `CHAT_AVAILABLE=1` 测启用。每次测量设置实际 `M7T4_APP_PID`、`M7T4_PG_PID`、`M7T4_PG_VERSION`，并将模式设为 `disabled` 或 `enabled`。
+
+```sh
+M7T4_CAPACITY_MODE=disabled node --import tsx docs/acceptance/consultation/capacity.ts
+M7T4_DEPLOY_MODE=disabled CHAT_AVAILABLE=0 pnpm test:e2e --config docs/acceptance/consultation/playwright.config.ts
+```
+
+每态同档并发、每档 5 波。每个客户端顺序请求同一产品联系页、申请新访客会话、用原 cookie 提交首条消息、用原 cookie 向原会话追加。对照使用相同初始咨询表计数和相同已签发的会话，记录每端点状态与 p50/p95/p99、峰值在途、应用 RSS 和数据库 postmaster RSS。启用态相应新增会话、咨询正文和通知，停用态四张咨询表保持零增量。独立浏览器套件记录用例执行结果，默认 A3 继续收集既有清单。
+
+## 容量与限制
+
+该对照衡量隔离 Linux 下短时 loopback HTTP 负载。数据库 RSS 只覆盖 postmaster 主进程。真实流量分布、应用多实例、运营轮询、SMTP 连续投递和媒体下载容量需按部署环境实测。开关作用在访客新写入，历史读取依然可用。
+
+<!-- r1-results:begin -->
+
+| 并发 | 停用 POST 状态 | 启用 POST 状态 | 联系页 p95 停用 / 启用 (ms) | 首消息 p95 停用 / 启用 (ms) | 应用峰值 RSS 停用 / 启用 (MiB) |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 503 | 200 | 57.9 / 67 | 13.7 / 135.4 | 241.2 / 251.2 |
+| 8 | 503 | 200 | 359.5 / 406.6 | 45 / 349.6 | 267.5 / 283.6 |
+| 24 | 503 | 200 | 1070.3 / 2144.1 | 135.5 / 5534.7 | 366.4 / 412.8 |
+
+每态采集 660 次 HTTP 请求。四张聊天表的初始计数均为 33。停用零增量，启用新增 165 个会话凭据、165 条咨询、330 条消息与 330 条通知。
+
+启用态四条、停用态一条浏览器用例均通过，retry 为 0。逐例状态、分位延迟、在途并发、接收回执和数据库计数见 [R1 机器可读证据](r1-evidence.json)。
+
+<!-- r1-results:end -->
+
+首次终验的浏览器及旧开关复现保留在 [初次证据](evidence.json)。

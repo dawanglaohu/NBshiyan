@@ -62,10 +62,11 @@ function CatalogLink({ href, className, testId, children }: { href: string; clas
 
 type Labels = { learnMore: string; specsLabel: string; tap: string; drag: string; loading: string; add: string; inquire?: string; details: string; done: string; views: Record<BoxView, string>; viewsLabel: string };
 
-export default function ProductGallery({ items, labels, enableProductChat = false, onModelResult }: {
+export default function ProductGallery({ items, labels, enableProductChat = false, chatAvailable = true, onModelResult }: {
   items: Item[];
   labels: Labels;
   enableProductChat?: boolean;
+  chatAvailable?: boolean;
   onModelResult?: (result: ModelLoadResult) => void;
 }) {
   const locale = useLocale();
@@ -473,7 +474,7 @@ export default function ProductGallery({ items, labels, enableProductChat = fals
                 {linked && <CatalogLink href={catalogHref} className="category-link" testId="category-link">{labels.learnMore}<span className="sr-only"> {p.name}</span></CatalogLink>}
               </div>
               {enableProductChat && (
-                <ProductChatEntry slug={p.slug} name={p.name} open={chatProductSlug === p.slug} onOpenChange={setChatProductSlug} />
+                <ProductChatEntry available={chatAvailable} slug={p.slug} name={p.name} open={chatProductSlug === p.slug} onOpenChange={setChatProductSlug} />
               )}
             </div>
           </article>

@@ -1,7 +1,7 @@
 import { accessSync, constants as fsConstants, realpathSync, statSync } from 'fs';
 import path from 'path';
 import { isProdEnvFrom } from './src/lib/site';
-import { chatRetentionPolicyProblems, policyConfigProblems } from './src/lib/server/config';
+import { chatAvailabilityProblems, chatRetentionPolicyProblems, policyConfigProblems } from './src/lib/server/config';
 import { parseRedisUrl } from './src/lib/server/ratelimit/redis';
 import { dailyCapValid, parseMailbox, smtpBaseConfig } from './src/lib/server/mail/config';
 import { CHAT_NOTIFICATION_HOOK_KEYS } from './src/lib/server/chat/notification-policy';
@@ -77,6 +77,7 @@ export function prodEnvProblems(env: Record<string, string | undefined>, phase: 
       ...runtimeSecretProblems(env),
       ...policyConfigProblems(),
       ...chatRetentionPolicyProblems(),
+      ...chatAvailabilityProblems(env),
     );
   }
   return problems.sort();

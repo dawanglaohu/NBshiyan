@@ -50,14 +50,21 @@ async function catalog(page: Page, locale: View['locale']) {
   return card;
 }
 
-async function submitInquiry(page: Page, card: Locator, locale: View['locale']) {
+async function submitInquiry(page: Page, card: Locator, locale: View['locale'], viaEmailEntry = false) {
   await act(page, card.getByTestId('inquire-product'));
   await expect(page).toHaveURL('/' + locale + '/contact?product=' + SLUG);
   await expect(page.getByTestId('inquiry-product-context')).toBeVisible();
-  await expect(page.locator('#inquiry-email-entry')).toBeVisible();
+  const emailEntry = page.locator('#inquiry-email-entry');
+  await expect(emailEntry).toBeVisible();
   const next = page.locator('.iq-actions button[type="submit"]');
-  await act(page, next);
-  await act(page, next);
+  if (viaEmailEntry) {
+    await act(page, emailEntry);
+    await expect(page.locator('#iq-email')).toBeFocused();
+    await evidence(page, process.env.M7T4_EVIDENCE_DIR, 'r1-disabled-email');
+  } else {
+    await act(page, next);
+    await act(page, next);
+  }
   await page.locator('#iq-name').fill('Consultation QA');
   await page.locator('#iq-email').fill('consultation-' + randomUUID() + '@example.test');
   await page.locator('#iq-company').fill('Packaging QA');
@@ -201,7 +208,9 @@ if (process.env.M7T4_ACCEPTANCE === '1') {
   });
 
   test.afterAll(async () => db?.$disconnect());
+}
 
+if (process.env.M7T4_ACCEPTANCE === '1' && process.env.M7T4_DEPLOY_MODE !== 'disabled') {
   for (const [index, view] of VIEWS.entries()) {
     test.describe(view.locale + ' ' + view.width, () => {
       test.use({ isMobile: view.width === 390, hasTouch: view.width === 390 });
@@ -358,5 +367,84 @@ if (process.env.M7T4_ACCEPTANCE === '1') {
     } finally {
       await operator.context().close();
     }
+  });
+}
+
+if (process.env.M7T4_ACCEPTANCE === '1' && process.env.M7T4_DEPLOY_MODE === 'disabled') {
+  test('R1 disabled deployment rejects new and retained visitor writes while product inquiry still persists', async ({ page }, info) => {
+    test.setTimeout(180_000);
+    const fixture = process.env.M7T4_CAPACITY_SESSIONS;
+    if (!fixture) throw new Error('Provide the visitor sessions issued before the deployment switch was turned off');
+    const [previous] = JSON.parse(await readFile(fixture, 'utf8')) as { cookie: string; conversationId: string; messageId: string }[];
+    expect(previous.cookie).toMatch(/^pj_chat=[A-Za-z0-9_-]+$/);
+
+    const snapshot = () => db.$transaction([
+      db.chatVisitorSession.count(),
+      db.chatConversation.count(),
+      db.chatMessage.count(),
+      db.chatNotification.count(),
+      db.chatMessage.findMany({
+        where: { conversationId: previous.conversationId }, select: { id: true, seq: true }, orderBy: { seq: 'asc' },
+      }),
+      db.chatNotification.findMany({
+        where: { conversationId: previous.conversationId }, select: { id: true, status: true }, orderBy: { id: 'asc' },
+      }),
+    ]);
+    const before = await snapshot();
+    expect(before[4]).toEqual([{ id: previous.messageId, seq: 1 }]);
+    expect(before[5]).toHaveLength(1);
+
+    const requestHeaders = { Origin: BASE, Cookie: previous.cookie };
+    const readable = await page.request.get(API + '/' + previous.conversationId + '?afterSeq=0', { headers: requestHeaders });
+    expect(readable.status()).toBe(200);
+    expect(ChatSyncDTOSchema.parse(await readable.json()).messages).toEqual([
+      expect.objectContaining({ id: previous.messageId, seq: 1 }),
+    ]);
+    const first = { clientConversationId: randomUUID(), clientMessageId: randomUUID(),
+      locale: 'en', bodyText: 'A disabled consultation must not persist.', productSlug: SLUG, sourcePath: '/en/products' };
+    const append = { clientMessageId: randomUUID(), bodyText: 'A disabled append must not persist.' };
+    const requests = [
+      { endpoint: '/api/chat/session', data: { locale: 'en' }, headers: { Origin: BASE } },
+      { endpoint: '/api/chat/session', data: { locale: 'en' }, headers: requestHeaders },
+      { endpoint: API, data: first, headers: requestHeaders },
+      { endpoint: API + '/' + previous.conversationId + '/messages', data: append, headers: requestHeaders },
+    ];
+    const rejections = [];
+    for (const { endpoint, data, headers } of requests) {
+      const response = await page.request.post(endpoint, { headers, data });
+      expect(response.status()).toBe(503);
+      expect(await response.json()).toMatchObject({ error: 'service_unavailable', requestId: expect.any(String) });
+      expect(response.headers()['cache-control']).toBe('private, no-store');
+      expect(response.headers()['set-cookie']).toBeUndefined();
+      rejections.push({ endpoint, retainedCookie: 'Cookie' in headers, status: response.status() });
+    }
+
+    await configureVisitor(page, VIEWS[0], 40);
+    const traffic: Request[] = [];
+    page.on('request', (request) => traffic.push(request));
+    const card = await catalog(page, 'en');
+    await expect(card.getByTestId('chat-product-unavailable')).toBeVisible();
+    await expect(card.getByTestId('chat-product-unavailable')).toHaveText('Human messaging is temporarily unavailable.');
+    await expect(card.getByTestId('chat-product')).toHaveCount(0);
+    await expect(card.getByTestId('inquire-product')).toBeVisible();
+    await evidence(page, process.env.M7T4_EVIDENCE_DIR, 'r1-disabled-product');
+    const ref = await submitInquiry(page, card, 'en', true);
+    await expect(page.getByTestId('contact-chat-unavailable')).toBeVisible();
+    await expect(page.getByTestId('contact-chat-unavailable')).toHaveText('Human messaging is temporarily unavailable.');
+    await expect(page.getByTestId('contact-human-chat')).toHaveCount(0);
+    await expect(page.locator('#contact-chat-switch')).toHaveCount(0);
+    await expect(page.getByTestId('chat-panel')).toHaveCount(0);
+    expect(traffic.filter((request) => new URL(request.url()).pathname.startsWith('/api/chat/'))).toEqual([]);
+    const inquiry = await db.inquiry.findUniqueOrThrow({ where: { ref }, include: { items: true } });
+    expect(inquiry).toMatchObject({ locale: 'en', source: 'WIZARD', items: [expect.objectContaining({ productSlug: SLUG })] });
+    const after = await snapshot();
+    expect(after).toEqual(before);
+    await evidence(page, process.env.M7T4_EVIDENCE_DIR, 'r1-disabled-inquiry');
+    await info.attach('deployment-switch', {
+      contentType: 'application/json',
+      body: JSON.stringify({ rejections, retainedRead: readable.status(), originalMessageId: previous.messageId,
+        inquiry: { ref, status: 201, productSlug: SLUG, emailEntryFocused: true },
+        before: before.slice(0, 4), after: after.slice(0, 4) }),
+    });
   });
 }

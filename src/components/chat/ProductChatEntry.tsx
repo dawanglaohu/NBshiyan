@@ -13,13 +13,14 @@ import type { ChatDraft, PersistedChatThreadState } from './ChatContainer';
 const ChatContainer = dynamic(() => import('./ChatContainer'), { ssr: false });
 
 type ProductChatEntryProps = {
+  available: boolean;
   slug: string;
   name: string;
   open: boolean;
   onOpenChange: (slug: string | null) => void;
 };
 
-export default function ProductChatEntry({ slug, name, open, onOpenChange }: ProductChatEntryProps) {
+export default function ProductChatEntry({ available, slug, name, open, onOpenChange }: ProductChatEntryProps) {
   const t = useTranslations('Chat');
   const locale = useLocale() === 'ru' ? 'ru' : 'en';
   const pathname = usePathname();
@@ -28,6 +29,10 @@ export default function ProductChatEntry({ slug, name, open, onOpenChange }: Pro
   const buttonRef = useRef<HTMLButtonElement | null>(null);
   const draftRef = useRef<ChatDraft | null>(null);
   const [thread, setThread] = useState<PersistedChatThreadState | null>(null);
+
+  if (!available) {
+    return <p role="status" data-testid="chat-product-unavailable" data-slug={slug}>{t('deploymentUnavailable')}</p>;
+  }
 
   return (
     <>

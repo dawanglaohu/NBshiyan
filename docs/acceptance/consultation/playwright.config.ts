@@ -18,7 +18,7 @@ export default defineConfig({
   ...standalone,
   testDir: path.join(root, 'e2e'),
   testMatch: 'visitor-consultation-integration.spec.ts',
-  globalSetup: path.join(root, 'e2e/global-setup.ts'),
+  globalSetup: process.env.M7T4_DEPLOY_MODE === 'disabled' ? undefined : path.join(root, 'e2e/global-setup.ts'),
   outputDir: path.join(process.env.M7T4_EVIDENCE_DIR ?? path.join(root, 'test-results'), 'consultation'),
   webServer,
   workers: 1,
