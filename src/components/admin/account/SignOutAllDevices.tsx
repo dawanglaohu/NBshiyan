@@ -5,10 +5,10 @@ import enMessages from '../../../../messages/en.json';
 import ruMessages from '../../../../messages/ru.json';
 import { Button, Dialog, Status } from '@/components/ui';
 import { getAccount, logoutAllDevices } from '@/lib/client/account';
-import type { ClientApiFailure, ClientLocale } from '@/lib/client/api-errors';
+import type { ClientLocale } from '@/lib/client/api-errors';
 import type { AccountDTO } from '@/lib/contracts/account';
 import styles from '@/app/admin/account/account.module.css';
-import ReauthDialog, { type ReauthRateLimit } from './ReauthDialog';
+import ReauthDialog, { outcomeUnknown, type ReauthRateLimit } from './ReauthDialog';
 
 type Props = {
   locale: ClientLocale;
@@ -17,12 +17,6 @@ type Props = {
   rateLimit: ReauthRateLimit | null;
   onRateLimitChange: (limit: ReauthRateLimit | null) => void;
 };
-
-function hasUnknownOutcome(failure: ClientApiFailure) {
-  const { status } = failure;
-  return failure.action === 'unconfirmed' || status === 408
-    || (status !== undefined && (status >= 500 || (status >= 200 && status < 300)));
-}
 
 export default function SignOutAllDevices({ locale, disabled, onSessionLost, rateLimit, onRateLimitChange }: Props) {
   const copy = (locale === 'ru' ? ruMessages : enMessages).AdminDevices;
@@ -47,7 +41,7 @@ export default function SignOutAllDevices({ locale, disabled, onSessionLost, rat
       onSessionLost();
       return;
     }
-    if (!hasUnknownOutcome(result)) return result;
+    if (!outcomeUnknown(result)) return result;
 
     // The write may have committed even if the browser never received the cookie deletion.
     const account = await getAccount({ locale, signal });

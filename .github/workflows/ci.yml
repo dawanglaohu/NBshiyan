@@ -903,7 +903,7 @@ jobs:
           grep -Fqx $'tests/admin-self-rebind.db.test.ts\tpass=17\tfail=0\tskip=0\ttodo=0\tcancelled=0' /tmp/m3t20-http-gate.txt
       # 各段使用同一构建产物并独立启动应用，逐源用例另用空白 PG 数据库。
       # 建单源码预算 5/3/3，认证源码预算 29/7/7；不是服务器请求实测计数。
-      - name: 核对 A3 收集分区并准备执行器（277 + 14 + 14 + 2 + 1 = 308）
+      - name: 核对 A3 收集分区并准备执行器（284 + 14 + 14 + 2 + 1 = 315）
         id: e2e_partition
         shell: bash
         run: |
@@ -940,9 +940,9 @@ jobs:
             groups[name] = rows;
             assert.equal(new Set(rows.map(row => row.key)).size, rows.length, `${name}: duplicate tests`);
           }
-          assert.deepEqual(Object.fromEntries(Object.entries(groups).map(([name, rows]) => [name, rows.length])), { all: 308, main: 277, model: 14, consent: 14, errors: 2, flow: 1 });
+          assert.deepEqual(Object.fromEntries(Object.entries(groups).map(([name, rows]) => [name, rows.length])), { all: 315, main: 284, model: 14, consent: 14, errors: 2, flow: 1 });
           const parts = [...groups.main, ...groups.model, ...groups.consent, ...groups.errors, ...groups.flow].map(row => row.key);
-          assert.equal(new Set(parts).size, 308, 'Partitions overlap');
+          assert.equal(new Set(parts).size, 315, 'Partitions overlap');
           assert.deepEqual(parts.sort(), groups.all.map(row => row.key).sort(), 'Partitions omit or change tests');
           const errors = [
             'E1 真实 400：搜索 101 字符 / 备注 5001 字符错误与纠正恢复',
@@ -989,6 +989,14 @@ jobs:
             ...Array(3).fill('E-13: a verified administrator issues one permit from another account row'),
             'E-73: cancel is silent and a committed permit with lost response stays one issuance after reload',
           ].sort());
+          const signout = groups.main.filter(row => row.file === 'admin-signout-all.spec.ts');
+          assert.deepEqual(signout.map(row => row.title).sort(), [
+            ...[1920, 1440, 390].map(width => 'cancel and sign out both real browsers at ' + width),
+            'M3-T13 rejects expiry and the wrong purpose without signing either browser out',
+            'M3-T13 verifies a committed write with a lost reply without replay',
+            'M3-T13 verifies a write interrupted before sending without replay',
+            'M3-T13 ordinary shell sign-out uses Auth.js and invalidates only the current cookie',
+          ].sort());
           const devices = groups.main.filter(row => row.file === 'admin-device-list-revoke.spec.ts');
           assert.deepEqual(devices.map(row => row.title).sort(), [
             'M3-T8 two cursor pages return each owned ID exactly once',
@@ -1007,7 +1015,7 @@ jobs:
           const enrollment = groups.main.filter(row => row.file === 'admin-enrollment-ui.spec.ts');
           assert.deepEqual(enrollment.map(row => row.title).sort(), [process.env.A3_ENROLLMENT_ENTRY, process.env.A3_ENROLLMENT_LIFECYCLE].sort());
           writeFileSync('e2e-evidence/collection/partition.json', JSON.stringify(groups, null, 2) + '\n');
-          console.log('A3_COLLECTION all=308 main=277 model=14 consent=14 errors=2 flow=1 disjoint=true complete=true');
+          console.log('A3_COLLECTION all=315 main=284 model=14 consent=14 errors=2 flow=1 disjoint=true complete=true');
           console.log('A3_STATS_CORE_API_COLLECTED file=stats-core-api.spec.ts segment=main count=1');
           EOF
           driver_dir=$(mktemp -d "${RUNNER_TEMP:?}/nbshiyan-e2e-a3.XXXXXXXX")
@@ -1029,7 +1037,7 @@ jobs:
           set -Eeuo pipefail
           segment=${1:?SEGMENT_REQUIRED}
           # A3 主分区的独立子段各用一个应用进程，隔离限流和测试数据。
-          mapfile -t main_files < <(ls e2e/*.spec.ts | grep -v -E '/(model-events|analytics-consent|consent-writes|stats-core-api|stats-page|stats-source-states|admin-login-ui|chat-operator-inbox|chat-human-roundtrip|product-contact|admin-enrollment-ui|admin-personal-security)\.spec\.ts$')
+          mapfile -t main_files < <(ls e2e/*.spec.ts | grep -v -E '/(model-events|analytics-consent|consent-writes|stats-core-api|stats-page|stats-source-states|admin-login-ui|chat-operator-inbox|chat-human-roundtrip|product-contact|admin-enrollment-ui|admin-personal-security|admin-signout-all)\.spec\.ts$')
           enrollment_title=
           case "$segment" in
             main-enrollment-entry) enrollment_title="$A3_ENROLLMENT_ENTRY" ;;
@@ -1044,6 +1052,7 @@ jobs:
               args=(e2e/admin-enrollment-ui.spec.ts --grep "${enrollment_title}$" --reporter=list,json) ;;
             main-chat-inbox) args=(e2e/chat-operator-inbox.spec.ts --reporter=list,json) ;;
             main-chat-roundtrip) args=(e2e/chat-human-roundtrip.spec.ts --reporter=list,json) ;;
+            main-signout-all) args=(e2e/admin-signout-all.spec.ts --reporter=list,json) ;;
             main-personal-security) args=(e2e/admin-personal-security.spec.ts --reporter=list,json) ;;
             main-product-contact) args=(e2e/product-contact.spec.ts --reporter=list,json) ;;
             m7t3-analytics) args=(e2e/analytics-integration.spec.ts --reporter=list,json) ;;
@@ -1073,7 +1082,7 @@ jobs:
           node "$A3_DRIVER_DIR/ports.cjs" > "$evidence/port-before.log" 2>&1
           [[ ! -e .next/standalone-server.log && ! -e "$evidence/standalone-server.log" ]] || { echo 'A3_STALE_SERVER_LOG' >&2; exit 1; }
           export PLAYWRIGHT_HTML_OUTPUT_DIR="playwright-report/$segment" PLAYWRIGHT_HTML_OPEN=never
-          if [[ "$segment" == main || "$segment" == main-stats-source-states || "$segment" == main-chat-inbox || "$segment" == main-chat-roundtrip || "$segment" == main-product-contact || "$segment" == main-personal-security || "$segment" == m7t3-analytics || -n "$enrollment_title" ]]; then
+          if [[ "$segment" == main || "$segment" == main-stats-source-states || "$segment" == main-chat-inbox || "$segment" == main-chat-roundtrip || "$segment" == main-product-contact || "$segment" == main-signout-all || "$segment" == main-personal-security || "$segment" == m7t3-analytics || -n "$enrollment_title" ]]; then
             export PLAYWRIGHT_JSON_OUTPUT_NAME="$evidence/playwright.json"
           fi
           set +e
@@ -1093,6 +1102,7 @@ jobs:
           stats_source_status=0
           chat_inbox_status=0
           chat_roundtrip_status=0
+          signout_all_status=0
           personal_security_status=0
           product_contact_status=0
           enrollment_status=0
@@ -1205,7 +1215,7 @@ jobs:
               stats_source_status=1
             fi
           fi
-          if [[ "$segment" == main-chat-inbox || "$segment" == main-chat-roundtrip || "$segment" == main-product-contact || "$segment" == main-personal-security ]]; then
+          if [[ "$segment" == main-chat-inbox || "$segment" == main-chat-roundtrip || "$segment" == main-product-contact || "$segment" == main-signout-all || "$segment" == main-personal-security ]]; then
             if ! node --input-type=module - "$evidence/playwright.json" "$evidence" "$segment" <<'NODE'
           import assert from 'node:assert/strict';
           import { readFileSync, writeFileSync } from 'node:fs';
@@ -1213,6 +1223,7 @@ jobs:
           const { file, count, marker, proof } = {
             'main-chat-inbox': { file: 'chat-operator-inbox.spec.ts', count: 3, marker: 'M4T6_CHAT_INBOX', proof: 'chat-inbox.txt' },
             'main-chat-roundtrip': { file: 'chat-human-roundtrip.spec.ts', count: 5, marker: 'M4T14_CHAT_ROUNDTRIP', proof: 'chat-roundtrip.txt' },
+            'main-signout-all': { file: 'admin-signout-all.spec.ts', count: 7, marker: 'M3T13_SIGNOUT_ALL', proof: 'signout-all.txt' },
             'main-personal-security': { file: 'admin-personal-security.spec.ts', count: 7, marker: 'M3T12_PERSONAL_SECURITY', proof: 'personal-security.txt' },
             'main-product-contact': { file: 'product-contact.spec.ts', count: 5, marker: 'M2T8_PRODUCT_CONTACT', proof: 'product-contact.txt' },
           }[segment];
@@ -1247,6 +1258,7 @@ jobs:
               case "$segment" in
                 main-chat-inbox) chat_inbox_status=1 ;;
                 main-chat-roundtrip) chat_roundtrip_status=1 ;;
+                main-signout-all) signout_all_status=1 ;;
                 main-personal-security) personal_security_status=1 ;;
                 main-product-contact) product_contact_status=1 ;;
               esac
@@ -1283,8 +1295,8 @@ jobs:
           release_status=0
           node "$A3_DRIVER_DIR/ports.cjs" > "$evidence/port-after.log" 2>&1 || release_status=$?
           if [[ "$release_status" == 0 ]]; then printf 'released=true\n' >> "$GITHUB_OUTPUT"; fi
-          printf 'test_exit=%s\ncapture_exit=%s\nlog_exit=%s\nrum_exit=%s\nstats_core_exit=%s\nstats_source_exit=%s\nchat_inbox_exit=%s\nchat_roundtrip_exit=%s\nproduct_contact_exit=%s\npersonal_security_exit=%s\nenrollment_exit=%s\nmain_execution_exit=%s\nrelease_exit=%s\n' "$test_status" "$capture_status" "$log_status" "$rum_status" "$stats_core_status" "$stats_source_status" "$chat_inbox_status" "$chat_roundtrip_status" "$product_contact_status" "$personal_security_status" "$enrollment_status" "$main_execution_status" "$release_status" > "$evidence/result.txt"
-          if (( test_status != 0 || capture_status != 0 || log_status != 0 || rum_status != 0 || stats_core_status != 0 || stats_source_status != 0 || chat_inbox_status != 0 || chat_roundtrip_status != 0 || product_contact_status != 0 || personal_security_status != 0 || enrollment_status != 0 || main_execution_status != 0 || release_status != 0 )); then exit 1; fi
+          printf 'test_exit=%s\ncapture_exit=%s\nlog_exit=%s\nrum_exit=%s\nstats_core_exit=%s\nstats_source_exit=%s\nchat_inbox_exit=%s\nchat_roundtrip_exit=%s\nproduct_contact_exit=%s\npersonal_security_exit=%s\nsignout_all_exit=%s\nenrollment_exit=%s\nmain_execution_exit=%s\nrelease_exit=%s\n' "$test_status" "$capture_status" "$log_status" "$rum_status" "$stats_core_status" "$stats_source_status" "$chat_inbox_status" "$chat_roundtrip_status" "$product_contact_status" "$personal_security_status" "$signout_all_status" "$enrollment_status" "$main_execution_status" "$release_status" > "$evidence/result.txt"
+          if (( test_status != 0 || capture_status != 0 || log_status != 0 || rum_status != 0 || stats_core_status != 0 || stats_source_status != 0 || chat_inbox_status != 0 || chat_roundtrip_status != 0 || product_contact_status != 0 || personal_security_status != 0 || signout_all_status != 0 || enrollment_status != 0 || main_execution_status != 0 || release_status != 0 )); then exit 1; fi
           EOF
           {
             printf 'A3_DRIVER_DIR=%s\n' "$driver_dir"
@@ -1348,7 +1360,7 @@ jobs:
           assert.deepEqual(test.results.map(({ retry, status }) => ({ retry, status })), [{ retry: 0, status: 'passed' }]);
           console.log('M7T3_CHROMIUM_EXECUTED file=e2e/analytics-integration.spec.ts passed=1 skipped=0');
           NODE
-      - name: Playwright A3 运营收件箱（3/277，独立数据库与应用进程）
+      - name: Playwright A3 运营收件箱（3/284，独立数据库与应用进程）
         id: e2e_chat_inbox
         if: ${{ !cancelled() && steps.e2e_partition.outcome == 'success' }}
         shell: bash
@@ -1358,7 +1370,7 @@ jobs:
           export DATABASE_URL=postgresql://postgres:postgres@localhost:5432/m4t6_chat_inbox_e2e
           pnpm exec prisma db push --skip-generate
           bash "$A3_DRIVER_DIR/run.sh" main-chat-inbox
-      - name: Playwright A3 人工咨询闭环（5/277，独立数据库、应用进程与测试 cron）
+      - name: Playwright A3 人工咨询闭环（5/284，独立数据库、应用进程与测试 cron）
         id: e2e_chat_roundtrip
         if: ${{ !cancelled() && steps.e2e_partition.outcome == 'success' && steps.e2e_chat_inbox.outputs.released == 'true' }}
         shell: bash
@@ -1370,7 +1382,7 @@ jobs:
           export DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5432/m4t14_e2e_roundtrip
           pnpm exec prisma db push --skip-generate
           bash "$A3_DRIVER_DIR/run.sh" main-chat-roundtrip
-      - name: Playwright A3 产品咨询闭环（5/277，独立数据库与应用进程）
+      - name: Playwright A3 产品咨询闭环（5/284，独立数据库与应用进程）
         id: e2e_product_contact
         if: ${{ !cancelled() && steps.e2e_partition.outcome == 'success' && steps.e2e_chat_roundtrip.outputs.released == 'true' }}
         shell: bash
@@ -1380,37 +1392,42 @@ jobs:
           export DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5432/m2t8_e2e_product_contact
           pnpm exec prisma db push --skip-generate
           bash "$A3_DRIVER_DIR/run.sh" main-product-contact
-      - name: Playwright A3 个人安全（7/277，独立应用进程）
+      - name: Playwright A3 个人安全（7/284，独立应用进程）
         id: e2e_personal_security
         if: ${{ !cancelled() && steps.e2e_partition.outcome == 'success' && steps.e2e_product_contact.outputs.released == 'true' }}
         shell: bash
         run: bash "$A3_DRIVER_DIR/run.sh" main-personal-security
-      - name: Playwright A3 主段（248/277，含同次 RUM 检查）
-        id: e2e_main
+      - name: Playwright A3 退出全部设备（7/284，独立应用进程）
+        id: e2e_signout_all
         if: ${{ !cancelled() && steps.e2e_partition.outcome == 'success' && steps.e2e_personal_security.outputs.released == 'true' }}
         shell: bash
+        run: bash "$A3_DRIVER_DIR/run.sh" main-signout-all
+      - name: Playwright A3 主段（248/284，含同次 RUM 检查）
+        id: e2e_main
+        if: ${{ !cancelled() && steps.e2e_partition.outcome == 'success' && steps.e2e_signout_all.outputs.released == 'true' }}
+        shell: bash
         run: bash "$A3_DRIVER_DIR/run.sh" main
-      - name: Playwright A3 主段统计用例（3/277，独立应用进程）
+      - name: Playwright A3 主段统计用例（3/284，独立应用进程）
         id: e2e_main_stats
         if: ${{ !cancelled() && steps.e2e_partition.outcome == 'success' && steps.e2e_main.outputs.released == 'true' }}
         shell: bash
         run: bash "$A3_DRIVER_DIR/run.sh" main-stats
-      - name: Playwright A3 主段登录界面用例（3/277，独立应用进程）
+      - name: Playwright A3 主段登录界面用例（3/284，独立应用进程）
         id: e2e_main_login
         if: ${{ !cancelled() && steps.e2e_partition.outcome == 'success' && steps.e2e_main_stats.outputs.released == 'true' }}
         shell: bash
         run: bash "$A3_DRIVER_DIR/run.sh" main-login
-      - name: Playwright A3 普通首次绑定（1/277，独立应用进程）
+      - name: Playwright A3 普通首次绑定（1/284，独立应用进程）
         id: e2e_enrollment_entry
         if: ${{ !cancelled() && steps.e2e_partition.outcome == 'success' && steps.e2e_main_login.outputs.released == 'true' }}
         shell: bash
         run: bash "$A3_DRIVER_DIR/run.sh" main-enrollment-entry
-      - name: Playwright A3 历史邀请离页清理（1/277，独立应用进程）
+      - name: Playwright A3 历史邀请离页清理（1/284，独立应用进程）
         id: e2e_enrollment_lifecycle
         if: ${{ !cancelled() && steps.e2e_partition.outcome == 'success' && steps.e2e_enrollment_entry.outputs.released == 'true' }}
         shell: bash
         run: bash "$A3_DRIVER_DIR/run.sh" main-enrollment-lifecycle
-      - name: Playwright A3 逐源状态用例（1/277，独立数据库与应用进程）
+      - name: Playwright A3 逐源状态用例（1/284，独立数据库与应用进程）
         id: e2e_source_states
         if: ${{ !cancelled() && steps.e2e_partition.outcome == 'success' && steps.e2e_enrollment_lifecycle.outputs.released == 'true' }}
         shell: bash
@@ -1453,6 +1470,7 @@ jobs:
           CHAT_INBOX_OUTCOME: ${{ steps.e2e_chat_inbox.outcome }}
           CHAT_ROUNDTRIP_OUTCOME: ${{ steps.e2e_chat_roundtrip.outcome }}
           PERSONAL_SECURITY_OUTCOME: ${{ steps.e2e_personal_security.outcome }}
+          SIGNOUT_ALL_OUTCOME: ${{ steps.e2e_signout_all.outcome }}
           PRODUCT_CONTACT_OUTCOME: ${{ steps.e2e_product_contact.outcome }}
           MODEL_OUTCOME: ${{ steps.e2e_model.outcome }}
           CONSENT_OUTCOME: ${{ steps.e2e_consent.outcome }}
@@ -1467,13 +1485,14 @@ jobs:
           CHAT_INBOX_RELEASED: ${{ steps.e2e_chat_inbox.outputs.released }}
           CHAT_ROUNDTRIP_RELEASED: ${{ steps.e2e_chat_roundtrip.outputs.released }}
           PERSONAL_SECURITY_RELEASED: ${{ steps.e2e_personal_security.outputs.released }}
+          SIGNOUT_ALL_RELEASED: ${{ steps.e2e_signout_all.outputs.released }}
           PRODUCT_CONTACT_RELEASED: ${{ steps.e2e_product_contact.outputs.released }}
           MODEL_RELEASED: ${{ steps.e2e_model.outputs.released }}
           CONSENT_RELEASED: ${{ steps.e2e_consent.outputs.released }}
           ERRORS_RELEASED: ${{ steps.e2e_errors.outputs.released }}
           FLOW_RELEASED: ${{ steps.e2e_flow.outputs.released }}
         run: |
-          for segment in MAIN STATS LOGIN ENROLLMENT_ENTRY ENROLLMENT_LIFECYCLE SOURCE_STATES CHAT_INBOX CHAT_ROUNDTRIP PRODUCT_CONTACT PERSONAL_SECURITY MODEL CONSENT ERRORS FLOW; do
+          for segment in MAIN STATS LOGIN ENROLLMENT_ENTRY ENROLLMENT_LIFECYCLE SOURCE_STATES CHAT_INBOX CHAT_ROUNDTRIP PRODUCT_CONTACT PERSONAL_SECURITY SIGNOUT_ALL MODEL CONSENT ERRORS FLOW; do
             outcome="${segment}_OUTCOME"
             released="${segment}_RELEASED"
             [[ ${!outcome} == success && ${!released} == true ]] || { echo "A3_SEGMENT_FAILED_OR_MISSING:$segment" >&2; exit 1; }
@@ -1487,10 +1506,11 @@ jobs:
           grep -Fxq 'M4T14_CHAT_ROUNDTRIP_PASSED=5' e2e-evidence/main-chat-roundtrip/chat-roundtrip.txt || { echo 'A3_M4T14_CHAT_ROUNDTRIP_EVIDENCE_MISSING' >&2; exit 1; }
           grep -Fxq 'M2T8_PRODUCT_CONTACT_PASSED=5' e2e-evidence/main-product-contact/product-contact.txt || { echo 'A3_M2T8_PRODUCT_CONTACT_EVIDENCE_MISSING' >&2; exit 1; }
           grep -Fxq 'M3T12_PERSONAL_SECURITY_PASSED=7' e2e-evidence/main-personal-security/personal-security.txt || { echo 'A3_M3T12_PERSONAL_SECURITY_EVIDENCE_MISSING' >&2; exit 1; }
+          grep -Fxq 'M3T13_SIGNOUT_ALL_PASSED=7' e2e-evidence/main-signout-all/signout-all.txt || { echo 'A3_M3T13_SIGNOUT_ALL_EVIDENCE_MISSING' >&2; exit 1; }
           grep -Fxq 'M7T1_VISITOR_MEDIA_EXECUTED passed=4 skipped=0 retry=0 flaky=0 unexpected=0' e2e-evidence/main/visitor-media.txt || { echo 'A3_M7T1_VISITOR_MEDIA_EVIDENCE_MISSING' >&2; exit 1; }
           grep -Fxq 'M3T8_DEVICE_LIST_REVOKE_EXECUTED passed=4 skipped=0 retry=0 flaky=0 unexpected=0' e2e-evidence/main/device-list-revoke.txt || { echo 'A3_M3T8_DEVICE_LIST_REVOKE_EVIDENCE_MISSING' >&2; exit 1; }
           grep -Fxq 'M3T9_TARGET_RECOVERY_EXECUTED passed=4 skipped=0 retry=0 flaky=0 unexpected=0' e2e-evidence/main/target-recovery.txt || { echo 'A3_M3T9_TARGET_RECOVERY_EVIDENCE_MISSING' >&2; exit 1; }
-          echo 'A3_SUMMARY segments=14 released=14 personal_security_passed=7 chat_roundtrip_passed=5 product_contact_passed=5 visitor_media_passed=4 visitor_media_skipped=0 device_list_revoke_passed=4'
+          echo 'A3_SUMMARY segments=15 released=15 signout_all_passed=7 personal_security_passed=7 chat_roundtrip_passed=5 product_contact_passed=5 visitor_media_passed=4 visitor_media_skipped=0 device_list_revoke_passed=4'
       - if: always()
         uses: actions/upload-artifact@v4
         with:

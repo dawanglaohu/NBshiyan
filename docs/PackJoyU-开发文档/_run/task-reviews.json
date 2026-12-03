@@ -523,13 +523,15 @@
   },
   "M3-T13": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "9ea3e7e471c933b0c882b4d733a58c4815e4f9cdbe3f78439b40a8b0581c17f2",
+    "contractHash": "2421c99c90bc781c8773cd672f38e1a29e719eba2c21c38eee6e95d77d4c7b7d",
     "evidence": [
-      "固定对象：L bed4436b7bb26d67583373c24777eb2953f19cc3 / tree ace1e3fc305c882758b406ffb2cd00d5012aea0c / 唯一父 K 81cdb260224d359bb04bb6d35306c2e944a6958f；task/M5-T4 工作树 clean；本登记只写本补丁证据、task-reviews 与正常派生，不改 task-contracts.json、任务状态、源码/测试/CI/包锁/schema 与生成器。",
-      "本键为传播变更：契约对象在 K→L 逐字节相同（对象摘要 6d19b0cdcb357b71 = 6d19b0cdcb357b71）；provides=1/requires=3/sections=14/supportPaths=5/outputPaths=1 全为原值；当前契约 hash 9ea3e7e471c933b0c882b4d733a58c4815e4f9cdbe3f78439b40a8b0581c17f2 变化仅因依赖闭包含 M5-T4（经 M3-T12 → M3-T11 → M3-T6 → M6-T4 → M6-T6 → M5-T4），能力与接口未变。",
-      "范围限定：本记录只是 L 当前契约语义复核，不证明该任务已实现、不改变其 todo/status；M5-T4 亦不证明真实 PG 用例 15./16. 通过、不证明新 CI 转绿；未重验 P2/O1 或旧 43，未顺手清理既有 stale。"
+      "19 节 M3-T13 的三个前置分别提供设备页、本人验证对话框和退出全部设备 API。任务仍为 integration，从首页页脚经登录、个人信息到设备页；13 节 E-03、E-73、E-74 和 17 节真实浏览器与 PostgreSQL 验收保持原要求。",
+      "设备页直接消费 GET devices、共享 ReauthDialog 和账号 client 的 SignedOutDTO。device-management.ts 的 logoutAll 在一次事务中校验核销并撤销旧设备；action-grant.ts 对 purpose、user、sid、sv、未用和严格大于当前时刻的期限做检查。",
+      "补丁仅补充四处支持路径。共享对话框与全设备退出使用相同的回执不明判定。基于 main 5738773a 的 308/277，七条用例属于主分区，目标总数为 315/284；普通主段仍为 248 条。独立应用进程按用例身份、实际状态、零跳过及零重试验证七条并交汇总检查。",
+      "e2e/admin-signout-all.spec.ts:223、308、346、382 分别覆盖取消与双设备成功、无效授权、两种结果不明及普通退出。实录 13f9c9f4 的三份 GIF 与发布的 Git blob 一致；固定弹窗额外核实单列、宽度、间距、padding、无横向溢出。三尺寸 work/form 探针均找到内容。",
+      "七个受影响契约中，仅 M3-T13 的 definition/effectivePaths 变化；其余六项逐项比对 context 和 effectivePaths 均相同，仅上游哈希传播。"
     ],
-    "reviewed": "2026-11-11T05:34:58.660575+00:00",
+    "reviewed": "2026-12-03T10:39:41.813603+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
@@ -1144,12 +1146,12 @@
   },
   "M7-T10": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "c5306a4da034c5027e9f97379ffeddb7326189a286c4b275ca462502cbf1f20e",
+    "contractHash": "5442be89109befb65d476d340294db5607630b775ea63ee9fa1ed1a25b219887",
     "evidence": [
-      "M7-T10 的补丁前后 context、effectivePaths 与其余契约字段逐项相同；变更仅由上游契约哈希传播。核对 19 节任务行、前置能力、交付阶段及 13/17 要求，继续沿用原验收条款。",
-      "revalidation 标记只含 providers；与 origin/main 对比 package.json:43 的 Zod 版本、锁文件、空豁免表、严格契约和 tests/contracts-foundation.test.ts 的文件无差异。M3-T9 继续从共享契约导入 RecoveryAuthorizationRequestSchema 和 RecoveryPermitDTOSchema。"
+      "补丁标记只含 providers。与补丁前的契约比较，本任务的 context、有效路径、验收与边界均相同，只有上游契约哈希改变。",
+      "与 main 5738773a 比对，package.json、pnpm-lock.yaml、scripts/audit-exceptions.json、src/lib/contracts、tests/contracts-foundation.test.ts 均无差异。本任务从共享账号契约导入 LogoutAllRequest 和 SignedOutDTOSchema。"
     ],
-    "reviewed": "2026-12-03T08:48:53.852520+00:00",
+    "reviewed": "2026-12-03T10:40:37.978799+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
