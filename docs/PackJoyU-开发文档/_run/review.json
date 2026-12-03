@@ -191,15 +191,6 @@
     {
       "code": "H12",
       "level": "WARN",
-      "msg": "M7-T4 疑似接线任务未列注册点（命中：/api/）",
-      "taskIds": [
-        "M7-T4"
-      ],
-      "where": "M7-T4"
-    },
-    {
-      "code": "H12",
-      "level": "WARN",
       "msg": "M7-T5 疑似接线任务未列注册点（命中：/api/、服务）",
       "taskIds": [
         "M7-T5"
@@ -225,6 +216,6 @@
       "where": "M7-T9"
     }
   ],
-  "sourceVersion": "12b6869c00ab0354281e26ffed15747c2ab62fc4075ed52c7d88dde0e0bc98d9",
-  "warn": 28
+  "sourceVersion": "a8f54ac33be8fe0306380f8f2081c97dcf5b8dfbcdc64a5fa8c9526ac28b1a27",
+  "warn": 27
 }

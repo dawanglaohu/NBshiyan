@@ -1,0 +1,13 @@
+{
+  "scope": "task-contract",
+  "tasks": {
+    "M7-T10": {
+      "contractHash": "d9029d9375ac58e9c98e0a7126d09da5ba56a09576daa4af8f28161897c79412",
+      "evidence": [
+        "M7-T10 的任务 context、交付边界和有效路径未变。仅合并 M3-T13 与 M7-T4 两条上游契约哈希。M7-T8 的来源核验、M7-T9 的隔离交付、M7-T10 的 Zod 与扫描要求分别沿用主干原条款。",
+        "对比 f7304f7f 的 Zod 版本、锁文件、扫描豁免、共享 contracts 和 contracts-foundation 用例均相同。新增 R1 验收沿用现有聊天 DTO 和 service_unavailable。"
+      ],
+      "verdict": "pass"
+    }
+  }
+}

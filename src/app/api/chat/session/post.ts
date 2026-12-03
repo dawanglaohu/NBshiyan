@@ -20,7 +20,7 @@ import {
   sessionDto,
 } from '@/lib/server/chat/visitor-session';
 import { createChatServices, type ChatServices } from '@/lib/server/composition';
-import type { ServerConfig } from '@/lib/server/config';
+import { getServerConfig, parseChatAvailability, type ServerConfig } from '@/lib/server/config';
 import { AppError, classifyThrown } from '@/lib/server/http/errors';
 import type { ApiCounterDb, CounterLog } from '@/lib/server/http/metrics';
 import type { VisitorSessionStore } from '@/lib/server/chat/visitor-session-repo';
@@ -69,18 +69,27 @@ export function createChatSessionPost(deps: {
     };
 
     try {
+      const chatAvailable = deps.config?.chatAvailable ??
+        (deps.env ? parseChatAvailability(env) : getServerConfig().chatAvailable);
       const now = (deps.clock ?? (() => new Date()))();
-      services = deps.services ?? createChatServices({
-        db: deps.db,
-        config: deps.config,
-        clock: () => now,
-        log: deps.log,
-      });
+      if (chatAvailable) {
+        services = deps.services ?? createChatServices({
+          db: deps.db,
+          config: deps.config,
+          clock: () => now,
+          log: deps.log,
+        });
+      }
 
       const origin = assertSameOrigin(request, env);
       if (origin) {
         await discardBody(request);
         return fail(new AppError('forbidden_origin'));
+      }
+
+      if (!services) {
+        await discardBody(request);
+        return fail(new AppError('service_unavailable'));
       }
 
       // 先扣已出示的一张格式正确的 cookie。这只否决当前请求，不占用同一出口的 IP 桶。

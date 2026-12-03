@@ -4,6 +4,7 @@ import { mkdtempSync, mkdirSync, readFileSync, rmSync, symlinkSync } from 'node:
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { prodEnvProblems, assertProdEnv, storageProblems, RUNTIME_ONLY, publicSiteHostOk, PUBLIC_SITE_HOST_RE } from '../prod-env-check';
+import { loadServerConfig } from '../src/lib/server/config';
 import { CHAT_NOTIFICATION_HOOK_KEYS } from '../src/lib/server/chat/notification-policy';
 
 // 缺能力时必须 skip。断言前 return 会让该用例变成通过，安全分支却没有执行。
@@ -78,6 +79,23 @@ const prodFull = {
   MAIL_SEND_ADAPTER: 'smtp', MAIL_WEBHOOK_SECRET: SECRET,
   NEXT_PUBLIC_SITE_URL: 'https://packjoyu.com', APP_ORIGIN: 'https://packjoyu.com', ADMIN_SEED_TOTP_SECRET: '', EDGE_AUTH_SECRET: SECRET,
 };
+
+test('visitor chat availability is a runtime-only deployment flag with exact values', () => {
+  assert.equal(loadServerConfig({}).chatAvailable, true);
+  assert.equal(loadServerConfig({ CHAT_AVAILABLE: '1' }).chatAvailable, true);
+  assert.equal(loadServerConfig({ CHAT_AVAILABLE: '0' }).chatAvailable, false);
+  assert.equal(Object.isFrozen(loadServerConfig({ CHAT_AVAILABLE: '0' })), true);
+  for (const value of ['false', '', ' 0', SECRET]) {
+    const env = { ...prodFull, CHAT_AVAILABLE: value };
+    assert.deepEqual(prodEnvProblems(env, 'build'), []);
+    const problems = prodEnvProblems(env, 'runtime');
+    assert.equal(problems.length, 1);
+    assert.match(problems[0], /^CHAT_AVAILABLE /);
+    if (value) assert.ok(!problems[0].includes(SECRET));
+    assert.throws(() => loadServerConfig(env), /CHAT_AVAILABLE/);
+  }
+  assert.deepEqual(prodEnvProblems({ ...prodFull, CHAT_AVAILABLE: '0' }, 'runtime'), []);
+});
 
 test('#432 redis 是生产限流的另一种选择，问题文本不含连接串', () => {
   const secret = 'redis-password-SHOULD-NOT-LEAK';

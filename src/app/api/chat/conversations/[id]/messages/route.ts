@@ -12,6 +12,7 @@ import { assertSameOrigin } from '@/lib/server/admin-guard';
 import { ChatSessionNoLongerValid, ChatTransactionBudgetExceeded, isDatabaseUnavailable } from '@/lib/server/chat/repo';
 import { chatVisitorCookieSecure, clearChatVisitorCookie, readChatVisitorCookie } from '@/lib/server/chat/visitor-session';
 import { createChatServices, type ChatServices } from '@/lib/server/composition';
+import { getServerConfig } from '@/lib/server/config';
 import { AppError, isAppError, mapAppError, mapUnknownFailure } from '@/lib/server/http/errors';
 import { hitRateLimit, rateLimitKeyHash, readBody } from '@/lib/server/security';
 
@@ -39,10 +40,15 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   }
 
   try {
-    services = createChatServices();
+    if (getServerConfig().chatAvailable) services = createChatServices();
     if (assertSameOrigin(request, env)) {
       await request.body?.cancel().catch(() => undefined);
       throw new AppError('forbidden_origin');
+    }
+
+    if (!services) {
+      await request.body?.cancel().catch(() => undefined);
+      throw new AppError('service_unavailable');
     }
 
     const raw = await readBody(request, CHAT_BODY_MAX_BYTES);

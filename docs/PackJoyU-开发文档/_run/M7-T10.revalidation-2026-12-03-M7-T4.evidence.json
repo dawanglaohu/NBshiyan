@@ -1,0 +1,12 @@
+{
+  "scope": "task-contract",
+  "tasks": {
+    "M7-T10": {
+      "contractHash": "2b5dfd80aa6eeff106472eb00136021db4222aac525e2638ae8cfd845be64257",
+      "evidence": [
+        "M7-T10 的完整 context 与有效路径在补丁前后一致，仅传播上游提供者哈希。已与 origin/main 比对 package.json、pnpm-lock.yaml、scripts/audit-exceptions.json、src/lib/contracts 与 tests/contracts-foundation.test.ts 无差异。专项咨询测试仍导入共享聊天 schema。"
+      ],
+      "verdict": "pass"
+    }
+  }
+}

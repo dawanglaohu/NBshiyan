@@ -19,7 +19,7 @@
     "03-质量/16-可观测性.md": "29ccdf00887dfe7397c73ad1eb8a14d73c7aea0011888f58587ba09efd561333",
     "03-质量/17-测试策略.md": "01bb54ab33b4ddeb8f9ad99506bd962a47762f42597a52e19acac650376d8f2a",
     "04-执行/18-部署与运维.md": "e111e5f0c3769b499b36f077f209c4e2eb4cd9b119e4b34b025fefe0933a06b2",
-    "04-执行/19-模块任务拆分.md": "15da564cd328f9ab9e644d994e65bc2e77d754b0fd7e756a999c908ed6aed622",
+    "04-执行/19-模块任务拆分.md": "c29506c6f49a1697c3b8eeec5fc53c720c8e266dbd53c9526a84c14e38b348b2",
     "04-执行/20-里程碑与交付顺序.md": "90bd0b9730dce571fbfb5597d9bc12f0362c187e308f677b15f0b4d85b16fb77",
     "04-执行/21-风险与未决事项.md": "1145375447465c85e857e6586a6a9bc26997bb8fbf077e615b4cff77fe168ad7",
     "04-执行/遗留issue-20261024.md": "e3745bb229fb119316a089f0467f13b09b26a7fce74d88de35cd6a2ec5e7ded9",
@@ -37,16 +37,16 @@
     "_run/batches/batch-7-20261107.md": "aeacf1ad0959c2e9195f2ef4ff08581957cf544e3fbb5de907a3e8f07f5da260",
     "_run/batches/batch-9-20261111.md": "2c49c97e3546df3017a2829c7737c4d47f2b3a31e9869ecdba25f5cf52ec9012",
     "_run/presentation.json": "3714e330d7f61b22eed90eae41da9a4a88fb8d0bf6c80033b0fb51769cfa9610",
-    "_run/task-contracts.json": "bb2518bd8c54da25c13670d6d5b971394019224bbfa93db68fdbeca1af0a9f4b"
+    "_run/task-contracts.json": "6ea003dc195b4dd82415496ac71779bbacb9979d096d12748ec01aee850bf1b8"
   },
   "products": {
     "_MOC.md": "cd9eb07a3d5c30768fdd33a531ecf77c0636ec2f05e42a5469773284765e998f",
-    "_run/dispatch.json": "fd0c33a160260c3854ebc0fedd88731c59c79a5490d9f5a7bb2117ec0ff317fa",
-    "_run/review.json": "4843d3f6b9756924bdc275a1503b2a25ac637d24a7e3ea1e67d21c924c323924",
-    "_run/task-reviews.json": "2ac5306a48f7c166bca3efcd9673759bf77cd32d47362df18e09691b830906cd",
-    "docs-data.js": "4e4dc8905c6552e9deb6b7de9edc6ed6f65aeecdc9c3e0c15109599c89afbaf7",
+    "_run/dispatch.json": "7e3b965d2b736b95f0a2e5571f6c03281b707ad9ab7c31460a7bd393e935fd57",
+    "_run/review.json": "05a0fb4b21fa29ef63713ba5bbb76d85fdf3899e07c69a2ba6183fcd4ff235bb",
+    "_run/task-reviews.json": "930c3282c45050d64e90ffa4fa5e2bd88dea69965e72849f0426b710e272f29f",
+    "docs-data.js": "ce075b96dbbc7a758bf82cedca121d1d89e4ef4c45ab30fa941de4b978961b90",
     "index.html": "7fda3113b97fe22e225ace0a0558f6cd83712da9c6d043765516a883b3136276"
   },
   "schemaVersion": 1,
-  "sourceVersion": "12b6869c00ab0354281e26ffed15747c2ab62fc4075ed52c7d88dde0e0bc98d9"
+  "sourceVersion": "a8f54ac33be8fe0306380f8f2081c97dcf5b8dfbcdc64a5fa8c9526ac28b1a27"
 }

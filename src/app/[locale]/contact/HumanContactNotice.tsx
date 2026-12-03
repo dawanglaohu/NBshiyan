@@ -10,7 +10,7 @@ import { INQUIRY_EMAIL_EVENT } from '@/lib/inquiry/events';
  * 不写 pj-consent，不挂聊天脚本；询盘和邮箱不放进开关条件。
  */
 
-export default function HumanContactNotice() {
+export default function HumanContactNotice({ chatAvailable }: { chatAvailable: boolean }) {
   const t = useTranslations('Contact');
   const statusId = useId();
   const [chatEnabled, setChatEnabled] = useState(false);
@@ -27,7 +27,7 @@ export default function HumanContactNotice() {
       >
         {t('emailEntry')}
       </a>
-      <div className="contact-chat-line">
+      {chatAvailable && <div className="contact-chat-line">
         <button
           id="contact-chat-switch"
           type="button"
@@ -43,7 +43,7 @@ export default function HumanContactNotice() {
           <span aria-hidden="true">{chatEnabled ? t('chatStateOn') : t('chatStateOff')}</span>
         </button>
         <span id={statusId} className="contact-chat-status" aria-live="polite">{chatEnabled ? t('chatOn') : t('chatOff')}</span>
-      </div>
+      </div>}
     </div>
   );
 }

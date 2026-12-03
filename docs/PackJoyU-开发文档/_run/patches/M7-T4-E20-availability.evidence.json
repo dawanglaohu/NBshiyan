@@ -1,0 +1,60 @@
+{
+  "scope": "task-contract",
+  "tasks": {
+    "M3-T13": {
+      "contractHash": "2421c99c90bc781c8773cd672f38e1a29e719eba2c21c38eee6e95d77d4c7b7d",
+      "evidence": [
+        "与 f7304f7f 的任务契约及路径逐项相同。",
+        "19 节 M3-T13 的三个前置分别提供设备页、本人验证对话框和退出全部设备 API。任务仍为 integration，从首页页脚经登录、个人信息到设备页；13 节 E-03、E-73、E-74 和 17 节真实浏览器与 PostgreSQL 验收保持原要求。",
+        "已比对主干的后台设备页组件、全设备退出端到端用例。英俄翻译冲突面仅追加 Chat.deploymentUnavailable。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T10": {
+      "contractHash": "d9029d9375ac58e9c98e0a7126d09da5ba56a09576daa4af8f28161897c79412",
+      "evidence": [
+        "M7-T10 的任务 context、交付边界和有效路径未变。仅合并 M3-T13 与 M7-T4 两条上游契约哈希。M7-T8 的来源核验、M7-T9 的隔离交付、M7-T10 的 Zod 与扫描要求分别沿用主干原条款。",
+        "对比 f7304f7f 的 Zod 版本、锁文件、扫描豁免、共享 contracts 和 contracts-foundation 用例均相同。新增 R1 验收沿用现有聊天 DTO 和 service_unavailable。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T2": {
+      "contractHash": "bfb9f5df6d75542a5115cd47505acff4806af80bb52661d952f2e64a74e55761",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M7-T4": {
+      "contractHash": "b679fd0f973a986e968f17de26033009e2aed4a2e6bca7b39d80c845bfcb8978",
+      "evidence": [
+        "13节 E-20、17节与19节继续要求真实部署开关、产品询盘与两态实测。联系页按请求读取配置。目录遵守 60 秒 ISR，所有产品卡共用一份不带凭据、不缓存的 /site/chat-availability.txt 读取；未配置或 1 启用，0 停用，非法值启动失败。三类访客 POST 在写入前返回统一错误。",
+        "42b92c9d 的源码、原始 Playwright 结果和容量 JSON 对应一致。停用浏览器核对三类写入 503、旧会话读取 200、四表零增量和邮箱入口真实询盘 201。启用四项均通过；1/8/24 并发每态各 660 请求。",
+        "整合 f7304f7f 后修复目录页 ISR 回归。生产构建预渲染清单中 /en/products 和 /ru/products 均为 60 秒，GET /site/chat-availability.txt 两态不缓存。修正后专项启用 4/4、停用 1/1，各态 660 次容量请求，结果见 docs/acceptance/consultation/r1-evidence.json。已从独立配置核实实际启停两段，与默认 A3 的 315/284 项分开计数。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T5": {
+      "contractHash": "0ae539b402ce9ddc766f5f6505fb3638916517f06426eaedc36d0be7ff0bbf47",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M7-T6": {
+      "contractHash": "6ba738ff5315182a692cf2c81d2c6afd1c5b9d7aedc7889f756a7088ec14b178",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M7-T8": {
+      "contractHash": "038b5aaf96075348758da41ae949c2bc04382561be499f7b513ca8a05b634b63",
+      "evidence": [
+        "M7-T8 的任务 context、交付边界和有效路径未变。仅合并 M3-T13 与 M7-T4 两条上游契约哈希。M7-T8 的来源核验、M7-T9 的隔离交付、M7-T10 的 Zod 与扫描要求分别沿用主干原条款。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T9": {
+      "contractHash": "57c0a5f38a5c0ebc7910d128f92a275322fcacdc3ec7bdcae9702f26d866eb21",
+      "evidence": [
+        "M7-T9 的任务 context、交付边界和有效路径未变。仅合并 M3-T13 与 M7-T4 两条上游契约哈希。M7-T8 的来源核验、M7-T9 的隔离交付、M7-T10 的 Zod 与扫描要求分别沿用主干原条款。"
+      ],
+      "verdict": "pass"
+    }
+  }
+}
