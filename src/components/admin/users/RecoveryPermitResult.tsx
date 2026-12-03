@@ -9,6 +9,7 @@ import ruMessages from '../../../../messages/ru.json';
 
 export type RecoveryResult =
   | { email: string; permit: RecoveryPermitDTO }
+  | { email: string; expired: true }
   | { email: string; until: number };
 
 export default function RecoveryPermitResult({ locale, result, onDismiss, onReadStatus }: {
@@ -21,12 +22,27 @@ export default function RecoveryPermitResult({ locale, result, onDismiss, onRead
   const issued = 'permit' in result;
   const headingId = useId();
   const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    const focus = document.activeElement;
+    if ('expired' in result && focus !== document.body && !heading.current?.parentElement?.contains(focus)) return;
+    heading.current?.focus();
+  }, [result]);
+
+  if ('expired' in result) {
+    return (
+      <section className="adm-recovery-result" aria-labelledby={headingId} lang={locale} data-testid="recovery-permit-result">
+        <h2 id={headingId} ref={heading} tabIndex={-1}>{copy.expired}</h2>
+        <p>{result.email}</p>
+        <div className="adm-recovery-actions">
+          <Button variant="secondary" onClick={onDismiss}>{copy.returnToAccount}</Button>
+        </div>
+      </section>
+    );
+  }
   const deadline = new Date(issued ? result.permit.expiresAt : result.until);
   const formatted = new Intl.DateTimeFormat(locale, {
     dateStyle: 'medium', timeStyle: 'medium', timeZone: 'UTC',
   }).format(deadline);
-
-  useEffect(() => { heading.current?.focus(); }, [result]);
 
   return (
     <section className="adm-recovery-result" aria-labelledby={headingId} lang={locale} data-testid="recovery-permit-result">

@@ -234,6 +234,8 @@
     "reason": "Reason for recovery",
     "reasonInvalid": "Enter a recovery reason between 1 and 500 characters.",
     "issued": "Recovery permit issued",
+    "expired": "Recovery permit expired",
+    "returnToAccount": "Return to account",
     "oneTime": "Share this permit privately with the account holder. It appears only once.",
     "token": "Recovery permit",
     "expires": "Expires (UTC)",
