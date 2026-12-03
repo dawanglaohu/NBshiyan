@@ -1,0 +1,13 @@
+{
+  "scope": "task-contract",
+  "tasks": {
+    "M7-T10": {
+      "contractHash": "5442be89109befb65d476d340294db5607630b775ea63ee9fa1ed1a25b219887",
+      "verdict": "pass",
+      "evidence": [
+        "补丁标记只含 providers。与补丁前的契约比较，本任务的 context、有效路径、验收与边界均相同，只有上游契约哈希改变。",
+        "与 main 5738773a 比对，package.json、pnpm-lock.yaml、scripts/audit-exceptions.json、src/lib/contracts、tests/contracts-foundation.test.ts 均无差异。本任务从共享账号契约导入 LogoutAllRequest 和 SignedOutDTOSchema。"
+      ]
+    }
+  }
+}

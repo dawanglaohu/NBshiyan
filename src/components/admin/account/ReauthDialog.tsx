@@ -29,7 +29,7 @@ type Props = {
 
 type Step = 'verify' | 'confirm' | 'check-verification' | 'check-change' | 'checked' | 'signed-out';
 
-function outcomeUnknown(failure: ClientApiFailure): boolean {
+export function outcomeUnknown(failure: ClientApiFailure): boolean {
   const status = failure.status;
   return failure.action === 'unconfirmed' || status === 408
     || (status !== undefined && (status >= 500 || (status >= 200 && status < 300)));

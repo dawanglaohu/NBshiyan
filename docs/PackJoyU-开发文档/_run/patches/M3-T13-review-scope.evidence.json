@@ -1,0 +1,46 @@
+{
+  "scope": "task-contract",
+  "tasks": {
+    "M3-T13": {
+      "contractHash": "2421c99c90bc781c8773cd672f38e1a29e719eba2c21c38eee6e95d77d4c7b7d",
+      "evidence": [
+        "19 节 M3-T13 的三个前置分别提供设备页、本人验证对话框和退出全部设备 API。任务仍为 integration，从首页页脚经登录、个人信息到设备页；13 节 E-03、E-73、E-74 和 17 节真实浏览器与 PostgreSQL 验收保持原要求。",
+        "设备页直接消费 GET devices、共享 ReauthDialog 和账号 client 的 SignedOutDTO。device-management.ts 的 logoutAll 在一次事务中校验核销并撤销旧设备；action-grant.ts 对 purpose、user、sid、sv、未用和严格大于当前时刻的期限做检查。",
+        "补丁仅补充四处支持路径。共享对话框与全设备退出使用相同的回执不明判定。基于 main 5738773a 的 308/277，七条用例属于主分区，目标总数为 315/284；普通主段仍为 248 条。独立应用进程按用例身份、实际状态、零跳过及零重试验证七条并交汇总检查。",
+        "e2e/admin-signout-all.spec.ts:223、308、346、382 分别覆盖取消与双设备成功、无效授权、两种结果不明及普通退出。实录 13f9c9f4 的三份 GIF 与发布的 Git blob 一致；固定弹窗额外核实单列、宽度、间距、padding、无横向溢出。三尺寸 work/form 探针均找到内容。",
+        "七个受影响契约中，仅 M3-T13 的 definition/effectivePaths 变化；其余六项逐项比对 context 和 effectivePaths 均相同，仅上游哈希传播。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T10": {
+      "contractHash": "5442be89109befb65d476d340294db5607630b775ea63ee9fa1ed1a25b219887",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M7-T2": {
+      "contractHash": "bfb9f5df6d75542a5115cd47505acff4806af80bb52661d952f2e64a74e55761",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M7-T5": {
+      "contractHash": "0ae539b402ce9ddc766f5f6505fb3638916517f06426eaedc36d0be7ff0bbf47",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M7-T6": {
+      "contractHash": "6ba738ff5315182a692cf2c81d2c6afd1c5b9d7aedc7889f756a7088ec14b178",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M7-T8": {
+      "contractHash": "23011d3d0b23a7737aeb875184473af230fafb02e02246586ca5d33a0f923fe6",
+      "evidence": [],
+      "verdict": "pending"
+    },
+    "M7-T9": {
+      "contractHash": "c20ab52273199f5438302dde3d9822f489783a380f6dba5e854f753bd0ff3267",
+      "evidence": [],
+      "verdict": "pending"
+    }
+  }
+}

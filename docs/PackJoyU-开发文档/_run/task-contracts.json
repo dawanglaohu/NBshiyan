@@ -1401,7 +1401,11 @@
         "src/lib/client/account.ts",
         "messages/en.json",
         "messages/ru.json",
-        "e2e/admin-signout-all.spec.ts"
+        "e2e/admin-signout-all.spec.ts",
+        "src/components/admin/account/ReauthDialog.tsx",
+        ".github/workflows/ci.yml",
+        "tests/stats-route.test.ts",
+        "tests/stats-reliability.test.ts"
       ],
       "outputPaths": [
         "src/components/admin/account/SignOutAllDevices.tsx"

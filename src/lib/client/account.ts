@@ -8,7 +8,9 @@ import {
   DevicePageDTOSchema,
   DeviceRevokeDTOSchema,
   type DeviceRevokeRequest,
+  type LogoutAllRequest,
   PasswordChangeDTOSchema,
+  SignedOutDTOSchema,
   TotpResetDTOSchema,
   type AccountModeRequest,
   type PasswordChangeRequest,
@@ -73,6 +75,13 @@ export function postReauth(body: ReauthRequest, options: AccountRequestOptions =
   return requestApi({
     ...options, path: '/api/admin/account/reauth', method: 'POST', body,
     schema: ActionGrantDTOSchema, audience: 'admin',
+  });
+}
+
+export function logoutAllDevices(body: LogoutAllRequest, options: AccountRequestOptions = {}) {
+  return requestApi({
+    ...options, path: '/api/admin/account/logout-all', method: 'POST', body,
+    schema: SignedOutDTOSchema, audience: 'admin',
   });
 }
 
