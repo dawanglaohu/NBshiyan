@@ -228,6 +228,21 @@
     "loadError": "Could not read the account.",
     "tryAgain": "Try again"
   },
+  "AdminTargetRecovery": {
+    "authorize": "Authorize recovery",
+    "description": "Verify your identity to issue a one-time recovery permit for {email}. Their current sign-in methods stay active.",
+    "reason": "Reason for recovery",
+    "reasonInvalid": "Enter a recovery reason between 1 and 500 characters.",
+    "issued": "Recovery permit issued",
+    "oneTime": "Share this permit privately with the account holder. It appears only once.",
+    "token": "Recovery permit",
+    "expires": "Expires (UTC)",
+    "unknownTitle": "Issuance could not be confirmed",
+    "unknown": "Check the target account status or audit record. If recovery is still needed, verify again after the time below.",
+    "retryAfter": "Verify again after (UTC)",
+    "checkStatus": "Refresh account list",
+    "close": "Close"
+  },
   "AdminDevices": {
     "title": "Signed-in devices",
     "back": "Personal information",

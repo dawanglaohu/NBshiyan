@@ -4,9 +4,19 @@ import { errorText } from '@/components/admin/format';
 import { commitAndReveal } from '@/components/admin/reveal-error';
 import EnrollLinkPanel from './EnrollLinkPanel';
 import { ISSUE_ERROR_TEXT, panelReducer, submitCreate, type PanelState } from '@/lib/admin/enroll-link';
-import ConfirmDialog from '@/components/admin/settings/ConfirmDialog';
 import AdminTime from '@/components/admin/AdminTime';
-import { RESET_2FA_CONFIRM } from '@/lib/admin/enroll';
+import dynamic from 'next/dynamic';
+import type { ReauthRateLimit } from '@/components/admin/account/ReauthDialog';
+import { Button, Input } from '@/components/ui';
+import { authorizeAccountRecovery } from '@/lib/client/account';
+import { adaptApiError, type ClientLocale } from '@/lib/client/api-errors';
+import { RecoveryAuthorizationRequestSchema } from '@/lib/contracts/recovery';
+import { CLIENT_DEADLINE_MS } from '@/lib/client/api';
+import { AUTH_ROUTES } from '@/lib/navigation/routes';
+import { flushSync } from 'react-dom';
+import enMessages from '../../../../messages/en.json';
+import ruMessages from '../../../../messages/ru.json';
+import RecoveryPermitResult, { type RecoveryResult } from './RecoveryPermitResult';
 
 type Role = 'ADMIN' | 'SALES' | 'EDITOR';
 type U = { id: string; email: string; name: string; role: Role; disabled: boolean; totpEnabled: boolean; locked: boolean; createdAt: string; lastLoginAt: string | null };
@@ -31,15 +41,18 @@ async function api<T>(path: string, init?: RequestInit): Promise<T> {
   return res.json() as Promise<T>;
 }
 
-/** selfId：当前登录管理员的账号 id（页面服务端从会话里取），自己那一行不显示「重置 2FA」（自己走账号设置里的自助重置） */
-export default function UsersAdmin({ selfId }: { selfId?: string } = {}) {
+// Include the client request deadline before allowing a new verification after an ambiguous write.
+const UNKNOWN_PERMIT_WAIT_MS = 15 * 60_000 + CLIENT_DEADLINE_MS;
+const ReauthDialog = dynamic(() => import('@/components/admin/account/ReauthDialog'));
+
+export default function UsersAdmin({ selfId, locale = 'en' }: { selfId?: string; locale?: ClientLocale } = {}) {
+  const copy = (locale === 'ru' ? ruMessages : enMessages).AdminTargetRecovery;
   const [items, setItems] = useState<U[]>();
   const [err, setErr] = useState('');
   const errRef = useRef<HTMLParagraphElement>(null);
   const showErr = (code: string) => commitAndReveal(errRef, () => setErr(msg(code)));
   const [busy, setBusy] = useState(false);
   const [form, setForm] = useState({ email: '', name: '', role: 'SALES' as Role, password: '' });
-  // #347 新建账号 / 重置 2FA 返回的一次性绑定链接：同一个面板、只在这个 state 里，「我已复制」后置 null；后端没返回链接时什么都不多显示
   const [linkPanel, setLinkPanel] = useState<PanelState>(null);
   // 失败（含 site_url_invalid）时不清表单：填的值和初始密码都保留
   const create = () => run(() => submitCreate((f) => api<unknown>('', { method: 'POST', body: JSON.stringify(f) }), form, {
@@ -55,22 +68,90 @@ export default function UsersAdmin({ selfId }: { selfId?: string } = {}) {
     try { await fn(); await load(); } catch (e) { showErr((e as Error).message); } finally { setBusy(false); }
   };
   const patch = (id: string, body: Record<string, unknown>) => run(() => api(`/${id}`, { method: 'PATCH', body: JSON.stringify(body) }));
-  // M3-T4：重置 2FA 改为申请目标恢复授权。确认文案沿用 RESET_2FA_CONFIRM；确认框用后台 ConfirmDialog。
-  // 新接口要求先由 ADMIN 本人新鲜验证取得 RECOVERY_AUTHORIZE grant，再用该入口换取 15min 一次性 permit；
-  // 这里只带 reason，不再期待一次性 enrollLink。完整 UI 接线归 M3-T9，本任务只去掉对旧响应的消费。
-  const [resetTarget, setResetTarget] = useState<U | null>(null);
-  const reset2fa = (u: U) => {
-    setResetTarget(null);
-    run(async () => {
-      await api<unknown>(`/${u.id}/reset-2fa`, { method: 'POST', body: JSON.stringify({ reason: '目标账号 2FA 恢复授权申请' }) });
+  const [target, setTarget] = useState<U>();
+  const [result, setResult] = useState<RecoveryResult>();
+  const [rateLimit, setRateLimit] = useState<ReauthRateLimit | null>(null);
+  const recoveryTrigger = useRef<HTMLButtonElement>(null);
+  const pending = useRef(new Map<string, number>());
+
+  useEffect(() => {
+    const clear = () => flushSync(() => setResult(undefined));
+    window.addEventListener('pagehide', clear);
+    return () => window.removeEventListener('pagehide', clear);
+  }, []);
+
+  function pendingKey(id: string) {
+    return `admin.recovery.pending:${selfId}:${id}`;
+  }
+
+  function rememberPending(id: string, until?: number) {
+    try {
+      if (until === undefined) sessionStorage.removeItem(pendingKey(id));
+      else sessionStorage.setItem(pendingKey(id), String(until));
+    } catch {
+      // Storage can be blocked. Keep the current view protected in memory.
+    }
+    if (until === undefined) pending.current.delete(id);
+    else pending.current.set(id, until);
+  }
+
+  function openRecovery(user: U, trigger: HTMLButtonElement) {
+    recoveryTrigger.current = trigger;
+    const key = pendingKey(user.id);
+    let until = pending.current.get(user.id) ?? 0;
+    try {
+      until = Math.max(until, Number(sessionStorage.getItem(key)) || 0);
+    } catch {
+      // Use the in-memory deadline when session storage is unavailable.
+    }
+    if (until > Date.now()) {
+      setResult({ email: user.email, until });
+      return;
+    }
+    rememberPending(user.id);
+    setResult(undefined);
+    setTarget(user);
+  }
+
+  function dismissResult() {
+    setResult(undefined);
+    recoveryTrigger.current?.focus();
+  }
+
+  async function issuePermit(user: U, actionGrant: string, signal: AbortSignal, formData: FormData) {
+    const request = RecoveryAuthorizationRequestSchema.safeParse({
+      targetUserId: user.id, reason: formData.get('reason'), actionGrant,
     });
-  };
+    if (!request.success) {
+      return { ...adaptApiError({ kind: 'http', status: 400, body: { error: 'invalid' }, locale }), text: copy.reasonInvalid };
+    }
+
+    const until = Date.now() + UNKNOWN_PERMIT_WAIT_MS;
+    rememberPending(user.id, until);
+    const response = await authorizeAccountRecovery(request.data, { locale, signal });
+    if (signal.aborted) return;
+    if (response.ok) {
+      rememberPending(user.id);
+      setResult({ email: user.email, permit: response.data });
+      setTarget(undefined);
+      return;
+    }
+    const status = response.status;
+    if (response.action === 'unconfirmed' || status === 408
+      || (status !== undefined && (status >= 500 || (status >= 200 && status < 300)))) {
+      setResult({ email: user.email, until });
+      setTarget(undefined);
+      return;
+    }
+    rememberPending(user.id);
+    return response;
+  }
 
   return (
     <>
       <h1>账号权限</h1>
       {err && <p ref={errRef} tabIndex={-1} role="alert" className="adm-msg err">{err}</p>}
-      {/* 新建账号和重置 2FA 共用：放在页面顶部，出现时面板自己获得焦点（会滚动到可见） */}
+      {result && <RecoveryPermitResult locale={locale} result={result} onDismiss={dismissResult} onReadStatus={load} />}
       {linkPanel && <EnrollLinkPanel issued={linkPanel.issued} email={linkPanel.email} onDismiss={() => setLinkPanel((s) => panelReducer(s, { type: 'dismiss' }))} />}
       <form className="adm-card adm-user-form" onSubmit={(e) => { e.preventDefault(); create(); }}>
         <h2>新建账号</h2>
@@ -79,7 +160,7 @@ export default function UsersAdmin({ selfId }: { selfId?: string } = {}) {
         <label>角色 <select value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value as Role })}>{ROLES.map((r) => <option key={r}>{r}</option>)}</select></label>{' '}
         <label>初始密码 <input type="password" required minLength={12} maxLength={200} autoComplete="new-password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} /></label>{' '}
         <button className="adm-btn" disabled={busy}>创建</button>
-        <p className="adm-sub">创建后会生成一次性绑定链接，只显示一次。请把初始密码和绑定链接分开私下发给本人，对方打开链接后用邮箱和初始密码绑定 2FA。链接失效或 2FA 被重置时，在这里重新签发。</p>
+        <p className="adm-sub">创建后会生成一次性绑定链接，只显示一次。请把初始密码和绑定链接分开私下发给本人，对方打开链接后用邮箱和初始密码绑定 2FA。</p>
       </form>
       <div className="adm-table-wrap">
       <table className="adm-card" style={{ width: '100%' }}>
@@ -97,7 +178,12 @@ export default function UsersAdmin({ selfId }: { selfId?: string } = {}) {
               <td>
                 <button className="adm-btn" disabled={busy} onClick={() => { if (u.disabled || confirm(`停用 ${u.email}？对方会立即退出登录。`)) patch(u.id, { disabled: !u.disabled }); }}>{u.disabled ? '启用' : '停用'}</button>
                 {u.locked && <button className="adm-btn" disabled={busy} onClick={() => patch(u.id, { unlock: true })}>解锁</button>}
-                {u.id !== selfId && <button className="adm-btn danger adm-row-last" disabled={busy} onClick={() => setResetTarget(u)}>重置 2FA</button>}
+                {selfId && u.id !== selfId && (
+                  <Button className="adm-recovery-authorize" lang={locale} variant="secondary" disabled={busy}
+                    data-testid={`user-authorize-recovery-${u.id}`} onClick={(event) => openRecovery(u, event.currentTarget)}>
+                    {copy.authorize}
+                  </Button>
+                )}
               </td>
             </tr>
           ))}
@@ -105,8 +191,18 @@ export default function UsersAdmin({ selfId }: { selfId?: string } = {}) {
       </table>
       </div>
       {!items && !err && <p>加载中…</p>}
-      {resetTarget && (
-        <ConfirmDialog title={RESET_2FA_CONFIRM(resetTarget.email)} confirmLabel="重置 2FA" danger onCancel={() => setResetTarget(null)} onConfirm={() => reset2fa(resetTarget)}>{null}</ConfirmDialog>
+      {target && (
+        <ReauthDialog key={target.id} locale={locale} purpose="RECOVERY_AUTHORIZE" targetId={target.id}
+          description={copy.description.replace('{email}', () => target.email)} onClose={() => setTarget(undefined)}
+          rateLimit={rateLimit} onRateLimitChange={setRateLimit}
+          onSessionLost={() => {
+            setTarget(undefined);
+            setResult(undefined);
+            window.location.replace(AUTH_ROUTES.login.path);
+          }}
+          fields={<Input name="reason" label={copy.reason} required maxLength={500} pattern=".*\S.*"
+            autoComplete="off" data-testid="recovery-authorization-reason" />}
+          onConfirm={(grant, signal, formData) => issuePermit(target, grant, signal, formData)} />
       )}
     </>
   );
