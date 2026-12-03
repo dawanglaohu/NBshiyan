@@ -75,6 +75,19 @@ export default function UsersAdmin({ selfId, locale = 'en' }: { selfId?: string;
   const pending = useRef(new Map<string, number>());
 
   useEffect(() => {
+    if (!result || !('permit' in result)) return;
+    const deadline = Date.parse(result.permit.expiresAt);
+    const expire = () => setResult((current) => current === result ? { email: result.email, expired: true } : current);
+    const check = () => { if (Date.now() >= deadline) expire(); };
+    const timer = window.setTimeout(expire, Math.max(0, deadline - Date.now()));
+    document.addEventListener('visibilitychange', check);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange', check);
+    };
+  }, [result]);
+
+  useEffect(() => {
     const clear = () => flushSync(() => setResult(undefined));
     window.addEventListener('pagehide', clear);
     return () => window.removeEventListener('pagehide', clear);

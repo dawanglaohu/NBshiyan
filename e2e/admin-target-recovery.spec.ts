@@ -185,6 +185,7 @@ for (const size of sizes) {
       await reason.fill(REASON);
       expect((await computed(reason)).outline).toBe('rgb(180, 87, 0)');
       await frame(page, '03-confirm');
+      if (size.viewport.width !== 1920) await page.clock.install();
       const issue = page.waitForResponse(postTo(ISSUE));
       const submit = page.getByTestId('reauth-confirm');
       if (size.hasTouch) await submit.tap();
@@ -228,7 +229,21 @@ for (const size of sizes) {
         'sessionVersion', 'recoveryCodes'] as const) {
         expect(JSON.stringify(after[factor]) === JSON.stringify(target.user[factor])).toBe(true);
       }
-      await panel.getByTestId('recovery-permit-dismiss').click();
+      if (size.viewport.width !== 1920) {
+        const email = page.getByRole('textbox', { name: '邮箱', exact: true });
+        if (size.hasTouch) await email.focus();
+        const remaining = Date.parse(permit.expiresAt) - await page.evaluate(() => Date.now());
+        await page.clock.fastForward(Math.max(0, remaining) + 1);
+        await expect(token).toHaveCount(0);
+        const expired = panel.getByRole('heading', { name: 'Recovery permit expired' });
+        await expect(expired).toBeVisible();
+        await expect(size.hasTouch ? email : expired).toBeFocused();
+        await expired.scrollIntoViewIfNeeded();
+        await frame(page, '05-expired');
+        await panel.getByRole('button', { name: 'Return to account' }).click();
+      } else {
+        await panel.getByTestId('recovery-permit-dismiss').click();
+      }
       await expect(token).toHaveCount(0);
       await expect(button).toBeFocused();
       expect(await page.evaluate((secret) => {
