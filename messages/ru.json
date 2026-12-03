@@ -246,6 +246,12 @@
   "AdminDevices": {
     "title": "Устройства и сеансы",
     "back": "Личная информация",
+    "signOutAll": "Выйти на всех устройствах",
+    "signOutAllDescription": "Вы выйдете из аккаунта на всех устройствах, включая это. Понадобится войти снова.",
+    "signOutAllCancel": "Отмена",
+    "signOutAllVerify": "Подтвердить личность",
+    "signOutAllUnconfirmed": "Не удалось подтвердить выход на всех устройствах.",
+    "signOutAllCheckDevices": "Проверьте свои сеансы перед повторной попыткой.",
     "unknownDevice": "Неизвестное устройство",
     "currentDevice": "Это устройство",
     "expiresAt": "Окончание сеанса (UTC)",

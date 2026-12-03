@@ -246,6 +246,12 @@
   "AdminDevices": {
     "title": "Signed-in devices",
     "back": "Personal information",
+    "signOutAll": "Sign out all devices",
+    "signOutAllDescription": "This signs you out on every device, including this one. You’ll need to sign in again.",
+    "signOutAllCancel": "Cancel",
+    "signOutAllVerify": "Verify identity",
+    "signOutAllUnconfirmed": "Sign-out result could not be confirmed.",
+    "signOutAllCheckDevices": "Check your sessions before trying again.",
     "unknownDevice": "Unknown device",
     "currentDevice": "This device",
     "expiresAt": "Session expires (UTC)",
