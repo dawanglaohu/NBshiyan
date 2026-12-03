@@ -179,7 +179,7 @@ export default function AboutSettings({ locales, publishedLocales }: Props) {
   // UX #379 P3 ③：缺替代文字挡住保存时，底部保存条第二行写明原因
   const missingAlt = missingAltImages(draft, locales, imgDraft.map((i) => i.id));
 
-  // 离开页面提醒（路由内跳转由浏览器 beforeunload 覆盖刷新 / 关闭；后台内链接切换另见 TODO）
+  // 刷新、关闭或通过普通分区链接离开时，由浏览器确认是否丢弃草稿。
   useEffect(() => {
     if (!dirty) return;
     const h = (e: BeforeUnloadEvent) => { e.preventDefault(); e.returnValue = T.leave; return T.leave; };
@@ -273,7 +273,7 @@ export default function AboutSettings({ locales, publishedLocales }: Props) {
     setTab(l); tabRefs.current[l]?.focus();
   };
 
-  // 前台状态：开关开 + 该语言完整 + 已上线。完整与否以后端结果为准（TODO(backend #350)：接口返回 complete）
+  // 前台可见性由开关、已发布语言和已保存内容的完整度共同决定。
   const comp = (l: string) => withImageAltCompleteness(draftCompleteness(savedLocales[l] ?? emptyDraft()), savedLocales[l], imgSaved.items.map((i) => i.id));
   const shownLocales = saved?.enabled ? locales.filter((l) => publishedLocales.includes(l) && comp(l).state === 'complete') : [];
 

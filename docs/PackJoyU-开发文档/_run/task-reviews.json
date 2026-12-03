@@ -669,11 +669,14 @@
   },
   "M3-T25": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "e04d2408bcfd3b183b96cfd5fea1966eb62a239a048b449e8264b5ccd8ab38cf",
+    "contractHash": "549a440cdc5fc58fd84fba946f65a1f15f4d3b314578edcd054368669fbdca54",
     "evidence": [
-      "M3-T25 的补丁前后 context、effectivePaths 与其余契约字段逐项相同；变更仅由上游契约哈希传播。核对 19 节任务行、前置能力、交付阶段及 13/17 要求，继续沿用原验收条款。"
+      "19节 M3-T25 与13节 E-110 保留原站点设置、账号、图片和安全操作。原有三条验收未变，07/11/12节仍限定 minimalist-flat、三视口与 D1–D6。src/app/admin/settings/page.tsx:16 和 src/app/admin/users/page.tsx:15 使用原 ADMIN 路由；本层不新增注册点。",
+      "M1-T7、M3-T7、M3-T9、M5-T10、M1-T5 的 provides 与本任务 requires 对应。AboutSettings.tsx:212、OrgSettings.tsx:97、UsersAdmin.tsx:217 沿原业务接口和恢复授权。原 PR #604 实施提交 53a711b9 的独立库三视口 E-110 实测 3/3，9 份布局报告 overflowX=0。",
+      "supportPaths 增补 6 份旧回归及 CI 的 .github/workflows/ci.yml、tests/stats-route.test.ts、tests/stats-reliability.test.ts。实施提交实收 318/287，与 ci.yml:943 的 315/284 不符；旧 Node 回归复现 14 个失败。契约范围已复核，R1、R2 仍须在 PR 中修复。",
+      "开放分支路径对照发现 #563 也触及 ci.yml。只授权本任务 A3 收集、执行数量及直接对应的镜像断言，保留其他分段、数据库和业务断言。"
     ],
-    "reviewed": "2026-12-03T08:47:52.475313+00:00",
+    "reviewed": "2026-12-03T15:05:39.186930+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
@@ -1146,12 +1149,12 @@
   },
   "M7-T10": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "5442be89109befb65d476d340294db5607630b775ea63ee9fa1ed1a25b219887",
+    "contractHash": "94ab91e6689ccb08b59c006dcdd202604d9917ef175112b51c7916cb7e46ff68",
     "evidence": [
-      "补丁标记只含 providers。与补丁前的契约比较，本任务的 context、有效路径、验收与边界均相同，只有上游契约哈希改变。",
-      "与 main 5738773a 比对，package.json、pnpm-lock.yaml、scripts/audit-exceptions.json、src/lib/contracts、tests/contracts-foundation.test.ts 均无差异。本任务从共享账号契约导入 LogoutAllRequest 和 SignedOutDTOSchema。"
+      "本次 revalidation 的 changedFields 仅 providers。补丁前后 M7-T10 完整 context 一致。M3-T25 的新增测试支持路径经 M7-T9 传播哈希，未触及 M7-T10 的 Zod、生产依赖、例外清单与 E-47 合同。",
+      "与 origin/main f7304f7f 对照，package.json、pnpm-lock.yaml、scripts/audit-exceptions.json、tests/contracts-foundation.test.ts 和 tests/audit-high-prod.test.ts 无差异。Node 22 执行上述两份测试通过 52/52，零跳过。此次复验仅覆盖 providers 变化。"
     ],
-    "reviewed": "2026-12-03T10:40:37.978799+00:00",
+    "reviewed": "2026-12-03T15:06:34.067423+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
@@ -1237,11 +1240,11 @@
   },
   "M7-T9": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "e4b09d23efd1e1edc5dfcb8124a5ed47b70bb18d599d1e302bdac0d639af08fe",
+    "contractHash": "a754196dbe4b921f75d1bf01c74f878adac91701fed6de9a1753d2deda42b7fa",
     "evidence": [
-      "M7-T9 的补丁前后 context、effectivePaths 与其余契约字段逐项相同；变更仅由上游契约哈希传播。核对 19 节任务行、前置能力、交付阶段及 13/17 要求，继续沿用原验收条款。"
+      "M3-T25 只增补测试与 CI 支持路径，仍提供 legacy-settings-users-ui。前后 M7-T9 的完整 context 相等，仅上游哈希传播；19节的三尺寸同 head 最终证据要求、outputPaths 与验收内容不变。M7-T9 任务笔记 status 为 todo。"
     ],
-    "reviewed": "2026-12-03T08:47:52.475313+00:00",
+    "reviewed": "2026-12-03T15:04:57.976237+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
