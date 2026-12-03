@@ -29,6 +29,7 @@ function fail(): never {
 
 const PAGE_FILES = [
   'src/app/admin/account/page.tsx',
+  'src/app/admin/account/devices/page.tsx',
   'src/app/admin/chat/page.tsx',
   'src/app/admin/chat/[id]/page.tsx',
   'src/app/admin/inquiries/page.tsx',
@@ -129,6 +130,7 @@ before(async () => {
   const extensions = (require('node:module') as { _extensions: Record<string, (module: NodeModule & { _compile: (code: string, filename: string) => void }, filename: string) => void> })._extensions;
   extensions['.css'] = (module, filename) => { module._compile('module.exports = {};', filename); };
   const account = (await import('../src/app/admin/account/page')).default;
+  const devices = (await import('../src/app/admin/account/devices/page')).default;
   const inbox = (await import('../src/app/admin/chat/page')).default;
   const thread = (await import('../src/app/admin/chat/[id]/page')).default;
   const inquiries = (await import('../src/app/admin/inquiries/page')).default;
@@ -142,6 +144,7 @@ before(async () => {
   const users = (await import('../src/app/admin/users/page')).default;
   loaded.push(
     { href: '/admin/account', render: account },
+    { href: '/admin/account/devices', render: devices },
     { href: '/admin/chat', render: () => inbox() },
     { href: '/admin/chat/abc', render: () => thread({ params: Promise.resolve({ id: 'abc' }) }) },
     { href: '/admin/inquiries', render: () => inquiries() },

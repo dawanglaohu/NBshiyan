@@ -734,13 +734,14 @@
   },
   "M3-T8": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "15389368006d147f4ccb29620fa0ff0e0cf38015a88c9311b58413b64d76fa99",
+    "contractHash": "bb2027cf1e5d4f5f89be81c31e1d30de365d2d8212bedb8402731d5d0d04bae0",
     "evidence": [
-      "固定对象：L bed4436b7bb26d67583373c24777eb2953f19cc3 / tree ace1e3fc305c882758b406ffb2cd00d5012aea0c / 唯一父 K 81cdb260224d359bb04bb6d35306c2e944a6958f；task/M5-T4 工作树 clean；本登记只写本补丁证据、task-reviews 与正常派生，不改 task-contracts.json、任务状态、源码/测试/CI/包锁/schema 与生成器。",
-      "本键为传播变更：契约对象在 K→L 逐字节相同（对象摘要 889957ad20e44684 = 889957ad20e44684）；provides=1/requires=2/sections=14/supportPaths=5/outputPaths=3 全为原值；当前契约 hash 15389368006d147f4ccb29620fa0ff0e0cf38015a88c9311b58413b64d76fa99 变化仅因依赖闭包含 M5-T4（经 M3-T12 → M3-T11 → M3-T6 → M6-T4 → M6-T6 → M5-T4），能力与接口未变。",
-      "范围限定：本记录只是 L 当前契约语义复核，不证明该任务已实现、不改变其 todo/status；M5-T4 亦不证明真实 PG 用例 15./16. 通过、不证明新 CI 转绿；未重验 P2/O1 或旧 43，未顺手清理既有 stale。"
+      "PR #599 第二轮复核提交 836e8eb00fdbdbd56726592bd8daf859a0055396。M3-T12 的共享 ReauthDialog 与 M3-T17 的设备列表及目标撤销 API 继续提供第 07/10/13/17/19 节与 E-70/E-73 约定的本人入口、分页、会话校验、事务授权核销。前轮浏览器验收记录 https://github.com/dawanglaohu/NBshiyan/pull/599#issuecomment-7366776343。",
+      "R1：src/lib/server/admin/layout-gate.ts:16 以 ADMIN_ROUTES.devices.path 登记三个后台角色并列入 EXACT_ONLY；src/app/admin/layout.tsx:29 统一调用 adminGate，设备页仍独立 enforceAdminPage。GitHub Unit tests 角色回跳用例通过，三角色可见入口均在 A3 执行。",
+      "R2：tests/admin-page-outage.test.ts:32、147 将设备页纳入扫描和真实渲染矩阵。503/500 扫描和对应数据库不可用/内部错误渲染断言通过。https://github.com/dawanglaohu/NBshiyan/actions/runs/47031901545/job/143998551465",
+      "R3：.github/workflows/ci.yml:943、1113 校验 A3 分区、并集及普通主段执行分母。两份计数回归通过，托管收集 all=304、main=273、普通主段 244；四个设备用例的身份与收集匹配，均首跑通过，0 跳过或重试。https://github.com/dawanglaohu/NBshiyan/actions/runs/47031901545/job/143998551623"
     ],
-    "reviewed": "2026-11-11T05:34:58.660575+00:00",
+    "reviewed": "2026-12-03T06:43:32.609714+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
@@ -1145,7 +1146,7 @@
   },
   "M7-T10": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "a644986acd6122e95a39c19d59e5b45b15a17930d579bceeeb1e73b7040cd9ce",
+    "contractHash": "8293ff48e5865f10ce9c5cd439c3cc151681b175655ce22fc8de520ce3fc5efc",
     "evidence": [
       "第19节第96行经 M7-T9 承接上游哈希。对比 origin/main 与本层，package.json:43、pnpm-lock.yaml:2819 和 scripts/audit-exceptions.json:2 相同（Zod 4.6.7、豁免为空）；tests/contracts-foundation.test.ts:219、537 的严格对象与独立消费者契约相同。当前 PR 的 build-and-audit 已通过。",
       "M4-T14-a3-count-tests 的 before/after 显示本任务各契约字段一致，哈希变化仅由上游两份 A3 计数回归的支持路径传播。",
@@ -1154,9 +1155,11 @@
       "核对 25f99ea7 主干与本工作树的包、锁、审计豁免、共享契约及对应测试内容一致。本轮 WSL 重跑 contracts-foundation 和 audit-high-prod，所在 76 项用例全部通过且零跳过。",
       "M3-T12-review-scope 仅沿上游 providers 传播哈希。逐字段比对本任务的前后 context 相同，既定输出、有效路径、边界及验收阶段均相同。",
       "相对 main，Zod 补丁、锁文件、账号契约、审计例外及各自回归文件零差异。在本次补丁上复跑 contracts-foundation 与 audit-high-prod 共 52/52，通过且无跳过。",
-      "对照 main 54ed5fe4 的 M3-T12 和 M7-T1 修复提交 61958f6f。相同 14 个测试与六份真实 Playwright 收集报告通过；合并两组默认用例后 all=300、main=269，普通段 240，个人安全 7 条独立执行，四条访客用例继续在普通主段执行。该任务的本地契约、有效路径与验收未变，两个上游的供给接口和依赖关系保持一致。"
+      "对照 main 54ed5fe4 的 M3-T12 和 M7-T1 修复提交 61958f6f。相同 14 个测试与六份真实 Playwright 收集报告通过；合并两组默认用例后 all=300、main=269，普通段 240，个人安全 7 条独立执行，四条访客用例继续在普通主段执行。该任务的本地契约、有效路径与验收未变，两个上游的供给接口和依赖关系保持一致。",
+      "M3-T8-review-support-20261202 在 M7-T10 的 before/after 中只改变上游传播的 hash。已逐字段比较本任务的完整 context 和 effectivePaths，原输入、产出、验收、前置能力和接线责任相同。",
+      "本次 scoped 复验基线 origin/main 092b0c4b。M7-T9 的 delivery-acceptance 能力和本卡实际输出均保持同一约定。package.json、pnpm-lock.yaml、scripts/audit-exceptions.json、src/lib/contracts、tests/contracts-foundation.test.ts 及 tests/audit-high-prod.test.ts 在 main 和任务提交的 Git 对象一致；本轮复跑后二份测试 # pass 52，0 失败和跳过。"
     ],
-    "reviewed": "2026-12-02T13:48:07.895698+00:00",
+    "reviewed": "2026-12-03T03:33:13.162050+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
@@ -1236,29 +1239,31 @@
   },
   "M7-T8": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "d6c14be3ebc5a957e83f47c1396c4f2f1124068d5bc9c89bea5f2c938b490638",
+    "contractHash": "28aed4c6248f5fee029be119952aa59703676779b24184563524c248f8c7af85",
     "evidence": [
       "第19节第94行经 M7-T4 核对候选分发物的真实 head、检查和批准情况。本卡只有上游哈希变化；来源核查及失败时保留未满足项的要求相同。",
       "M4-T14-a3-count-tests 的 before/after 显示本任务各契约字段一致，哈希变化仅由上游两份 A3 计数回归的支持路径传播。",
       "第19节第94行。补丁 m2t8-product-contact-ci 的前后对照中，本任务的验收、前置、接口、阶段、接线、边界与有效路径逐字段相同。哈希变化来自上游 M2-T8 增加三个 A3 支持文件。",
       "M3-T12-review-scope 仅沿上游 providers 传播哈希。逐字段比对本任务的前后 context 相同，既定输出、有效路径、边界及验收阶段均相同。",
-      "对照 main 54ed5fe4 的 M3-T12 和 M7-T1 修复提交 61958f6f。相同 14 个测试与六份真实 Playwright 收集报告通过；合并两组默认用例后 all=300、main=269，普通段 240，个人安全 7 条独立执行，四条访客用例继续在普通主段执行。该任务的本地契约、有效路径与验收未变，两个上游的供给接口和依赖关系保持一致。"
+      "对照 main 54ed5fe4 的 M3-T12 和 M7-T1 修复提交 61958f6f。相同 14 个测试与六份真实 Playwright 收集报告通过；合并两组默认用例后 all=300、main=269，普通段 240，个人安全 7 条独立执行，四条访客用例继续在普通主段执行。该任务的本地契约、有效路径与验收未变，两个上游的供给接口和依赖关系保持一致。",
+      "M3-T8-review-support-20261202 在 M7-T8 的 before/after 中只改变上游传播的 hash。已逐字段比较本任务的完整 context 和 effectivePaths，原输入、产出、验收、前置能力和接线责任相同。"
     ],
-    "reviewed": "2026-12-02T13:48:07.895698+00:00",
+    "reviewed": "2026-12-03T03:32:53.808558+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M7-T9": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "8b9428caaaee9fedc11e47cf04905814296aaa0adfdc00ff3786ccce4ff67c46",
+    "contractHash": "659e9ffbf48b8db245e4305a720fe7184757faf4021f4242ae5b9213b46075d4",
     "evidence": [
       "第19节第95行以上游 M7-T8 的来源核验为前置。补丁传递哈希变化，恢复脚本、隔离目标、校验和与恢复结果的契约相同。",
       "M4-T14-a3-count-tests 的 before/after 显示本任务各契约字段一致，哈希变化仅由上游两份 A3 计数回归的支持路径传播。",
       "第19节第95行。补丁 m2t8-product-contact-ci 的前后对照中，本任务的验收、前置、接口、阶段、接线、边界与有效路径逐字段相同。哈希变化来自上游 M2-T8 增加三个 A3 支持文件。",
       "M3-T12-review-scope 仅沿上游 providers 传播哈希。逐字段比对本任务的前后 context 相同，既定输出、有效路径、边界及验收阶段均相同。",
-      "对照 main 54ed5fe4 的 M3-T12 和 M7-T1 修复提交 61958f6f。相同 14 个测试与六份真实 Playwright 收集报告通过；合并两组默认用例后 all=300、main=269，普通段 240，个人安全 7 条独立执行，四条访客用例继续在普通主段执行。该任务的本地契约、有效路径与验收未变，两个上游的供给接口和依赖关系保持一致。"
+      "对照 main 54ed5fe4 的 M3-T12 和 M7-T1 修复提交 61958f6f。相同 14 个测试与六份真实 Playwright 收集报告通过；合并两组默认用例后 all=300、main=269，普通段 240，个人安全 7 条独立执行，四条访客用例继续在普通主段执行。该任务的本地契约、有效路径与验收未变，两个上游的供给接口和依赖关系保持一致。",
+      "M3-T8-review-support-20261202 在 M7-T9 的 before/after 中只改变上游传播的 hash。已逐字段比较本任务的完整 context 和 effectivePaths，原输入、产出、验收、前置能力和接线责任相同。"
     ],
-    "reviewed": "2026-12-02T13:48:07.895698+00:00",
+    "reviewed": "2026-12-03T03:32:53.808558+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },

@@ -19,6 +19,12 @@ export const ADMIN_ROUTES = {
     entryId: 'admin-account-link',
     roles: ['ADMIN', 'SALES', 'EDITOR'] as const,
   },
+  devices: {
+    id: 'admin-account-devices',
+    path: '/admin/account/devices',
+    entryId: 'account-devices-link',
+    roles: ['ADMIN', 'SALES', 'EDITOR'] as const,
+  },
   chat: {
     id: 'admin-chat',
     path: '/admin/chat',
@@ -41,6 +47,7 @@ export type AdminRouteId = keyof typeof ADMIN_ROUTES;
  */
 export const DELIVERED_ADMIN_ROUTE_ROLES: Readonly<Record<string, readonly AccountRole[]>> = {
   [ADMIN_ROUTES.account.path]: ADMIN_ROUTES.account.roles,
+  [ADMIN_ROUTES.devices.path]: ADMIN_ROUTES.devices.roles,
   [ADMIN_ROUTES.chat.path]: ADMIN_ROUTES.chat.roles,
   '/admin/stats': ['ADMIN', 'EDITOR', 'SALES'],
   '/admin/inquiries': ['ADMIN', 'SALES'],
