@@ -7,6 +7,7 @@ import {
   ORG_LIMITS, ORG_PLACEHOLDER, ORG_TEXT, orgDirtyFields, orgDirtySummary, orgDraftErrors, orgErrorText, orgSettingsApi, sameAsRows, saveFailureView,
   type OrgData, type OrgDraft, type OrgErrors, type OrgSettingsApi, type OrgTextField,
 } from '@/lib/admin/org-settings';
+import { Status } from '@/components/ui';
 import ConfirmDialog from './ConfirmDialog';
 import SettingsSections from './SettingsSections';
 import './settings.css';
@@ -100,7 +101,14 @@ export default function OrgSettings({ siteUrl, descriptionPlaceholder, api = org
     }
   };
 
-  if (!saved) return <div className="st-page"><p>{notice?.text ?? '加载中…'}</p></div>;
+  if (!saved) return (
+    <div className="st-page">
+      <SettingsSections current="org" />
+      <Status tone={notice ? 'error' : 'loading'} urgent={!!notice} prefix={notice ? '读取失败' : '加载中…'}>
+        {notice?.text}
+      </Status>
+    </div>
+  );
 
   const textField = (f: Exclude<OrgTextField, 'foundingDate'>) => {
     const id = fieldId(f);
@@ -186,21 +194,25 @@ export default function OrgSettings({ siteUrl, descriptionPlaceholder, api = org
         </div>
       )}
 
-      <div className="st-orgcol">
-        <p className="st-note">{ORG_TEXT.intro}</p>
-        {ORG_GROUPS.map((g) => (
-          <section key={g.id} className="adm-card st-card" aria-labelledby={`st-org-${g.id}`}>
-            <h2 id={`st-org-${g.id}`}>{g.label}</h2>
-            {g.fields.map((f) => (f === 'foundingDate' ? dateField : f === 'sameAs' ? sameAsField : textField(f)))}
-            {g.id === 'other' && (
-              <div className="st-f">
-                <div className="st-lab"><label htmlFor="st-org-url">{ORG_TEXT.urlLabel}</label></div>
-                <input id="st-org-url" className="st-ro" value={siteUrl} readOnly aria-readonly="true" dir="ltr" aria-describedby="st-org-url-h" />
-                <p id="st-org-url-h" className="st-hint">{ORG_TEXT.urlHint}</p>
-              </div>
-            )}
+      <div className="st-grid">
+        <div className="st-main">
+          {ORG_GROUPS.map((g) => (
+            <section key={g.id} className="adm-card st-card" aria-labelledby={`st-org-${g.id}`}>
+              <h2 id={`st-org-${g.id}`}>{g.label}</h2>
+              {g.fields.map((f) => (f === 'foundingDate' ? dateField : f === 'sameAs' ? sameAsField : textField(f)))}
+            </section>
+          ))}
+        </div>
+        <aside className="st-side">
+          <section className="adm-card st-card" aria-labelledby="st-org-url-label">
+            <div className="st-f">
+              <div className="st-lab"><label id="st-org-url-label" htmlFor="st-org-url">{ORG_TEXT.urlLabel}</label></div>
+              <input id="st-org-url" className="st-ro" value={siteUrl} readOnly aria-readonly="true" dir="ltr" aria-describedby="st-org-url-h" />
+              <p id="st-org-url-h" className="st-hint">{ORG_TEXT.urlHint}</p>
+            </div>
+            <p className="st-note">{ORG_TEXT.intro}</p>
           </section>
-        ))}
+        </aside>
       </div>
 
       {dirty && (

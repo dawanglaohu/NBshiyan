@@ -6,6 +6,7 @@ import {
   aboutSettingsApi, bodyTooShortNote, canSave, conflictStep, dirtyFields, dirtySummary, draftChecklist, draftCompleteness, draftErrors, emptyDraft, fieldCount, isAllowedAboutHref,
   focusField, isVersionConflict, revealAlert, saveFailureView, SETTINGS_TEXT as T, settingsErrorText, writesBlocked, type AboutDraft, type AboutFieldErrors, type AboutSettingsData, type ConflictEvent, type ConflictPhase, type DraftField,
 } from '@/lib/admin/site-settings';
+import { Status } from '@/components/ui';
 import ConfirmDialog from './ConfirmDialog';
 import SettingsSections from './SettingsSections';
 import { IMAGES_TEXT, aboutImagesApi, anyImageErrors, imageAltChecklistItem, metaChanged, missingAltImages, saveAboutWithImages, setMeta, withImageAltCompleteness, withImagesDirty, type AboutImageItem, type AboutImagesState } from '@/lib/admin/about-images';
@@ -35,7 +36,6 @@ function LinkIcon() {
   );
 }
 
-/** UX spec v1.0.11：横向滚动的工具栏，哪一侧还有藏着的按钮就在哪一侧显示 24px 渐隐；滚到头那一侧就不显示 */
 function useScrollFade<E extends HTMLElement>() {
   const ref = useRef<E>(null);
   const [state, setState] = useState({ start: false, end: false });
@@ -272,7 +272,14 @@ export default function AboutSettings({ locales, publishedLocales }: Props) {
   const comp = (l: string) => withImageAltCompleteness(draftCompleteness(savedLocales[l] ?? emptyDraft()), savedLocales[l], imgSaved.items.map((i) => i.id));
   const shownLocales = saved?.enabled ? locales.filter((l) => publishedLocales.includes(l) && comp(l).state === 'complete') : [];
 
-  if (!saved) return <div className="st-page"><p>{notice?.text ?? '加载中…'}</p></div>;
+  if (!saved) return (
+    <div className="st-page">
+      <SettingsSections current="about" />
+      <Status tone={notice ? 'error' : 'loading'} urgent={!!notice} prefix={notice ? '读取失败' : '加载中…'}>
+        {notice?.text}
+      </Status>
+    </div>
+  );
 
   const field = (f: 'title' | 'summary' | 'homeHeading' | 'homeIntro', label: string, opts: { required?: boolean; hint?: string; multiline?: boolean } = {}) => {
     const c = fieldCount(f, d);
@@ -319,7 +326,7 @@ export default function AboutSettings({ locales, publishedLocales }: Props) {
           <section className="adm-card st-card" aria-labelledby="st-vis-h">
             <div className="st-vis">
               <h2 id="st-vis-h">{T.visibility}</h2>
-              <button type="button" role="switch" aria-checked={saved.enabled} aria-labelledby="st-vis-h" className="st-switch" disabled={busy || writesBlocked(conflict)} onClick={() => setConfirm(!saved.enabled)}><i aria-hidden="true" /></button>
+              <button type="button" role="switch" aria-checked={saved.enabled} aria-labelledby="st-vis-h" className="st-switch" disabled={busy || writesBlocked(conflict)} onClick={() => setConfirm(!saved.enabled)}><span aria-hidden="true">{saved.enabled ? '已开启' : '已关闭'}</span></button>
             </div>
             <p className="st-hint">{saved.enabled ? T.visibilityOn(shownLocales) : T.visibilityOff}</p>
           </section>
@@ -331,7 +338,7 @@ export default function AboutSettings({ locales, publishedLocales }: Props) {
                 return (
                   <button key={l} ref={(el) => { tabRefs.current[l] = el; }} type="button" role="tab" id={`st-tab-${l}`} aria-selected={tab === l} aria-controls="st-panel" tabIndex={tab === l ? 0 : -1}
                     onClick={() => setTab(l)} onKeyDown={(e) => onTabKey(e, i)}>
-                    {l.toUpperCase()} <span className={`st-dot ${c.state}`} aria-hidden="true" /><span className="st-dotl">{c.label}</span>
+                    {l.toUpperCase()} <span className="st-dotl">{c.label}</span>
                   </button>
                 );
               })}
