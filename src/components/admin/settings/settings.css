@@ -97,7 +97,7 @@
 .st-count { font-variant-numeric: tabular-nums; }
 .st-lab b, .st-count:is(.bad, .warn), .st-ferr, .st-warn, .st-rich a, .st-bar-why { color: var(--pj-accent); }
 .st-ferr, .st-warn { margin: 4px 0; }
-.st-page :is(.st-f, .st-link) :is(input:not([type=file]), textarea, select), .st-users .adm-plain-url, .st-users td select {
+.st-page :is(.st-f, .st-link) :where(input:not([type=file]), textarea, select), .st-users .adm-plain-url, .st-users td select {
   width: 100%;
   min-width: 0;
   min-height: var(--pj-admin-control-height);
@@ -192,6 +192,6 @@
   .st-stat { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .st-tools { flex-wrap: nowrap; overflow-x: auto; }
   .st-tools > * { flex-shrink: 0; }
-  .st-page :is(.st-f, .st-link) :is(input:not([type=file]), textarea, select) { min-height: var(--pj-touch-target); }
+  .st-page :is(.st-f, .st-link) :where(input:not([type=file]), textarea, select) { min-height: var(--pj-touch-target); }
   .st-users table { min-width: 50rem; }
 }

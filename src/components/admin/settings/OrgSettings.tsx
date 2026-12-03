@@ -208,15 +208,15 @@ export default function OrgSettings({ siteUrl, descriptionPlaceholder, api = org
             </section>
           ))}
         </div>
-        <aside className="st-side">
-          <section className="adm-card st-card" aria-labelledby="st-org-url-label">
+        <aside className="st-side" aria-label="网站信息">
+          <div className="adm-card st-card">
             <div className="st-f">
-              <div className="st-lab"><label id="st-org-url-label" htmlFor="st-org-url">{ORG_TEXT.urlLabel}</label></div>
+              <div className="st-lab"><label htmlFor="st-org-url">{ORG_TEXT.urlLabel}</label></div>
               <input id="st-org-url" className="st-ro" value={siteUrl} readOnly aria-readonly="true" dir="ltr" aria-describedby="st-org-url-h" />
               <p id="st-org-url-h" className="st-hint">{ORG_TEXT.urlHint}</p>
             </div>
             <p className="st-note">{ORG_TEXT.intro}</p>
-          </section>
+          </div>
         </aside>
       </div>
 
