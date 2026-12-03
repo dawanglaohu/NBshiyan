@@ -604,5 +604,129 @@
     "sourceFrames": 4,
     "width": 1200,
     "sha256": "8be01ef73db1589e927c9371c8fdc36e5da83a566bfe19f9b4fbe1bb442eb12a"
-  }
+  },
+  "predecessorBrowser": {
+    "validated": 29,
+    "failed": 0,
+    "skipped": 0,
+    "files": [
+      "admin-device-list-revoke.spec.ts",
+      "admin-device-session.spec.ts",
+      "admin-enrollment-ui.spec.ts",
+      "admin-login-ui.spec.ts",
+      "admin-personal-security.spec.ts",
+      "admin-recovery-ui.spec.ts",
+      "admin-signout-all.spec.ts"
+    ],
+    "combinedAttempt": {
+      "expected": 17,
+      "skipped": 0,
+      "unexpected": 12,
+      "flaky": 0
+    },
+    "isolatedReruns": {
+      "signout": {
+        "expected": 7,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "device": {
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "login": {
+        "expected": 3,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "enrollment": {
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    }
+  },
+  "implementationJudgments": [
+    {
+      "label": "M7-T2:impl-ci",
+      "model": "jev-1.14.0",
+      "state_sha256": "fde070cb813f2025",
+      "verdicts": {
+        "pick": {
+          "choice": "A",
+          "confidence": 0.92,
+          "band": "high",
+          "probabilities": {
+            "A": 0.96,
+            "B": 0.04
+          }
+        },
+        "spec_change": {
+          "p": 0.35,
+          "verdict": "no"
+        },
+        "outside_stack": {
+          "p": 0.18,
+          "verdict": "no"
+        },
+        "needs_owner": {
+          "p": 0.13,
+          "verdict": "no"
+        },
+        "reversible": {
+          "p": 0.78,
+          "verdict": "yes"
+        },
+        "adopt": {
+          "action": "take",
+          "option": "A",
+          "confidence": "high",
+          "why": "Jev 选 A（high）"
+        }
+      }
+    },
+    {
+      "label": "M7-T2:impl-browser-isolation",
+      "model": "jev-1.14.0",
+      "state_sha256": "0ff2c406eab43abb",
+      "verdicts": {
+        "pick": {
+          "choice": "A",
+          "confidence": 0.76,
+          "band": "high",
+          "probabilities": {
+            "A": 0.88,
+            "B": 0.12
+          }
+        },
+        "spec_change": {
+          "p": 0.07,
+          "verdict": "no"
+        },
+        "outside_stack": {
+          "p": 0.27,
+          "verdict": "no"
+        },
+        "needs_owner": {
+          "p": 0.05,
+          "verdict": "no"
+        },
+        "reversible": {
+          "p": 0.86,
+          "verdict": "yes"
+        },
+        "adopt": {
+          "action": "take",
+          "option": "A",
+          "confidence": "high",
+          "why": "Jev 选 A（high）"
+        }
+      }
+    }
+  ]
 }
