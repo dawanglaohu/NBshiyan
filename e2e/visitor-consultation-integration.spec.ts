@@ -57,8 +57,10 @@ async function catalog(page: Page, locale: View['locale']) {
 }
 
 async function submitInquiry(page: Page, card: Locator, locale: View['locale'], viaEmailEntry = false) {
-  await act(page, card.getByTestId('inquire-product'));
-  await expect(page).toHaveURL('/' + locale + '/contact?product=' + SLUG);
+  await Promise.all([
+    page.waitForURL('/' + locale + '/contact?product=' + SLUG, { waitUntil: 'commit', timeout: 30_000 }),
+    act(page, card.getByTestId('inquire-product')),
+  ]);
   await expect(page.getByTestId('inquiry-product-context')).toBeVisible();
   const emailEntry = page.locator('#inquiry-email-entry');
   await expect(emailEntry).toBeVisible();
@@ -140,7 +142,9 @@ async function openInbox(page: Page, id: string) {
   await expect(page).toHaveURL('/admin/chat');
   const inbox = ChatSummaryPageDTOSchema.parse(await readResponseJson(response, page.context()));
   expect(inbox.items.filter((item) => item.id === id)).toEqual([expect.objectContaining({ productSlug: SLUG })]);
-  return page.getByTestId('chat-thread-link-' + id);
+  const row = page.getByTestId('chat-thread-link-' + id);
+  await expect(row).toBeVisible({ timeout: 30_000 });
+  return row;
 }
 
 async function openThread(page: Page, row: Locator, id: string) {

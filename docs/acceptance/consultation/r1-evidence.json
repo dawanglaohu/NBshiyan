@@ -1,16 +1,16 @@
 {
-  "buildId": "yTvJmnmvknaxmXMMaE9nr",
+  "buildId": "T-6weV9bKJVoH7R70NuJ0",
   "standaloneFingerprint": [
     "67d3b43cf89027aa3eb171cea656e3d8ca21a21949cb9a8efdd41cfe9509496b  .next/standalone/server.js",
-    "86022781e31ae3885d4d477c7c71ff619a0fbd112af21d2ddfcecf1de7c635a6  .next/standalone/.next/BUILD_ID"
+    "110e7c55682c824aa2954296626046639abc60341ee987175bbcb73317a82d3c  .next/standalone/.next/BUILD_ID"
   ],
   "seed": {
     "seededRealSessions": 33
   },
   "enabled": {
     "mode": "enabled",
-    "startedAt": "2026-12-03T12:27:11.263Z",
-    "finishedAt": "2026-12-03T12:27:42.765Z",
+    "startedAt": "2026-12-03T13:56:46.075Z",
+    "finishedAt": "2026-12-03T13:57:10.742Z",
     "node": "v22.17.0",
     "kernel": "6.18.58.1-microsoft-standard-WSL2",
     "logicalCpus": 8,
@@ -45,20 +45,20 @@
         "waves": 5,
         "peakInFlight": 1,
         "startMemory": {
-          "appRssKiB": 240068,
-          "postgresPostmasterRssKiB": 22020,
-          "systemAvailableKiB": 6761444,
-          "systemTotalKiB": 12248732
+          "appRssKiB": 246988,
+          "postgresPostmasterRssKiB": 21836,
+          "systemAvailableKiB": 9131736,
+          "systemTotalKiB": 12248736
         },
         "endMemory": {
-          "appRssKiB": 257196,
-          "postgresPostmasterRssKiB": 22020,
-          "systemAvailableKiB": 6649288,
-          "systemTotalKiB": 12248732
+          "appRssKiB": 255068,
+          "postgresPostmasterRssKiB": 21836,
+          "systemAvailableKiB": 9113304,
+          "systemTotalKiB": 12248736
         },
-        "appRssPeakKiB": 257196,
-        "postmasterRssPeakKiB": 22020,
-        "systemAvailableMinimumKiB": 6588728,
+        "appRssPeakKiB": 255068,
+        "postmasterRssPeakKiB": 21836,
+        "systemAvailableMinimumKiB": 9113296,
         "endpoints": {
           "GET /contact?product": {
             "samples": 5,
@@ -66,10 +66,10 @@
             "statuses": {
               "200": 5
             },
-            "p50Ms": 49,
-            "p95Ms": 67,
-            "p99Ms": 67,
-            "maxMs": 67
+            "p50Ms": 69.8,
+            "p95Ms": 85.3,
+            "p99Ms": 85.3,
+            "maxMs": 85.3
           },
           "POST /chat/session": {
             "samples": 5,
@@ -77,10 +77,10 @@
             "statuses": {
               "200": 5
             },
-            "p50Ms": 52.9,
-            "p95Ms": 121.3,
-            "p99Ms": 121.3,
-            "maxMs": 121.3
+            "p50Ms": 47.1,
+            "p95Ms": 114.2,
+            "p99Ms": 114.2,
+            "maxMs": 114.2
           },
           "POST /chat/conversations": {
             "samples": 5,
@@ -88,10 +88,10 @@
             "statuses": {
               "200": 5
             },
-            "p50Ms": 96.2,
-            "p95Ms": 135.4,
-            "p99Ms": 135.4,
-            "maxMs": 135.4
+            "p50Ms": 109.8,
+            "p95Ms": 175.6,
+            "p99Ms": 175.6,
+            "maxMs": 175.6
           },
           "POST /chat/conversations/:id/messages": {
             "samples": 5,
@@ -99,10 +99,10 @@
             "statuses": {
               "200": 5
             },
-            "p50Ms": 87.8,
-            "p95Ms": 461.3,
-            "p99Ms": 461.3,
-            "maxMs": 461.3
+            "p50Ms": 99.5,
+            "p95Ms": 151.5,
+            "p99Ms": 151.5,
+            "maxMs": 151.5
           }
         }
       },
@@ -111,20 +111,20 @@
         "waves": 5,
         "peakInFlight": 8,
         "startMemory": {
-          "appRssKiB": 257196,
-          "postgresPostmasterRssKiB": 22020,
-          "systemAvailableKiB": 6649288,
-          "systemTotalKiB": 12248732
+          "appRssKiB": 255068,
+          "postgresPostmasterRssKiB": 21836,
+          "systemAvailableKiB": 9113076,
+          "systemTotalKiB": 12248736
         },
         "endMemory": {
-          "appRssKiB": 290368,
-          "postgresPostmasterRssKiB": 22020,
-          "systemAvailableKiB": 6660564,
-          "systemTotalKiB": 12248732
+          "appRssKiB": 285128,
+          "postgresPostmasterRssKiB": 21836,
+          "systemAvailableKiB": 9071392,
+          "systemTotalKiB": 12248736
         },
-        "appRssPeakKiB": 290368,
-        "postmasterRssPeakKiB": 22020,
-        "systemAvailableMinimumKiB": 6630592,
+        "appRssPeakKiB": 285128,
+        "postmasterRssPeakKiB": 21836,
+        "systemAvailableMinimumKiB": 9071344,
         "endpoints": {
           "GET /contact?product": {
             "samples": 40,
@@ -132,10 +132,10 @@
             "statuses": {
               "200": 40
             },
-            "p50Ms": 326.5,
-            "p95Ms": 406.6,
-            "p99Ms": 422.6,
-            "maxMs": 422.6
+            "p50Ms": 346.8,
+            "p95Ms": 451.7,
+            "p99Ms": 458.4,
+            "maxMs": 458.4
           },
           "POST /chat/session": {
             "samples": 40,
@@ -143,10 +143,10 @@
             "statuses": {
               "200": 40
             },
-            "p50Ms": 171.1,
-            "p95Ms": 297,
-            "p99Ms": 329.2,
-            "maxMs": 329.2
+            "p50Ms": 134.3,
+            "p95Ms": 198.5,
+            "p99Ms": 208.6,
+            "maxMs": 208.6
           },
           "POST /chat/conversations": {
             "samples": 40,
@@ -154,10 +154,10 @@
             "statuses": {
               "200": 40
             },
-            "p50Ms": 255,
-            "p95Ms": 349.6,
-            "p99Ms": 386.8,
-            "maxMs": 386.8
+            "p50Ms": 245,
+            "p95Ms": 368.8,
+            "p99Ms": 383.9,
+            "maxMs": 383.9
           },
           "POST /chat/conversations/:id/messages": {
             "samples": 40,
@@ -165,10 +165,10 @@
             "statuses": {
               "200": 40
             },
-            "p50Ms": 193,
-            "p95Ms": 265.4,
-            "p99Ms": 277.2,
-            "maxMs": 277.2
+            "p50Ms": 208.4,
+            "p95Ms": 290.7,
+            "p99Ms": 310.1,
+            "maxMs": 310.1
           }
         }
       },
@@ -177,20 +177,20 @@
         "waves": 5,
         "peakInFlight": 24,
         "startMemory": {
-          "appRssKiB": 290368,
-          "postgresPostmasterRssKiB": 22020,
-          "systemAvailableKiB": 6660564,
-          "systemTotalKiB": 12248732
+          "appRssKiB": 285128,
+          "postgresPostmasterRssKiB": 21836,
+          "systemAvailableKiB": 9071392,
+          "systemTotalKiB": 12248736
         },
         "endMemory": {
-          "appRssKiB": 422668,
-          "postgresPostmasterRssKiB": 22020,
-          "systemAvailableKiB": 6581512,
-          "systemTotalKiB": 12248732
+          "appRssKiB": 417808,
+          "postgresPostmasterRssKiB": 21836,
+          "systemAvailableKiB": 8890300,
+          "systemTotalKiB": 12248736
         },
-        "appRssPeakKiB": 422668,
-        "postmasterRssPeakKiB": 22020,
-        "systemAvailableMinimumKiB": 6561228,
+        "appRssPeakKiB": 417808,
+        "postmasterRssPeakKiB": 21836,
+        "systemAvailableMinimumKiB": 8890252,
         "endpoints": {
           "GET /contact?product": {
             "samples": 120,
@@ -198,10 +198,10 @@
             "statuses": {
               "200": 120
             },
-            "p50Ms": 820.3,
-            "p95Ms": 2144.1,
-            "p99Ms": 2155.3,
-            "maxMs": 2159.4
+            "p50Ms": 941.2,
+            "p95Ms": 1485.5,
+            "p99Ms": 1512.3,
+            "maxMs": 1524.5
           },
           "POST /chat/session": {
             "samples": 120,
@@ -209,10 +209,10 @@
             "statuses": {
               "200": 120
             },
-            "p50Ms": 437.1,
-            "p95Ms": 2197.9,
-            "p99Ms": 2505.9,
-            "maxMs": 2698.5
+            "p50Ms": 428.1,
+            "p95Ms": 814.1,
+            "p99Ms": 881.6,
+            "maxMs": 917.1
           },
           "POST /chat/conversations": {
             "samples": 120,
@@ -220,10 +220,10 @@
             "statuses": {
               "200": 120
             },
-            "p50Ms": 849,
-            "p95Ms": 5534.7,
-            "p99Ms": 5927.3,
-            "maxMs": 5973.8
+            "p50Ms": 861,
+            "p95Ms": 1111.3,
+            "p99Ms": 1223.2,
+            "maxMs": 1254.2
           },
           "POST /chat/conversations/:id/messages": {
             "samples": 120,
@@ -231,10 +231,10 @@
             "statuses": {
               "200": 120
             },
-            "p50Ms": 619.4,
-            "p95Ms": 3110.1,
-            "p99Ms": 4472.7,
-            "maxMs": 4562
+            "p50Ms": 753.6,
+            "p95Ms": 951.4,
+            "p99Ms": 1090.4,
+            "maxMs": 1131.1
           }
         }
       }
@@ -242,8 +242,8 @@
   },
   "disabled": {
     "mode": "disabled",
-    "startedAt": "2026-12-03T12:26:32.576Z",
-    "finishedAt": "2026-12-03T12:26:40.403Z",
+    "startedAt": "2026-12-03T13:55:21.307Z",
+    "finishedAt": "2026-12-03T13:55:32.037Z",
     "node": "v22.17.0",
     "kernel": "6.18.58.1-microsoft-standard-WSL2",
     "logicalCpus": 8,
@@ -278,20 +278,20 @@
         "waves": 5,
         "peakInFlight": 1,
         "startMemory": {
-          "appRssKiB": 239860,
-          "postgresPostmasterRssKiB": 22020,
-          "systemAvailableKiB": 6794948,
-          "systemTotalKiB": 12248732
+          "appRssKiB": 240488,
+          "postgresPostmasterRssKiB": 21836,
+          "systemAvailableKiB": 9120676,
+          "systemTotalKiB": 12248736
         },
         "endMemory": {
-          "appRssKiB": 246972,
-          "postgresPostmasterRssKiB": 22020,
-          "systemAvailableKiB": 6786164,
-          "systemTotalKiB": 12248732
+          "appRssKiB": 246680,
+          "postgresPostmasterRssKiB": 21836,
+          "systemAvailableKiB": 9116812,
+          "systemTotalKiB": 12248736
         },
-        "appRssPeakKiB": 246972,
-        "postmasterRssPeakKiB": 22020,
-        "systemAvailableMinimumKiB": 6786164,
+        "appRssPeakKiB": 246680,
+        "postmasterRssPeakKiB": 21836,
+        "systemAvailableMinimumKiB": 9116812,
         "endpoints": {
           "GET /contact?product": {
             "samples": 5,
@@ -299,10 +299,10 @@
             "statuses": {
               "200": 5
             },
-            "p50Ms": 55.9,
-            "p95Ms": 57.9,
-            "p99Ms": 57.9,
-            "maxMs": 57.9
+            "p50Ms": 70.4,
+            "p95Ms": 158.2,
+            "p99Ms": 158.2,
+            "maxMs": 158.2
           },
           "POST /chat/session": {
             "samples": 5,
@@ -310,10 +310,10 @@
             "statuses": {
               "503": 5
             },
-            "p50Ms": 6.6,
-            "p95Ms": 40.3,
-            "p99Ms": 40.3,
-            "maxMs": 40.3
+            "p50Ms": 7.1,
+            "p95Ms": 58.7,
+            "p99Ms": 58.7,
+            "maxMs": 58.7
           },
           "POST /chat/conversations": {
             "samples": 5,
@@ -321,10 +321,10 @@
             "statuses": {
               "503": 5
             },
-            "p50Ms": 6.4,
-            "p95Ms": 13.7,
-            "p99Ms": 13.7,
-            "maxMs": 13.7
+            "p50Ms": 7.3,
+            "p95Ms": 25.1,
+            "p99Ms": 25.1,
+            "maxMs": 25.1
           },
           "POST /chat/conversations/:id/messages": {
             "samples": 5,
@@ -332,10 +332,10 @@
             "statuses": {
               "503": 5
             },
-            "p50Ms": 8.3,
-            "p95Ms": 11.6,
-            "p99Ms": 11.6,
-            "maxMs": 11.6
+            "p50Ms": 10.2,
+            "p95Ms": 19,
+            "p99Ms": 19,
+            "maxMs": 19
           }
         }
       },
@@ -344,20 +344,20 @@
         "waves": 5,
         "peakInFlight": 8,
         "startMemory": {
-          "appRssKiB": 246972,
-          "postgresPostmasterRssKiB": 22020,
-          "systemAvailableKiB": 6786164,
-          "systemTotalKiB": 12248732
+          "appRssKiB": 246680,
+          "postgresPostmasterRssKiB": 21836,
+          "systemAvailableKiB": 9116812,
+          "systemTotalKiB": 12248736
         },
         "endMemory": {
-          "appRssKiB": 273956,
-          "postgresPostmasterRssKiB": 22020,
-          "systemAvailableKiB": 6749912,
-          "systemTotalKiB": 12248732
+          "appRssKiB": 272840,
+          "postgresPostmasterRssKiB": 21836,
+          "systemAvailableKiB": 9072788,
+          "systemTotalKiB": 12248736
         },
-        "appRssPeakKiB": 273956,
-        "postmasterRssPeakKiB": 22020,
-        "systemAvailableMinimumKiB": 6748812,
+        "appRssPeakKiB": 272840,
+        "postmasterRssPeakKiB": 21836,
+        "systemAvailableMinimumKiB": 9072788,
         "endpoints": {
           "GET /contact?product": {
             "samples": 40,
@@ -365,10 +365,10 @@
             "statuses": {
               "200": 40
             },
-            "p50Ms": 298.8,
-            "p95Ms": 359.5,
-            "p99Ms": 363.8,
-            "maxMs": 363.8
+            "p50Ms": 401.8,
+            "p95Ms": 505.6,
+            "p99Ms": 525.4,
+            "maxMs": 525.4
           },
           "POST /chat/session": {
             "samples": 40,
@@ -376,10 +376,10 @@
             "statuses": {
               "503": 40
             },
-            "p50Ms": 17.9,
-            "p95Ms": 28.6,
-            "p99Ms": 36.3,
-            "maxMs": 36.3
+            "p50Ms": 19.2,
+            "p95Ms": 55.9,
+            "p99Ms": 61.9,
+            "maxMs": 61.9
           },
           "POST /chat/conversations": {
             "samples": 40,
@@ -387,10 +387,10 @@
             "statuses": {
               "503": 40
             },
-            "p50Ms": 20,
-            "p95Ms": 45,
-            "p99Ms": 51.7,
-            "maxMs": 51.7
+            "p50Ms": 26.4,
+            "p95Ms": 91.9,
+            "p99Ms": 134.4,
+            "maxMs": 134.4
           },
           "POST /chat/conversations/:id/messages": {
             "samples": 40,
@@ -398,10 +398,10 @@
             "statuses": {
               "503": 40
             },
-            "p50Ms": 20.7,
-            "p95Ms": 43.7,
-            "p99Ms": 50.8,
-            "maxMs": 50.8
+            "p50Ms": 29.3,
+            "p95Ms": 73.6,
+            "p99Ms": 93,
+            "maxMs": 93
           }
         }
       },
@@ -410,20 +410,20 @@
         "waves": 5,
         "peakInFlight": 24,
         "startMemory": {
-          "appRssKiB": 273956,
-          "postgresPostmasterRssKiB": 22020,
-          "systemAvailableKiB": 6749912,
-          "systemTotalKiB": 12248732
+          "appRssKiB": 272840,
+          "postgresPostmasterRssKiB": 21836,
+          "systemAvailableKiB": 9072788,
+          "systemTotalKiB": 12248736
         },
         "endMemory": {
-          "appRssKiB": 375244,
-          "postgresPostmasterRssKiB": 22020,
-          "systemAvailableKiB": 6618964,
-          "systemTotalKiB": 12248732
+          "appRssKiB": 375788,
+          "postgresPostmasterRssKiB": 21836,
+          "systemAvailableKiB": 8925844,
+          "systemTotalKiB": 12248736
         },
-        "appRssPeakKiB": 375244,
-        "postmasterRssPeakKiB": 22020,
-        "systemAvailableMinimumKiB": 6618964,
+        "appRssPeakKiB": 375788,
+        "postmasterRssPeakKiB": 21836,
+        "systemAvailableMinimumKiB": 8925844,
         "endpoints": {
           "GET /contact?product": {
             "samples": 120,
@@ -431,10 +431,10 @@
             "statuses": {
               "200": 120
             },
-            "p50Ms": 745.8,
-            "p95Ms": 1070.3,
-            "p99Ms": 1132.5,
-            "maxMs": 1143.5
+            "p50Ms": 976.6,
+            "p95Ms": 1277.3,
+            "p99Ms": 1296.1,
+            "maxMs": 1308.3
           },
           "POST /chat/session": {
             "samples": 120,
@@ -442,10 +442,10 @@
             "statuses": {
               "503": 120
             },
-            "p50Ms": 35,
-            "p95Ms": 79.3,
-            "p99Ms": 89,
-            "maxMs": 140.2
+            "p50Ms": 41.7,
+            "p95Ms": 105.8,
+            "p99Ms": 153.4,
+            "maxMs": 178.3
           },
           "POST /chat/conversations": {
             "samples": 120,
@@ -453,10 +453,10 @@
             "statuses": {
               "503": 120
             },
-            "p50Ms": 61,
-            "p95Ms": 135.5,
-            "p99Ms": 186.7,
-            "maxMs": 192.4
+            "p50Ms": 85.7,
+            "p95Ms": 184.7,
+            "p99Ms": 361.8,
+            "maxMs": 391.1
           },
           "POST /chat/conversations/:id/messages": {
             "samples": 120,
@@ -464,10 +464,10 @@
             "statuses": {
               "503": 120
             },
-            "p50Ms": 55.2,
-            "p95Ms": 106.9,
-            "p99Ms": 147.9,
-            "maxMs": 148.7
+            "p50Ms": 80.5,
+            "p95Ms": 173.4,
+            "p99Ms": 220.3,
+            "maxMs": 229.6
           }
         }
       }
@@ -477,13 +477,13 @@
     {
       "title": "visitor-consultation-integration.spec.ts > lost receipt reuses the saved UUID and SMTP failure preserves operator receipt",
       "file": "visitor-consultation-integration.spec.ts",
-      "line": 305,
+      "line": 315,
       "status": "passed",
       "retry": 0,
-      "durationMs": 63137,
+      "durationMs": 82195,
       "retry-and-notification": {
-        "id": "8252e3ff-b842-4bf6-bd24-247b8a043bf8",
-        "messageId": "6353ba66-1a1b-4be0-bc44-89bea6f2a1eb",
+        "id": "05ffb67d-6920-4689-ad2d-fd664bcf14df",
+        "messageId": "41da979e-a041-46c4-b5b7-1fce88b0e69b",
         "sendStatus": 200,
         "retryStatus": 200,
         "replayed": true,
@@ -500,10 +500,10 @@
     {
       "title": "visitor-consultation-integration.spec.ts > en 1920 > product inquiry and ADMIN reply reach the same visitor",
       "file": "visitor-consultation-integration.spec.ts",
-      "line": 217,
+      "line": 227,
       "status": "passed",
       "retry": 0,
-      "durationMs": 70164,
+      "durationMs": 131531,
       "consultation-provenance": {
         "view": {
           "width": 1920,
@@ -512,14 +512,14 @@
           "role": "ADMIN"
         },
         "inquiry": {
-          "ref": "PJ-2612-JUMVG9",
+          "ref": "PJ-2612-PZO3QE",
           "status": 201,
           "productSlug": "corrugated-boxes"
         },
         "chat": {
-          "id": "38515e54-91c6-46fa-b96b-893dff393342",
-          "messageId": "c6d06f64-00ab-4d1c-bbf6-6e58c714dc5b",
-          "replyId": "0c3382f3-45a6-47ad-bb1f-f3ad1e784a18",
+          "id": "a87f4a4d-182d-46b9-9cb9-404c6f506ee9",
+          "messageId": "0cfababe-fff9-42f0-9e1d-7207f3e62f2d",
+          "replyId": "9be740bc-cf36-4754-bc8f-d76fd732c0c1",
           "afterSeq": 1
         },
         "overflow": 0
@@ -528,10 +528,10 @@
     {
       "title": "visitor-consultation-integration.spec.ts > ru 1440 > product inquiry and SALES reply reach the same visitor",
       "file": "visitor-consultation-integration.spec.ts",
-      "line": 217,
+      "line": 227,
       "status": "passed",
       "retry": 0,
-      "durationMs": 59649,
+      "durationMs": 77128,
       "consultation-provenance": {
         "view": {
           "width": 1440,
@@ -540,14 +540,14 @@
           "role": "SALES"
         },
         "inquiry": {
-          "ref": "PJ-2612-VSYZNG",
+          "ref": "PJ-2612-4DJ7DD",
           "status": 201,
           "productSlug": "corrugated-boxes"
         },
         "chat": {
-          "id": "818a7865-e9ce-4395-ac5a-a1a62f501c70",
-          "messageId": "4d7fa810-95d9-439d-84ca-2421cce259dc",
-          "replyId": "582edc44-cc32-44d3-8acf-572ef99ecd53",
+          "id": "71fb429a-affa-4d09-988b-1cec2f0df0c7",
+          "messageId": "d93fd9d1-d07d-4bf0-a3d3-ae4687570b12",
+          "replyId": "25d07f3e-6d2a-4772-a3a3-4dc6f2483e97",
           "afterSeq": 1
         },
         "overflow": 0
@@ -556,10 +556,10 @@
     {
       "title": "visitor-consultation-integration.spec.ts > ru 390 > product inquiry and SALES reply reach the same visitor",
       "file": "visitor-consultation-integration.spec.ts",
-      "line": 217,
+      "line": 227,
       "status": "passed",
       "retry": 0,
-      "durationMs": 32427,
+      "durationMs": 45919,
       "consultation-provenance": {
         "view": {
           "width": 390,
@@ -568,14 +568,14 @@
           "role": "SALES"
         },
         "inquiry": {
-          "ref": "PJ-2612-I3GPWH",
+          "ref": "PJ-2612-I9UVXA",
           "status": 201,
           "productSlug": "corrugated-boxes"
         },
         "chat": {
-          "id": "9470b03e-ae81-4247-b0fc-6160d07da868",
-          "messageId": "ad16b035-6367-445f-8442-a5d1b936aa3b",
-          "replyId": "950d8892-be83-451b-b63e-953b05af5877",
+          "id": "be739afb-cb8e-4f98-9afe-ab523bbd32af",
+          "messageId": "b505660b-3e4f-42d6-a148-b7314f3d7cab",
+          "replyId": "2f761321-06aa-4cdb-87a6-ff9246230420",
           "afterSeq": 1
         },
         "overflow": 0
@@ -586,10 +586,10 @@
     {
       "title": "visitor-consultation-integration.spec.ts > R1 disabled deployment rejects new and retained visitor writes while product inquiry still persists",
       "file": "visitor-consultation-integration.spec.ts",
-      "line": 374,
+      "line": 384,
       "status": "passed",
       "retry": 0,
-      "durationMs": 13736,
+      "durationMs": 15601,
       "deployment-switch": {
         "rejections": [
           {
@@ -608,15 +608,15 @@
             "status": 503
           },
           {
-            "endpoint": "/api/chat/conversations/7ff5b509-7bd6-4dcb-a85f-54812407b460/messages",
+            "endpoint": "/api/chat/conversations/f2594dd9-e1cd-49e0-9782-20669aaf57fb/messages",
             "retainedCookie": true,
             "status": 503
           }
         ],
         "retainedRead": 200,
-        "originalMessageId": "bed180f1-6118-4902-9b2a-8ea5983fe567",
+        "originalMessageId": "9065d6b8-aa2f-45b8-942d-c0db807be577",
         "inquiry": {
-          "ref": "PJ-2612-TYHODH",
+          "ref": "PJ-2612-5OYYAR",
           "status": 201,
           "productSlug": "corrugated-boxes",
           "emailEntryFocused": true
@@ -645,7 +645,7 @@
     "todo": 0
   },
   "focusedSkipCoverage": {
-    "r1-metrics.tap": {
+    "round2-final-metrics.tap": {
       "tests": 13,
       "pass": 13,
       "fail": 0,
@@ -653,7 +653,7 @@
       "skipped": 0,
       "todo": 0
     },
-    "r1-posix.tap": {
+    "round2-final-posix.tap": {
       "tests": 35,
       "pass": 35,
       "fail": 0,
@@ -662,5 +662,28 @@
       "todo": 0
     }
   },
-  "buildFingerprintVerified": true
+  "buildFingerprintVerified": true,
+  "initialEnabledRun": {
+    "passed": 3,
+    "failed": 1,
+    "case": "en 1920 product inquiry and ADMIN reply",
+    "failure": "The product link request returned 200, but the client had not committed the contact URL within the 7-second assertion window.",
+    "repeat": "All four enabled cases and the disabled case were exercised on fresh schemas with a navigation listener registered before the click."
+  },
+  "inboxRenderRun": {
+    "passed": 3,
+    "failed": 1,
+    "case": "en 1920 product inquiry and ADMIN reply",
+    "failure": "Inbox data had arrived; the density probe executed before the matching conversation row was visible.",
+    "repeat": "Require the actual row to be visible before taking the density measurement."
+  },
+  "productCatalogIsrSeconds": {
+    "/en/products": 60,
+    "/ru/products": 60
+  },
+  "a3Collection": {
+    "all": 315,
+    "main": 284
+  },
+  "runtimeSourceCommit": "99e1f8bf88e9a363508d66d01f33711353c9b4b7"
 }
