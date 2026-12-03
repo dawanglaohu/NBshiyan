@@ -28,7 +28,7 @@ async function frame(page: Page, name: string, info: TestInfo) {
   const dir = path.join(root, String(page.viewportSize()!.width));
   mkdirSync(dir, { recursive: true });
   const file = path.join(dir, name + '.png');
-  await page.screenshot({ path: file, animations: 'disabled', mask: [
+  await page.screenshot({ path: file, animations: 'disabled', maskColor: '#111111', mask: [
     page.locator('input[type=password], .adm-plain-url, [data-testid=recovery-permit-token]'),
   ] });
   await info.attach(name, { path: file, contentType: 'image/png' });
@@ -265,7 +265,10 @@ async function users(page: Page, tag: string, info: TestInfo) {
   await page.evaluate(() => window.scrollTo(0, 0));
   await measure(page, 'users', info);
   await frame(page, '06-users', info);
-  await row.getByRole('button', { name: '启用' }).click();
+  const enable = row.getByRole('button', { name: '启用' });
+  await enable.scrollIntoViewIfNeeded();
+  await frame(page, '06b-account-row', info);
+  await enable.click();
   await expect(row.getByRole('button', { name: '停用' })).toBeEnabled();
   await row.getByTestId(`user-authorize-recovery-${id}`).click();
   await expect(page.getByTestId('reauth-submit')).toBeVisible();
