@@ -1,0 +1,42 @@
+.adm-recovery-authorize {
+  margin-block: var(--pj-space-unit);
+}
+
+.adm-recovery-result {
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--pj-admin-block-gap);
+  width: min(100%, 520px);
+  margin-block-end: var(--pj-admin-block-gap);
+  padding: var(--pj-admin-card-pad);
+  border: var(--pj-border-width) solid var(--pj-border);
+  border-radius: var(--pj-radius);
+  box-shadow: var(--pj-shadow);
+  background: var(--pj-bg);
+  overflow-wrap: anywhere;
+}
+
+.adm-recovery-result h2,
+.adm-recovery-result p {
+  margin: 0;
+}
+
+.adm-recovery-result h2 {
+  font-size: var(--pj-admin-h2-size);
+  line-height: var(--pj-admin-h2-line);
+}
+
+.adm-recovery-result h2:focus-visible {
+  outline: var(--pj-focus-width) solid var(--pj-accent);
+  outline-offset: var(--pj-focus-offset);
+}
+
+.adm-recovery-result .pj-feedback:empty {
+  display: none;
+}
+
+.adm-recovery-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pj-admin-block-gap);
+}

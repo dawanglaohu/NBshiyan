@@ -1166,7 +1166,14 @@
         "src/lib/navigation/routes.ts",
         "messages/en.json",
         "messages/ru.json",
-        "e2e/admin-target-recovery.spec.ts"
+        "e2e/admin-target-recovery.spec.ts",
+        "tests/admin-reset-2fa-unlock-347.test.ts",
+        "tests/admin-enroll-347-fe.test.ts",
+        "tests/admin-enroll-link-panel-347.test.ts",
+        "e2e/brand-smoke.spec.ts",
+        ".github/workflows/ci.yml",
+        "tests/stats-route.test.ts",
+        "tests/stats-reliability.test.ts"
       ],
       "outputPaths": [
         "src/components/admin/users/UsersAdmin.tsx",

@@ -42,18 +42,12 @@ test('recovery-authorizations responses are never cacheable (no-store on success
   assert.match(alias, /'cache-control': 'private, no-store'/);
 });
 
-test('admin UI reset-2fa call carries a reason and no longer consumes a one-time enroll link', () => {
+test('account recovery uses the target-bound grant and primary permit endpoint', () => {
   const ui = readFileSync(UI, 'utf8');
-  assert.match(ui, /body: JSON\.stringify\(\{ reason: '目标账号 2FA 恢复授权申请' \}\)/);
-  assert.doesNotMatch(ui, /pickEnrollLink\(await api<unknown>\(`\/\$\{u\.id\}\/reset-2fa`/);
-  assert.match(ui, /`\/\$\{u\.id\}\/reset-2fa`/);
-  // 一次性链接面板仍服务「新建账号」，不因本任务删掉。
-  assert.equal((ui.match(/<EnrollLinkPanel /g) ?? []).length, 1);
-});
-
-test('admin UI: Reset 2FA confirm copy, danger button, and self-row suppression are unchanged', () => {
-  const ui = readFileSync(UI, 'utf8');
-  assert.match(ui, /<ConfirmDialog title=\{RESET_2FA_CONFIRM\(resetTarget\.email\)\}/);
-  assert.match(ui, /onConfirm=\{\(\) => reset2fa\(resetTarget\)\}/);
-  assert.ok(!/localStorage|sessionStorage|console\.|history\./.test(ui));
+  const client = readFileSync('src/lib/client/account.ts', 'utf8');
+  assert.ok(ui.includes('purpose="RECOVERY_AUTHORIZE" targetId={target.id}'));
+  assert.ok(ui.includes("targetUserId: user.id, reason: formData.get('reason'), actionGrant"));
+  assert.ok(ui.includes('authorizeAccountRecovery(request.data, { locale, signal })'));
+  assert.ok(client.includes('/api/admin/account/recovery-authorizations'));
+  assert.doesNotMatch(ui, /reset-2fa|reset2fa/);
 });

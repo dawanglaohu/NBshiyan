@@ -1,0 +1,13 @@
+{
+  "scope": "task-contract",
+  "tasks": {
+    "M7-T10": {
+      "contractHash": "c5306a4da034c5027e9f97379ffeddb7326189a286c4b275ca462502cbf1f20e",
+      "evidence": [
+        "M7-T10 的补丁前后 context、effectivePaths 与其余契约字段逐项相同；变更仅由上游契约哈希传播。核对 19 节任务行、前置能力、交付阶段及 13/17 要求，继续沿用原验收条款。",
+        "revalidation 标记只含 providers；与 origin/main 对比 package.json:43 的 Zod 版本、锁文件、空豁免表、严格契约和 tests/contracts-foundation.test.ts 的文件无差异。M3-T9 继续从共享契约导入 RecoveryAuthorizationRequestSchema 和 RecoveryPermitDTOSchema。"
+      ],
+      "verdict": "pass"
+    }
+  }
+}
