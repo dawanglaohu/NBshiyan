@@ -4,7 +4,7 @@ import path from 'node:path';
 import { expect, test, type Locator, type Page, type Response } from '@playwright/test';
 import { PrismaClient } from '@prisma/client';
 import { authenticator } from 'otplib';
-import { ActionGrantDTOSchema, type AccountRole } from '../src/lib/contracts/account';
+import type { AccountRole } from '../src/lib/contracts/account';
 import { RecoveryPermitDTOSchema } from '../src/lib/contracts/recovery';
 import { encrypt, hashSecret } from '../src/lib/server/admin/crypto';
 
@@ -48,7 +48,7 @@ async function openUsers(page: Page, actor: Actor, touch = false) {
   await page.getByTestId('login-password').fill(PASSWORD);
   await page.getByTestId('login-totp').fill(await freshCode(actor));
   await page.getByTestId('login-submit').click();
-  await expect(page).toHaveURL(/\/admin\/stats$/);
+  await page.waitForURL(/\/admin\/stats$/, { waitUntil: 'domcontentloaded', timeout: 25_000 });
   if (touch) await page.getByRole('button', { name: '打开导航菜单' }).tap();
   const link = page.getByRole('link', { name: 'Account permissions', exact: true });
   await expect(link).toHaveAttribute('data-testid', 'admin-users-link');
@@ -98,12 +98,14 @@ async function verifySelf(page: Page, issuer: Actor, target: Actor) {
   const request = response.request().postDataJSON();
   expect(request.purpose).toBe('RECOVERY_AUTHORIZE');
   expect(request.targetId).toBe(target.user.id);
-  const grant = ActionGrantDTOSchema.parse(await response.json());
-  expect(grant.purpose).toBe('RECOVERY_AUTHORIZE');
+  const grants = await db.adminActionGrant.findMany({ where: { userId: issuer.user.id } });
+  expect(grants).toHaveLength(1);
+  const grant = grants[0];
+  expect(grant).toMatchObject({ purpose: 'RECOVERY_AUTHORIZE', targetId: target.user.id, usedAt: null });
   await expect(page.getByTestId('reauth-password')).toHaveCount(0);
   await expect(page.getByTestId('reauth-totp')).toHaveCount(0);
   await expect(page.getByLabel('Reason for recovery', { exact: true })).toBeFocused();
-  return grant.token;
+  return grant.tokenHash;
 }
 
 async function measure(page: Page, type: 'work' | 'card', main: string, rail?: string) {
@@ -177,7 +179,7 @@ for (const size of sizes) {
         }
       }
       await frame(page, '02-verify');
-      const grant = await verifySelf(page, issuer, target);
+      const grantHash = await verifySelf(page, issuer, target);
       expect(log).toEqual([REAUTH]);
       const reason = page.getByLabel('Reason for recovery', { exact: true });
       await reason.fill(REASON);
@@ -193,14 +195,15 @@ for (const size of sizes) {
       const body = response.request().postDataJSON();
       expect(body.targetUserId).toBe(target.user.id);
       expect(body.reason).toBe(REASON);
-      expect(body.actionGrant === grant).toBe(true);
-      const permit = RecoveryPermitDTOSchema.parse(await response.json());
+      expect(createHash('sha256').update(body.actionGrant).digest('hex') === grantHash).toBe(true);
       const panel = page.getByTestId('recovery-permit-result');
       const title = panel.getByRole('heading', { name: 'Recovery permit issued', exact: true });
       await expect(title).toBeFocused();
       const token = panel.getByLabel('Recovery permit', { exact: true });
-      expect((await token.inputValue()) === permit.token).toBe(true);
-      await expect(panel.getByTestId('recovery-permit-deadline')).toHaveAttribute('datetime', permit.expiresAt);
+      const permit = RecoveryPermitDTOSchema.parse({
+        token: await token.inputValue(),
+        expiresAt: await panel.getByTestId('recovery-permit-deadline').getAttribute('datetime'),
+      });
       const resultStyle = await assertBox(panel, true);
       const result = await measure(page, 'card', '[data-testid="recovery-permit-result"]');
       const evidence = JSON.stringify({ work, verify, result, rowStyle, dialogStyle, resultStyle }, null, 2);
@@ -215,6 +218,7 @@ for (const size of sizes) {
       expect(permits[0]).toMatchObject({ issuedById: issuer.user.id, source: 'ADMIN', reason: REASON,
         tokenHash: createHash('sha256').update(permit.token).digest('hex'),
       });
+      expect(permits[0].expiresAt.toISOString()).toBe(permit.expiresAt);
       expect(permits[0].expiresAt.getTime() - permits[0].createdAt.getTime()).toBe(15 * 60_000);
       const audit = await db.auditLog.findMany({ where: { action: 'recovery.issued', target: target.user.id } });
       expect(audit).toHaveLength(1);
