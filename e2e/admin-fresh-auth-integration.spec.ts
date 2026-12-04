@@ -237,8 +237,48 @@ async function measure(page: Page, type: 'form' | 'card', main: string, rail?: s
     const probe = (0, eval)(source + '; densityProbe;');
     return probe({ type, main, rail, density: 7, gutter: 16, gap: 16, pad: 16 });
   }, { source: probeSource, type, main, rail });
+  expect(data.contentFound, main).toBe(true);
   expect(data.verdict.pass, JSON.stringify(data)).toBe(true);
   return data;
+}
+
+// The page density probe excludes fixed elements. Measure the open dialog's own grids.
+async function measureDialog(page: Page) {
+  const dialog = page.getByRole('dialog', { name: 'Verify your identity', exact: true });
+  await expect(dialog).toBeVisible();
+  const geometry = await dialog.evaluate((panel) => {
+    function grid(element: Element) {
+      const css = getComputedStyle(element);
+      const items = [...element.children].filter(child => child.getClientRects().length > 0)
+        .map(child => child.getBoundingClientRect());
+      const gaps = items.slice(1).map((item, i) => item.top - items[i].bottom);
+      return {
+        display: css.display, rows: css.gridTemplateRows.split(' ').length,
+        columns: css.gridTemplateColumns.split(' ').length, visibleItems: items.length,
+        maxGap: Math.max(0, ...gaps),
+      };
+    }
+    const css = getComputedStyle(panel);
+    const box = panel.getBoundingClientRect();
+    const form = panel.querySelector('form')!;
+    return {
+      card: grid(panel), form: grid(form),
+      padding: Math.max(...[css.paddingTop, css.paddingRight, css.paddingBottom, css.paddingLeft].map(parseFloat)),
+      fitsViewport: box.width > 0 && box.height > 0 && box.left >= 0 && box.right <= innerWidth && box.top >= 0 && box.bottom <= innerHeight,
+      overflowX: panel.scrollWidth - panel.clientWidth,
+    };
+  });
+  for (const grid of [geometry.card, geometry.form]) {
+    expect(grid.display).toBe('grid');
+    expect(grid.columns).toBe(1);
+    expect(grid.visibleItems).toBeGreaterThan(0);
+    expect(grid.rows).toBe(grid.visibleItems);
+    expect(grid.maxGap).toBeLessThanOrEqual(24);
+  }
+  expect(geometry.padding).toBeLessThanOrEqual(20);
+  expect(geometry.fitsViewport).toBe(true);
+  expect(geometry.overflowX).toBe(0);
+  return geometry;
 }
 
 async function style(page: Page, selector: string) {
@@ -292,7 +332,7 @@ for (const viewport of viewports) {
       await (touch ? toggle.tap() : toggle.click());
       const dialog = page.getByRole('dialog', { name: 'Verify your identity', exact: true });
       await expect(dialog.getByRole('heading')).toBeFocused();
-      const card = await measure(page, 'card', '[data-testid="reauth-dialog"]');
+      const card = await measureDialog(page);
       const dialogStyle = await style(page, '[data-testid="reauth-dialog"]');
       await frame(page, viewport.width, '01-challenge');
 
@@ -312,7 +352,7 @@ for (const viewport of viewports) {
       const reused = await verify(PASSWORD, loginCode);
       expect(reused.status()).toBe(401);
       await expect(dialog.getByRole('alert')).toHaveText('Wait for the next authenticator code.');
-      const errorCard = await measure(page, 'card', '[data-testid="reauth-dialog"]');
+      const errorCard = await measureDialog(page);
       await frame(page, viewport.width, '02-used-step');
 
       const fresh = await freshCode(member);

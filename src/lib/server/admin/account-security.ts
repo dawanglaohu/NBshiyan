@@ -4,7 +4,7 @@ import { isDbUnavailable } from '@/lib/server/designs';
 import { AppError } from '@/lib/server/http/errors';
 import { verifySecret } from './crypto';
 import { consumeTotpStep } from './login';
-import { createAccountRepo, type AccountRepo } from './account-repo';
+import { createAccountRepo, readVerifiedPasswordActor, type AccountRepo } from './account-repo';
 import type { ActionGrantService } from './action-grant';
 
 export type LoginModeInput = {
@@ -98,11 +98,13 @@ export function createAccountSecurityService(deps: {
     const now = clock();
     // legacy 兼容路径：因子校验必须在事务外完成（consumeTotpStep 走独立连接）。
     // 非空 recoveryCode 已在 Zod strict 层拒绝；这里只接 currentPassword+totp。
+    let verifiedVersion: number | undefined;
     if (!input.grantToken) {
       const user = await db.user.findUnique({ where: { id: input.userId } });
       if (!user || user.disabled) throw new AppError('unauthorized');
       if (!(await verifyPassword(user.passwordHash, input.currentPassword ?? ''))) throw new AppError('bad_credentials');
       if (!(await consumeTotpStep(user, input.totp))) throw new AppError('bad_credentials');
+      verifiedVersion = user.sessionVersion;
     }
     try {
       await db.$transaction(async (tx) => {
@@ -117,8 +119,9 @@ export function createAccountSecurityService(deps: {
           }, tx);
           if (!consumed) throw new AppError('action_grant_invalid');
         }
-        // 最终事务重查当前账号与 sv：旧 sv / 撤销设备 / 过期授权都不提交。
-        const user = await repo.readCurrentUser(tx, input.userId);
+        const user = verifiedVersion === undefined
+          ? await repo.readCurrentUser(tx, input.userId)
+          : await readVerifiedPasswordActor(tx, input.userId, input.sid, verifiedVersion, clock);
         if (!user || user.disabled) throw new AppError('unauthorized');
         if (await verifyPassword(user.passwordHash, input.newPasswordPlain)) {
           throw new AppError('invalid', { fieldErrors: { newPassword: 'Choose a different password.' } });

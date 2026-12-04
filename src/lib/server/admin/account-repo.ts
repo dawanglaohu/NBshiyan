@@ -1,4 +1,6 @@
-import type { Prisma, PrismaClient } from '@prisma/client';
+import type { AdminDeviceSession, Prisma, PrismaClient, User } from '@prisma/client';
+import { ADMIN_SESSION_POLICY } from '../config';
+import { decideAdminAccess } from './device-session';
 
 /** 敏感变更接显式 tx，不读全局 prisma，也不反调 service。 */
 export type AccountDb = PrismaClient | Prisma.TransactionClient;
@@ -21,11 +23,21 @@ export type SensitiveAudit = {
   ip: string;
 };
 
-/**
- * 本人登录方式 / 密码的原子落库。
- * User 行已由 action-grant 的 consumeLocked 在同一事务里按固定 User→Device→Grant 锁序持有 FOR UPDATE，
- * 这里只读不另加锁，避免交叉死锁；最终写入用 sessionVersion 做 CAS。
- */
+/** 兼容改密在验证因子后才进入写事务，按授权核销相同的顺序锁账号和设备。 */
+export async function readVerifiedPasswordActor(
+  tx: Prisma.TransactionClient, userId: string, sid: string, verifiedVersion: number, clock: () => Date,
+): Promise<SensitiveUser | undefined> {
+  const [user] = await tx.$queryRaw<User[]>`SELECT * FROM "User" WHERE id = ${userId} FOR UPDATE`;
+  const [device] = await tx.$queryRaw<AdminDeviceSession[]>`
+    SELECT * FROM "AdminDeviceSession" WHERE id = ${sid} AND "userId" = ${userId} FOR UPDATE
+  `;
+  const access = decideAdminAccess({
+    userId, sid, sessionVersion: verifiedVersion, user: user ?? null, device: device ?? null,
+    roles: ['ADMIN', 'SALES', 'EDITOR'], now: clock(), policy: ADMIN_SESSION_POLICY,
+  });
+  return access.ok ? access.user : undefined;
+}
+
 export type AccountRepo = {
   readCurrentUser(tx: Prisma.TransactionClient, userId: string): Promise<SensitiveUser | undefined>;
   /** 条件 UPDATE：sessionVersion 必须等于 grant 绑定时的值，否则旧授权/旧 sv 不提交。 */
