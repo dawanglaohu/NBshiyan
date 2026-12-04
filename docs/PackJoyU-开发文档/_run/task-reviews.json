@@ -669,12 +669,10 @@
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
     "contractHash": "549a440cdc5fc58fd84fba946f65a1f15f4d3b314578edcd054368669fbdca54",
     "evidence": [
-      "19节 M3-T25 与13节 E-110 保留原站点设置、账号、图片和安全操作。原有三条验收未变，07/11/12节仍限定 minimalist-flat、三视口与 D1–D6。src/app/admin/settings/page.tsx:16 和 src/app/admin/users/page.tsx:15 使用原 ADMIN 路由；本层不新增注册点。",
-      "M1-T7、M3-T7、M3-T9、M5-T10、M1-T5 的 provides 与本任务 requires 对应。AboutSettings.tsx:212、OrgSettings.tsx:97、UsersAdmin.tsx:217 沿原业务接口和恢复授权。原 PR #604 实施提交 53a711b9 的独立库三视口 E-110 实测 3/3，9 份布局报告 overflowX=0。",
-      "supportPaths 增补 6 份旧回归及 CI 的 .github/workflows/ci.yml、tests/stats-route.test.ts、tests/stats-reliability.test.ts。实施提交实收 318/287，与 ci.yml:943 的 315/284 不符；旧 Node 回归复现 14 个失败。契约范围已复核，R1、R2 仍须在 PR 中修复。",
-      "开放分支路径对照发现 #563 也触及 ci.yml。只授权本任务 A3 收集、执行数量及直接对应的镜像断言，保留其他分段、数据库和业务断言。"
+      "PR #604 实施 head 6553427185ae337bee2fd6c031eea1fcc71e048c。M3-T25 的原接口、权限、共享视觉及 E-110 契约沿用已复核版本。R1 的旧套件保留业务、错误、焦点与持久化断言；新套件按真实卡片内容区、工具栏、危险和禁用状态核计算样式。六份 Node 测试 85/85，旧图片与 E-110 两份浏览器回归 17/17。",
+      "R2 已核 .github/workflows/ci.yml:944、:1132 和两份镜像测试（2/2）。GitHub Actions 47139308298 四项成功，A3 全量 318、主分区 287、普通主段 251；15/15 分段通过。1920×1080、1440×900、390×844 三条 E-110 首次运行通过，跳过、重试、flaky、unexpected 均为 0。"
     ],
-    "reviewed": "2026-12-03T15:05:39.186930+00:00",
+    "reviewed": "2026-12-04T00:28:43.652973+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
