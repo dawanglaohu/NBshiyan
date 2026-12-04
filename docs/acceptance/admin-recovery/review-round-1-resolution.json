@@ -1,0 +1,300 @@
+{
+  "reviewHead": "886d3c9772c8b17fc3b5683b4ab46e3ddf00fef1",
+  "runtimeSourceCommit": "886d3c9772c8b17fc3b5683b4ab46e3ddf00fef1",
+  "standaloneBuildId": "_4se-B5gmi0W52rcIIZMY",
+  "next": "15.5.28",
+  "postgresql": "17.5",
+  "chromium": "156.0.8078.4",
+  "chromiumHost": "Windows",
+  "controlledComparison": {
+    "delayedRequest": "GET /api/admin/account before navigation",
+    "delayMs": 8500,
+    "baselineStatus": "failed",
+    "baselineSignIn": [
+      {
+        "event": "request /api/auth/callback/credentials",
+        "ms": 286
+      },
+      {
+        "event": "response /api/auth/callback/credentials",
+        "ms": 419,
+        "status": 200
+      },
+      {
+        "event": "request /api/admin/account",
+        "ms": 422
+      },
+      {
+        "event": "browser session cookie",
+        "ms": 429,
+        "present": true
+      },
+      {
+        "event": "original assertion expired",
+        "ms": 7325
+      },
+      {
+        "event": "response /api/admin/account",
+        "ms": 9350,
+        "status": 200
+      },
+      {
+        "event": "stats navigation",
+        "ms": 9517
+      },
+      {
+        "event": "stats navigation",
+        "ms": 9779
+      },
+      {
+        "event": "request /api/admin/account",
+        "ms": 9814
+      },
+      {
+        "event": "response /api/admin/account",
+        "ms": 9895,
+        "status": 200
+      },
+      {
+        "event": "protected GET after navigation",
+        "ms": 10019,
+        "status": 200
+      }
+    ],
+    "updatedRun": {
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "status": "passed",
+      "retry": 0,
+      "durationMs": 42657,
+      "signIn": [
+        {
+          "event": "request",
+          "elapsedMs": 86,
+          "path": "/api/auth/callback/credentials"
+        },
+        {
+          "event": "response",
+          "elapsedMs": 219,
+          "path": "/api/auth/callback/credentials",
+          "status": 200
+        },
+        {
+          "event": "request",
+          "elapsedMs": 221,
+          "path": "/api/admin/account"
+        },
+        {
+          "event": "response",
+          "elapsedMs": 8766,
+          "path": "/api/admin/account",
+          "status": 200
+        },
+        {
+          "event": "session-cookie",
+          "elapsedMs": 8777,
+          "present": true
+        },
+        {
+          "event": "navigation",
+          "elapsedMs": 8853,
+          "path": "/admin/stats"
+        },
+        {
+          "event": "protected-get",
+          "elapsedMs": 9161,
+          "path": "/api/admin/account",
+          "status": 200
+        }
+      ]
+    }
+  },
+  "unmodifiedTransport": {
+    "command": "M7T5_E2E=1 node node_modules/@playwright/test/cli.js test e2e/admin-recovery-integration.spec.ts --project=chromium --retries=0 --reporter=list,json",
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "retries": 0,
+    "runs": [
+      {
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "status": "passed",
+        "retry": 0,
+        "durationMs": 31843,
+        "signIn": [
+          {
+            "event": "request",
+            "elapsedMs": 86,
+            "path": "/api/auth/callback/credentials"
+          },
+          {
+            "event": "response",
+            "elapsedMs": 208,
+            "path": "/api/auth/callback/credentials",
+            "status": 200
+          },
+          {
+            "event": "request",
+            "elapsedMs": 209,
+            "path": "/api/admin/account"
+          },
+          {
+            "event": "response",
+            "elapsedMs": 238,
+            "path": "/api/admin/account",
+            "status": 200
+          },
+          {
+            "event": "session-cookie",
+            "elapsedMs": 248,
+            "present": true
+          },
+          {
+            "event": "navigation",
+            "elapsedMs": 323,
+            "path": "/admin/stats"
+          },
+          {
+            "event": "navigation",
+            "elapsedMs": 502,
+            "path": "/admin/stats"
+          },
+          {
+            "event": "request",
+            "elapsedMs": 518,
+            "path": "/api/admin/account"
+          },
+          {
+            "event": "protected-get",
+            "elapsedMs": 545,
+            "path": "/api/admin/account",
+            "status": 200
+          }
+        ]
+      },
+      {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "status": "passed",
+        "retry": 0,
+        "durationMs": 30119,
+        "signIn": [
+          {
+            "event": "request",
+            "elapsedMs": 83,
+            "path": "/api/auth/callback/credentials"
+          },
+          {
+            "event": "response",
+            "elapsedMs": 204,
+            "path": "/api/auth/callback/credentials",
+            "status": 200
+          },
+          {
+            "event": "request",
+            "elapsedMs": 206,
+            "path": "/api/admin/account"
+          },
+          {
+            "event": "response",
+            "elapsedMs": 228,
+            "path": "/api/admin/account",
+            "status": 200
+          },
+          {
+            "event": "session-cookie",
+            "elapsedMs": 238,
+            "present": true
+          },
+          {
+            "event": "navigation",
+            "elapsedMs": 316,
+            "path": "/admin/stats"
+          },
+          {
+            "event": "navigation",
+            "elapsedMs": 524,
+            "path": "/admin/stats"
+          },
+          {
+            "event": "request",
+            "elapsedMs": 554,
+            "path": "/api/admin/account"
+          },
+          {
+            "event": "protected-get",
+            "elapsedMs": 608,
+            "path": "/api/admin/account",
+            "status": 200
+          }
+        ]
+      },
+      {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "status": "passed",
+        "retry": 0,
+        "durationMs": 29947,
+        "signIn": [
+          {
+            "event": "request",
+            "elapsedMs": 75,
+            "path": "/api/auth/callback/credentials"
+          },
+          {
+            "event": "response",
+            "elapsedMs": 193,
+            "path": "/api/auth/callback/credentials",
+            "status": 200
+          },
+          {
+            "event": "request",
+            "elapsedMs": 195,
+            "path": "/api/admin/account"
+          },
+          {
+            "event": "response",
+            "elapsedMs": 222,
+            "path": "/api/admin/account",
+            "status": 200
+          },
+          {
+            "event": "session-cookie",
+            "elapsedMs": 233,
+            "present": true
+          },
+          {
+            "event": "navigation",
+            "elapsedMs": 452,
+            "path": "/admin/stats"
+          },
+          {
+            "event": "navigation",
+            "elapsedMs": 597,
+            "path": "/admin/stats"
+          },
+          {
+            "event": "request",
+            "elapsedMs": 622,
+            "path": "/api/admin/account"
+          },
+          {
+            "event": "protected-get",
+            "elapsedMs": 645,
+            "path": "/api/admin/account",
+            "status": 200
+          }
+        ]
+      }
+    ]
+  }
+}

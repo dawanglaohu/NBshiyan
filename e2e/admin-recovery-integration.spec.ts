@@ -2,7 +2,7 @@ import { randomBytes, randomUUID } from 'node:crypto';
 import { mkdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
-import { expect, test, type Locator, type Page, type TestInfo } from '@playwright/test';
+import { expect, test, type Frame, type Locator, type Page, type Request, type Response, type TestInfo } from '@playwright/test';
 import { PrismaClient } from '@prisma/client';
 import { authenticator } from 'otplib';
 import { encrypt, hashSecret, verifySecret } from '../src/lib/server/admin/crypto';
@@ -12,14 +12,84 @@ const PASSWORD = 'm7t5-browser-fixture-password!';
 const VIEWPORTS = [{ width: 1920, height: 1080 }, { width: 1440, height: 900 }, { width: 390, height: 844 }];
 const FRAMES_DIR = process.env.M7T5_FRAMES_DIR;
 
-async function signIn(page: Page, email: string, secret: string) {
+const CREDENTIALS_CALLBACK = '/api/auth/callback/credentials';
+const AUTH_SESSION = '/api/auth/session';
+const ACCOUNT = '/api/admin/account';
+const STATS = '/admin/stats';
+type LoginTiming = {
+  event: string;
+  elapsedMs: number;
+  path?: string;
+  status?: number;
+  present?: boolean;
+};
+
+async function fillPasswordSignIn(page: Page, email: string, secret: string) {
   await page.getByRole('button', { name: 'Password sign-in', exact: true }).click();
   await page.getByLabel('Account (email)').fill(email);
   await page.getByLabel('Password', { exact: true }).fill(PASSWORD);
   await page.getByLabel('Authenticator code').fill(authenticator.generate(secret));
+}
+
+async function signIn(page: Page, email: string, secret: string) {
+  await fillPasswordSignIn(page, email, secret);
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
   await expect(page).toHaveURL(/\/admin\/stats$/);
   expect((await page.request.get('/api/admin/account')).status()).toBe(200);
+}
+
+async function signInAfterRecovery(page: Page, email: string, secret: string, timeline: LoginTiming[]) {
+  await fillPasswordSignIn(page, email, secret);
+  const origin = new URL(page.url()).origin;
+  const startedAt = performance.now();
+  function record(event: string, fields: Omit<LoginTiming, 'event' | 'elapsedMs'> = {}) {
+    timeline.push({ event, elapsedMs: Math.round(performance.now() - startedAt), ...fields });
+  }
+  function pathOf(request: Request) {
+    const { origin: requestOrigin, pathname } = new URL(request.url());
+    if (requestOrigin !== origin) return;
+    const method = request.method();
+    if (method === 'POST' && pathname === CREDENTIALS_CALLBACK) return pathname;
+    if (method === 'GET' && (pathname === AUTH_SESSION || pathname === ACCOUNT)) return pathname;
+  }
+  const onRequest = (request: Request) => {
+    const path = pathOf(request);
+    if (path) record('request', { path });
+  };
+  const onResponse = (response: Response) => {
+    const path = pathOf(response.request());
+    if (path) record('response', { path, status: response.status() });
+  };
+  const onNavigation = (frame: Frame) => {
+    if (frame === page.mainFrame() && frame.url() === origin + STATS) record('navigation', { path: STATS });
+  };
+  page.on('request', onRequest);
+  page.on('response', onResponse);
+  page.on('framenavigated', onNavigation);
+  try {
+    // The form loads the account to resolve its destination before it navigates.
+    // Start the navigation deadline after that real lookup has returned.
+    const [callback, account] = await Promise.all([
+      page.waitForResponse((response) => pathOf(response.request()) === CREDENTIALS_CALLBACK),
+      page.waitForResponse((response) => pathOf(response.request()) === ACCOUNT),
+      page.getByRole('button', { name: 'Sign in', exact: true }).click(),
+    ]);
+    expect(callback.status()).toBe(200);
+    expect(account.status()).toBe(200);
+    const cookies = await page.context().cookies(origin);
+    const present = cookies.some(({ name, value }) => /authjs\.session-token(?:\.\d+)?$/.test(name) && Boolean(value));
+    record('session-cookie', { present });
+    expect(present).toBe(true);
+
+    await expect(page).toHaveURL(origin + STATS);
+    const protectedAccount = await page.request.get(ACCOUNT);
+    record('protected-get', { path: ACCOUNT, status: protectedAccount.status() });
+    expect(protectedAccount.status()).toBe(200);
+  } finally {
+    page.off('request', onRequest);
+    page.off('response', onResponse);
+    page.off('framenavigated', onNavigation);
+  }
 }
 
 async function clickRecovery(page: Page, action: string, button: Locator) {
@@ -142,6 +212,7 @@ if (process.env.M7T5_E2E === '1') {
         const phone = viewport.width === 390;
         const measurements = [];
         const network: { path: string; status: number }[] = [];
+        const recoverySignIn: LoginTiming[] = [];
         page.on('response', (response) => {
           const pathname = new URL(response.url()).pathname;
           if (pathname.startsWith(`${API}/`) && response.request().method() === 'POST') {
@@ -270,9 +341,9 @@ if (process.env.M7T5_E2E === '1') {
           if (confirmStep === null) throw new Error('Missing final confirmation TOTP step');
           await delay(Math.max(0, (confirmStep + 1) * 30_000 + 120 - Date.now()));
           await page.getByTestId('recovery-login').click();
-          await signIn(page, user.email, newSecret);
+          await signInAfterRecovery(page, user.email, newSecret, recoverySignIn);
         } finally {
-          await attach(testInfo, { viewport, network, measurements });
+          await attach(testInfo, { viewport, network, measurements, recoverySignIn });
           await old.close();
         }
       });
