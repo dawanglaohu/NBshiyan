@@ -1,0 +1,12 @@
+{
+  "scope": "task-contract",
+  "tasks": {
+    "M7-T10": {
+      "contractHash": "e1108e05ee1d37341981b51b6f86e988cf09839eb2e2e0bf093f1da9d2506cd1",
+      "evidence": [
+        "补丁对本任务只传播 providers 哈希。04-执行/19-模块任务拆分.md:96 的前置仍是 M7-T9；origin/main 的 package.json:43 使用 Zod ^4.6.7，scripts/audit-exceptions.json:2 豁免为空，tests/contracts-foundation.test.ts:219 与 tests/audit-high-prod.test.ts:223 覆盖契约及审计。审查复跑两个文件 52 通过、0 跳过。"
+      ],
+      "verdict": "pass"
+    }
+  }
+}

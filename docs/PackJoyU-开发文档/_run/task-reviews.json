@@ -670,9 +670,10 @@
     "contractHash": "549a440cdc5fc58fd84fba946f65a1f15f4d3b314578edcd054368669fbdca54",
     "evidence": [
       "PR #604 实施 head 6553427185ae337bee2fd6c031eea1fcc71e048c。M3-T25 的原接口、权限、共享视觉及 E-110 契约沿用已复核版本。R1 的旧套件保留业务、错误、焦点与持久化断言；新套件按真实卡片内容区、工具栏、危险和禁用状态核计算样式。六份 Node 测试 85/85，旧图片与 E-110 两份浏览器回归 17/17。",
-      "R2 已核 .github/workflows/ci.yml:944、:1132 和两份镜像测试（2/2）。GitHub Actions 47139308298 四项成功，A3 全量 318、主分区 287、普通主段 251；15/15 分段通过。1920×1080、1440×900、390×844 三条 E-110 首次运行通过，跳过、重试、flaky、unexpected 均为 0。"
+      "R2 已核 .github/workflows/ci.yml:944、:1132 和两份镜像测试（2/2）。GitHub Actions 47139308298 四项成功，A3 全量 318、主分区 287、普通主段 251；15/15 分段通过。1920×1080、1440×900、390×844 三条 E-110 首次运行通过，跳过、重试、flaky、unexpected 均为 0。",
+      "已合并 #604 的配置及有效路径与 5d628a20 一致。工作流合并后结构比较保留原有 318 条 A3 收集和三个 E-110 视口，涉及的生产源文件和回归测试相对主干为零差异。设置样式、共享契约及审计三个文件本地 55/55，零跳过。"
     ],
-    "reviewed": "2026-12-04T00:28:43.652973+00:00",
+    "reviewed": "2026-12-04T02:05:14.558016+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
@@ -1145,27 +1146,27 @@
   },
   "M7-T10": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "d9029d9375ac58e9c98e0a7126d09da5ba56a09576daa4af8f28161897c79412",
+    "contractHash": "08678b67aad25554fc66c2eda038e93ce315ea9aed9be99bc71a22d45ff473fb",
     "evidence": [
-      "M7-T10 的任务 context、交付边界和有效路径未变。仅合并 M3-T13 与 M7-T4 两条上游契约哈希。M7-T8 的来源核验、M7-T9 的隔离交付、M7-T10 的 Zod 与扫描要求分别沿用主干原条款。",
-      "对比 f7304f7f 的 Zod 版本、锁文件、扫描豁免、共享 contracts 和 contracts-foundation 用例均相同。新增 R1 验收沿用现有聊天 DTO 和 service_unavailable。"
+      "补丁对本任务只传播 providers 哈希。04-执行/19-模块任务拆分.md:96 的前置仍是 M7-T9；origin/main 的 package.json:43 使用 Zod ^4.6.7，scripts/audit-exceptions.json:2 豁免为空，tests/contracts-foundation.test.ts:219 与 tests/audit-high-prod.test.ts:223 覆盖契约及审计。审查复跑两个文件 52 通过、0 跳过。",
+      "本次传播只更新上游 providers 哈希；相对主干，package.json、审计豁免、生产源文件、共享契约测试及审计测试均一致。本轮另复跑设置样式、契约与生产审计三份测试 55/55。"
     ],
-    "reviewed": "2026-12-03T13:43:53.405619+00:00",
+    "reviewed": "2026-12-04T02:05:14.558016+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M7-T2": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "daa86dcf3323f7ed43c5d50389f5076cde73472fb167a56b0b6ea9edad1850c9",
+    "contractHash": "403a202c29b775002b1e76b5dff42b50311bc0090b24459b732bca37ccd74592",
     "evidence": [
-      "M7-T2 前置哈希传播；与先前已复核的任务上下文逐字段一致，验收内容和有效路径均相同。",
-      "M7-T2 合并前后逐字段比较任务定义、阶段、接口、有效路径及验收约定相同。变更仅来自 M3-T10 前置契约哈希传播，保留原有任务进度；此项是契约复核。",
-      "M7-T2 的补丁前后契约上下文逐字段一致，包括19节任务、13节边界、17节验收阶段及接线与有效路径。新哈希只沿 M3-T10 → M7-T2 → M7-T8 → M7-T9 → M7-T10 传播；回查对应任务笔记和 dispatch 后仍是未落地任务，本次没有验证其产品实现。",
-      "固定对象：L bed4436b7bb26d67583373c24777eb2953f19cc3 / tree ace1e3fc305c882758b406ffb2cd00d5012aea0c / 唯一父 K 81cdb260224d359bb04bb6d35306c2e944a6958f；task/M5-T4 工作树 clean；本登记只写本补丁证据、task-reviews 与正常派生，不改 task-contracts.json、任务状态、源码/测试/CI/包锁/schema 与生成器。",
-      "本键为传播变更：契约对象在 K→L 逐字节相同（对象摘要 109d5701c408138f = 109d5701c408138f）；provides=1/requires=2/sections=14/supportPaths=0/outputPaths=3 全为原值；当前契约 hash a7f599687346f43a56666846fb024934d2a357f75345b3d7525f7fe997873431 变化仅因依赖闭包含 M5-T4（经 M3-T6 → M6-T4 → M6-T6 → M5-T4），能力与接口未变。",
-      "范围限定：本记录只是 L 当前契约语义复核，不证明该任务已实现、不改变其 todo/status；M5-T4 亦不证明真实 PG 用例 15./16. 通过、不证明新 CI 转绿；未重验 P2/O1 或旧 43，未顺手清理既有 stale。"
+      "04-执行/19-模块任务拆分.md:88 和图谱/任务/M7-T2.md:5 列出设备、登录、首次绑定、恢复和全退五项前置。03-质量/13-边界问题与异常处理.md:7、75、102 与 03-质量/17-测试策略.md:13、58 要求实测同一 Auth.js 的初登、活动、SSR、退出及重开。集成层复用既有前后台入口，不注册新的生产接口。",
+      "tests/admin-session-http-integration.test.ts:158、209、241、363、408、495、536 核 JWT/Set-Cookie、SessionActivityDTO 的两个到期字段、数据库活动时间与旧凭据处置。提交 6d7f74f 的独立 PG17 HTTP 复跑通过 13 条，跳过 0。",
+      "e2e/admin-session-integration.spec.ts:227、322 在与构建时 NEXT_PUBLIC_SITE_URL 一致的 localhost:3152 实跑 5/5，零跳过、零重试。三个尺寸从公开登录进入、续期、同磁盘 profile 恢复与退出；expired、revoked 两例均在重开后首次 GET 得到 401 并清除原 cookie。此前使用 3178 的运行 3 通过、2 失败，二者均在第 141 行等待 Credentials 响应超时。该轮采用了不同的构建与运行 origin；单凭这一差异无法认定登录超时的根因。",
+      "R1 已接入 .github/workflows/ci.yml:1317 和 :1340。GitHub Actions https://github.com/dawanglaohu/NBshiyan/actions/runs/47242042743/job/144735180122 对 de2bec40 的第 16–18 步依次通过：原 A3 315、PG17/standalone HTTP 13/13、Chromium 5/5。HTTP 核 TAP 总数与跳过，浏览器核五个用例名和每例唯一的首次通过结果。",
+      "与 PR #604 合并后的工作流经 YAML 结构比对：移除两项 M7-T2 步骤及一行执行器分支后等于主干 5d628a20；两项 M7-T2 步骤与 de2bec40 相同。主干 A3 为 318，其中主分区 287。",
+      "整合主干后的 Actions 47249066885 中 HTTP 门禁通过，Chromium 1440×900 在取得 200 后读取原页面响应正文失败（https://github.com/dawanglaohu/NBshiyan/actions/runs/47249066885/job/144759778002#step:18:1）；作业另在 60 分钟达到上限，末段未执行。e2e/admin-session-integration.spec.ts:93 在原生 fetch 返回处复制同一次 POST 的回执，保留原响应和 Set-Cookie，沿用 JWT、数据库及网络时序断言。跨文档探针验证一次 POST 与原 cookie；当前构建上的三种尺寸和两个失效会话用例合计 5/5，零跳过、零重试。作业总时限 75 分钟，各用例限时不变。"
     ],
-    "reviewed": "2026-12-01T07:39:06.318479+00:00",
+    "reviewed": "2026-12-04T03:18:32.422286+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
@@ -1225,21 +1226,22 @@
   },
   "M7-T8": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "038b5aaf96075348758da41ae949c2bc04382561be499f7b513ca8a05b634b63",
+    "contractHash": "a9feb53e5ca7ba1a816bf3841c7469b7876e7e2be19577cc60dba8887859233a",
     "evidence": [
-      "M7-T8 的任务 context、交付边界和有效路径未变。仅合并 M3-T13 与 M7-T4 两条上游契约哈希。M7-T8 的来源核验、M7-T9 的隔离交付、M7-T10 的 Zod 与扫描要求分别沿用主干原条款。"
+      "04-执行/19-模块任务拆分.md:94 仍以 M7-T2 等上游的来源、head、检查及批准为输入。R1 新增可追溯的具名 Actions 运行 47242042743；第 17、18 步分别完成本任务两套专验。"
     ],
-    "reviewed": "2026-12-03T13:43:53.405619+00:00",
+    "reviewed": "2026-12-04T02:04:00.523617+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M7-T9": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "57c0a5f38a5c0ebc7910d128f92a275322fcacdc3ec7bdcae9702f26d866eb21",
+    "contractHash": "2d8bcbbdb28a2a216e3584101621a13f8f178e00d1758209dc18a69128fe7f8c",
     "evidence": [
-      "M7-T9 的任务 context、交付边界和有效路径未变。仅合并 M3-T13 与 M7-T4 两条上游契约哈希。M7-T8 的来源核验、M7-T9 的隔离交付、M7-T10 的 Zod 与扫描要求分别沿用主干原条款。"
+      "04-执行/19-模块任务拆分.md:95 仍要求 M7-T8 的来源验收及同版本会话证据；本次补丁仅给上游增加 CI 工作流路径，交付任务的隔离备份、生产约束、验收入口与契约输出均可沿用。",
+      "合入主干 #604 后，M3-T25 的三个 E-110 视口继续保留在默认 A3 分区，M7-T2 具名专验独立执行。该输入变化未修改分发与恢复接口。"
     ],
-    "reviewed": "2026-12-03T13:43:53.405619+00:00",
+    "reviewed": "2026-12-04T02:04:27.112018+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
