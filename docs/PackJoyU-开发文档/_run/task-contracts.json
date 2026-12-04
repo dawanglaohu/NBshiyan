@@ -3493,7 +3493,9 @@
       ],
       "stage": "integration",
       "wiring": [],
-      "supportPaths": [],
+      "supportPaths": [
+        ".github/workflows/ci.yml"
+      ],
       "outputPaths": [
         "e2e/admin-session-integration.spec.ts",
         "tests/admin-session-http-integration.test.ts",

@@ -1,0 +1,36 @@
+{
+  "scope": "task-contract",
+  "tasks": {
+    "M7-T10": {
+      "contractHash": "e1108e05ee1d37341981b51b6f86e988cf09839eb2e2e0bf093f1da9d2506cd1",
+      "evidence": [
+        "补丁对本任务只传播 providers 哈希。04-执行/19-模块任务拆分.md:96 的前置仍是 M7-T9；origin/main 的 package.json:43 使用 Zod ^4.6.7，scripts/audit-exceptions.json:2 豁免为空，tests/contracts-foundation.test.ts:219 与 tests/audit-high-prod.test.ts:223 覆盖契约及审计。审查复跑两个文件 52 通过、0 跳过。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T2": {
+      "contractHash": "403a202c29b775002b1e76b5dff42b50311bc0090b24459b732bca37ccd74592",
+      "evidence": [
+        "04-执行/19-模块任务拆分.md:88 和图谱/任务/M7-T2.md:5 列出设备、登录、首次绑定、恢复和全退五项前置。03-质量/13-边界问题与异常处理.md:7、75、102 与 03-质量/17-测试策略.md:13、58 要求实测同一 Auth.js 的初登、活动、SSR、退出及重开。集成层复用既有前后台入口，不注册新的生产接口。",
+        "tests/admin-session-http-integration.test.ts:158、209、241、363、408、495、536 核 JWT/Set-Cookie、SessionActivityDTO 的两个到期字段、数据库活动时间与旧凭据处置。提交 6d7f74f 的独立 PG17 HTTP 复跑通过 13 条，跳过 0。",
+        "e2e/admin-session-integration.spec.ts:227 三种尺寸的记住设备、真实活动、同一 Chromium 磁盘 profile 恢复及普通退出通过。第 322 行的 expired 和 revoked 用例在第 332 行调用 signIn 时均未能在第 141 行的 15 秒时限内观察到 Credentials 响应，未到达第 361 行的受保护读取。实跑 3 通过、2 失败、0 跳过，两条浏览器拒绝路径待返工。",
+        ".github/workflows/ci.yml 原审查 head 只运行既有套件；HTTP 文件第 297 行有跳过条件，浏览器文件第 211 行须显式启用。补丁只登记 workflow 支撑路径，R2 要求独立具名 CI 实跑。PR #604 和 #563 也改同一工作流，接入时保留已有分段和用例。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T8": {
+      "contractHash": "a9feb53e5ca7ba1a816bf3841c7469b7876e7e2be19577cc60dba8887859233a",
+      "evidence": [
+        "04-执行/19-模块任务拆分.md:94 和图谱/任务/M7-T8.md 仍以 M7-T2 等上游的实际来源、head、检查和批准为输入。上游增加 CI 文件权限只改变证据采集位置；当前 M7-T2 浏览器拒绝路径和具名 CI 待复验。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T9": {
+      "contractHash": "294ccb60f7b7b0f27c93c6f4e8f7e5a865b3a454f87d8e476de821650dc3ac5e",
+      "evidence": [
+        "04-执行/19-模块任务拆分.md:95 仍要求 M7-T8 的来源验收及同版本会话证据；本次补丁仅给上游增加 CI 工作流路径，交付任务的隔离备份、生产约束、验收入口与契约输出均可沿用。"
+      ],
+      "verdict": "pass"
+    }
+  }
+}
