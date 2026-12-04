@@ -1,0 +1,332 @@
+import { createHash, randomBytes, randomUUID } from 'node:crypto';
+import { mkdirSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import { expect, test, type Page } from '@playwright/test';
+import { PrismaClient } from '@prisma/client';
+import { authenticator } from 'otplib';
+import { AccountDTOSchema, ActionGrantDTOSchema } from '../src/lib/contracts/account';
+import { RecoveryEnrollDTOSchema, RecoveryStateDTOSchema } from '../src/lib/contracts/recovery';
+import { decrypt, encrypt, hashSecret } from '../src/lib/server/admin/crypto';
+
+const ACCOUNT = '/api/admin/account';
+const RECOVERY = '/api/auth-admin/recovery';
+const PASSWORD = 'fresh-auth-test-current-password!';
+const STEP_MS = 30_000;
+const db = new PrismaClient();
+const probeSource = readFileSync('docs/PackJoyU-开发文档/_run/density_probe.js', 'utf8');
+const viewports = [{ width: 1920, height: 1080 }, { width: 1440, height: 900 }, { width: 390, height: 844 }];
+
+test.use({ trace: 'off', screenshot: 'off', video: 'off' });
+test.afterAll(() => db.$disconnect());
+
+async function actor(passwordlessEnabled: boolean) {
+  const secret = authenticator.generateSecret();
+  const recoveryCode = randomBytes(5).toString('hex');
+  const user = await db.user.create({ data: {
+    name: 'Acceptance account',
+    email: `m7t6-${randomUUID()}@example.test`,
+    role: 'ADMIN',
+    passwordHash: await hashSecret(PASSWORD),
+    totpEnabled: true,
+    totpSecret: encrypt(secret),
+    passwordlessEnabled,
+    recoveryCodes: [await hashSecret(recoveryCode)],
+  } });
+  return { user, secret, recoveryCode };
+}
+
+type Actor = Awaited<ReturnType<typeof actor>>;
+
+async function freshCode(member: Actor) {
+  const { totpLastStep } = await db.user.findUniqueOrThrow({
+    where: { id: member.user.id }, select: { totpLastStep: true },
+  });
+  const current = Math.floor(Date.now() / STEP_MS);
+  const step = Math.max(current, (totpLastStep ?? current - 1) + 1);
+  // The following step is accepted as soon as it enters the server's one-step window.
+  await new Promise((resolve) => setTimeout(resolve, Math.max(0, (step - 1) * STEP_MS + 300 - Date.now())));
+  return authenticator.clone({ epoch: step * STEP_MS + 1_000 }).generate(member.secret);
+}
+
+function responseFor(page: Page, pathname: string, method: string) {
+  return page.waitForResponse((response) => new URL(response.url()).pathname === pathname && response.request().method() === method);
+}
+
+async function signIn(page: Page, member: Actor, mode: 'password' | 'totp') {
+  await expect(page).toHaveURL(/\/admin-login(?:\?|$)/);
+  await page.getByTestId(`login-mode-${mode}`).click();
+  await page.getByTestId('login-email').fill(member.user.email);
+  const password = page.getByTestId('login-password');
+  if (mode === 'password') await password.fill(PASSWORD);
+  else await expect(password).toHaveCount(0);
+  await expect(page.locator('input[name="recoveryCode"]')).toHaveCount(0);
+  const code = await freshCode(member);
+  await page.getByTestId('login-totp').fill(code);
+  const callback = responseFor(page, '/api/auth/callback/credentials', 'POST');
+  await page.getByTestId('login-submit').click();
+  const form = new URLSearchParams((await callback).request().postData() ?? '');
+  expect(form.get('mode')).toBe(mode);
+  if (mode === 'totp') expect(form.has('password')).toBe(false);
+  await expect(page).toHaveURL(/\/admin\/stats(?:\?|$)/);
+  await expect.poll(async () => (await page.request.get(ACCOUNT)).status()).toBe(200);
+  return code;
+}
+
+async function openAccount(page: Page, member: Actor, touch: boolean) {
+  await page.goto('/en');
+  await page.getByTestId('footer-admin-login').click();
+  const loginCode = await signIn(page, member, member.user.passwordlessEnabled ? 'totp' : 'password');
+  if (touch) await page.getByRole('button', { name: '打开导航菜单' }).tap();
+  const entry = page.getByTestId('admin-account-link');
+  await expect(entry).toBeVisible();
+  await (touch ? entry.tap() : entry.click());
+  await expect(page).toHaveURL(/\/admin\/account$/);
+  await expect(page.getByTestId('account-email')).toHaveText(member.user.email);
+  return loginCode;
+}
+
+async function measure(page: Page, type: 'form' | 'card', main: string, rail?: string) {
+  const data = await page.evaluate(({ source, type, main, rail }) => {
+    const probe = (0, eval)(source + '; densityProbe;');
+    return probe({ type, main, rail, density: 7, gutter: 16, gap: 16, pad: 16 });
+  }, { source: probeSource, type, main, rail });
+  expect(data.verdict.pass, JSON.stringify(data)).toBe(true);
+  return data;
+}
+
+async function style(page: Page, selector: string) {
+  const data = await page.locator(selector).evaluate((element) => {
+    const css = getComputedStyle(element);
+    return {
+      border: css.borderTopWidth, color: css.borderTopColor, radius: css.borderTopLeftRadius,
+      shadow: css.boxShadow, accent: css.getPropertyValue('--pj-accent').trim(),
+      overflow: document.documentElement.scrollWidth - window.innerWidth,
+    };
+  });
+  expect(data).toEqual({ border: '2px', color: 'rgb(0, 0, 0)', radius: '0px', shadow: 'none', accent: '#b45700', overflow: 0 });
+  return data;
+}
+
+async function frame(page: Page, width: number, name: string) {
+  const output = process.env.M7T6_FRAMES_DIR;
+  if (!output) return;
+  const directory = path.join(output, String(width));
+  mkdirSync(directory, { recursive: true });
+  const dialogOpen = await page.getByTestId('reauth-dialog').isVisible();
+  await page.screenshot({
+    path: path.join(directory, `${name}.png`), animations: 'disabled',
+    mask: dialogOpen ? [] : [page.getByTestId('account-name'), page.getByTestId('account-email'), page.locator('.adm-account-name')],
+    maskColor: '#e5e5e5',
+  });
+}
+
+for (const viewport of viewports) {
+  const touch = viewport.width === 390;
+  test.describe(`${viewport.width}×${viewport.height}`, () => {
+    test.use({ viewport, hasTouch: touch, isMobile: touch });
+
+    test('M7T6_FRESH_AUTH visible mode change requires a fresh grant and persists once', async ({ page }, info) => {
+      test.setTimeout(105_000);
+      const member = await actor(false);
+      const loginCode = await openAccount(page, member, touch);
+      const initialDevice = await db.adminDeviceSession.findFirstOrThrow({ where: { userId: member.user.id } });
+      const account = await measure(page, 'form', '[data-testid="account-page"]', '.adm-side');
+      const panelStyle = await style(page, 'section[aria-labelledby="account-security-heading"]');
+      await frame(page, viewport.width, '00-account');
+
+      const toggle = page.getByTestId('login-mode-toggle');
+      await expect(toggle).not.toBeChecked();
+      if (touch) expect((await toggle.locator('..').boundingBox())?.height).toBeGreaterThanOrEqual(44);
+      await (touch ? toggle.tap() : toggle.click());
+      const dialog = page.getByRole('dialog', { name: 'Verify your identity', exact: true });
+      await expect(dialog.getByRole('heading')).toBeFocused();
+      const card = await measure(page, 'card', '[data-testid="reauth-dialog"]');
+      const dialogStyle = await style(page, '[data-testid="reauth-dialog"]');
+      await frame(page, viewport.width, '01-challenge');
+
+      async function verify(password: string, code: string) {
+        await dialog.getByTestId('reauth-password').fill(password);
+        await dialog.getByTestId('reauth-totp').fill(code);
+        const response = responseFor(page, `${ACCOUNT}/reauth`, 'POST');
+        await dialog.getByTestId('reauth-submit').click();
+        const result = await response;
+        const body = result.request().postDataJSON();
+        expect(Object.keys(body).sort()).toEqual(['password', 'purpose', 'totp']);
+        expect(body.purpose).toBe('LOGIN_MODE');
+        expect(body.password === password && body.totp === code).toBe(true);
+        return result;
+      }
+
+      const reused = await verify(PASSWORD, loginCode);
+      expect(reused.status()).toBe(401);
+      await expect(dialog.getByRole('alert')).toHaveText('Wait for the next authenticator code.');
+      const errorCard = await measure(page, 'card', '[data-testid="reauth-dialog"]');
+      await frame(page, viewport.width, '02-used-step');
+
+      const fresh = await freshCode(member);
+      const wrongPassword = await verify('incorrect-current-password', fresh);
+      expect(wrongPassword.status()).toBe(401);
+      await expect(dialog.getByTestId('reauth-submit')).toBeEnabled();
+      expect(await db.adminActionGrant.count({ where: { userId: member.user.id } })).toBe(0);
+
+      const issued = await verify(PASSWORD, fresh);
+      expect(issued.status()).toBe(200);
+      const grant = ActionGrantDTOSchema.parse(await issued.json());
+      expect(grant.purpose).toBe('LOGIN_MODE');
+      const tokenHash = createHash('sha256').update(grant.token).digest('hex');
+      const row = await db.adminActionGrant.findUniqueOrThrow({ where: { tokenHash } });
+      expect(row.deviceSessionId).toBe(initialDevice.id);
+      expect(row.sessionVersion).toBe(member.user.sessionVersion);
+      expect(row.expiresAt.toISOString()).toBe(grant.expiresAt);
+      expect(row.expiresAt.getTime() - row.createdAt.getTime()).toBe(300_000);
+      expect(row.usedAt).toBeNull();
+      const unchangedDevice = await db.adminDeviceSession.findUniqueOrThrow({ where: { id: initialDevice.id } });
+      expect(unchangedDevice.hardExpiresAt).toEqual(initialDevice.hardExpiresAt);
+      expect(unchangedDevice.absoluteExpiresAt).toEqual(initialDevice.absoluteExpiresAt);
+
+      const confirm = dialog.getByTestId('reauth-confirm');
+      await expect(confirm).toBeVisible();
+      await expect(dialog.getByTestId('reauth-password')).toHaveCount(0);
+      await frame(page, viewport.width, '03-confirm');
+      const changed = responseFor(page, `${ACCOUNT}/login-mode`, 'PATCH');
+      await (touch ? confirm.tap() : confirm.click());
+      const changeResponse = await changed;
+      expect(changeResponse.status()).toBe(200);
+      const changeBody = changeResponse.request().postDataJSON();
+      expect(changeBody.passwordlessEnabled).toBe(true);
+      expect(changeBody.actionGrant === grant.token).toBe(true);
+      await expect(page).toHaveURL(/\/admin-login(?:\?|$)/);
+      await expect(page.getByTestId('login-mode-totp')).toBeVisible();
+      const previousSession = await page.request.get(ACCOUNT);
+      expect(previousSession.status()).toBe(401);
+      const persisted = await db.user.findUniqueOrThrow({ where: { id: member.user.id } });
+      expect(persisted.passwordlessEnabled).toBe(true);
+      expect(persisted.sessionVersion).toBe(member.user.sessionVersion + 1);
+      expect(persisted.totpSecret === member.user.totpSecret).toBe(true);
+      expect((await db.adminActionGrant.findUniqueOrThrow({ where: { tokenHash } })).usedAt).not.toBeNull();
+      await frame(page, viewport.width, '04-sign-in');
+      await info.attach('fresh-auth-density', { body: JSON.stringify({ viewport, account, card, errorCard, panelStyle, dialogStyle }), contentType: 'application/json' });
+      await info.attach('fresh-auth-observed', { body: JSON.stringify({
+        viewport,
+        reauth: { usedStep: reused.status(), wrongPassword: wrongPassword.status(), freshFactors: issued.status() },
+        grantLifetimeMs: row.expiresAt.getTime() - row.createdAt.getTime(),
+        loginMode: changeResponse.status(), previousSession: previousSession.status(),
+        credentialVersionIncrement: persisted.sessionVersion - member.user.sessionVersion,
+      }), contentType: 'application/json' });
+    });
+  });
+}
+
+test('M7T6_FRESH_AUTH passwordless business access stays separate from limited recovery', async ({ page, browser, baseURL }, info) => {
+  test.setTimeout(100_000);
+  const member = await actor(true);
+  await openAccount(page, member, false);
+  const stats = await page.request.get('/api/admin/stats');
+  expect(stats.status()).toBe(200);
+  const current = async () => db.user.findUniqueOrThrow({ where: { id: member.user.id } });
+  const before = await current();
+  const headers = { Origin: new URL(page.url()).origin };
+  const totp = await freshCode(member);
+  const deniedReauth = [];
+  for (const data of [{ purpose: 'PASSWORD' }, { purpose: 'PASSWORD', totp }]) {
+    const denied = await page.request.post(`${ACCOUNT}/reauth`, { headers, data });
+    expect(denied.status()).toBe(401);
+    expect(await denied.json()).toMatchObject({ error: 'bad_credentials' });
+    deniedReauth.push(denied.status());
+  }
+  const deniedPassword = [];
+  for (const data of [{ newPassword: 'another-test-password!' }, { newPassword: 'another-test-password!', totp }]) {
+    const denied = await page.request.post(`${ACCOUNT}/password`, { headers, data });
+    expect(denied.status()).toBe(400);
+    expect(await denied.json()).toMatchObject({ error: 'invalid' });
+    deniedPassword.push(denied.status());
+  }
+  expect(await db.adminActionGrant.count({ where: { userId: member.user.id } })).toBe(0);
+  expect(JSON.stringify(await current()) === JSON.stringify(before)).toBe(true);
+
+  await page.getByTestId('change-password').click();
+  await page.getByRole('link', { name: 'Forgot your current password? Open account recovery', exact: true }).click();
+  await expect(page).toHaveURL(/\/admin-recovery$/);
+  await expect(page.getByRole('heading', { name: 'Recover administrator access', exact: true })).toBeVisible();
+
+  const isolated = await browser.newContext({ baseURL });
+  try {
+    const recovery = await isolated.newPage();
+    await recovery.goto(new URL(page.url()).pathname);
+    const recoveryDensity = [];
+    for (const viewport of viewports) {
+      await recovery.setViewportSize(viewport);
+      recoveryDensity.push({ viewport, card: await measure(recovery, 'card', '.recovery-card'), style: await style(recovery, '.recovery-card') });
+    }
+    await recovery.setViewportSize(viewports[1]);
+    await recovery.getByLabel('Account (email)').fill(member.user.email);
+    await recovery.getByLabel('Recovery code', { exact: true }).fill(member.recoveryCode);
+    const start = responseFor(recovery, `${RECOVERY}/start`, 'POST');
+    await recovery.getByTestId('recovery-start').click();
+    const started = await start;
+    expect(started.status()).toBe(200);
+    expect(RecoveryStateDTOSchema.parse(await started.json()).restricted).toBe(true);
+    const cookies = await isolated.cookies();
+    expect(cookies.some(({ name }) => /authjs\.session-token/.test(name))).toBe(false);
+    const restricted = cookies.find(({ name }) => name === 'pj_recovery');
+    expect(restricted).toMatchObject({ httpOnly: true, secure: true, sameSite: 'Strict', path: RECOVERY });
+    const restrictedAccount = await recovery.request.get(ACCOUNT);
+    expect(restrictedAccount.status()).toBe(401);
+    expect((await page.request.get(ACCOUNT)).status()).toBe(401);
+
+    const enroll = responseFor(recovery, `${RECOVERY}/enroll`, 'POST');
+    await recovery.getByRole('button', { name: 'Continue setup', exact: true }).click();
+    const enrolled = await enroll;
+    expect(enrolled.status()).toBe(200);
+    const data = RecoveryEnrollDTOSchema.parse(await enrolled.json());
+    const secret = new URL(data.otpauthUri).searchParams.get('secret');
+    if (!secret) throw new Error('Missing authenticator material');
+    const session = () => db.adminRecoverySession.findFirstOrThrow({ where: { userId: member.user.id } });
+    const pending = await session();
+    expect(pending.source).toBe('RECOVERY_CODE');
+    expect(pending.pendingPasswordHash).toBeNull();
+    expect(pending.passwordResetSource).toBeNull();
+    expect((await current()).passwordHash === before.passwordHash).toBe(true);
+
+    const code = authenticator.generate(secret);
+    await recovery.getByLabel('New authenticator code', { exact: true }).fill(code);
+    const confirm = responseFor(recovery, `${RECOVERY}/confirm`, 'POST');
+    await recovery.getByTestId('recovery-confirm').click();
+    const confirmed = await confirm;
+    expect(confirmed.status()).toBe(200);
+    await expect(recovery.getByTestId('recovery-result')).toBeVisible();
+    const after = await current();
+    expect(after.passwordHash === before.passwordHash).toBe(true);
+    expect(after.passwordlessEnabled).toBe(true);
+    expect(after.totpEnabled).toBe(true);
+    expect(after.totpSecret !== null && decrypt(after.totpSecret) === secret).toBe(true);
+    expect((await session()).pendingPasswordHash).toBeNull();
+    const audit = await db.auditLog.findMany({
+      where: { target: member.user.id, action: { in: ['recovery.started', 'recovery.completed'] } },
+      orderBy: { id: 'asc' },
+    });
+    expect(audit.map(({ action }) => action).sort()).toEqual(['recovery.completed', 'recovery.started']);
+    expect(audit.find(({ action }) => action === 'recovery.started')).toMatchObject({
+      actorId: null, meta: { source: 'RECOVERY_CODE', kind: 'RECOVERY_CODE' },
+    });
+    expect(audit.find(({ action }) => action === 'recovery.completed')).toMatchObject({
+      actorId: member.user.id, meta: { source: 'RECOVERY_CODE', passwordReset: false },
+    });
+    expect(await db.adminActionGrant.count({ where: { userId: member.user.id } })).toBe(0);
+    expect((await recovery.request.get(ACCOUNT)).status()).toBe(401);
+
+    await recovery.getByTestId('recovery-login').click();
+    await signIn(recovery, { ...member, secret }, 'totp');
+    const account = AccountDTOSchema.parse(await (await recovery.request.get(ACCOUNT)).json());
+    expect(account.id).toBe(member.user.id);
+    await info.attach('recovery-density', { body: JSON.stringify(recoveryDensity), contentType: 'application/json' });
+    await info.attach('recovery-observed', { body: JSON.stringify({
+      stats: stats.status(), deniedReauth, deniedPassword, restrictedAccount: restrictedAccount.status(),
+      start: started.status(), enroll: enrolled.status(), confirm: confirmed.status(),
+      auditActions: audit.map(({ action }) => action).sort(),
+      passwordPreserved: after.passwordHash === before.passwordHash,
+    }), contentType: 'application/json' });
+  } finally {
+    await isolated.close();
+  }
+});
