@@ -1,0 +1,47 @@
+{
+  "scope": "task-contract",
+  "tasks": {
+    "M7-T10": {
+      "contractHash": "8e4abb9f9ca433d30dcd8aaa0c14065780a19f0faa7649e0936cfe7cf0ea9586",
+      "evidence": [
+        "M7-T10 的唯一能力依赖仍是 M7-T9 的 delivery-acceptance。本补丁通过 M7-T5、M7-T8、M7-T9 传递，仅改变其契约哈希。",
+        "逐字段比对补丁 before/after 的 context、effectivePaths，并核对 requires/provides。下游收到相同能力，M7-T6 的调整仅增加 CI 与两处收集计数断言的支持路径。",
+        "对比 origin/main 61885a6f 与工作树的 package.json、pnpm-lock.yaml、Zod 类型补丁、审计例外和 account/common 契约，六处对象哈希相同。主干 M7-T10 任务笔记仍指向同一实现。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T5": {
+      "contractHash": "5f2a6a237b7c023da712316a6e9f2224a42c18c8bb5d171d6d553920c256a7e7",
+      "evidence": [
+        "19-模块任务拆分.md:91 继续消费 M7-T6 的 fresh-auth-acceptance 及 M3-T9 的 target-recovery-ui。独立恢复的入口、一次性 permit、受限 cookie、CLI 验收及边界均保留。",
+        "逐字段比对补丁 before/after 的 context、effectivePaths，并核对 requires/provides。下游收到相同能力，M7-T6 的调整仅增加 CI 与两处收集计数断言的支持路径。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T6": {
+      "contractHash": "537add8dbf8eb5f1817a7288d4d3f0ad03f4817136da903b2caada2a03641e8f",
+      "evidence": [
+        "19 节 M7-T6 的四个前置任务均已落地。原有 reauth-dialog 与 target-recovery-ui 均复用；M7-T6 交付 fresh-auth-acceptance，保持 integration 阶段。",
+        "13 节 E-08、E-72 至 E-75 与 17 节真实 PG/浏览器要求、10 节 POST reauth 的 password、totp、purpose 和可选 targetId 逐条核对。e2e/admin-fresh-auth-integration.spec.ts:128、:220 及 tests/admin-action-grant-concurrency.db.test.ts:118、:135、:154、:175 对应三项验收；首次绑定和最终事务的证据位于 tests/admin-enroll-current-state.db.test.ts:114、:145、:163、:232。",
+        "保持原产出路径，增加 .github/workflows/ci.yml 和两份旧分区计数测试的支持路径。PG17 三处清单、强制数据库、9 条精确结果；A3 全量 322、main 分区 291，四条用例单独执行并与收集结果逐条匹配。冲突提示由交接台重新派生。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T8": {
+      "contractHash": "a995670d6c34db11ba0eb352359b89437b36dddab8bb0b4c22a137e6534154cf",
+      "evidence": [
+        "M7-T8 的 provenance-acceptance 仍消费 M7-T5 的 admin-acceptance 及原有四项验收能力。19 节任务行、输入、输出、接口与证据路径逐字段一致。",
+        "逐字段比对补丁 before/after 的 context、effectivePaths，并核对 requires/provides。下游收到相同能力，M7-T6 的调整仅增加 CI 与两处收集计数断言的支持路径。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T9": {
+      "contractHash": "c687db4a900312545df31878493f26f0aa62bfbb18c7486903ac878c5cf5d55c",
+      "evidence": [
+        "M7-T9 的 delivery-acceptance 仍消费 M7-T8 的 provenance-acceptance 及 M3-T21–T25。只更新传递依赖版本，任务行、验收范围、交付证据与接口逐字段一致。",
+        "逐字段比对补丁 before/after 的 context、effectivePaths，并核对 requires/provides。下游收到相同能力，M7-T6 的调整仅增加 CI 与两处收集计数断言的支持路径。"
+      ],
+      "verdict": "pass"
+    }
+  }
+}

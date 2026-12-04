@@ -1146,12 +1146,13 @@
   },
   "M7-T10": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "08678b67aad25554fc66c2eda038e93ce315ea9aed9be99bc71a22d45ff473fb",
+    "contractHash": "8e4abb9f9ca433d30dcd8aaa0c14065780a19f0faa7649e0936cfe7cf0ea9586",
     "evidence": [
-      "补丁对本任务只传播 providers 哈希。04-执行/19-模块任务拆分.md:96 的前置仍是 M7-T9；origin/main 的 package.json:43 使用 Zod ^4.6.7，scripts/audit-exceptions.json:2 豁免为空，tests/contracts-foundation.test.ts:219 与 tests/audit-high-prod.test.ts:223 覆盖契约及审计。审查复跑两个文件 52 通过、0 跳过。",
-      "本次传播只更新上游 providers 哈希；相对主干，package.json、审计豁免、生产源文件、共享契约测试及审计测试均一致。本轮另复跑设置样式、契约与生产审计三份测试 55/55。"
+      "M7-T10 的唯一能力依赖仍是 M7-T9 的 delivery-acceptance。本补丁通过 M7-T5、M7-T8、M7-T9 传递，仅改变其契约哈希。",
+      "逐字段比对补丁 before/after 的 context、effectivePaths，并核对 requires/provides。下游收到相同能力，M7-T6 的调整仅增加 CI 与两处收集计数断言的支持路径。",
+      "对比 origin/main 61885a6f 与工作树的 package.json、pnpm-lock.yaml、Zod 类型补丁、审计例外和 account/common 契约，六处对象哈希相同。主干 M7-T10 任务笔记仍指向同一实现。"
     ],
-    "reviewed": "2026-12-04T02:05:14.558016+00:00",
+    "reviewed": "2026-12-04T06:22:45.324822+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
@@ -1195,21 +1196,24 @@
   },
   "M7-T5": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "b77c2cf9f7ba87250e6ec4e5988077492cb4f36e29461dfea0f20bd9a9db6c03",
+    "contractHash": "5f2a6a237b7c023da712316a6e9f2224a42c18c8bb5d171d6d553920c256a7e7",
     "evidence": [
-      "M7-T5 的补丁前后 context、effectivePaths 与其余契约字段逐项相同；变更仅由上游契约哈希传播。核对 19 节任务行、前置能力、交付阶段及 13/17 要求，继续沿用原验收条款。"
+      "19-模块任务拆分.md:91 继续消费 M7-T6 的 fresh-auth-acceptance 及 M3-T9 的 target-recovery-ui。独立恢复的入口、一次性 permit、受限 cookie、CLI 验收及边界均保留。",
+      "逐字段比对补丁 before/after 的 context、effectivePaths，并核对 requires/provides。下游收到相同能力，M7-T6 的调整仅增加 CI 与两处收集计数断言的支持路径。"
     ],
-    "reviewed": "2026-12-03T08:47:52.475313+00:00",
+    "reviewed": "2026-12-04T06:22:20.140254+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M7-T6": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "49a01b01da79599eba856041764a056d387575976b64a3d2475567dc88f9f245",
+    "contractHash": "537add8dbf8eb5f1817a7288d4d3f0ad03f4817136da903b2caada2a03641e8f",
     "evidence": [
-      "M7-T6 的补丁前后 context、effectivePaths 与其余契约字段逐项相同；变更仅由上游契约哈希传播。核对 19 节任务行、前置能力、交付阶段及 13/17 要求，继续沿用原验收条款。"
+      "19 节 M7-T6 的四个前置任务均已落地。原有 reauth-dialog 与 target-recovery-ui 均复用；M7-T6 交付 fresh-auth-acceptance，保持 integration 阶段。",
+      "13 节 E-08、E-72 至 E-75 与 17 节真实 PG/浏览器要求、10 节 POST reauth 的 password、totp、purpose 和可选 targetId 逐条核对。e2e/admin-fresh-auth-integration.spec.ts:128、:220 及 tests/admin-action-grant-concurrency.db.test.ts:118、:135、:154、:175 对应三项验收；首次绑定和最终事务的证据位于 tests/admin-enroll-current-state.db.test.ts:114、:145、:163、:232。",
+      "保持原产出路径，增加 .github/workflows/ci.yml 和两份旧分区计数测试的支持路径。PG17 三处清单、强制数据库、9 条精确结果；A3 全量 322、main 分区 291，四条用例单独执行并与收集结果逐条匹配。冲突提示由交接台重新派生。"
     ],
-    "reviewed": "2026-12-03T08:47:52.475313+00:00",
+    "reviewed": "2026-12-04T06:21:51.773263+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
@@ -1226,22 +1230,23 @@
   },
   "M7-T8": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "a9feb53e5ca7ba1a816bf3841c7469b7876e7e2be19577cc60dba8887859233a",
+    "contractHash": "a995670d6c34db11ba0eb352359b89437b36dddab8bb0b4c22a137e6534154cf",
     "evidence": [
-      "04-执行/19-模块任务拆分.md:94 仍以 M7-T2 等上游的来源、head、检查及批准为输入。R1 新增可追溯的具名 Actions 运行 47242042743；第 17、18 步分别完成本任务两套专验。"
+      "M7-T8 的 provenance-acceptance 仍消费 M7-T5 的 admin-acceptance 及原有四项验收能力。19 节任务行、输入、输出、接口与证据路径逐字段一致。",
+      "逐字段比对补丁 before/after 的 context、effectivePaths，并核对 requires/provides。下游收到相同能力，M7-T6 的调整仅增加 CI 与两处收集计数断言的支持路径。"
     ],
-    "reviewed": "2026-12-04T02:04:00.523617+00:00",
+    "reviewed": "2026-12-04T06:22:20.140254+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M7-T9": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "2d8bcbbdb28a2a216e3584101621a13f8f178e00d1758209dc18a69128fe7f8c",
+    "contractHash": "c687db4a900312545df31878493f26f0aa62bfbb18c7486903ac878c5cf5d55c",
     "evidence": [
-      "04-执行/19-模块任务拆分.md:95 仍要求 M7-T8 的来源验收及同版本会话证据；本次补丁仅给上游增加 CI 工作流路径，交付任务的隔离备份、生产约束、验收入口与契约输出均可沿用。",
-      "合入主干 #604 后，M3-T25 的三个 E-110 视口继续保留在默认 A3 分区，M7-T2 具名专验独立执行。该输入变化未修改分发与恢复接口。"
+      "M7-T9 的 delivery-acceptance 仍消费 M7-T8 的 provenance-acceptance 及 M3-T21–T25。只更新传递依赖版本，任务行、验收范围、交付证据与接口逐字段一致。",
+      "逐字段比对补丁 before/after 的 context、effectivePaths，并核对 requires/provides。下游收到相同能力，M7-T6 的调整仅增加 CI 与两处收集计数断言的支持路径。"
     ],
-    "reviewed": "2026-12-04T02:04:27.112018+00:00",
+    "reviewed": "2026-12-04T06:22:20.140254+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },

@@ -1057,17 +1057,19 @@
     }
   ],
   "ci": {
-    "publishState": "blocked",
     "workflowPath": ".github/workflows/ci.yml",
     "expectedCollection": {
-      "all": 318,
-      "main": 287
+      "all": 322,
+      "main": 291
     },
     "observedCollection": {
       "all": 322,
       "main": 291
     },
-    "dedicatedPostgreSQLFileRegistered": false
+    "mainExecution": 251,
+    "freshAuthSegment": 4,
+    "dedicatedPostgreSQLFileRegistered": true,
+    "requiredPostgreSQLCases": 9
   },
   "gifs": [
     {

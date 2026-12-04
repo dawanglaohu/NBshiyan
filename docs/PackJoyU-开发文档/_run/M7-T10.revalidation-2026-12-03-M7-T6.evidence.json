@@ -1,0 +1,14 @@
+{
+  "scope": "task-contract",
+  "tasks": {
+    "M7-T10": {
+      "contractHash": "8e4abb9f9ca433d30dcd8aaa0c14065780a19f0faa7649e0936cfe7cf0ea9586",
+      "evidence": [
+        "M7-T10 的唯一能力依赖仍是 M7-T9 的 delivery-acceptance。本补丁通过 M7-T5、M7-T8、M7-T9 传递，仅改变其契约哈希。",
+        "逐字段比对补丁 before/after 的 context、effectivePaths，并核对 requires/provides。下游收到相同能力，M7-T6 的调整仅增加 CI 与两处收集计数断言的支持路径。",
+        "对比 origin/main 61885a6f 与工作树的 package.json、pnpm-lock.yaml、Zod 类型补丁、审计例外和 account/common 契约，六处对象哈希相同。主干 M7-T10 任务笔记仍指向同一实现。"
+      ],
+      "verdict": "pass"
+    }
+  }
+}

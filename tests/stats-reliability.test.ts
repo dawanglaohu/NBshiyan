@@ -861,7 +861,7 @@ describe('M6-T5 reliability source adapters & pure contracts (no database)', () 
     }
   });
 
-  test('CI workflow registers m6t5_reliability_test dedicated DB, exact 14-test gate, and a disjoint 318/287 E2E partition', () => {
+  test('CI workflow registers m6t5_reliability_test dedicated DB, exact 14-test gate, and a disjoint 322/291 E2E partition', () => {
     const workflow = readFileSync(path.resolve(process.cwd(), '.github/workflows/ci.yml'), 'utf8');
     assert.ok(workflow.includes('CREATE DATABASE "m6t5_reliability_test"'), 'CI must provision dedicated m6t5_reliability_test DB');
     assert.match(workflow, /M6T5_TEST_DATABASE_URL:\s*postgresql:\/\/postgres:postgres@localhost:5432\/m6t5_reliability_test\s/);
@@ -871,8 +871,8 @@ describe('M6-T5 reliability source adapters & pure contracts (no database)', () 
       'CI must enforce exact pass=14 gate for tests/stats-reliability.test.ts',
     );
     assert.ok(workflow.includes('stats-reliability-api.spec.ts'), 'CI must verify stats-reliability-api.spec.ts in A3 main collection');
-    assert.ok(workflow.includes('{ all: 318, main: 287, model: 14, consent: 14, errors: 2, flow: 1 }'));
-    assert.ok(workflow.includes("assert.equal(new Set(parts).size, 318, 'Partitions overlap')"));
+    assert.ok(workflow.includes('{ all: 322, main: 291, model: 14, consent: 14, errors: 2, flow: 1 }'));
+    assert.ok(workflow.includes("assert.equal(new Set(parts).size, 322, 'Partitions overlap')"));
     assert.match(workflow, /assert\.deepEqual\(parts\.sort\(\), groups\.all\.map\(row => row\.key\)\.sort\(\), 'Partitions omit or change tests'\)/);
     assert.match(workflow, /groups\.main\.filter\(row => row\.file === 'admin-enrollment-ui\.spec\.ts'\)/);
     assert.match(workflow, /assert\.deepEqual\(enrollment\.map\(row => row\.title\)\.sort\(\), \[process\.env\.A3_ENROLLMENT_ENTRY, process\.env\.A3_ENROLLMENT_LIFECYCLE\]\.sort\(\)\)/);
