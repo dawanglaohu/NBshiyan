@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import AdminTime from '@/components/admin/AdminTime';
-import { canSave, conflictStep, focusField, revealAlert, SETTINGS_TEXT as T, type ConflictEvent, type ConflictPhase } from '@/lib/admin/site-settings';
+import { canSave, conflictStep, focusField, reconcileSavedDraft, revealAlert, SETTINGS_TEXT as T, type ConflictEvent, type ConflictPhase } from '@/lib/admin/site-settings';
 import {
   canAddSameAs, descriptionCounter, emptyOrgDraft, foundingYearInput, isOrgConflict, ORG_FIELD_TEXT, ORG_GROUPS,
   ORG_LIMITS, ORG_PLACEHOLDER, ORG_TEXT, orgDirtyFields, orgDirtySummary, orgDraftErrors, orgErrorText, orgSettingsApi, sameAsRows, saveFailureView,
@@ -82,7 +82,14 @@ export default function OrgSettings({ siteUrl, descriptionPlaceholder, api = org
     setBusy(true); setNotice(null);
     const r = await api.save(draft, saved.version);
     setBusy(false);
-    if (r.ok) { setSaved(r.data); setDraft(structuredClone(r.data.draft)); setServerErr({}); setTouched(new Set()); setNotice({ kind: 'ok', text: `✓ ${ORG_TEXT.saved}` }); return; }
+    if (r.ok) {
+      setSaved(r.data);
+      setDraft(current => reconcileSavedDraft(draft, current, r.data.draft));
+      setServerErr({});
+      setTouched(new Set());
+      setNotice({ kind: 'ok', text: `✓ ${ORG_TEXT.saved}` });
+      return;
+    }
     if (isOrgConflict(r)) { step('conflict'); return; } // 409：输入原样保留，保存禁用；只能「刷新」
     const v = saveFailureView(r);
     setServerErr(v.fieldErrors);

@@ -154,6 +154,17 @@ async function nav(page: Page, label: string) {
   await page.locator('.adm-side').getByRole('link', { name: label, exact: true }).click();
 }
 
+async function editDuringSave(page: Page, endpoint: string, field: Locator, next: string) {
+  // A real PUT waits on PostgreSQL while the operator continues typing.
+  await db.$transaction(async tx => {
+    await tx.$executeRaw`LOCK TABLE "SiteSetting" IN SHARE MODE`;
+    const sent = page.waitForRequest(req => req.method() === 'PUT' && new URL(req.url()).pathname === endpoint);
+    await page.locator('.st-bar .primary').click();
+    await sent;
+    await field.fill(next);
+  }, { timeout: 20_000 });
+}
+
 async function about(page: Page, tag: string, info: TestInfo) {
   const read = response(page, 'GET', settings + '/about');
   const library = response(page, 'GET', settings + '/assets');
@@ -200,11 +211,19 @@ async function about(page: Page, tag: string, info: TestInfo) {
   await cards.last().getByRole('button', { name: /上移/ }).click();
   const savedLocale = response(page, 'PUT', settings + '/about/en');
   const savedOrder = response(page, 'PUT', settings + '/about/images');
-  await page.locator('.st-bar .primary').click();
+  const laterTitle = 'Next draft ' + tag;
+  await editDuringSave(page, settings + '/about/en', title, laterTitle);
   expect((await savedLocale).ok()).toBe(true);
   expect((await savedOrder).ok()).toBe(true);
   await expect(page.locator('.st-ok')).toBeVisible();
   const persisted = await (await page.request.get(settings + '/about')).json();
+  expect(persisted.locales.en.title).toBe('Sample ' + tag);
+  await expect(title).toHaveValue(laterTitle);
+  const nextSave = response(page, 'PUT', settings + '/about/en');
+  await page.locator('.st-bar .primary').click();
+  expect((await nextSave).ok()).toBe(true);
+  await expect(page.locator('.st-bar')).toHaveCount(0);
+  expect((await (await page.request.get(settings + '/about')).json()).locales.en.title).toBe(laterTitle);
   expect(persisted.images.items.slice(-2).map((item: { id: string }) => item.id)).toEqual([ids[1], ids[0]]);
   expect(persisted.locales.en.imageMeta[ids[0]].alt).toBe('Sample image 0');
   await cards.nth(before).scrollIntoViewIfNeeded();
@@ -260,9 +279,14 @@ async function organization(page: Page, tag: string, info: TestInfo) {
   const other = await page.context().newPage();
   try {
     await other.goto(page.url());
-    await other.locator('#st-org-name').fill(tag);
-    await other.locator('.st-bar .primary').click();
+    const otherName = other.locator('#st-org-name');
+    await otherName.fill('Submitted ' + tag);
+    await editDuringSave(other, endpoint, otherName, tag);
     await expect(other.locator('.st-ok')).toBeVisible();
+    expect((await (await other.request.get(endpoint)).json()).name).toBe('Submitted ' + tag);
+    await expect(otherName).toHaveValue(tag);
+    await other.locator('.st-bar .primary').click();
+    await expect(other.locator('.st-bar')).toHaveCount(0);
   } finally { await other.close(); }
   const save = page.locator('.st-bar .primary');
   await name.fill('Unsubmitted draft');

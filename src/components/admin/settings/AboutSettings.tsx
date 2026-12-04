@@ -4,7 +4,7 @@ import AdminTime from '@/components/admin/AdminTime';
 import { ABOUT_LIMITS } from '@/lib/site-settings/about-rules';
 import {
   aboutSettingsApi, bodyTooShortNote, canSave, conflictStep, dirtyFields, dirtySummary, draftChecklist, draftCompleteness, draftErrors, emptyDraft, fieldCount, isAllowedAboutHref,
-  focusField, isVersionConflict, revealAlert, saveFailureView, SETTINGS_TEXT as T, settingsErrorText, writesBlocked, type AboutDraft, type AboutFieldErrors, type AboutSettingsData, type ConflictEvent, type ConflictPhase, type DraftField,
+  focusField, isVersionConflict, reconcileSavedDraft, revealAlert, saveFailureView, SETTINGS_TEXT as T, settingsErrorText, writesBlocked, type AboutDraft, type AboutFieldErrors, type AboutSettingsData, type ConflictEvent, type ConflictPhase, type DraftField,
 } from '@/lib/admin/site-settings';
 import { Status } from '@/components/ui';
 import ConfirmDialog from './ConfirmDialog';
@@ -212,7 +212,23 @@ export default function AboutSettings({ locales, publishedLocales }: Props) {
     const r = await saveAboutWithImages({ locales, draft, saved, savedImages: imgSaved, draftImages: imgDraft, api: aboutSettingsApi, putImages: aboutImagesApi.putImages });
     setBusy(false);
     if (!r.ok && r.images) setImgSaved(r.images);
-    if (r.ok) { setSaved(r.data); setDraft(structuredClone(r.data.locales)); setImgSaved(r.images); setImgDraft(r.images.items); setServerErr({}); setNotice({ kind: 'ok', text: T.saved(changed) }); return; }
+    if (r.ok) {
+      setSaved(r.data);
+      setDraft(current => {
+        const next = { ...r.data.locales };
+        for (const locale of locales) {
+          if (current[locale] && current[locale] !== draft[locale]) {
+            next[locale] = reconcileSavedDraft(draft[locale] ?? emptyDraft(), current[locale], next[locale] ?? emptyDraft());
+          }
+        }
+        return next;
+      });
+      setImgSaved(r.images);
+      setImgDraft(current => current === imgDraft ? r.images.items : current);
+      setServerErr({});
+      setNotice({ kind: 'ok', text: T.saved(changed) });
+      return;
+    }
     if (isVersionConflict(r)) {
       // 409：编辑器里的文字原样保留（不清空、不覆盖），保存被禁用；只能点「刷新」→ 确认后读最新内容。绝不拿 409 返回的新版本号自动重交。
       // 冲突前已保存成功的语言只更新「已保存」基线，不动草稿

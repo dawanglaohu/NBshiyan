@@ -24,6 +24,15 @@ export type AboutDraft = {
 export type AboutSettingsData = { enabled: boolean; enabledVersion: number | null; locales: Record<string, AboutDraft> };
 export type DraftField = 'title' | 'summary' | 'bodyHtml' | 'stats' | 'homeHeading' | 'homeIntro';
 
+/** Adopt server-normalized fields unless the operator edited them after submitting. */
+export function reconcileSavedDraft<T extends object>(submitted: T, current: T, saved: T): T {
+  const next = { ...saved };
+  for (const key of Object.keys(current) as (keyof T)[]) {
+    if (current[key] !== submitted[key]) next[key] = current[key];
+  }
+  return next;
+}
+
 export const emptyDraft = (): AboutDraft => ({ title: '', summary: '', bodyHtml: '', stats: [], homeHeading: '', homeIntro: '', version: null, updatedAt: null, updatedByName: null });
 
 export const FIELD_LABEL: Record<DraftField, string> = { title: '标题', summary: '摘要', bodyHtml: '正文', stats: '数据条', homeHeading: '区块标题', homeIntro: '首页简介' };
