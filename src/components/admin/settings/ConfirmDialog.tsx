@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef } from 'react';
+import { Button } from '@/components/ui';
 import { SETTINGS_TEXT as T } from '@/lib/admin/site-settings';
 import { focusablesIn, nextTrapFocus } from '@/lib/admin/focus-trap';
 
@@ -39,8 +40,8 @@ export default function ConfirmDialog({ title, children, confirmLabel, danger, o
         <h2 id="st-dlg-h">{title}</h2>
         <div id="st-dlg-b">{children}</div>
         <div className="st-dlg-btns">
-          <button ref={cancelRef} type="button" className="adm-btn" onClick={onCancel}>{T.cancel}</button>
-          <button type="button" className={`adm-btn primary${danger ? ' danger' : ''}`} onClick={onConfirm}>{confirmLabel}</button>
+          <Button ref={cancelRef} variant="secondary" onClick={onCancel}>{T.cancel}</Button>
+          <Button className={`adm-btn primary${danger ? ' danger' : ''}`} onClick={onConfirm}>{confirmLabel}</Button>
         </div>
       </div>
     </div>

@@ -7,6 +7,7 @@
 
 ## 差异与复验范围
 
+- M3-T25：definition、effectivePaths
 - M7-T10：上游契约变化或本次审查目标
 - M7-T2：definition、effectivePaths
 - M7-T8：上游契约变化或本次审查目标
@@ -28,6 +29,25 @@
        "outputPaths": [
          "e2e/admin-session-integration.spec.ts",
          "tests/admin-session-http-integration.test.ts",
+@@ -4141,8 +4143,17 @@
+         }
+       ],
+       "supportPaths": [
++        ".github/workflows/ci.yml",
++        "e2e/admin-about-images.spec.ts",
+         "e2e/admin-legacy-settings-users-visual.spec.ts",
+-        "tests/admin-legacy-settings-users-style.test.ts"
++        "tests/about-images-350.test.ts",
++        "tests/admin-enroll-347-fe.test.ts",
++        "tests/admin-enroll-link-panel-347.test.ts",
++        "tests/admin-legacy-settings-users-style.test.ts",
++        "tests/admin-p3-350.test.ts",
++        "tests/admin-settings-qa-373.test.ts",
++        "tests/stats-reliability.test.ts",
++        "tests/stats-route.test.ts"
+       ],
+       "stage": "integration",
+       "wiring": [],
 ````
 
 新旧任务契约在同名 JSON 的 changes、源条款在 sourceChanges。只复验变化及其影响，不重新初始化分支。

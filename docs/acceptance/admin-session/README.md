@@ -43,4 +43,4 @@ Chromium 通过 `/en` 页脚进入实际登录表单，选中记住设备。首�
 
 ## CI 接入
 
-本任务两套专验走显式开关。审查方登记 `.github/workflows/ci.yml` 支撑路径后，可在独立的 PostgreSQL 17/standalone 步骤加入具名用例与零跳过门禁，维持默认 A3 用例计数。
+CI 的 `e2e` 作业在 A3 分区核对后，用同一次 standalone 构建和两个独立的 PostgreSQL 17 库运行本任务。HTTP 步骤启用 `M7T2_REQUIRE_HTTP=1`，要求 13 条通过且无跳过或取消。Chromium 步骤启用 `M7T2_E2E=1`，核对浏览器与构建同源，要求三个尺寸的有效会话恢复和两个失效会话用例均在首次运行通过。这五例由专用步骤收集。

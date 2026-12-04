@@ -7,7 +7,7 @@ import { ISSUE_ERROR_TEXT, panelReducer, submitCreate, type PanelState } from '@
 import AdminTime from '@/components/admin/AdminTime';
 import dynamic from 'next/dynamic';
 import type { ReauthRateLimit } from '@/components/admin/account/ReauthDialog';
-import { Button, Input } from '@/components/ui';
+import { Button, Input, Select, Status } from '@/components/ui';
 import { authorizeAccountRecovery } from '@/lib/client/account';
 import { adaptApiError, type ClientLocale } from '@/lib/client/api-errors';
 import { RecoveryAuthorizationRequestSchema } from '@/lib/contracts/recovery';
@@ -60,12 +60,16 @@ export default function UsersAdmin({ selfId, locale = 'en' }: { selfId?: string;
     onCreated: () => setForm({ email: '', name: '', role: 'SALES', password: '' }),
   }));
 
-  const load = useCallback(() => api<{ items: U[] }>('?all=1').then((d) => setItems(d.items)).catch((e: Error) => showErr(e.message)), []);
-  useEffect(() => { load(); }, [load]);
+  const load = useCallback(async () => {
+    const data = await api<{ items: U[] }>('?all=1');
+    setItems(data.items);
+  }, []);
+  useEffect(() => { load().catch((e: Error) => showErr(e.message)); }, [load]);
 
+  const [success, setSuccess] = useState('');
   const run = async (fn: () => Promise<unknown>) => {
-    setBusy(true); setErr('');
-    try { await fn(); await load(); } catch (e) { showErr((e as Error).message); } finally { setBusy(false); }
+    setBusy(true); setErr(''); setSuccess('');
+    try { await fn(); await load(); setSuccess('账号列表已更新'); } catch (e) { showErr((e as Error).message); } finally { setBusy(false); }
   };
   const patch = (id: string, body: Record<string, unknown>) => run(() => api(`/${id}`, { method: 'PATCH', body: JSON.stringify(body) }));
   const [target, setTarget] = useState<U>();
@@ -161,24 +165,30 @@ export default function UsersAdmin({ selfId, locale = 'en' }: { selfId?: string;
   }
 
   return (
-    <>
+    <div className="st-users">
       <h1>账号权限</h1>
       {err && <p ref={errRef} tabIndex={-1} role="alert" className="adm-msg err">{err}</p>}
-      {result && <RecoveryPermitResult locale={locale} result={result} onDismiss={dismissResult} onReadStatus={load} />}
+      {success && !err && <Status tone="success" prefix="已保存">{success}</Status>}
+      {result && <RecoveryPermitResult locale={locale} result={result} onDismiss={dismissResult} onReadStatus={() => load().catch((e: Error) => showErr(e.message))} />}
       {linkPanel && <EnrollLinkPanel issued={linkPanel.issued} email={linkPanel.email} onDismiss={() => setLinkPanel((s) => panelReducer(s, { type: 'dismiss' }))} />}
       <form className="adm-card adm-user-form" onSubmit={(e) => { e.preventDefault(); create(); }}>
         <h2>新建账号</h2>
-        <label>邮箱 <input type="email" required maxLength={200} autoComplete="off" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></label>{' '}
-        <label>姓名 <input required maxLength={100} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></label>{' '}
-        <label>角色 <select value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value as Role })}>{ROLES.map((r) => <option key={r}>{r}</option>)}</select></label>{' '}
-        <label>初始密码 <input type="password" required minLength={12} maxLength={200} autoComplete="new-password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} /></label>{' '}
-        <button className="adm-btn" disabled={busy}>创建</button>
+        <div className="st-create-fields">
+          <Input label="邮箱" type="email" required maxLength={200} autoComplete="off" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+          <Input label="姓名" required maxLength={100} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+          <Select label="角色" value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value as Role })}>{ROLES.map((r) => <option key={r}>{r}</option>)}</Select>
+          <Input label="初始密码" type="password" required minLength={12} maxLength={200} autoComplete="new-password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
+        </div>
+        <Button type="submit" disabled={busy}>创建</Button>
         <p className="adm-sub">创建后会生成一次性绑定链接，只显示一次。请把初始密码和绑定链接分开私下发给本人，对方打开链接后用邮箱和初始密码绑定 2FA。</p>
       </form>
-      <div className="adm-table-wrap">
-      <table className="adm-card" style={{ width: '100%' }}>
+      <div className="adm-table-wrap" role="region" aria-label="账号列表" tabIndex={0}>
+      <table className="adm-card" aria-label="账号权限">
         <thead><tr><th>邮箱</th><th>姓名</th><th>角色</th><th>状态</th><th>最近登录</th><th>操作</th></tr></thead>
         <tbody>
+          {!items?.length && <tr><td colSpan={6}>
+            <Status tone={err ? 'error' : items ? 'empty' : 'loading'} prefix={err ? '账号列表读取失败' : items ? '暂无账号' : '加载中…'}>{null}</Status>
+          </td></tr>}
           {items?.map((u) => (
             <tr key={u.id}>
               <td>{u.email}</td><td>{u.name}</td>
@@ -188,7 +198,7 @@ export default function UsersAdmin({ selfId, locale = 'en' }: { selfId?: string;
                 {!u.disabled && !u.totpEnabled && <><br /><span className="adm-sub">等本人打开绑定链接</span></>}
               </td>
               <td>{u.lastLoginAt ? <AdminTime iso={u.lastLoginAt} /> : '—'}</td>
-              <td>
+              <td><div className="st-row-actions">
                 <button className="adm-btn" disabled={busy} onClick={() => { if (u.disabled || confirm(`停用 ${u.email}？对方会立即退出登录。`)) patch(u.id, { disabled: !u.disabled }); }}>{u.disabled ? '启用' : '停用'}</button>
                 {u.locked && <button className="adm-btn" disabled={busy} onClick={() => patch(u.id, { unlock: true })}>解锁</button>}
                 {selfId && u.id !== selfId && (
@@ -197,13 +207,12 @@ export default function UsersAdmin({ selfId, locale = 'en' }: { selfId?: string;
                     {copy.authorize}
                   </Button>
                 )}
-              </td>
+              </div></td>
             </tr>
           ))}
         </tbody>
       </table>
       </div>
-      {!items && !err && <p>加载中…</p>}
       {target && (
         <ReauthDialog key={target.id} locale={locale} purpose="RECOVERY_AUTHORIZE" targetId={target.id}
           description={copy.description.replace('{account}', () => target.email)} onClose={() => setTarget(undefined)}
@@ -217,6 +226,6 @@ export default function UsersAdmin({ selfId, locale = 'en' }: { selfId?: string;
             autoComplete="off" data-testid="recovery-authorization-reason" />}
           onConfirm={(grant, signal, formData) => issuePermit(target, grant, signal, formData)} />
       )}
-    </>
+    </div>
   );
 }

@@ -24,7 +24,7 @@ export default function ImageTextField({ id, dir, value, placeholder, max, requi
   return (
     <div className="st-im-fld">
       <textarea ref={ref} id={id} rows={1} dir={dir} value={value} placeholder={placeholder} maxLength={max} aria-required={required || undefined}
-        className={counter ? 'has-cnt' : undefined} aria-invalid={errorId ? true : undefined} aria-describedby={describedBy} onKeyDown={noEnter} onChange={(e) => onChange(oneLine(e.target.value))} />
+        className={counter ? 'has-cnt' : undefined} aria-errormessage={errorId} aria-invalid={errorId ? true : undefined} aria-describedby={describedBy} onKeyDown={noEnter} onChange={(e) => onChange(oneLine(e.target.value))} />
       <span id={cntId} className={`st-im-cnt${counter && countChars(value) >= max ? ' at-max' : ''}`} aria-live="polite">{counter ?? ''}</span>
     </div>
   );

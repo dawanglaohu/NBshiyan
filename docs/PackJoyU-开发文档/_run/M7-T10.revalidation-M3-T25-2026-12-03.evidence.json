@@ -1,0 +1,13 @@
+{
+  "scope": "task-contract",
+  "tasks": {
+    "M7-T10": {
+      "contractHash": "94ab91e6689ccb08b59c006dcdd202604d9917ef175112b51c7916cb7e46ff68",
+      "evidence": [
+        "本次 revalidation 的 changedFields 仅 providers。补丁前后 M7-T10 完整 context 一致。M3-T25 的新增测试支持路径经 M7-T9 传播哈希，未触及 M7-T10 的 Zod、生产依赖、例外清单与 E-47 合同。",
+        "与 origin/main f7304f7f 对照，package.json、pnpm-lock.yaml、scripts/audit-exceptions.json、tests/contracts-foundation.test.ts 和 tests/audit-high-prod.test.ts 无差异。Node 22 执行上述两份测试通过 52/52，零跳过。此次复验仅覆盖 providers 变化。"
+      ],
+      "verdict": "pass"
+    }
+  }
+}

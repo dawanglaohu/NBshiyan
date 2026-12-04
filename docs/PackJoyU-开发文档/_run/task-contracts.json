@@ -4143,8 +4143,17 @@
         }
       ],
       "supportPaths": [
+        ".github/workflows/ci.yml",
+        "e2e/admin-about-images.spec.ts",
         "e2e/admin-legacy-settings-users-visual.spec.ts",
-        "tests/admin-legacy-settings-users-style.test.ts"
+        "tests/about-images-350.test.ts",
+        "tests/admin-enroll-347-fe.test.ts",
+        "tests/admin-enroll-link-panel-347.test.ts",
+        "tests/admin-legacy-settings-users-style.test.ts",
+        "tests/admin-p3-350.test.ts",
+        "tests/admin-settings-qa-373.test.ts",
+        "tests/stats-reliability.test.ts",
+        "tests/stats-route.test.ts"
       ],
       "stage": "integration",
       "wiring": [],

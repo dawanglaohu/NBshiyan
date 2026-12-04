@@ -213,6 +213,7 @@ export default function AboutImages({ tab, locales, dir, items, setItems, savedI
       <details className="st-im-lib">
         <summary>{T.library(library?.length ?? 0)}</summary>
         <p className="st-hint">{T.libraryHint}</p>
+        {library === null && <p className="st-hint" role="status">正在读取图片库…</p>}
         {libError && <p className="st-ferr" role="alert">{libError}</p>}
         {library && library.length === 0 && !libError && <p className="st-hint">{T.libraryEmpty}</p>}
         <ul className="st-im-libl">
