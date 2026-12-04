@@ -280,8 +280,7 @@ jobs:
   e2e:
     runs-on: ubuntu-24.04
     # 浏览器依赖安装、构建和完整测试共享此作业总预算；各用例超时与验收门禁保持不变。
-    # 各段串行共用 60 分钟及各用例自身的限时。
-    timeout-minutes: 60
+    timeout-minutes: 75
     services:
       postgres:
         image: postgres:17
@@ -1059,6 +1058,7 @@ jobs:
             main-signout-all) args=(e2e/admin-signout-all.spec.ts --reporter=list,json) ;;
             main-personal-security) args=(e2e/admin-personal-security.spec.ts --reporter=list,json) ;;
             main-product-contact) args=(e2e/product-contact.spec.ts --reporter=list,json) ;;
+            m7t2-session) args=(e2e/admin-session-integration.spec.ts --project=chromium --retries=0 --reporter=list,json) ;;
             m7t3-analytics) args=(e2e/analytics-integration.spec.ts --reporter=list,json) ;;
             model) args=(e2e/model-events.spec.ts) ;;
             consent) args=(e2e/analytics-consent.spec.ts e2e/consent-writes.spec.ts) ;;
@@ -1313,6 +1313,74 @@ jobs:
             printf 'A3_ENROLLMENT_ENTRY=%s\n' "$A3_ENROLLMENT_ENTRY"
             printf 'A3_ENROLLMENT_LIFECYCLE=%s\n' "$A3_ENROLLMENT_LIFECYCLE"
           } >> "$GITHUB_ENV"
+      - name: M7-T2 PostgreSQL 17 standalone HTTP 会话终验
+        if: ${{ !cancelled() && steps.e2e_partition.outcome == 'success' }}
+        shell: bash
+        env:
+          M7T2_REQUIRE_HTTP: '1'
+          M7T2_TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/m7t2_session_http
+        run: |
+          set -Eeuo pipefail
+          test -s .next/standalone/server.js
+          psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -c 'CREATE DATABASE "m7t2_session_http"'
+          DATABASE_URL="$M7T2_TEST_DATABASE_URL" pnpm exec prisma db push --skip-generate
+          mkdir -p e2e-evidence/m7t2-http
+          evidence=e2e-evidence/m7t2-http/node-test.tap
+          node --import tsx --test --test-reporter=tap tests/admin-session-http-integration.test.ts | tee "$evidence"
+          grep -Fxq 'ok 1 - M7-T2 standalone session HTTP' "$evidence"
+          for count in 'tests 13' 'pass 13' 'fail 0' 'cancelled 0' 'skipped 0' 'todo 0'; do
+            grep -Fxq "# $count" "$evidence"
+          done
+          if grep -Eq '^[[:space:]]*ok [0-9]+ .* # (SKIP|TODO)([[:space:]]|$)' "$evidence"; then
+            echo 'M7-T2 HTTP reported a skip or todo' >&2
+            exit 1
+          fi
+          echo 'M7T2_HTTP_EXECUTED file=tests/admin-session-http-integration.test.ts passed=13 skipped=0 retry=0'
+      - name: M7-T2 Chromium 会话终验
+        if: ${{ !cancelled() && steps.e2e_partition.outcome == 'success' }}
+        shell: bash
+        env:
+          M7T2_E2E: '1'
+          PLAYWRIGHT_JSON_OUTPUT_NAME: e2e-evidence/m7t2-session/playwright.json
+        run: |
+          set -Eeuo pipefail
+          test -s .next/standalone/server.js
+          site_origin="http://localhost:${E2E_PORT:-3100}"
+          if [[ "$NEXT_PUBLIC_SITE_URL" != "$site_origin" || "$AUTH_URL" != "$site_origin" || "$APP_ORIGIN" != "$site_origin" ]]; then
+            echo 'M7-T2 Chromium origin differs from the build site origin' >&2
+            exit 1
+          fi
+          psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -c 'CREATE DATABASE "m7t2_session_e2e"'
+          export DATABASE_URL=postgresql://postgres:postgres@localhost:5432/m7t2_session_e2e
+          pnpm exec prisma db push --skip-generate
+          bash "$A3_DRIVER_DIR/run.sh" m7t2-session
+          node --input-type=module - "$PLAYWRIGHT_JSON_OUTPUT_NAME" <<'NODE'
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+          const report = JSON.parse(readFileSync(process.argv[2], 'utf8'));
+          assert.deepEqual(report.errors, []);
+          const { expected, unexpected, flaky, skipped } = report.stats;
+          assert.deepEqual({ expected, unexpected, flaky, skipped }, { expected: 5, unexpected: 0, flaky: 0, skipped: 0 });
+          const specs = report.suites.flatMap(function collect(suite) {
+            return [...(suite.specs ?? []), ...(suite.suites ?? []).flatMap(collect)];
+          });
+          const titles = [
+            ...['1920×1080', '1440×900', '390×844'].map(size =>
+              `M7-T2 E-01/E-04/E-71: remembered Chromium profile survives relaunch at ${size}`),
+            ...['expired', 'revoked'].map(state =>
+              `M7-T2 E-04/E-70: Chromium reopens with an original ${state} session and the server rejects it`),
+          ];
+          assert.deepEqual(specs.map(spec => spec.title).sort(), titles.sort());
+          for (const spec of specs) {
+            assert.equal(spec.file, 'admin-session-integration.spec.ts');
+            assert.equal(spec.tests.length, 1, spec.title);
+            const [test] = spec.tests;
+            assert.equal(test.projectName, 'chromium', spec.title);
+            assert.equal(test.expectedStatus, 'passed', spec.title);
+            assert.deepEqual(test.results.map(({ retry, status }) => ({ retry, status })), [{ retry: 0, status: 'passed' }], spec.title);
+          }
+          console.log('M7T2_CHROMIUM_EXECUTED file=e2e/admin-session-integration.spec.ts passed=5 skipped=0 retry=0');
+          NODE
       - name: M7-T3 PostgreSQL 17 分析链验收
         if: ${{ !cancelled() && steps.e2e_partition.outcome == 'success' }}
         shell: bash
