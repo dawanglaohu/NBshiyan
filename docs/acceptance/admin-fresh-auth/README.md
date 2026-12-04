@@ -30,6 +30,8 @@ R1 覆盖 E-08 的过期验证码。现有 1920×1080 集成用例用合成账�
 
 2026-12-03（太平洋时间）以真实 standalone 和 PostgreSQL 17.5 实测。旧码跨过 2 个时间步时，绑定令牌和待确认记录分别剩余 86,347,477 毫秒和 548,316 毫秒。`POST /api/auth-admin/enroll/confirm` 返回 `401 bad_totp`。密码因素、待绑定验证器、恢复码、登录方式和凭证版本保持，失败次数增加 1。有效新码返回 200，启用验证器，保持无密码登录关闭，凭证版本增加 1，失败次数归零。[脱敏数据](evidence.json)
 
+复核时，四条用例中的恢复绑定已返回 200，但 Chromium 无法再读取响应体。新鲜授权及恢复绑定现用浏览器收到的真实 JSON 摘要比对界面提交数据和库中记录。调整后的同次 Chromium 执行四条全部通过，零跳过、零重试。两次运行的计数及旧码、新码回执见 [evidence.json](evidence.json) 的 `reviewRound2`。
+
 ## 实测记录
 
 2026-12-03（太平洋时间），使用 WSL、Node 22.17.0、pnpm 10.34.9、PostgreSQL 17.5 和 Next 15.5.28 standalone。应用源为 `61885a6f4e8cfd4902e8673508ac304ef8c59442`。Chromium 使用 Windows 上的 Chrome Headless Shell 156.0.8078.4，通过 WSL 本地连接执行项目 Playwright 用例。构建、lint、仓库类型检查、浏览器文件类型检查和知识库校验通过。

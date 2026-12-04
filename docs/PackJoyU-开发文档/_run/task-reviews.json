@@ -1210,10 +1210,13 @@
     "contractHash": "537add8dbf8eb5f1817a7288d4d3f0ad03f4817136da903b2caada2a03641e8f",
     "evidence": [
       "19 节 M7-T6 的四个前置任务均已落地。原有 reauth-dialog 与 target-recovery-ui 均复用；M7-T6 交付 fresh-auth-acceptance，保持 integration 阶段。",
-      "13 节 E-08、E-72 至 E-75 与 17 节真实 PG/浏览器要求、10 节 POST reauth 的 password、totp、purpose 和可选 targetId 逐条核对。e2e/admin-fresh-auth-integration.spec.ts:128、:220 及 tests/admin-action-grant-concurrency.db.test.ts:118、:135、:154、:175 对应三项验收；首次绑定和最终事务的证据位于 tests/admin-enroll-current-state.db.test.ts:114、:145、:163、:232。",
-      "保持原产出路径，增加 .github/workflows/ci.yml 和两份旧分区计数测试的支持路径。PG17 三处清单、强制数据库、9 条精确结果；A3 全量 322、main 分区 291，四条用例单独执行并与收集结果逐条匹配。冲突提示由交接台重新派生。"
+      "验收 1、3 和 E-72 至 E-75 沿用 PR #607 第 1 轮登记。第二轮相对 2fa446d 的差异限一份集成用例、两份验收记录和任务笔记；各产品路径与 PG17 门禁没有变化。",
+      "保持原产出路径，增加 .github/workflows/ci.yml 和两份旧分区计数测试的支持路径。PG17 三处清单、强制数据库、9 条精确结果；A3 全量 322、main 分区 291，四条用例单独执行并与收集结果逐条匹配。冲突提示由交接台重新派生。",
+      "E-08 过期 TOTP 负例在 e2e/admin-fresh-auth-integration.spec.ts:100 从真实绑定页提交。:157 的 401 bad_totp 来自有效绑定令牌与有效 pending 下的过期六位码；:162 起对照拒绝后的因素、绑定、会话版本和失败次数；:175 在相同绑定上以新码获 200，凭证版本加一、失败计数归零。",
+      "ddda94c 的测试 blob 7c2bb8cd 与 docs/acceptance/admin-fresh-auth/evidence.json 的 reworkRound1.testBlob 相符，原始 Playwright 首跑的 expired-enrollment-observed 附件与提交的 JSON 完全一致。该首跑另有一个 390×844 的响应体读取失败，R1 的 1920×1080 用例为首次执行通过。",
+      "第二轮复核的 1920×1080 首跑通过。纠正 Chromium 读取已完成响应体失败的取证方式后，四条浏览器用例在一次独立运行内全部通过，零跳过、零重试。docs/acceptance/admin-fresh-auth/evidence.json 的 reviewRound2 留存执行计数、测试 blob 和脱敏断言。"
     ],
-    "reviewed": "2026-12-04T06:21:51.773263+00:00",
+    "reviewed": "2026-12-04T07:11:00.405904+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },

@@ -3,7 +3,7 @@ import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page, type Response as BrowserResponse } from '@playwright/test';
 import { PrismaClient } from '@prisma/client';
 import { authenticator } from 'otplib';
 import { AccountDTOSchema, ActionGrantDTOSchema } from '../src/lib/contracts/account';
@@ -52,6 +52,49 @@ async function freshCode(member: Actor) {
 
 function responseFor(page: Page, pathname: string, method: string) {
   return page.waitForResponse((response) => new URL(response.url()).pathname === pathname && response.request().method() === method);
+}
+
+// Chromium can discard a no-store response before Playwright reads its body.
+// Compare the real browser receipt to the consumer and database using only a digest.
+async function observePostReceipt(page: Page, pathname: string, submit: () => Promise<BrowserResponse>) {
+  const observer = await page.evaluateHandle((path) => {
+    const url = new URL(path, location.origin).href;
+    const nativeFetch = window.fetch;
+    let restore = () => {};
+    const digest = new Promise<number[]>((resolve, reject) => {
+      const observe: typeof fetch = (input, init) => {
+        const href = new URL(input instanceof Request ? input.url : String(input), location.href).href;
+        const method = init?.method ?? (input instanceof Request ? input.method : 'GET');
+        if (href !== url || method !== 'POST') return nativeFetch.call(window, input, init);
+        restore();
+        const result = nativeFetch.call(window, input, init);
+        void result.then(async (response) => {
+          const json = await response.clone().json();
+          const canonical = JSON.stringify(json, Object.keys(json).sort());
+          const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(canonical));
+          resolve(Array.from(new Uint8Array(bytes)));
+        }).catch(reject);
+        return result;
+      };
+      restore = () => { if (window.fetch === observe) window.fetch = nativeFetch; };
+      window.fetch = observe;
+    });
+    return { digest, restore: () => restore() };
+  }, pathname);
+  try {
+    const response = await submit();
+    const digest = Buffer.from(await observer.evaluate((receipt) => receipt.digest));
+    return {
+      response,
+      expectBody(dto: Record<string, unknown>) {
+        const canonical = JSON.stringify(dto, Object.keys(dto).sort());
+        expect(digest.equals(createHash('sha256').update(canonical).digest())).toBe(true);
+      },
+    };
+  } finally {
+    await observer.evaluate((receipt) => receipt.restore());
+    await observer.dispose();
+  }
 }
 
 async function checkExpiredEnrollmentCode(page: Page) {
@@ -278,15 +321,15 @@ for (const viewport of viewports) {
       await expect(dialog.getByTestId('reauth-submit')).toBeEnabled();
       expect(await db.adminActionGrant.count({ where: { userId: member.user.id } })).toBe(0);
 
-      const issued = await verify(PASSWORD, fresh);
+      const receipt = await observePostReceipt(page, `${ACCOUNT}/reauth`, () => verify(PASSWORD, fresh));
+      const issued = receipt.response;
       expect(issued.status()).toBe(200);
-      const grant = ActionGrantDTOSchema.parse(await issued.json());
-      expect(grant.purpose).toBe('LOGIN_MODE');
-      const tokenHash = createHash('sha256').update(grant.token).digest('hex');
-      const row = await db.adminActionGrant.findUniqueOrThrow({ where: { tokenHash } });
+      const rows = await db.adminActionGrant.findMany({ where: { userId: member.user.id } });
+      expect(rows.length).toBe(1);
+      const [row] = rows;
+      expect(row.purpose).toBe('LOGIN_MODE');
       expect(row.deviceSessionId).toBe(initialDevice.id);
       expect(row.sessionVersion).toBe(member.user.sessionVersion);
-      expect(row.expiresAt.toISOString()).toBe(grant.expiresAt);
       expect(row.expiresAt.getTime() - row.createdAt.getTime()).toBe(300_000);
       expect(row.usedAt).toBeNull();
       const unchangedDevice = await db.adminDeviceSession.findUniqueOrThrow({ where: { id: initialDevice.id } });
@@ -303,7 +346,12 @@ for (const viewport of viewports) {
       expect(changeResponse.status()).toBe(200);
       const changeBody = changeResponse.request().postDataJSON();
       expect(changeBody.passwordlessEnabled).toBe(true);
-      expect(changeBody.actionGrant === grant.token).toBe(true);
+      const grant = ActionGrantDTOSchema.parse({
+        token: changeBody.actionGrant, purpose: row.purpose, expiresAt: row.expiresAt.toISOString(),
+      });
+      receipt.expectBody(grant);
+      const tokenHash = createHash('sha256').update(grant.token).digest('hex');
+      expect(row.tokenHash === tokenHash).toBe(true);
       await expect(page).toHaveURL(/\/admin-login(?:\?|$)/);
       await expect(page.getByTestId('login-mode-totp')).toBeVisible();
       const previousSession = await page.request.get(ACCOUNT);
@@ -383,15 +431,23 @@ test('M7T6_FRESH_AUTH passwordless business access stays separate from limited r
     expect(restrictedAccount.status()).toBe(401);
     expect((await page.request.get(ACCOUNT)).status()).toBe(401);
 
-    const enroll = responseFor(recovery, `${RECOVERY}/enroll`, 'POST');
-    await recovery.getByRole('button', { name: 'Continue setup', exact: true }).click();
-    const enrolled = await enroll;
+    const enrollPath = `${RECOVERY}/enroll`;
+    const receipt = await observePostReceipt(recovery, enrollPath, async () => {
+      const response = responseFor(recovery, enrollPath, 'POST');
+      await recovery.getByRole('button', { name: 'Continue setup', exact: true }).click();
+      return response;
+    });
+    const enrolled = receipt.response;
     expect(enrolled.status()).toBe(200);
-    const data = RecoveryEnrollDTOSchema.parse(await enrolled.json());
-    const secret = new URL(data.otpauthUri).searchParams.get('secret');
-    if (!secret) throw new Error('Missing authenticator material');
     const session = () => db.adminRecoverySession.findFirstOrThrow({ where: { userId: member.user.id } });
     const pending = await session();
+    const data = RecoveryEnrollDTOSchema.parse({
+      otpauthUri: await recovery.getByTestId('recovery-uri').textContent(),
+      expiresAt: pending.pendingUntil?.toISOString(),
+    });
+    receipt.expectBody(data);
+    const secret = new URL(data.otpauthUri).searchParams.get('secret');
+    if (!secret) throw new Error('Missing authenticator material');
     expect(pending.source).toBe('RECOVERY_CODE');
     expect(pending.pendingPasswordHash).toBeNull();
     expect(pending.passwordResetSource).toBeNull();
