@@ -135,7 +135,6 @@ test('源码：链接相关文件不碰 URL / 路由 / storage / console / toast
   assert.doesNotMatch(ua, /ENROLL_PAGE|admin-enroll|绑定页：/);
   assert.ok(ua.includes('创建后会生成一次性绑定链接，只显示一次。请把初始密码和绑定链接分开私下发给本人，对方打开链接后用邮箱和初始密码绑定 2FA。'));
   assert.ok(ua.includes('<span className="adm-sub">等本人打开绑定链接</span>'));
-  assert.match(ua, /<div className="adm-table-wrap">\s*<table/);
 });
 
 type El = React.ReactElement<{ children?: unknown; onClick?: () => void }>;

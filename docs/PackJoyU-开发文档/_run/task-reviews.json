@@ -667,11 +667,12 @@
   },
   "M3-T25": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "e04d2408bcfd3b183b96cfd5fea1966eb62a239a048b449e8264b5ccd8ab38cf",
+    "contractHash": "549a440cdc5fc58fd84fba946f65a1f15f4d3b314578edcd054368669fbdca54",
     "evidence": [
-      "M3-T25 的补丁前后 context、effectivePaths 与其余契约字段逐项相同；变更仅由上游契约哈希传播。核对 19 节任务行、前置能力、交付阶段及 13/17 要求，继续沿用原验收条款。"
+      "PR #604 实施 head 6553427185ae337bee2fd6c031eea1fcc71e048c。M3-T25 的原接口、权限、共享视觉及 E-110 契约沿用已复核版本。R1 的旧套件保留业务、错误、焦点与持久化断言；新套件按真实卡片内容区、工具栏、危险和禁用状态核计算样式。六份 Node 测试 85/85，旧图片与 E-110 两份浏览器回归 17/17。",
+      "R2 已核 .github/workflows/ci.yml:944、:1132 和两份镜像测试（2/2）。GitHub Actions 47139308298 四项成功，A3 全量 318、主分区 287、普通主段 251；15/15 分段通过。1920×1080、1440×900、390×844 三条 E-110 首次运行通过，跳过、重试、flaky、unexpected 均为 0。"
     ],
-    "reviewed": "2026-12-03T08:47:52.475313+00:00",
+    "reviewed": "2026-12-04T00:28:43.652973+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },

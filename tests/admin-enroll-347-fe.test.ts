@@ -75,10 +75,9 @@ test('账号权限保留停用与解锁，只在他人行提供恢复授权', ()
   assert.ok(src.includes('<ReauthDialog'));
 });
 
-test('site_url_invalid 提示：后台错误样式（红底红边）+ role="alert"，位置不变（标题下方）', () => {
+test('site_url_invalid 提示：错误在标题下方以 role="alert" 播报', () => {
   const src = code(USERS);
   assert.match(src, /<h1>账号权限<\/h1>\s*\{err && <p ref=\{errRef\} tabIndex=\{-1\} role="alert" className="adm-msg err">\{err\}<\/p>\}/);
-  assert.match(read('src/app/admin/admin.css'), /\.adm-msg\.err\{background:var\(--errb\);border-color:[^;]+;color:var\(--err\)/);
 });
 
 test('绑定链接离开确认框的危险按钮、取消焦点和 Esc 行为', () => {
@@ -88,5 +87,4 @@ test('绑定链接离开确认框的危险按钮、取消焦点和 Esc 行为', 
   assert.match(dlg, /if \(e\.key === 'Escape'\) \{ e\.preventDefault\(\); cancelCb\.current\(\); return; \}/, 'Esc = 取消');
   assert.match(dlg, /className=\{`adm-btn primary\$\{danger \? ' danger' : ''\}`\}/);
   assert.match(dlg, /role="alertdialog" aria-modal="true"/);
-  assert.match(read('src/components/admin/settings/settings.css'), /\.adm-btn\.primary\.danger\{background:#C0392B/);
 });

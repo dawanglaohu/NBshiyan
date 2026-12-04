@@ -1,0 +1,30 @@
+{
+  "scope": "task-contract",
+  "tasks": {
+    "M3-T25": {
+      "contractHash": "549a440cdc5fc58fd84fba946f65a1f15f4d3b314578edcd054368669fbdca54",
+      "evidence": [
+        "19节 M3-T25 与13节 E-110 保留原站点设置、账号、图片和安全操作。原有三条验收未变，07/11/12节仍限定 minimalist-flat、三视口与 D1–D6。src/app/admin/settings/page.tsx:16 和 src/app/admin/users/page.tsx:15 使用原 ADMIN 路由；本层不新增注册点。",
+        "M1-T7、M3-T7、M3-T9、M5-T10、M1-T5 的 provides 与本任务 requires 对应。AboutSettings.tsx:212、OrgSettings.tsx:97、UsersAdmin.tsx:217 沿原业务接口和恢复授权。原 PR #604 实施提交 53a711b9 的独立库三视口 E-110 实测 3/3，9 份布局报告 overflowX=0。",
+        "supportPaths 增补 6 份旧回归及 CI 的 .github/workflows/ci.yml、tests/stats-route.test.ts、tests/stats-reliability.test.ts。实施提交实收 318/287，与 ci.yml:943 的 315/284 不符；旧 Node 回归复现 14 个失败。契约范围已复核，R1、R2 仍须在 PR 中修复。",
+        "开放分支路径对照发现 #563 也触及 ci.yml。只授权本任务 A3 收集、执行数量及直接对应的镜像断言，保留其他分段、数据库和业务断言。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T10": {
+      "contractHash": "94ab91e6689ccb08b59c006dcdd202604d9917ef175112b51c7916cb7e46ff68",
+      "evidence": [
+        "本次 revalidation 的 changedFields 仅 providers。补丁前后 M7-T10 完整 context 一致。M3-T25 的新增测试支持路径经 M7-T9 传播哈希，未触及 M7-T10 的 Zod、生产依赖、例外清单与 E-47 合同。",
+        "与 origin/main f7304f7f 对照，package.json、pnpm-lock.yaml、scripts/audit-exceptions.json、tests/contracts-foundation.test.ts 和 tests/audit-high-prod.test.ts 无差异。Node 22 执行上述两份测试通过 52/52，零跳过。此次复验仅覆盖 providers 变化。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T9": {
+      "contractHash": "a754196dbe4b921f75d1bf01c74f878adac91701fed6de9a1753d2deda42b7fa",
+      "evidence": [
+        "M3-T25 只增补测试与 CI 支持路径，仍提供 legacy-settings-users-ui。前后 M7-T9 的完整 context 相等，仅上游哈希传播；19节的三尺寸同 head 最终证据要求、outputPaths 与验收内容不变。M7-T9 任务笔记 status 为 todo。"
+      ],
+      "verdict": "pass"
+    }
+  }
+}

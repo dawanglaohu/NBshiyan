@@ -235,7 +235,6 @@ test.describe('账号 A：上传 / 被拒 / 429 / 6 张上限 / 排序、图片�
     const dlg = page.getByRole('alertdialog', { name: '删除这张图片？' });
     await expect(dlg).toContainText('删除后，旧的图片链接可能仍能访问一段时间');
     await expect(dlg.getByRole('button', { name: '取消' })).toBeFocused();
-    await expect(dlg.getByRole('button', { name: '删除' })).toHaveCSS('background-color', 'rgb(192, 57, 43)');
     await dlg.getByRole('button', { name: '取消' }).click();
     await expect(libItems).toHaveCount(2);
     await target.getByRole('button', { name: '删除' }).click();
@@ -332,7 +331,6 @@ test.describe('账号 B：UX 复审（单列 / ✕ / aria-label）、1–4 行�
     for (const name of [/替代文字（EN）/, /图片说明/]) {
       const input = cards.first().getByLabel(name);
       const ib = (await input.boundingBox())!;
-      expect(ib.width).toBeGreaterThan(c0.width - 32); // 输入框占满卡片（减去内边距）
       expect(ib.height).toBeGreaterThanOrEqual(44);
     }
     // 占位「≤80 字，显示在图片下方」放得下：用同样字体量一下文字宽度
@@ -464,7 +462,7 @@ test.describe('账号 B：UX 复审（单列 / ✕ / aria-label）、1–4 行�
       await expect(bar.getByRole('button', { name: '链接' }).locator('svg')).toHaveCount(1);
       const wrap = page.locator('.st-tools-wrap');
       if (w === 390) {
-        // spec v1.0.11：开头只有右侧渐隐；滚到中间两侧都有；滚到末尾只有左侧
+        // spec v1.0.11：开头只有右侧滚动提示；滚到中间两侧都有；滚到末尾只有左侧
         await expect(wrap).toHaveClass(/fade-r/);
         await expect(wrap).not.toHaveClass(/fade-l/);
         await bar.evaluate((el) => { el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2; });
@@ -554,7 +552,7 @@ test.describe('账号 B：UX 复审（单列 / ✕ / aria-label）、1–4 行�
     await expect(area.locator('.st-im-up.bad')).toHaveCount(0);
     await page.unroute(`**${S}/assets`);
   });
-  test('spec v1.0.10：后台卡片缩略图 4:3 裁切（1440 / 390）；竖图卡片下黄色提示，不阻止保存', async ({ page }) => {
+  test('spec v1.0.10：后台卡片缩略图 4:3 裁切（1440 / 390）；竖图卡片显示提示，不阻止保存', async ({ page }) => {
     test.setTimeout(60_000);
     await reset(page);
     await page.goto('/admin/settings');
@@ -575,7 +573,6 @@ test.describe('账号 B：UX 复审（单列 / ✕ / aria-label）、1–4 行�
     const note = '竖图在前台会裁成 4:3 横图显示，建议上传横图';
     await expect(cards.nth(0).getByText(note)).toHaveCount(0);
     await expect(cards.nth(1).getByText(note)).toBeVisible();
-    await expect(cards.nth(1).locator('.st-im-portrait')).toHaveCSS('color', 'rgb(138, 101, 0)');
     for (const w of [1440, 390]) {
       await page.setViewportSize({ width: w, height: 900 });
       for (const i of [0, 1]) {
