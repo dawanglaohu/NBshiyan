@@ -1,0 +1,1198 @@
+{
+  "task": "M7-T6",
+  "executionDatePacific": "2026-12-03",
+  "sourceCommit": "61885a6f4e8cfd4902e8673508ac304ef8c59442",
+  "applicationSourceTree": "76c36da1d5811aef484845f6141d4818115b1c1d",
+  "verifiedTestBlobs": {
+    "e2e/admin-fresh-auth-integration.spec.ts": "e77b3ba370f27fd002ae17a656d593ed9692841c",
+    "tests/admin-action-grant-concurrency.db.test.ts": "cb6acf2516cb7f65e6088f1f9bbac081d432d2c3"
+  },
+  "runtime": {
+    "node": "22.17.0",
+    "postgresql": "17.5",
+    "next": "15.5.28 standalone",
+    "browser": "Chrome Headless Shell 156.0.8078.4 (Playwright Chromium, Windows browser via local WSL connection)"
+  },
+  "browser": {
+    "stats": {
+      "startTime": "2026-12-04T06:07:30.120Z",
+      "duration": 31350.394,
+      "expected": 4,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "cases": [
+      {
+        "file": "admin-fresh-auth-integration.spec.ts",
+        "label": "admin-fresh-auth-integration.spec.ts › M7T6_FRESH_AUTH passwordless business access stays separate from limited recovery",
+        "statuses": [
+          "passed"
+        ],
+        "attachments": {
+          "recovery-density": [
+            {
+              "viewport": {
+                "width": 1920,
+                "height": 1080
+              },
+              "card": {
+                "probe": "density",
+                "version": 2,
+                "url": "http://localhost:3186/admin-recovery",
+                "type": "card",
+                "contract": {
+                  "density": 7,
+                  "gutter": 16,
+                  "gap": 16,
+                  "pad": 16
+                },
+                "viewport": {
+                  "width": 1920,
+                  "height": 1080
+                },
+                "mobile": false,
+                "main": "html.__variable_f8ec6e > body > main.lg-wrap > article.lg-card.recovery-card",
+                "rail": null,
+                "avail": {
+                  "left": 0,
+                  "right": 1920,
+                  "width": 1920
+                },
+                "contentFound": true,
+                "fill": 0.252,
+                "leftGap": 718,
+                "rightGap": 718,
+                "interiorBand": {
+                  "px": 0,
+                  "ratio": 0
+                },
+                "overflowX": 0,
+                "bars": 0,
+                "growth": [],
+                "emptyTracks": [],
+                "gapOffenders": [],
+                "padOffenders": [],
+                "sparseBlocks": [],
+                "centeredCaps": [],
+                "counts": {
+                  "growth": 0,
+                  "emptyTracks": 0,
+                  "gapOffenders": 0,
+                  "padOffenders": 0,
+                  "sparseBlocks": 0,
+                  "centeredCaps": 0
+                },
+                "verdict": {
+                  "D1": "pass",
+                  "D2": "n/a",
+                  "D3": "pass",
+                  "D4": "pass",
+                  "D5": "pass",
+                  "D6": "n/a",
+                  "overflow": "pass",
+                  "pass": true
+                }
+              },
+              "style": {
+                "border": "2px",
+                "color": "rgb(0, 0, 0)",
+                "radius": "0px",
+                "shadow": "none",
+                "accent": "#b45700",
+                "overflow": 0
+              }
+            },
+            {
+              "viewport": {
+                "width": 1440,
+                "height": 900
+              },
+              "card": {
+                "probe": "density",
+                "version": 2,
+                "url": "http://localhost:3186/admin-recovery",
+                "type": "card",
+                "contract": {
+                  "density": 7,
+                  "gutter": 16,
+                  "gap": 16,
+                  "pad": 16
+                },
+                "viewport": {
+                  "width": 1440,
+                  "height": 900
+                },
+                "mobile": false,
+                "main": "html.__variable_f8ec6e > body > main.lg-wrap > article.lg-card.recovery-card",
+                "rail": null,
+                "avail": {
+                  "left": 0,
+                  "right": 1440,
+                  "width": 1440
+                },
+                "contentFound": true,
+                "fill": 0.336,
+                "leftGap": 478,
+                "rightGap": 478,
+                "interiorBand": {
+                  "px": 0,
+                  "ratio": 0
+                },
+                "overflowX": 0,
+                "bars": 0,
+                "growth": [],
+                "emptyTracks": [],
+                "gapOffenders": [],
+                "padOffenders": [],
+                "sparseBlocks": [],
+                "centeredCaps": [],
+                "counts": {
+                  "growth": 0,
+                  "emptyTracks": 0,
+                  "gapOffenders": 0,
+                  "padOffenders": 0,
+                  "sparseBlocks": 0,
+                  "centeredCaps": 0
+                },
+                "verdict": {
+                  "D1": "pass",
+                  "D2": "n/a",
+                  "D3": "pass",
+                  "D4": "pass",
+                  "D5": "pass",
+                  "D6": "n/a",
+                  "overflow": "pass",
+                  "pass": true
+                }
+              },
+              "style": {
+                "border": "2px",
+                "color": "rgb(0, 0, 0)",
+                "radius": "0px",
+                "shadow": "none",
+                "accent": "#b45700",
+                "overflow": 0
+              }
+            },
+            {
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "card": {
+                "probe": "density",
+                "version": 2,
+                "url": "http://localhost:3186/admin-recovery",
+                "type": "card",
+                "contract": {
+                  "density": 7,
+                  "gutter": 16,
+                  "gap": 16,
+                  "pad": 16
+                },
+                "viewport": {
+                  "width": 390,
+                  "height": 844
+                },
+                "mobile": true,
+                "main": "html.__variable_f8ec6e > body > main.lg-wrap > article.lg-card.recovery-card",
+                "rail": null,
+                "avail": {
+                  "left": 0,
+                  "right": 390,
+                  "width": 390
+                },
+                "contentFound": true,
+                "fill": 0.826,
+                "leftGap": 34,
+                "rightGap": 34,
+                "interiorBand": {
+                  "px": 0,
+                  "ratio": 0
+                },
+                "overflowX": 0,
+                "bars": 0,
+                "growth": [],
+                "emptyTracks": [],
+                "gapOffenders": [],
+                "padOffenders": [],
+                "sparseBlocks": [],
+                "centeredCaps": [],
+                "counts": {
+                  "growth": 0,
+                  "emptyTracks": 0,
+                  "gapOffenders": 0,
+                  "padOffenders": 0,
+                  "sparseBlocks": 0,
+                  "centeredCaps": 0
+                },
+                "verdict": {
+                  "D1": "n/a",
+                  "D2": "n/a",
+                  "D3": "pass",
+                  "D4": "n/a",
+                  "D5": "n/a",
+                  "D6": "n/a",
+                  "overflow": "pass",
+                  "pass": true
+                }
+              },
+              "style": {
+                "border": "2px",
+                "color": "rgb(0, 0, 0)",
+                "radius": "0px",
+                "shadow": "none",
+                "accent": "#b45700",
+                "overflow": 0
+              }
+            }
+          ],
+          "recovery-observed": {
+            "stats": 200,
+            "deniedReauth": [
+              401,
+              401
+            ],
+            "deniedPassword": [
+              400,
+              400
+            ],
+            "restrictedAccount": 401,
+            "start": 200,
+            "enroll": 200,
+            "confirm": 200,
+            "auditActions": [
+              "recovery.completed",
+              "recovery.started"
+            ],
+            "passwordPreserved": true
+          }
+        }
+      },
+      {
+        "file": "admin-fresh-auth-integration.spec.ts",
+        "label": "admin-fresh-auth-integration.spec.ts › 1920×1080 › M7T6_FRESH_AUTH visible mode change requires a fresh grant and persists once",
+        "statuses": [
+          "passed"
+        ],
+        "attachments": {
+          "fresh-auth-density": {
+            "viewport": {
+              "width": 1920,
+              "height": 1080
+            },
+            "account": {
+              "probe": "density",
+              "version": 2,
+              "url": "http://localhost:3186/admin/account",
+              "type": "form",
+              "contract": {
+                "density": 7,
+                "gutter": 16,
+                "gap": 16,
+                "pad": 16
+              },
+              "viewport": {
+                "width": 1920,
+                "height": 1080
+              },
+              "mobile": false,
+              "main": "div.adm > main.adm-main > div.account_page__h_Zke > div.account_page__h_Zke",
+              "rail": {
+                "path": "nav#adm-nav",
+                "width": 200
+              },
+              "avail": {
+                "left": 200,
+                "right": 1920,
+                "width": 1720
+              },
+              "contentFound": true,
+              "fill": 0.66,
+              "leftGap": 18,
+              "rightGap": 566,
+              "interiorBand": {
+                "px": 16,
+                "ratio": 0.009
+              },
+              "overflowX": 0,
+              "bars": 1,
+              "growth": [],
+              "emptyTracks": [],
+              "gapOffenders": [],
+              "padOffenders": [],
+              "sparseBlocks": [],
+              "centeredCaps": [],
+              "counts": {
+                "growth": 0,
+                "emptyTracks": 0,
+                "gapOffenders": 0,
+                "padOffenders": 0,
+                "sparseBlocks": 0,
+                "centeredCaps": 0
+              },
+              "verdict": {
+                "D1": "pass",
+                "D2": "pass",
+                "D3": "pass",
+                "D4": "pass",
+                "D5": "pass",
+                "D6": "pass",
+                "overflow": "pass",
+                "pass": true
+              }
+            },
+            "card": {
+              "probe": "density",
+              "version": 2,
+              "url": "http://localhost:3186/admin/account",
+              "type": "card",
+              "contract": {
+                "density": 7,
+                "gutter": 16,
+                "gap": 16,
+                "pad": 16
+              },
+              "viewport": {
+                "width": 1920,
+                "height": 1080
+              },
+              "mobile": false,
+              "main": "main.adm-main > div.account_page__h_Zke > div.account_page__h_Zke > dialog.pj-dialog.account_dialog__es86M",
+              "rail": {
+                "path": "nav#adm-nav",
+                "width": 200
+              },
+              "avail": {
+                "left": 200,
+                "right": 1920,
+                "width": 1720
+              },
+              "contentFound": false,
+              "fill": 0,
+              "leftGap": 1720,
+              "rightGap": 1720,
+              "interiorBand": {
+                "px": 0,
+                "ratio": 0
+              },
+              "overflowX": 0,
+              "bars": 1,
+              "growth": [],
+              "emptyTracks": [],
+              "gapOffenders": [],
+              "padOffenders": [],
+              "sparseBlocks": [],
+              "centeredCaps": [],
+              "counts": {
+                "growth": 0,
+                "emptyTracks": 0,
+                "gapOffenders": 0,
+                "padOffenders": 0,
+                "sparseBlocks": 0,
+                "centeredCaps": 0
+              },
+              "verdict": {
+                "D1": "pass",
+                "D2": "n/a",
+                "D3": "pass",
+                "D4": "pass",
+                "D5": "pass",
+                "D6": "n/a",
+                "note": "主区域第一屏没有可见内容：页面没加载完，或 main 选择器不对",
+                "overflow": "pass",
+                "pass": true
+              }
+            },
+            "errorCard": {
+              "probe": "density",
+              "version": 2,
+              "url": "http://localhost:3186/admin/account",
+              "type": "card",
+              "contract": {
+                "density": 7,
+                "gutter": 16,
+                "gap": 16,
+                "pad": 16
+              },
+              "viewport": {
+                "width": 1920,
+                "height": 1080
+              },
+              "mobile": false,
+              "main": "main.adm-main > div.account_page__h_Zke > div.account_page__h_Zke > dialog.pj-dialog.account_dialog__es86M",
+              "rail": {
+                "path": "nav#adm-nav",
+                "width": 200
+              },
+              "avail": {
+                "left": 200,
+                "right": 1920,
+                "width": 1720
+              },
+              "contentFound": false,
+              "fill": 0,
+              "leftGap": 1720,
+              "rightGap": 1720,
+              "interiorBand": {
+                "px": 0,
+                "ratio": 0
+              },
+              "overflowX": 0,
+              "bars": 1,
+              "growth": [],
+              "emptyTracks": [],
+              "gapOffenders": [],
+              "padOffenders": [],
+              "sparseBlocks": [],
+              "centeredCaps": [],
+              "counts": {
+                "growth": 0,
+                "emptyTracks": 0,
+                "gapOffenders": 0,
+                "padOffenders": 0,
+                "sparseBlocks": 0,
+                "centeredCaps": 0
+              },
+              "verdict": {
+                "D1": "pass",
+                "D2": "n/a",
+                "D3": "pass",
+                "D4": "pass",
+                "D5": "pass",
+                "D6": "n/a",
+                "note": "主区域第一屏没有可见内容：页面没加载完，或 main 选择器不对",
+                "overflow": "pass",
+                "pass": true
+              }
+            },
+            "panelStyle": {
+              "border": "2px",
+              "color": "rgb(0, 0, 0)",
+              "radius": "0px",
+              "shadow": "none",
+              "accent": "#b45700",
+              "overflow": 0
+            },
+            "dialogStyle": {
+              "border": "2px",
+              "color": "rgb(0, 0, 0)",
+              "radius": "0px",
+              "shadow": "none",
+              "accent": "#b45700",
+              "overflow": 0
+            }
+          },
+          "fresh-auth-observed": {
+            "viewport": {
+              "width": 1920,
+              "height": 1080
+            },
+            "reauth": {
+              "usedStep": 401,
+              "wrongPassword": 401,
+              "freshFactors": 200
+            },
+            "grantLifetimeMs": 300000,
+            "loginMode": 200,
+            "previousSession": 401,
+            "credentialVersionIncrement": 1
+          }
+        }
+      },
+      {
+        "file": "admin-fresh-auth-integration.spec.ts",
+        "label": "admin-fresh-auth-integration.spec.ts › 1440×900 › M7T6_FRESH_AUTH visible mode change requires a fresh grant and persists once",
+        "statuses": [
+          "passed"
+        ],
+        "attachments": {
+          "fresh-auth-density": {
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "account": {
+              "probe": "density",
+              "version": 2,
+              "url": "http://localhost:3186/admin/account",
+              "type": "form",
+              "contract": {
+                "density": 7,
+                "gutter": 16,
+                "gap": 16,
+                "pad": 16
+              },
+              "viewport": {
+                "width": 1440,
+                "height": 900
+              },
+              "mobile": false,
+              "main": "div.adm > main.adm-main > div.account_page__h_Zke > div.account_page__h_Zke",
+              "rail": {
+                "path": "nav#adm-nav",
+                "width": 200
+              },
+              "avail": {
+                "left": 200,
+                "right": 1440,
+                "width": 1240
+              },
+              "contentFound": true,
+              "fill": 0.916,
+              "leftGap": 18,
+              "rightGap": 86,
+              "interiorBand": {
+                "px": 16,
+                "ratio": 0.013
+              },
+              "overflowX": 0,
+              "bars": 1,
+              "growth": [],
+              "emptyTracks": [],
+              "gapOffenders": [],
+              "padOffenders": [],
+              "sparseBlocks": [],
+              "centeredCaps": [],
+              "counts": {
+                "growth": 0,
+                "emptyTracks": 0,
+                "gapOffenders": 0,
+                "padOffenders": 0,
+                "sparseBlocks": 0,
+                "centeredCaps": 0
+              },
+              "verdict": {
+                "D1": "pass",
+                "D2": "pass",
+                "D3": "pass",
+                "D4": "pass",
+                "D5": "pass",
+                "D6": "pass",
+                "overflow": "pass",
+                "pass": true
+              }
+            },
+            "card": {
+              "probe": "density",
+              "version": 2,
+              "url": "http://localhost:3186/admin/account",
+              "type": "card",
+              "contract": {
+                "density": 7,
+                "gutter": 16,
+                "gap": 16,
+                "pad": 16
+              },
+              "viewport": {
+                "width": 1440,
+                "height": 900
+              },
+              "mobile": false,
+              "main": "main.adm-main > div.account_page__h_Zke > div.account_page__h_Zke > dialog.pj-dialog.account_dialog__es86M",
+              "rail": {
+                "path": "nav#adm-nav",
+                "width": 200
+              },
+              "avail": {
+                "left": 200,
+                "right": 1440,
+                "width": 1240
+              },
+              "contentFound": false,
+              "fill": 0,
+              "leftGap": 1240,
+              "rightGap": 1240,
+              "interiorBand": {
+                "px": 0,
+                "ratio": 0
+              },
+              "overflowX": 0,
+              "bars": 1,
+              "growth": [],
+              "emptyTracks": [],
+              "gapOffenders": [],
+              "padOffenders": [],
+              "sparseBlocks": [],
+              "centeredCaps": [],
+              "counts": {
+                "growth": 0,
+                "emptyTracks": 0,
+                "gapOffenders": 0,
+                "padOffenders": 0,
+                "sparseBlocks": 0,
+                "centeredCaps": 0
+              },
+              "verdict": {
+                "D1": "pass",
+                "D2": "n/a",
+                "D3": "pass",
+                "D4": "pass",
+                "D5": "pass",
+                "D6": "n/a",
+                "note": "主区域第一屏没有可见内容：页面没加载完，或 main 选择器不对",
+                "overflow": "pass",
+                "pass": true
+              }
+            },
+            "errorCard": {
+              "probe": "density",
+              "version": 2,
+              "url": "http://localhost:3186/admin/account",
+              "type": "card",
+              "contract": {
+                "density": 7,
+                "gutter": 16,
+                "gap": 16,
+                "pad": 16
+              },
+              "viewport": {
+                "width": 1440,
+                "height": 900
+              },
+              "mobile": false,
+              "main": "main.adm-main > div.account_page__h_Zke > div.account_page__h_Zke > dialog.pj-dialog.account_dialog__es86M",
+              "rail": {
+                "path": "nav#adm-nav",
+                "width": 200
+              },
+              "avail": {
+                "left": 200,
+                "right": 1440,
+                "width": 1240
+              },
+              "contentFound": false,
+              "fill": 0,
+              "leftGap": 1240,
+              "rightGap": 1240,
+              "interiorBand": {
+                "px": 0,
+                "ratio": 0
+              },
+              "overflowX": 0,
+              "bars": 1,
+              "growth": [],
+              "emptyTracks": [],
+              "gapOffenders": [],
+              "padOffenders": [],
+              "sparseBlocks": [],
+              "centeredCaps": [],
+              "counts": {
+                "growth": 0,
+                "emptyTracks": 0,
+                "gapOffenders": 0,
+                "padOffenders": 0,
+                "sparseBlocks": 0,
+                "centeredCaps": 0
+              },
+              "verdict": {
+                "D1": "pass",
+                "D2": "n/a",
+                "D3": "pass",
+                "D4": "pass",
+                "D5": "pass",
+                "D6": "n/a",
+                "note": "主区域第一屏没有可见内容：页面没加载完，或 main 选择器不对",
+                "overflow": "pass",
+                "pass": true
+              }
+            },
+            "panelStyle": {
+              "border": "2px",
+              "color": "rgb(0, 0, 0)",
+              "radius": "0px",
+              "shadow": "none",
+              "accent": "#b45700",
+              "overflow": 0
+            },
+            "dialogStyle": {
+              "border": "2px",
+              "color": "rgb(0, 0, 0)",
+              "radius": "0px",
+              "shadow": "none",
+              "accent": "#b45700",
+              "overflow": 0
+            }
+          },
+          "fresh-auth-observed": {
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "reauth": {
+              "usedStep": 401,
+              "wrongPassword": 401,
+              "freshFactors": 200
+            },
+            "grantLifetimeMs": 300000,
+            "loginMode": 200,
+            "previousSession": 401,
+            "credentialVersionIncrement": 1
+          }
+        }
+      },
+      {
+        "file": "admin-fresh-auth-integration.spec.ts",
+        "label": "admin-fresh-auth-integration.spec.ts › 390×844 › M7T6_FRESH_AUTH visible mode change requires a fresh grant and persists once",
+        "statuses": [
+          "passed"
+        ],
+        "attachments": {
+          "fresh-auth-density": {
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "account": {
+              "probe": "density",
+              "version": 2,
+              "url": "http://localhost:3186/admin/account",
+              "type": "form",
+              "contract": {
+                "density": 7,
+                "gutter": 16,
+                "gap": 16,
+                "pad": 16
+              },
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "mobile": true,
+              "main": "div.adm > main.adm-main > div.account_page__h_Zke > div.account_page__h_Zke",
+              "rail": {
+                "path": "nav#adm-nav",
+                "width": 280
+              },
+              "avail": {
+                "left": 165.6,
+                "right": 390,
+                "width": 224.4
+              },
+              "contentFound": true,
+              "fill": 0.776,
+              "leftGap": 0,
+              "rightGap": 50.3,
+              "interiorBand": {
+                "px": 0,
+                "ratio": 0
+              },
+              "overflowX": 0,
+              "bars": 7,
+              "growth": [],
+              "emptyTracks": [],
+              "gapOffenders": [],
+              "padOffenders": [],
+              "sparseBlocks": [],
+              "centeredCaps": [],
+              "counts": {
+                "growth": 0,
+                "emptyTracks": 0,
+                "gapOffenders": 0,
+                "padOffenders": 0,
+                "sparseBlocks": 0,
+                "centeredCaps": 0
+              },
+              "verdict": {
+                "D1": "n/a",
+                "D2": "n/a",
+                "D3": "pass",
+                "D4": "n/a",
+                "D5": "n/a",
+                "D6": "n/a",
+                "overflow": "pass",
+                "pass": true
+              }
+            },
+            "card": {
+              "probe": "density",
+              "version": 2,
+              "url": "http://localhost:3186/admin/account",
+              "type": "card",
+              "contract": {
+                "density": 7,
+                "gutter": 16,
+                "gap": 16,
+                "pad": 16
+              },
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "mobile": true,
+              "main": "main.adm-main > div.account_page__h_Zke > div.account_page__h_Zke > dialog.pj-dialog.account_dialog__es86M",
+              "rail": null,
+              "avail": {
+                "left": 0,
+                "right": 390,
+                "width": 390
+              },
+              "contentFound": false,
+              "fill": 0,
+              "leftGap": 390,
+              "rightGap": 390,
+              "interiorBand": {
+                "px": 0,
+                "ratio": 0
+              },
+              "overflowX": 0,
+              "bars": 3,
+              "growth": [],
+              "emptyTracks": [],
+              "gapOffenders": [],
+              "padOffenders": [],
+              "sparseBlocks": [],
+              "centeredCaps": [],
+              "counts": {
+                "growth": 0,
+                "emptyTracks": 0,
+                "gapOffenders": 0,
+                "padOffenders": 0,
+                "sparseBlocks": 0,
+                "centeredCaps": 0
+              },
+              "verdict": {
+                "D1": "n/a",
+                "D2": "n/a",
+                "D3": "pass",
+                "D4": "n/a",
+                "D5": "n/a",
+                "D6": "n/a",
+                "note": "主区域第一屏没有可见内容：页面没加载完，或 main 选择器不对",
+                "overflow": "pass",
+                "pass": true
+              }
+            },
+            "errorCard": {
+              "probe": "density",
+              "version": 2,
+              "url": "http://localhost:3186/admin/account",
+              "type": "card",
+              "contract": {
+                "density": 7,
+                "gutter": 16,
+                "gap": 16,
+                "pad": 16
+              },
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "mobile": true,
+              "main": "main.adm-main > div.account_page__h_Zke > div.account_page__h_Zke > dialog.pj-dialog.account_dialog__es86M",
+              "rail": null,
+              "avail": {
+                "left": 0,
+                "right": 390,
+                "width": 390
+              },
+              "contentFound": false,
+              "fill": 0,
+              "leftGap": 390,
+              "rightGap": 390,
+              "interiorBand": {
+                "px": 0,
+                "ratio": 0
+              },
+              "overflowX": 0,
+              "bars": 3,
+              "growth": [],
+              "emptyTracks": [],
+              "gapOffenders": [],
+              "padOffenders": [],
+              "sparseBlocks": [],
+              "centeredCaps": [],
+              "counts": {
+                "growth": 0,
+                "emptyTracks": 0,
+                "gapOffenders": 0,
+                "padOffenders": 0,
+                "sparseBlocks": 0,
+                "centeredCaps": 0
+              },
+              "verdict": {
+                "D1": "n/a",
+                "D2": "n/a",
+                "D3": "pass",
+                "D4": "n/a",
+                "D5": "n/a",
+                "D6": "n/a",
+                "note": "主区域第一屏没有可见内容：页面没加载完，或 main 选择器不对",
+                "overflow": "pass",
+                "pass": true
+              }
+            },
+            "panelStyle": {
+              "border": "2px",
+              "color": "rgb(0, 0, 0)",
+              "radius": "0px",
+              "shadow": "none",
+              "accent": "#b45700",
+              "overflow": 0
+            },
+            "dialogStyle": {
+              "border": "2px",
+              "color": "rgb(0, 0, 0)",
+              "radius": "0px",
+              "shadow": "none",
+              "accent": "#b45700",
+              "overflow": 0
+            }
+          },
+          "fresh-auth-observed": {
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "reauth": {
+              "usedStep": 401,
+              "wrongPassword": 401,
+              "freshFactors": 200
+            },
+            "grantLifetimeMs": 300000,
+            "loginMode": 200,
+            "previousSession": 401,
+            "credentialVersionIncrement": 1
+          }
+        }
+      }
+    ],
+    "firstEnrollment": [
+      {
+        "file": "admin-enrollment-ui.spec.ts",
+        "label": "admin-enrollment-ui.spec.ts › visible setup entry accepts an enrollment token and signs in with the next code",
+        "statuses": [
+          "passed"
+        ],
+        "attachments": {}
+      },
+      {
+        "file": "admin-enrollment-ui.spec.ts",
+        "label": "admin-enrollment-ui.spec.ts › pagehide clears enrollment material and a late real response cannot reopen setup",
+        "statuses": [
+          "passed"
+        ],
+        "attachments": {}
+      }
+    ]
+  },
+  "database": [
+    {
+      "group": "m7t6",
+      "counts": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "group": "enrollment",
+      "counts": {
+        "tests": 20,
+        "pass": 20,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "group": "reauth",
+      "counts": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "group": "permits",
+      "counts": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "group": "restricted",
+      "counts": {
+        "tests": 23,
+        "pass": 23,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "group": "self-rebind",
+      "counts": {
+        "tests": 17,
+        "pass": 17,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "group": "account-mode-password-file",
+      "passedCases": [
+        "E-06 E-03 LOGIN_MODE grant enables totp-only login, bumps sv, revokes old devices, audit in same tx",
+        "E-73 E-74 wrong purpose, replay, expired/old sv and two concurrent same-grant switches: at most one succeeds",
+        "E-07 enabling passwordless without a bound authenticator is refused with no state change (service-level)",
+        "E-03 E-74 password change: PASSWORD grant and legacy currentPassword+totp both bump sv, revoke devices, refuse non-empty recoveryCode",
+        "anonymous, cross-origin and session-only requests are refused with no state change"
+      ],
+      "completedSuite": true
+    }
+  ],
+  "ci": {
+    "workflowPath": ".github/workflows/ci.yml",
+    "expectedCollection": {
+      "all": 322,
+      "main": 291
+    },
+    "observedCollection": {
+      "all": 322,
+      "main": 291
+    },
+    "mainExecution": 251,
+    "freshAuthSegment": 4,
+    "dedicatedPostgreSQLFileRegistered": true,
+    "requiredPostgreSQLCases": 9
+  },
+  "gifs": [
+    {
+      "name": "m7t6-1440.gif",
+      "width": 1200,
+      "height": 750,
+      "durationSeconds": 9.7,
+      "sourceFrames": 5,
+      "bytes": 201710,
+      "sha256": "804afd3c5efdacb73a1887bedc4db415c110ac11cde57cae17c4ae340a7727ab"
+    },
+    {
+      "name": "m7t6-1920.gif",
+      "width": 1200,
+      "height": 676,
+      "durationSeconds": 9.7,
+      "sourceFrames": 5,
+      "bytes": 143625,
+      "sha256": "d21e5d97b339b0778f5800c4a9873c3c201597f98350cf19b8355f2a029bc898"
+    },
+    {
+      "name": "m7t6-390.gif",
+      "width": 390,
+      "height": 844,
+      "durationSeconds": 9.7,
+      "sourceFrames": 5,
+      "bytes": 124092,
+      "sha256": "ee89a3c5cf932eb3219607e41bd4e5e2061d71f26a24c13f2b88e70c9eb815e4"
+    }
+  ],
+  "reworkRound1": {
+    "reviewHead": "2fa446d4e3e2811857f2d7e81d2708a8477a8c9f",
+    "applicationSourceTree": "76c36da1d5811aef484845f6141d4818115b1c1d",
+    "testBlob": "7c2bb8cd947bc75aa699a360b463ef7d9fb6509f",
+    "browser": {
+      "project": "chromium",
+      "firstRun": {
+        "startTime": "2026-12-04T06:50:25.259Z",
+        "passed": 3,
+        "failed": 1,
+        "skipped": 0,
+        "retries": 0
+      },
+      "r1PassedOnFirstRun": true,
+      "existingMobileCase": {
+        "viewport": "390×844",
+        "firstRunFailure": "Network.getResponseBody response body unavailable",
+        "rerun": {
+          "startTime": "2026-12-04T06:52:20.595Z",
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "retries": 0
+        }
+      }
+    },
+    "expiredEnrollment": {
+      "endpoint": "POST /api/auth-admin/enroll/confirm",
+      "elapsedSteps": 2,
+      "tokenRemainingMs": 86347477,
+      "pendingRemainingMs": 548316,
+      "expired": {
+        "status": 401,
+        "error": "bad_totp",
+        "factorsPreserved": true,
+        "bindingPreserved": true,
+        "totpEnabled": false,
+        "passwordlessEnabled": false,
+        "credentialVersionIncrement": 0,
+        "failuresIncrement": 1
+      },
+      "fresh": {
+        "status": 200,
+        "totpEnabled": true,
+        "passwordlessEnabled": false,
+        "credentialVersionIncrement": 1,
+        "failures": 0
+      }
+    }
+  },
+  "reviewRound2": {
+    "reviewedCommit": "ddda94c7e455231ee77fd6c2b4784037ccdb09fa",
+    "beforeReceiptFix": {
+      "startTime": "2026-12-04T07:03:46.335Z",
+      "passed": 3,
+      "failed": 1,
+      "skipped": 0,
+      "flaky": 0,
+      "retries": 0,
+      "r1Passed": true,
+      "failure": "Chromium Network.getResponseBody could not read the completed recovery/enroll response."
+    },
+    "afterReceiptFix": {
+      "startTime": "2026-12-04T07:09:36.339Z",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "retries": 0,
+      "testBlob": "510e9be073ba9d273a5df005ff03b039159e7280",
+      "expiredEnrollment": {
+        "endpoint": "POST /api/auth-admin/enroll/confirm",
+        "elapsedSteps": 2,
+        "tokenRemainingMs": 86356951,
+        "pendingRemainingMs": 557687,
+        "expired": {
+          "status": 401,
+          "error": "bad_totp",
+          "factorsPreserved": true,
+          "bindingPreserved": true,
+          "totpEnabled": false,
+          "passwordlessEnabled": false,
+          "credentialVersionIncrement": 0,
+          "failuresIncrement": 1
+        },
+        "fresh": {
+          "status": 200,
+          "totpEnabled": true,
+          "passwordlessEnabled": false,
+          "credentialVersionIncrement": 1,
+          "failures": 0
+        }
+      }
+    }
+  }
+}

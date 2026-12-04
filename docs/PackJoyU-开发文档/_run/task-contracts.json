@@ -3681,7 +3681,11 @@
       ],
       "stage": "integration",
       "wiring": [],
-      "supportPaths": [],
+      "supportPaths": [
+        ".github/workflows/ci.yml",
+        "tests/stats-route.test.ts",
+        "tests/stats-reliability.test.ts"
+      ],
       "outputPaths": [
         "e2e/admin-fresh-auth-integration.spec.ts",
         "tests/admin-action-grant-concurrency.db.test.ts",
