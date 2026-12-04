@@ -164,14 +164,15 @@ export function createActionGrantService(deps: {
     }
     const token = newGrantToken();
     const tokenHash = hashGrantToken(token);
-    const expiresAt = new Date(now.getTime() + grantTtlMs);
     try {
-      await db.$transaction(async (tx) => {
+      const expiresAt = await db.$transaction(async (tx) => {
         const locked = await lockUserAndDevice(tx, user.id, device.id);
         const freshUser = locked.user;
         const freshDevice = locked.device;
         if (!freshUser || freshUser.sessionVersion !== user.sessionVersion || freshUser.totpSecret !== user.totpSecret) throw new AppError('unauthorized');
-        if (!accountOpen(freshUser, now) || !freshDevice || !deviceOpen(freshDevice, freshUser, now, sessionPolicy)) throw new AppError('unauthorized');
+        const issuedAt = clock();
+        if (!accountOpen(freshUser, issuedAt) || !freshDevice || !deviceOpen(freshDevice, freshUser, issuedAt, sessionPolicy)) throw new AppError('unauthorized');
+        const deadline = new Date(issuedAt.getTime() + grantTtlMs);
         await tx.adminActionGrant.create({
           data: {
             id: randomBytes(16).toString('hex'),
@@ -181,8 +182,8 @@ export function createActionGrantService(deps: {
             sessionVersion: freshUser.sessionVersion,
             purpose: input.purpose,
             targetId,
-            createdAt: now,
-            expiresAt,
+            createdAt: issuedAt,
+            expiresAt: deadline,
           },
         });
         await tx.auditLog.create({
@@ -194,13 +195,14 @@ export function createActionGrantService(deps: {
             ip: input.ip || 'unknown',
           },
         });
+        return deadline;
       });
+      return { token, purpose: input.purpose, expiresAt };
     } catch (error) {
       if (error instanceof AppError) throw error;
       if (isDbUnavailable(error)) throw new AppError('service_unavailable');
       throw error;
     }
-    return { token, purpose: input.purpose, expiresAt };
   }
 
   async function consume(input: ConsumeActionGrantInput, tx?: Prisma.TransactionClient): Promise<boolean> {

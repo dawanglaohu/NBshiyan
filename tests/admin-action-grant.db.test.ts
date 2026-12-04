@@ -109,6 +109,29 @@ describe('action grant consumption', { concurrency: 1, skip }, () => {
     assert.equal(activity.lastActivityAt.toISOString(), start.toISOString());
   });
 
+  test('a fresh grant lasts five minutes from completed verification', async () => {
+    now = start;
+    const member = await makeAccount();
+    const issuedAt = new Date(start.getTime() + 2_000);
+    const { createActionGrantService } = await import('../src/lib/server/admin/action-grant');
+    const timedService = createActionGrantService({
+      clock: () => now,
+      async consumeStep(user, code) {
+        const accepted = await consumeTotpStep(user, code);
+        now = issuedAt;
+        return accepted;
+      },
+    });
+    const grant = await timedService.issue({
+      userId: member.user.id, sid: member.device.id, purpose: 'PASSWORD',
+      password, totp: authenticator.generate(member.plain),
+    });
+    const [row] = await grants(member.user.id);
+    assert.equal(row.createdAt.getTime(), issuedAt.getTime());
+    assert.equal(grant.expiresAt.getTime() - issuedAt.getTime(), 300_000);
+    assert.equal(row.expiresAt.getTime(), grant.expiresAt.getTime());
+  });
+
   test('E-73 E-74 one transaction consumes a matching grant once and leaves mismatches unused', { timeout: 180_000 }, async () => {
     now = start;
     const member = await makeAccount();
