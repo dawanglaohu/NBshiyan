@@ -154,6 +154,43 @@ function changePassword(jar: string, body: unknown, ip: string, headerOrigin = o
 }
 
 describe('M3-T16 login-mode / password handlers', { concurrency: 1, skip }, () => {
+  test('a verified password change holds the originating device until commit', async () => {
+    const actor = await makeUser();
+    const ip = nextIp();
+    const signed = await postLogin({ email: actor.email, password, totp: authenticator.generate(actor.plain) }, ip);
+    assert.equal(hasSession(signed.response), true);
+    const device = await db.adminDeviceSession.findFirstOrThrow({ where: { userId: actor.row.id } });
+    const { createAccountRepo } = await import('../src/lib/server/admin/account-repo');
+    const { createAccountSecurityService } = await import('../src/lib/server/admin/account-security');
+    const { createActionGrantService } = await import('../src/lib/server/admin/action-grant');
+    const repo = createAccountRepo();
+    let checked = false;
+    const security = createAccountSecurityService({
+      db, actionGrants: createActionGrantService({ db }),
+      repo: {
+        ...repo,
+        async applySensitiveChange(tx, userId, version, data) {
+          // An independent reader can see the device but cannot take a conflicting row lock.
+          assert.equal(await db.adminDeviceSession.count({ where: { id: device.id } }), 1);
+          const unlocked = await db.$queryRaw<{ id: string }[]>`
+            SELECT id FROM "AdminDeviceSession" WHERE id = ${device.id} FOR SHARE SKIP LOCKED
+          `;
+          assert.equal(unlocked.length, 0);
+          assert.equal(version, device.sessionVersion);
+          checked = true;
+          return repo.applySensitiveChange(tx, userId, version, data);
+        },
+      },
+    });
+    await security.changePassword({
+      userId: actor.row.id, sid: device.id, currentPassword: password,
+      totp: await unusedCode(actor.plain, (await db.user.findUniqueOrThrow({ where: { id: actor.row.id } })).totpLastStep),
+      newPasswordPlain: newPassword, newPasswordHash: await hashSecret(newPassword),
+    });
+    assert.equal(checked, true);
+    assert.equal((await db.user.findUniqueOrThrow({ where: { id: actor.row.id } })).sessionVersion, device.sessionVersion + 1);
+  });
+
   test('E-06 E-03 LOGIN_MODE grant enables totp-only login, bumps sv, revokes old devices, audit in same tx', { timeout: 180_000 }, async () => {
     const actor = await makeUser();
     const ip = nextIp();
