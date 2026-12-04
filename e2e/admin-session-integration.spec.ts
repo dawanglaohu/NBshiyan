@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { EventEmitter, once } from 'node:events';
 import { mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
 import path from 'node:path';
 import {
@@ -87,6 +88,33 @@ function waitFor(page: Page, route: string, method: string) {
     (response) => new URL(response.url()).pathname === route && response.request().method() === method,
     { timeout: 15_000 },
   );
+}
+
+async function renewFromKeyboard(page: Page) {
+  const receipts = new EventEmitter();
+  await page.exposeFunction('captureActivityReceipt', (payload: unknown) => { receipts.emit('receipt', payload); });
+  await page.evaluate((path) => {
+    const nativeFetch = window.fetch;
+    const activityUrl = new URL(path, location.origin).href;
+    window.fetch = async (input, init) => {
+      const url = new URL(input instanceof Request ? input.url : String(input), location.href);
+      const method = init?.method ?? (input instanceof Request ? input.method : 'GET');
+      if (url.href !== activityUrl || method !== 'POST') return nativeFetch.call(window, input, init);
+      window.fetch = nativeFetch;
+      const response = await nativeFetch.call(window, input, init);
+      // Copy the actual receipt out of the document before returning the original
+      // response to the app. Chromium can evict a previous document's network body.
+      const observer = window as Window & { captureActivityReceipt: (value: unknown) => Promise<void> };
+      await observer.captureActivityReceipt(await response.clone().json().catch(() => null));
+      return response;
+    };
+  }, ACTIVITY);
+  const [[payload], response] = await Promise.all([
+    once(receipts, 'receipt', { signal: AbortSignal.timeout(15_000) }),
+    waitFor(page, ACTIVITY, 'POST'),
+    page.keyboard.press('Shift'),
+  ]);
+  return { body: SessionActivityDTOSchema.parse(payload), response };
 }
 
 async function measure(page: Page, type: 'card' | 'work', main: string) {
@@ -249,9 +277,8 @@ if (process.env.M7T2_E2E === '1') {
           await expect.poll(() => Date.now()).toBeGreaterThan(Date.parse(initial.createdAt) + 2_000);
           await page.bringToFront();
           await expect.poll(() => page.evaluate(() => document.visibilityState === 'visible' && document.hasFocus())).toBe(true);
-          const [renewed] = await Promise.all([waitFor(page, ACTIVITY, 'POST'), page.keyboard.press('Tab')]);
+          const { response: renewed, body } = await renewFromKeyboard(page);
           expect(renewed.status()).toBe(200);
-          const body = SessionActivityDTOSchema.parse(await renewed.json());
           expect(body.absoluteExpiresAt).toBe(aged.absoluteExpiresAt?.toISOString());
           const issued = await cookieMetrics(renewed, context, body.effectiveExpiresAt, initial.id);
           expect(issued.expiresMs).toBeGreaterThan(initial.issued.expiresMs);

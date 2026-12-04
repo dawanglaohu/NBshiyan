@@ -1163,9 +1163,10 @@
       "tests/admin-session-http-integration.test.ts:158、209、241、363、408、495、536 核 JWT/Set-Cookie、SessionActivityDTO 的两个到期字段、数据库活动时间与旧凭据处置。提交 6d7f74f 的独立 PG17 HTTP 复跑通过 13 条，跳过 0。",
       "e2e/admin-session-integration.spec.ts:227、322 在与构建时 NEXT_PUBLIC_SITE_URL 一致的 localhost:3152 实跑 5/5，零跳过、零重试。三个尺寸从公开登录进入、续期、同磁盘 profile 恢复与退出；expired、revoked 两例均在重开后首次 GET 得到 401 并清除原 cookie。此前使用 3178 的运行 3 通过、2 失败，二者均在第 141 行等待 Credentials 响应超时。该轮采用了不同的构建与运行 origin；单凭这一差异无法认定登录超时的根因。",
       "R1 已接入 .github/workflows/ci.yml:1317 和 :1340。GitHub Actions https://github.com/dawanglaohu/NBshiyan/actions/runs/47242042743/job/144735180122 对 de2bec40 的第 16–18 步依次通过：原 A3 315、PG17/standalone HTTP 13/13、Chromium 5/5。HTTP 核 TAP 总数与跳过，浏览器核五个用例名和每例唯一的首次通过结果。",
-      "与 PR #604 合并后的工作流经 YAML 结构比对：移除两项 M7-T2 步骤及一行执行器分支后等于主干 5d628a20；两项 M7-T2 步骤与 de2bec40 相同。主干 A3 为 318，其中主分区 287。"
+      "与 PR #604 合并后的工作流经 YAML 结构比对：移除两项 M7-T2 步骤及一行执行器分支后等于主干 5d628a20；两项 M7-T2 步骤与 de2bec40 相同。主干 A3 为 318，其中主分区 287。",
+      "整合主干后的 Actions 47249066885 中 HTTP 门禁通过，Chromium 1440×900 在取得 200 后读取原页面响应正文失败（https://github.com/dawanglaohu/NBshiyan/actions/runs/47249066885/job/144759778002#step:18:1）；作业另在 60 分钟达到上限，末段未执行。e2e/admin-session-integration.spec.ts:93 在原生 fetch 返回处复制同一次 POST 的回执，保留原响应和 Set-Cookie，沿用 JWT、数据库及网络时序断言。跨文档探针验证一次 POST 与原 cookie；当前构建上的三种尺寸和两个失效会话用例合计 5/5，零跳过、零重试。作业总时限 75 分钟，各用例限时不变。"
     ],
-    "reviewed": "2026-12-04T02:04:51.278396+00:00",
+    "reviewed": "2026-12-04T03:18:32.422286+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },

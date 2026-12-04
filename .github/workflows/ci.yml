@@ -280,8 +280,7 @@ jobs:
   e2e:
     runs-on: ubuntu-24.04
     # 浏览器依赖安装、构建和完整测试共享此作业总预算；各用例超时与验收门禁保持不变。
-    # 各段串行共用 60 分钟及各用例自身的限时。
-    timeout-minutes: 60
+    timeout-minutes: 75
     services:
       postgres:
         image: postgres:17

@@ -17,7 +17,7 @@ M7T2_E2E=1 pnpm test:e2e e2e/admin-session-integration.spec.ts
 
 HTTP 测试启动独立的 Next standalone 进程，使用随机测试签名密钥和本机 PostgreSQL。IPC 控制该进程的 `Date`，用于测试到期前 1ms、到期等号和到期后 1ms。数据库断连仅切断该进程的 TCP 连接，核对用连接保持可用。显式启用 HTTP 测试时，缺少专用地址会使测试失败。
 
-Chromium 通过 `/en` 页脚进入实际登录表单，选中记住设备。首次续期前将隔离测试设备的整条时间线前移 16 分钟，保留创建、活动及截止时间的先后关系。聚焦后台页面并用真实 Tab 导航产生 activity 请求。随后关闭整个浏览器进程，再用原磁盘 profile 启动。两个拒绝用例在浏览器关闭后分别前移服务端设备时间线、经真实 Auth.js `signout` 撤销 sid。重开后 Chromium 仍持有服务器原先签发的未过期 cookie，因此第一次受保护请求可以独立验证服务端拒绝。
+Chromium 通过 `/en` 页脚进入实际登录表单，选中记住设备。首次续期前将隔离测试设备的整条时间线前移 16 分钟，保留创建、活动及截止时间的先后关系。聚焦后台页面并按 Shift 产生一次 activity 请求。测试从页面的原生 Fetch 响应复制这次回执，将原响应交给应用，并核对浏览器保存的 cookie。随后关闭整个浏览器进程，再用原磁盘 profile 启动。两个拒绝用例在浏览器关闭后分别前移服务端设备时间线、经真实 Auth.js `signout` 撤销 sid。重开后 Chromium 仍持有服务器原先签发的未过期 cookie，因此第一次受保护请求可以独立验证服务端拒绝。
 
 设 `M7T2_GIF_FRAMES` 可记录 1440×900 的四个实际页面状态。Playwright 报告所附 JSON 记录脱敏的 HTTP 状态、到期时间、computed style 和密度探针。登录材料、恢复材料、cookie 值和浏览器 profile 不进入提交。
 
