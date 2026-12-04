@@ -1197,11 +1197,12 @@
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
     "contractHash": "56e3c190d606398affed7de4761632ecc0ec5b427ea2a7e8a532b36ebc98b954",
     "evidence": [
-      "19 节第 91 行及任务笔记列出的五项前置均已落地。复用恢复向导、OS-owner CLI、受限状态机及恢复 DTO；integration 阶段对外交付 admin-acceptance。第 10 节的 start、enroll、confirm 与 13 节 E-10/E-11/E-14/E-15 在本卡两份测试中按真实接口执行。",
-      "17 节要求 CI 从发布构建和专用 PostgreSQL 运行。补丁只增加 .github/workflows/ci.yml 支持路径，原三处产出、验收条款、A3 默认 322 条与生产注册点保持。核对 workflow 的两处执行入口、linux TTY 的实际子进程、Chromium 三个视口和截图遮盖。当前开放 PR #563 是独立草稿，仍以 main 为基底；补丁不改其分支。",
-      "tests/admin-recovery-concurrency.db.test.ts:204、:312、:329、:354 覆盖单管理员、实际行锁竞争和受限过期。e2e/admin-recovery-integration.spec.ts:84、:128、:221、:232、:257 观察无材料、重入、一次展示和普通登录。生产事务仍归 recovery-start.ts 与 recovery-enrollment.ts。独立 CI 入口按 Jev jev-1.14.0 复核取 A（0.92）。"
+      "本轮沿用已复核的 integration 契约及 M7-T5-ci-gates 补丁。19 节的五个前置、admin-acceptance 产出、10 节 start/enroll/confirm 和 13 节 E-10/E-11/E-14/E-15 均保持原定义，返工只改最终普通登录的浏览器验收和证据。",
+      "PR #609 的 ce32790af0b2b2b359ef60c58273c68adf15c18e：e2e/admin-recovery-integration.spec.ts:71 先订阅实际同源登录回调与导航前账号读取，再点击真实表单。两项回执均为 200，检查会话 cookie 存在后验证 /admin/stats，另行请求受保护账号并要求 200。第 344 行使用该流程。",
+      "docs/acceptance/admin-recovery/review-round-1-resolution.json 的 8.5 秒对照中，原断言 7325ms 到期，真实导航 9517ms 到达；同条件修复后通过。三个无延迟注入的正式视口原始报告与提交记录逐项匹配，均记录真实导航和独立账号 GET 200，零跳过、零重试。",
+      "GitHub Actions 47351443456 对同一 head 四个作业全部成功，e2e 作业 145104638571 的 PG17/OS-owner TTY 4/4，Chromium 三个具名视口 3/3；bot 对此 head 已审且无未解决线程。"
     ],
-    "reviewed": "2026-12-04T12:36:49.885964+00:00",
+    "reviewed": "2026-12-04T15:38:45.774019+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
