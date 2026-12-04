@@ -1146,13 +1146,12 @@
   },
   "M7-T10": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "8e4abb9f9ca433d30dcd8aaa0c14065780a19f0faa7649e0936cfe7cf0ea9586",
+    "contractHash": "d27bc4ee66f19606d33eb87b786a9d1c4ee61b4fd330249ab1df49548f420043",
     "evidence": [
-      "M7-T10 的唯一能力依赖仍是 M7-T9 的 delivery-acceptance。本补丁通过 M7-T5、M7-T8、M7-T9 传递，仅改变其契约哈希。",
-      "逐字段比对补丁 before/after 的 context、effectivePaths，并核对 requires/provides。下游收到相同能力，M7-T6 的调整仅增加 CI 与两处收集计数断言的支持路径。",
-      "对比 origin/main 61885a6f 与工作树的 package.json、pnpm-lock.yaml、Zod 类型补丁、审计例外和 account/common 契约，六处对象哈希相同。主干 M7-T10 任务笔记仍指向同一实现。"
+      "补丁前后 M7-T10 的完整 context 与 effectivePaths 一致。依赖 M7-T9 的 delivery-acceptance，只有经 M7-T5、M7-T8、M7-T9 传播的前置哈希变化。",
+      "对照 origin/main 91027e9e，上游补列 CI 支持路径不改变 M7-T10 的生产依赖或测试语义。核查主干与本分支 package.json、pnpm-lock.yaml、Zod 补丁、审计例外、account/common 契约及两份验收测试的 Git 对象完全一致。"
     ],
-    "reviewed": "2026-12-04T06:22:45.324822+00:00",
+    "reviewed": "2026-12-04T12:37:35.101704+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
@@ -1196,12 +1195,14 @@
   },
   "M7-T5": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "5f2a6a237b7c023da712316a6e9f2224a42c18c8bb5d171d6d553920c256a7e7",
+    "contractHash": "56e3c190d606398affed7de4761632ecc0ec5b427ea2a7e8a532b36ebc98b954",
     "evidence": [
-      "19-模块任务拆分.md:91 继续消费 M7-T6 的 fresh-auth-acceptance 及 M3-T9 的 target-recovery-ui。独立恢复的入口、一次性 permit、受限 cookie、CLI 验收及边界均保留。",
-      "逐字段比对补丁 before/after 的 context、effectivePaths，并核对 requires/provides。下游收到相同能力，M7-T6 的调整仅增加 CI 与两处收集计数断言的支持路径。"
+      "本轮沿用已复核的 integration 契约及 M7-T5-ci-gates 补丁。19 节的五个前置、admin-acceptance 产出、10 节 start/enroll/confirm 和 13 节 E-10/E-11/E-14/E-15 均保持原定义，返工只改最终普通登录的浏览器验收和证据。",
+      "PR #609 的 ce32790af0b2b2b359ef60c58273c68adf15c18e：e2e/admin-recovery-integration.spec.ts:71 先订阅实际同源登录回调与导航前账号读取，再点击真实表单。两项回执均为 200，检查会话 cookie 存在后验证 /admin/stats，另行请求受保护账号并要求 200。第 344 行使用该流程。",
+      "docs/acceptance/admin-recovery/review-round-1-resolution.json 的 8.5 秒对照中，原断言 7325ms 到期，真实导航 9517ms 到达；同条件修复后通过。三个无延迟注入的正式视口原始报告与提交记录逐项匹配，均记录真实导航和独立账号 GET 200，零跳过、零重试。",
+      "GitHub Actions 47351443456 对同一 head 四个作业全部成功，e2e 作业 145104638571 的 PG17/OS-owner TTY 4/4，Chromium 三个具名视口 3/3；bot 对此 head 已审且无未解决线程。"
     ],
-    "reviewed": "2026-12-04T06:22:20.140254+00:00",
+    "reviewed": "2026-12-04T15:38:45.774019+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
@@ -1233,23 +1234,21 @@
   },
   "M7-T8": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "a995670d6c34db11ba0eb352359b89437b36dddab8bb0b4c22a137e6534154cf",
+    "contractHash": "0dc47fcd73fd9931044e095a2aa9c02487f7c43172a25f2fb568391a2e7b1386",
     "evidence": [
-      "M7-T8 的 provenance-acceptance 仍消费 M7-T5 的 admin-acceptance 及原有四项验收能力。19 节任务行、输入、输出、接口与证据路径逐字段一致。",
-      "逐字段比对补丁 before/after 的 context、effectivePaths，并核对 requires/provides。下游收到相同能力，M7-T6 的调整仅增加 CI 与两处收集计数断言的支持路径。"
+      "19 节第 94 行与任务笔记均以前置 M7-T5 的 admin-acceptance 作为恢复来源核对输入，对外仍提供 provenance-acceptance。本次补丁前后 M7-T8 的 context 与 effectivePaths 逐字段相同，仅上游契约哈希传播。该任务仍待派。"
     ],
-    "reviewed": "2026-12-04T06:22:20.140254+00:00",
+    "reviewed": "2026-12-04T12:35:21.729532+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M7-T9": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "c687db4a900312545df31878493f26f0aa62bfbb18c7486903ac878c5cf5d55c",
+    "contractHash": "40fcb9cc057c3cbb4594a1dfe2a4b20d177e8a7798c18eda38f4d05ecc4c188e",
     "evidence": [
-      "M7-T9 的 delivery-acceptance 仍消费 M7-T8 的 provenance-acceptance 及 M3-T21–T25。只更新传递依赖版本，任务行、验收范围、交付证据与接口逐字段一致。",
-      "逐字段比对补丁 before/after 的 context、effectivePaths，并核对 requires/provides。下游收到相同能力，M7-T6 的调整仅增加 CI 与两处收集计数断言的支持路径。"
+      "任务笔记以 M7-T8 的 provenance-acceptance 和运维交付任务为前置，产出 delivery-acceptance。补丁前后 M7-T9 的 context、effectivePaths、能力和验收条款相同，仅前置哈希传播。该任务仍待派。"
     ],
-    "reviewed": "2026-12-04T06:22:20.140254+00:00",
+    "reviewed": "2026-12-04T12:36:08.105618+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },

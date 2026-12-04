@@ -1,0 +1,15 @@
+{
+  "scope": "task-contract",
+  "tasks": {
+    "M7-T5": {
+      "contractHash": "56e3c190d606398affed7de4761632ecc0ec5b427ea2a7e8a532b36ebc98b954",
+      "evidence": [
+        "本轮沿用已复核的 integration 契约及 M7-T5-ci-gates 补丁。19 节的五个前置、admin-acceptance 产出、10 节 start/enroll/confirm 和 13 节 E-10/E-11/E-14/E-15 均保持原定义，返工只改最终普通登录的浏览器验收和证据。",
+        "PR #609 的 ce32790af0b2b2b359ef60c58273c68adf15c18e：e2e/admin-recovery-integration.spec.ts:71 先订阅实际同源登录回调与导航前账号读取，再点击真实表单。两项回执均为 200，检查会话 cookie 存在后验证 /admin/stats，另行请求受保护账号并要求 200。第 344 行使用该流程。",
+        "docs/acceptance/admin-recovery/review-round-1-resolution.json 的 8.5 秒对照中，原断言 7325ms 到期，真实导航 9517ms 到达；同条件修复后通过。三个无延迟注入的正式视口原始报告与提交记录逐项匹配，均记录真实导航和独立账号 GET 200，零跳过、零重试。",
+        "GitHub Actions 47351443456 对同一 head 四个作业全部成功，e2e 作业 145104638571 的 PG17/OS-owner TTY 4/4，Chromium 三个具名视口 3/3；bot 对此 head 已审且无未解决线程。"
+      ],
+      "verdict": "pass"
+    }
+  }
+}

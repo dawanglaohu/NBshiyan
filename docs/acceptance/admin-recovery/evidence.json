@@ -1,0 +1,2121 @@
+{
+  "datePacific": "2026-12-04",
+  "runtime": {
+    "sourceCommit": "91027e9e6dc75210610693f5e4d5616d90ede68d",
+    "sourceTree": "2e2a224474d209b61eb0c91d361b9df9cebb06a6",
+    "standaloneBuildId": "osQNW5D__FH7Dcugn-FGk",
+    "next": "15.5.28",
+    "postgresql": "17.5",
+    "node": "22.17.0",
+    "playwright": "1.64.0",
+    "chromium": "156.0.8078.4",
+    "chromiumHost": "Windows",
+    "origin": "http://localhost:3175",
+    "recoveryTransport": "standalone HTTP",
+    "databaseFixtures": "dedicated loopback databases with synthetic administrators",
+    "osOwnerTty": "WSL Linux forkpty"
+  },
+  "http": {
+    "tests": 4,
+    "pass": 4,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "cases": [
+      "E-10/E-15 lone administrator uses a real OS-owner TTY, pending password and fresh login",
+      "E-11 concurrent same code has one winner and one durable consumption",
+      "E-11 different concurrent codes both stay spent and only the latest restricted session survives",
+      "E-14 interrupted re-entry preserves URI and deadline; expired confirmation cannot replace old factors"
+    ]
+  },
+  "nodeRegression": {
+    "tests": 65,
+    "pass": 65,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "selfRebindRegression": {
+    "tests": 17,
+    "pass": 17,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "defaultChromiumCollection": 322,
+  "browser": {
+    "passed": 3,
+    "skipped": 0,
+    "retries": 0,
+    "runs": [
+      {
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "network": [
+          {
+            "path": "/api/auth-admin/recovery/start",
+            "status": 401
+          },
+          {
+            "path": "/api/auth-admin/recovery/start",
+            "status": 200
+          },
+          {
+            "path": "/api/auth-admin/recovery/enroll",
+            "status": 200
+          },
+          {
+            "path": "/api/auth-admin/recovery/enroll",
+            "status": 200
+          },
+          {
+            "path": "/api/auth-admin/recovery/confirm",
+            "status": 200
+          },
+          {
+            "path": "/api/auth-admin/recovery/start",
+            "status": 401
+          }
+        ],
+        "measurements": [
+          {
+            "phase": "entry",
+            "density": {
+              "probe": "density",
+              "version": 2,
+              "url": "http://localhost:3175/admin-recovery",
+              "type": "card",
+              "contract": {
+                "density": 7,
+                "gutter": 16,
+                "gap": 16,
+                "pad": 16
+              },
+              "viewport": {
+                "width": 1920,
+                "height": 1080
+              },
+              "mobile": false,
+              "main": "html.__variable_f8ec6e > body > main.lg-wrap",
+              "rail": null,
+              "avail": {
+                "left": 0,
+                "right": 1920,
+                "width": 1920
+              },
+              "contentFound": true,
+              "fill": 0.271,
+              "leftGap": 700,
+              "rightGap": 700,
+              "interiorBand": {
+                "px": 0,
+                "ratio": 0
+              },
+              "overflowX": 0,
+              "bars": 0,
+              "growth": [],
+              "emptyTracks": [],
+              "gapOffenders": [],
+              "padOffenders": [],
+              "sparseBlocks": [],
+              "centeredCaps": [],
+              "counts": {
+                "growth": 0,
+                "emptyTracks": 0,
+                "gapOffenders": 0,
+                "padOffenders": 0,
+                "sparseBlocks": 0,
+                "centeredCaps": 0
+              },
+              "verdict": {
+                "D1": "pass",
+                "D2": "n/a",
+                "D3": "pass",
+                "D4": "pass",
+                "D5": "pass",
+                "D6": "n/a",
+                "overflow": "pass",
+                "pass": true
+              }
+            },
+            "width": 520,
+            "padding": "16px",
+            "gutter": "16px",
+            "gap": "16px",
+            "border": "2px",
+            "borderColor": "rgb(0, 0, 0)",
+            "radius": "0px",
+            "shadow": "none",
+            "focusColor": "rgb(180, 87, 0)",
+            "focusWidth": "2px",
+            "controls": [
+              {
+                "kind": "SELECT",
+                "height": 36,
+                "width": 484
+              },
+              {
+                "kind": "INPUT",
+                "height": 36,
+                "width": 484
+              },
+              {
+                "kind": "INPUT",
+                "height": 36,
+                "width": 484
+              },
+              {
+                "kind": "BUTTON",
+                "height": 36,
+                "width": 123.15625
+              },
+              {
+                "kind": "BUTTON",
+                "height": 36,
+                "width": 132.265625
+              },
+              {
+                "kind": "A",
+                "height": 36,
+                "width": 137.15625
+              }
+            ]
+          },
+          {
+            "phase": "owner-help",
+            "density": {
+              "probe": "density",
+              "version": 2,
+              "url": "http://localhost:3175/admin-recovery",
+              "type": "card",
+              "contract": {
+                "density": 7,
+                "gutter": 16,
+                "gap": 16,
+                "pad": 16
+              },
+              "viewport": {
+                "width": 1920,
+                "height": 1080
+              },
+              "mobile": false,
+              "main": "html.__variable_f8ec6e > body > main.lg-wrap",
+              "rail": null,
+              "avail": {
+                "left": 0,
+                "right": 1920,
+                "width": 1920
+              },
+              "contentFound": true,
+              "fill": 0.271,
+              "leftGap": 700,
+              "rightGap": 700,
+              "interiorBand": {
+                "px": 0,
+                "ratio": 0
+              },
+              "overflowX": 0,
+              "bars": 0,
+              "growth": [],
+              "emptyTracks": [],
+              "gapOffenders": [],
+              "padOffenders": [],
+              "sparseBlocks": [],
+              "centeredCaps": [],
+              "counts": {
+                "growth": 0,
+                "emptyTracks": 0,
+                "gapOffenders": 0,
+                "padOffenders": 0,
+                "sparseBlocks": 0,
+                "centeredCaps": 0
+              },
+              "verdict": {
+                "D1": "pass",
+                "D2": "n/a",
+                "D3": "pass",
+                "D4": "pass",
+                "D5": "pass",
+                "D6": "n/a",
+                "overflow": "pass",
+                "pass": true
+              }
+            },
+            "width": 520,
+            "padding": "16px",
+            "gutter": "16px",
+            "gap": "16px",
+            "border": "2px",
+            "borderColor": "rgb(0, 0, 0)",
+            "radius": "0px",
+            "shadow": "none",
+            "focusColor": "rgb(180, 87, 0)",
+            "focusWidth": "2px",
+            "controls": [
+              {
+                "kind": "SELECT",
+                "height": 36,
+                "width": 484
+              },
+              {
+                "kind": "A",
+                "height": 36,
+                "width": 137.15625
+              }
+            ]
+          },
+          {
+            "phase": "rejected",
+            "density": {
+              "probe": "density",
+              "version": 2,
+              "url": "http://localhost:3175/admin-recovery",
+              "type": "card",
+              "contract": {
+                "density": 7,
+                "gutter": 16,
+                "gap": 16,
+                "pad": 16
+              },
+              "viewport": {
+                "width": 1920,
+                "height": 1080
+              },
+              "mobile": false,
+              "main": "html.__variable_f8ec6e > body > main.lg-wrap",
+              "rail": null,
+              "avail": {
+                "left": 0,
+                "right": 1920,
+                "width": 1920
+              },
+              "contentFound": true,
+              "fill": 0.271,
+              "leftGap": 700,
+              "rightGap": 700,
+              "interiorBand": {
+                "px": 0,
+                "ratio": 0
+              },
+              "overflowX": 0,
+              "bars": 0,
+              "growth": [],
+              "emptyTracks": [],
+              "gapOffenders": [],
+              "padOffenders": [],
+              "sparseBlocks": [],
+              "centeredCaps": [],
+              "counts": {
+                "growth": 0,
+                "emptyTracks": 0,
+                "gapOffenders": 0,
+                "padOffenders": 0,
+                "sparseBlocks": 0,
+                "centeredCaps": 0
+              },
+              "verdict": {
+                "D1": "pass",
+                "D2": "n/a",
+                "D3": "pass",
+                "D4": "pass",
+                "D5": "pass",
+                "D6": "n/a",
+                "overflow": "pass",
+                "pass": true
+              }
+            },
+            "width": 520,
+            "padding": "16px",
+            "gutter": "16px",
+            "gap": "16px",
+            "border": "2px",
+            "borderColor": "rgb(0, 0, 0)",
+            "radius": "0px",
+            "shadow": "none",
+            "focusColor": "rgb(0, 0, 0)",
+            "focusWidth": "3px",
+            "controls": [
+              {
+                "kind": "SELECT",
+                "height": 36,
+                "width": 484
+              },
+              {
+                "kind": "INPUT",
+                "height": 36,
+                "width": 484
+              },
+              {
+                "kind": "INPUT",
+                "height": 36,
+                "width": 484
+              },
+              {
+                "kind": "BUTTON",
+                "height": 36,
+                "width": 123.15625
+              },
+              {
+                "kind": "BUTTON",
+                "height": 36,
+                "width": 132.265625
+              },
+              {
+                "kind": "A",
+                "height": 36,
+                "width": 137.15625
+              }
+            ]
+          },
+          {
+            "phase": "submitting",
+            "density": {
+              "probe": "density",
+              "version": 2,
+              "url": "http://localhost:3175/admin-recovery",
+              "type": "card",
+              "contract": {
+                "density": 7,
+                "gutter": 16,
+                "gap": 16,
+                "pad": 16
+              },
+              "viewport": {
+                "width": 1920,
+                "height": 1080
+              },
+              "mobile": false,
+              "main": "html.__variable_f8ec6e > body > main.lg-wrap",
+              "rail": null,
+              "avail": {
+                "left": 0,
+                "right": 1920,
+                "width": 1920
+              },
+              "contentFound": true,
+              "fill": 0.271,
+              "leftGap": 700,
+              "rightGap": 700,
+              "interiorBand": {
+                "px": 0,
+                "ratio": 0
+              },
+              "overflowX": 0,
+              "bars": 0,
+              "growth": [],
+              "emptyTracks": [],
+              "gapOffenders": [],
+              "padOffenders": [],
+              "sparseBlocks": [],
+              "centeredCaps": [],
+              "counts": {
+                "growth": 0,
+                "emptyTracks": 0,
+                "gapOffenders": 0,
+                "padOffenders": 0,
+                "sparseBlocks": 0,
+                "centeredCaps": 0
+              },
+              "verdict": {
+                "D1": "pass",
+                "D2": "n/a",
+                "D3": "pass",
+                "D4": "pass",
+                "D5": "pass",
+                "D6": "n/a",
+                "overflow": "pass",
+                "pass": true
+              }
+            },
+            "width": 520,
+            "padding": "16px",
+            "gutter": "16px",
+            "gap": "16px",
+            "border": "2px",
+            "borderColor": "rgb(0, 0, 0)",
+            "radius": "0px",
+            "shadow": "none",
+            "focusColor": "rgb(0, 0, 0)",
+            "focusWidth": "3px",
+            "controls": [
+              {
+                "kind": "SELECT",
+                "height": 36,
+                "width": 484
+              },
+              {
+                "kind": "INPUT",
+                "height": 36,
+                "width": 484
+              },
+              {
+                "kind": "INPUT",
+                "height": 36,
+                "width": 484
+              },
+              {
+                "kind": "BUTTON",
+                "height": 36,
+                "width": 123.15625
+              },
+              {
+                "kind": "BUTTON",
+                "height": 36,
+                "width": 132.265625
+              },
+              {
+                "kind": "A",
+                "height": 36,
+                "width": 137.15625
+              }
+            ]
+          },
+          {
+            "phase": "restricted",
+            "density": {
+              "probe": "density",
+              "version": 2,
+              "url": "http://localhost:3175/admin-recovery",
+              "type": "card",
+              "contract": {
+                "density": 7,
+                "gutter": 16,
+                "gap": 16,
+                "pad": 16
+              },
+              "viewport": {
+                "width": 1920,
+                "height": 1080
+              },
+              "mobile": false,
+              "main": "html.__variable_f8ec6e > body > main.lg-wrap",
+              "rail": null,
+              "avail": {
+                "left": 0,
+                "right": 1920,
+                "width": 1920
+              },
+              "contentFound": true,
+              "fill": 0.271,
+              "leftGap": 700,
+              "rightGap": 700,
+              "interiorBand": {
+                "px": 0,
+                "ratio": 0
+              },
+              "overflowX": 0,
+              "bars": 0,
+              "growth": [],
+              "emptyTracks": [],
+              "gapOffenders": [],
+              "padOffenders": [],
+              "sparseBlocks": [],
+              "centeredCaps": [],
+              "counts": {
+                "growth": 0,
+                "emptyTracks": 0,
+                "gapOffenders": 0,
+                "padOffenders": 0,
+                "sparseBlocks": 0,
+                "centeredCaps": 0
+              },
+              "verdict": {
+                "D1": "pass",
+                "D2": "n/a",
+                "D3": "pass",
+                "D4": "pass",
+                "D5": "pass",
+                "D6": "n/a",
+                "overflow": "pass",
+                "pass": true
+              }
+            },
+            "width": 520,
+            "padding": "16px",
+            "gutter": "16px",
+            "gap": "16px",
+            "border": "2px",
+            "borderColor": "rgb(0, 0, 0)",
+            "radius": "0px",
+            "shadow": "none",
+            "focusColor": "rgb(0, 0, 0)",
+            "focusWidth": "3px",
+            "controls": [
+              {
+                "kind": "BUTTON",
+                "height": 36,
+                "width": 132.265625
+              },
+              {
+                "kind": "A",
+                "height": 36,
+                "width": 137.15625
+              }
+            ]
+          },
+          {
+            "phase": "resumed",
+            "density": {
+              "probe": "density",
+              "version": 2,
+              "url": "http://localhost:3175/admin-recovery",
+              "type": "card",
+              "contract": {
+                "density": 7,
+                "gutter": 16,
+                "gap": 16,
+                "pad": 16
+              },
+              "viewport": {
+                "width": 1920,
+                "height": 1080
+              },
+              "mobile": false,
+              "main": "html.__variable_f8ec6e > body > main.lg-wrap",
+              "rail": null,
+              "avail": {
+                "left": 0,
+                "right": 1920,
+                "width": 1920
+              },
+              "contentFound": true,
+              "fill": 0.271,
+              "leftGap": 700,
+              "rightGap": 700,
+              "interiorBand": {
+                "px": 0,
+                "ratio": 0
+              },
+              "overflowX": 0,
+              "bars": 0,
+              "growth": [],
+              "emptyTracks": [],
+              "gapOffenders": [],
+              "padOffenders": [],
+              "sparseBlocks": [],
+              "centeredCaps": [],
+              "counts": {
+                "growth": 0,
+                "emptyTracks": 0,
+                "gapOffenders": 0,
+                "padOffenders": 0,
+                "sparseBlocks": 0,
+                "centeredCaps": 0
+              },
+              "verdict": {
+                "D1": "pass",
+                "D2": "n/a",
+                "D3": "pass",
+                "D4": "pass",
+                "D5": "pass",
+                "D6": "n/a",
+                "overflow": "pass",
+                "pass": true
+              }
+            },
+            "width": 520,
+            "padding": "16px",
+            "gutter": "16px",
+            "gap": "16px",
+            "border": "2px",
+            "borderColor": "rgb(0, 0, 0)",
+            "radius": "0px",
+            "shadow": "none",
+            "focusColor": "rgb(0, 0, 0)",
+            "focusWidth": "3px",
+            "controls": [
+              {
+                "kind": "SUMMARY",
+                "height": 36,
+                "width": 484
+              },
+              {
+                "kind": "INPUT",
+                "height": 36,
+                "width": 484
+              },
+              {
+                "kind": "BUTTON",
+                "height": 36,
+                "width": 143.171875
+              },
+              {
+                "kind": "A",
+                "height": 36,
+                "width": 137.15625
+              }
+            ]
+          },
+          {
+            "phase": "complete",
+            "density": {
+              "probe": "density",
+              "version": 2,
+              "url": "http://localhost:3175/admin-recovery",
+              "type": "card",
+              "contract": {
+                "density": 7,
+                "gutter": 16,
+                "gap": 16,
+                "pad": 16
+              },
+              "viewport": {
+                "width": 1920,
+                "height": 1080
+              },
+              "mobile": false,
+              "main": "html.__variable_f8ec6e > body > main.lg-wrap",
+              "rail": null,
+              "avail": {
+                "left": 0,
+                "right": 1920,
+                "width": 1920
+              },
+              "contentFound": true,
+              "fill": 0.271,
+              "leftGap": 700,
+              "rightGap": 700,
+              "interiorBand": {
+                "px": 0,
+                "ratio": 0
+              },
+              "overflowX": 0,
+              "bars": 0,
+              "growth": [],
+              "emptyTracks": [],
+              "gapOffenders": [],
+              "padOffenders": [],
+              "sparseBlocks": [],
+              "centeredCaps": [],
+              "counts": {
+                "growth": 0,
+                "emptyTracks": 0,
+                "gapOffenders": 0,
+                "padOffenders": 0,
+                "sparseBlocks": 0,
+                "centeredCaps": 0
+              },
+              "verdict": {
+                "D1": "pass",
+                "D2": "n/a",
+                "D3": "pass",
+                "D4": "pass",
+                "D5": "pass",
+                "D6": "n/a",
+                "overflow": "pass",
+                "pass": true
+              }
+            },
+            "width": 520,
+            "padding": "16px",
+            "gutter": "16px",
+            "gap": "16px",
+            "border": "2px",
+            "borderColor": "rgb(0, 0, 0)",
+            "radius": "0px",
+            "shadow": "none",
+            "focusColor": "rgb(0, 0, 0)",
+            "focusWidth": "3px",
+            "controls": [
+              {
+                "kind": "A",
+                "height": 36,
+                "width": 137.15625
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "network": [
+          {
+            "path": "/api/auth-admin/recovery/start",
+            "status": 401
+          },
+          {
+            "path": "/api/auth-admin/recovery/start",
+            "status": 200
+          },
+          {
+            "path": "/api/auth-admin/recovery/enroll",
+            "status": 200
+          },
+          {
+            "path": "/api/auth-admin/recovery/enroll",
+            "status": 200
+          },
+          {
+            "path": "/api/auth-admin/recovery/confirm",
+            "status": 200
+          },
+          {
+            "path": "/api/auth-admin/recovery/start",
+            "status": 401
+          }
+        ],
+        "measurements": [
+          {
+            "phase": "entry",
+            "density": {
+              "probe": "density",
+              "version": 2,
+              "url": "http://localhost:3175/admin-recovery",
+              "type": "card",
+              "contract": {
+                "density": 7,
+                "gutter": 16,
+                "gap": 16,
+                "pad": 16
+              },
+              "viewport": {
+                "width": 1440,
+                "height": 900
+              },
+              "mobile": false,
+              "main": "html.__variable_f8ec6e > body > main.lg-wrap",
+              "rail": null,
+              "avail": {
+                "left": 0,
+                "right": 1440,
+                "width": 1440
+              },
+              "contentFound": true,
+              "fill": 0.361,
+              "leftGap": 460,
+              "rightGap": 460,
+              "interiorBand": {
+                "px": 0,
+                "ratio": 0
+              },
+              "overflowX": 0,
+              "bars": 0,
+              "growth": [],
+              "emptyTracks": [],
+              "gapOffenders": [],
+              "padOffenders": [],
+              "sparseBlocks": [],
+              "centeredCaps": [],
+              "counts": {
+                "growth": 0,
+                "emptyTracks": 0,
+                "gapOffenders": 0,
+                "padOffenders": 0,
+                "sparseBlocks": 0,
+                "centeredCaps": 0
+              },
+              "verdict": {
+                "D1": "pass",
+                "D2": "n/a",
+                "D3": "pass",
+                "D4": "pass",
+                "D5": "pass",
+                "D6": "n/a",
+                "overflow": "pass",
+                "pass": true
+              }
+            },
+            "width": 520,
+            "padding": "16px",
+            "gutter": "16px",
+            "gap": "16px",
+            "border": "2px",
+            "borderColor": "rgb(0, 0, 0)",
+            "radius": "0px",
+            "shadow": "none",
+            "focusColor": "rgb(180, 87, 0)",
+            "focusWidth": "2px",
+            "controls": [
+              {
+                "kind": "SELECT",
+                "height": 36,
+                "width": 484
+              },
+              {
+                "kind": "INPUT",
+                "height": 36,
+                "width": 484
+              },
+              {
+                "kind": "INPUT",
+                "height": 36,
+                "width": 484
+              },
+              {
+                "kind": "BUTTON",
+                "height": 36,
+                "width": 123.15625
+              },
+              {
+                "kind": "BUTTON",
+                "height": 36,
+                "width": 132.265625
+              },
+              {
+                "kind": "A",
+                "height": 36,
+                "width": 137.15625
+              }
+            ]
+          },
+          {
+            "phase": "owner-help",
+            "density": {
+              "probe": "density",
+              "version": 2,
+              "url": "http://localhost:3175/admin-recovery",
+              "type": "card",
+              "contract": {
+                "density": 7,
+                "gutter": 16,
+                "gap": 16,
+                "pad": 16
+              },
+              "viewport": {
+                "width": 1440,
+                "height": 900
+              },
+              "mobile": false,
+              "main": "html.__variable_f8ec6e > body > main.lg-wrap",
+              "rail": null,
+              "avail": {
+                "left": 0,
+                "right": 1440,
+                "width": 1440
+              },
+              "contentFound": true,
+              "fill": 0.361,
+              "leftGap": 460,
+              "rightGap": 460,
+              "interiorBand": {
+                "px": 0,
+                "ratio": 0
+              },
+              "overflowX": 0,
+              "bars": 0,
+              "growth": [],
+              "emptyTracks": [],
+              "gapOffenders": [],
+              "padOffenders": [],
+              "sparseBlocks": [],
+              "centeredCaps": [],
+              "counts": {
+                "growth": 0,
+                "emptyTracks": 0,
+                "gapOffenders": 0,
+                "padOffenders": 0,
+                "sparseBlocks": 0,
+                "centeredCaps": 0
+              },
+              "verdict": {
+                "D1": "pass",
+                "D2": "n/a",
+                "D3": "pass",
+                "D4": "pass",
+                "D5": "pass",
+                "D6": "n/a",
+                "overflow": "pass",
+                "pass": true
+              }
+            },
+            "width": 520,
+            "padding": "16px",
+            "gutter": "16px",
+            "gap": "16px",
+            "border": "2px",
+            "borderColor": "rgb(0, 0, 0)",
+            "radius": "0px",
+            "shadow": "none",
+            "focusColor": "rgb(180, 87, 0)",
+            "focusWidth": "2px",
+            "controls": [
+              {
+                "kind": "SELECT",
+                "height": 36,
+                "width": 484
+              },
+              {
+                "kind": "A",
+                "height": 36,
+                "width": 137.15625
+              }
+            ]
+          },
+          {
+            "phase": "rejected",
+            "density": {
+              "probe": "density",
+              "version": 2,
+              "url": "http://localhost:3175/admin-recovery",
+              "type": "card",
+              "contract": {
+                "density": 7,
+                "gutter": 16,
+                "gap": 16,
+                "pad": 16
+              },
+              "viewport": {
+                "width": 1440,
+                "height": 900
+              },
+              "mobile": false,
+              "main": "html.__variable_f8ec6e > body > main.lg-wrap",
+              "rail": null,
+              "avail": {
+                "left": 0,
+                "right": 1440,
+                "width": 1440
+              },
+              "contentFound": true,
+              "fill": 0.361,
+              "leftGap": 460,
+              "rightGap": 460,
+              "interiorBand": {
+                "px": 0,
+                "ratio": 0
+              },
+              "overflowX": 0,
+              "bars": 0,
+              "growth": [],
+              "emptyTracks": [],
+              "gapOffenders": [],
+              "padOffenders": [],
+              "sparseBlocks": [],
+              "centeredCaps": [],
+              "counts": {
+                "growth": 0,
+                "emptyTracks": 0,
+                "gapOffenders": 0,
+                "padOffenders": 0,
+                "sparseBlocks": 0,
+                "centeredCaps": 0
+              },
+              "verdict": {
+                "D1": "pass",
+                "D2": "n/a",
+                "D3": "pass",
+                "D4": "pass",
+                "D5": "pass",
+                "D6": "n/a",
+                "overflow": "pass",
+                "pass": true
+              }
+            },
+            "width": 520,
+            "padding": "16px",
+            "gutter": "16px",
+            "gap": "16px",
+            "border": "2px",
+            "borderColor": "rgb(0, 0, 0)",
+            "radius": "0px",
+            "shadow": "none",
+            "focusColor": "rgb(0, 0, 0)",
+            "focusWidth": "3px",
+            "controls": [
+              {
+                "kind": "SELECT",
+                "height": 36,
+                "width": 484
+              },
+              {
+                "kind": "INPUT",
+                "height": 36,
+                "width": 484
+              },
+              {
+                "kind": "INPUT",
+                "height": 36,
+                "width": 484
+              },
+              {
+                "kind": "BUTTON",
+                "height": 36,
+                "width": 123.15625
+              },
+              {
+                "kind": "BUTTON",
+                "height": 36,
+                "width": 132.265625
+              },
+              {
+                "kind": "A",
+                "height": 36,
+                "width": 137.15625
+              }
+            ]
+          },
+          {
+            "phase": "submitting",
+            "density": {
+              "probe": "density",
+              "version": 2,
+              "url": "http://localhost:3175/admin-recovery",
+              "type": "card",
+              "contract": {
+                "density": 7,
+                "gutter": 16,
+                "gap": 16,
+                "pad": 16
+              },
+              "viewport": {
+                "width": 1440,
+                "height": 900
+              },
+              "mobile": false,
+              "main": "html.__variable_f8ec6e > body > main.lg-wrap",
+              "rail": null,
+              "avail": {
+                "left": 0,
+                "right": 1440,
+                "width": 1440
+              },
+              "contentFound": true,
+              "fill": 0.361,
+              "leftGap": 460,
+              "rightGap": 460,
+              "interiorBand": {
+                "px": 0,
+                "ratio": 0
+              },
+              "overflowX": 0,
+              "bars": 0,
+              "growth": [],
+              "emptyTracks": [],
+              "gapOffenders": [],
+              "padOffenders": [],
+              "sparseBlocks": [],
+              "centeredCaps": [],
+              "counts": {
+                "growth": 0,
+                "emptyTracks": 0,
+                "gapOffenders": 0,
+                "padOffenders": 0,
+                "sparseBlocks": 0,
+                "centeredCaps": 0
+              },
+              "verdict": {
+                "D1": "pass",
+                "D2": "n/a",
+                "D3": "pass",
+                "D4": "pass",
+                "D5": "pass",
+                "D6": "n/a",
+                "overflow": "pass",
+                "pass": true
+              }
+            },
+            "width": 520,
+            "padding": "16px",
+            "gutter": "16px",
+            "gap": "16px",
+            "border": "2px",
+            "borderColor": "rgb(0, 0, 0)",
+            "radius": "0px",
+            "shadow": "none",
+            "focusColor": "rgb(0, 0, 0)",
+            "focusWidth": "3px",
+            "controls": [
+              {
+                "kind": "SELECT",
+                "height": 36,
+                "width": 484
+              },
+              {
+                "kind": "INPUT",
+                "height": 36,
+                "width": 484
+              },
+              {
+                "kind": "INPUT",
+                "height": 36,
+                "width": 484
+              },
+              {
+                "kind": "BUTTON",
+                "height": 36,
+                "width": 123.15625
+              },
+              {
+                "kind": "BUTTON",
+                "height": 36,
+                "width": 132.265625
+              },
+              {
+                "kind": "A",
+                "height": 36,
+                "width": 137.15625
+              }
+            ]
+          },
+          {
+            "phase": "restricted",
+            "density": {
+              "probe": "density",
+              "version": 2,
+              "url": "http://localhost:3175/admin-recovery",
+              "type": "card",
+              "contract": {
+                "density": 7,
+                "gutter": 16,
+                "gap": 16,
+                "pad": 16
+              },
+              "viewport": {
+                "width": 1440,
+                "height": 900
+              },
+              "mobile": false,
+              "main": "html.__variable_f8ec6e > body > main.lg-wrap",
+              "rail": null,
+              "avail": {
+                "left": 0,
+                "right": 1440,
+                "width": 1440
+              },
+              "contentFound": true,
+              "fill": 0.361,
+              "leftGap": 460,
+              "rightGap": 460,
+              "interiorBand": {
+                "px": 0,
+                "ratio": 0
+              },
+              "overflowX": 0,
+              "bars": 0,
+              "growth": [],
+              "emptyTracks": [],
+              "gapOffenders": [],
+              "padOffenders": [],
+              "sparseBlocks": [],
+              "centeredCaps": [],
+              "counts": {
+                "growth": 0,
+                "emptyTracks": 0,
+                "gapOffenders": 0,
+                "padOffenders": 0,
+                "sparseBlocks": 0,
+                "centeredCaps": 0
+              },
+              "verdict": {
+                "D1": "pass",
+                "D2": "n/a",
+                "D3": "pass",
+                "D4": "pass",
+                "D5": "pass",
+                "D6": "n/a",
+                "overflow": "pass",
+                "pass": true
+              }
+            },
+            "width": 520,
+            "padding": "16px",
+            "gutter": "16px",
+            "gap": "16px",
+            "border": "2px",
+            "borderColor": "rgb(0, 0, 0)",
+            "radius": "0px",
+            "shadow": "none",
+            "focusColor": "rgb(0, 0, 0)",
+            "focusWidth": "3px",
+            "controls": [
+              {
+                "kind": "BUTTON",
+                "height": 36,
+                "width": 132.265625
+              },
+              {
+                "kind": "A",
+                "height": 36,
+                "width": 137.15625
+              }
+            ]
+          },
+          {
+            "phase": "resumed",
+            "density": {
+              "probe": "density",
+              "version": 2,
+              "url": "http://localhost:3175/admin-recovery",
+              "type": "card",
+              "contract": {
+                "density": 7,
+                "gutter": 16,
+                "gap": 16,
+                "pad": 16
+              },
+              "viewport": {
+                "width": 1440,
+                "height": 900
+              },
+              "mobile": false,
+              "main": "html.__variable_f8ec6e > body > main.lg-wrap",
+              "rail": null,
+              "avail": {
+                "left": 0,
+                "right": 1440,
+                "width": 1440
+              },
+              "contentFound": true,
+              "fill": 0.361,
+              "leftGap": 460,
+              "rightGap": 460,
+              "interiorBand": {
+                "px": 0,
+                "ratio": 0
+              },
+              "overflowX": 0,
+              "bars": 0,
+              "growth": [],
+              "emptyTracks": [],
+              "gapOffenders": [],
+              "padOffenders": [],
+              "sparseBlocks": [],
+              "centeredCaps": [],
+              "counts": {
+                "growth": 0,
+                "emptyTracks": 0,
+                "gapOffenders": 0,
+                "padOffenders": 0,
+                "sparseBlocks": 0,
+                "centeredCaps": 0
+              },
+              "verdict": {
+                "D1": "pass",
+                "D2": "n/a",
+                "D3": "pass",
+                "D4": "pass",
+                "D5": "pass",
+                "D6": "n/a",
+                "overflow": "pass",
+                "pass": true
+              }
+            },
+            "width": 520,
+            "padding": "16px",
+            "gutter": "16px",
+            "gap": "16px",
+            "border": "2px",
+            "borderColor": "rgb(0, 0, 0)",
+            "radius": "0px",
+            "shadow": "none",
+            "focusColor": "rgb(0, 0, 0)",
+            "focusWidth": "3px",
+            "controls": [
+              {
+                "kind": "SUMMARY",
+                "height": 36,
+                "width": 484
+              },
+              {
+                "kind": "INPUT",
+                "height": 36,
+                "width": 484
+              },
+              {
+                "kind": "BUTTON",
+                "height": 36,
+                "width": 143.171875
+              },
+              {
+                "kind": "A",
+                "height": 36,
+                "width": 137.15625
+              }
+            ]
+          },
+          {
+            "phase": "complete",
+            "density": {
+              "probe": "density",
+              "version": 2,
+              "url": "http://localhost:3175/admin-recovery",
+              "type": "card",
+              "contract": {
+                "density": 7,
+                "gutter": 16,
+                "gap": 16,
+                "pad": 16
+              },
+              "viewport": {
+                "width": 1440,
+                "height": 900
+              },
+              "mobile": false,
+              "main": "html.__variable_f8ec6e > body > main.lg-wrap",
+              "rail": null,
+              "avail": {
+                "left": 0,
+                "right": 1440,
+                "width": 1440
+              },
+              "contentFound": true,
+              "fill": 0.361,
+              "leftGap": 460,
+              "rightGap": 460,
+              "interiorBand": {
+                "px": 0,
+                "ratio": 0
+              },
+              "overflowX": 0,
+              "bars": 0,
+              "growth": [],
+              "emptyTracks": [],
+              "gapOffenders": [],
+              "padOffenders": [],
+              "sparseBlocks": [],
+              "centeredCaps": [],
+              "counts": {
+                "growth": 0,
+                "emptyTracks": 0,
+                "gapOffenders": 0,
+                "padOffenders": 0,
+                "sparseBlocks": 0,
+                "centeredCaps": 0
+              },
+              "verdict": {
+                "D1": "pass",
+                "D2": "n/a",
+                "D3": "pass",
+                "D4": "pass",
+                "D5": "pass",
+                "D6": "n/a",
+                "overflow": "pass",
+                "pass": true
+              }
+            },
+            "width": 520,
+            "padding": "16px",
+            "gutter": "16px",
+            "gap": "16px",
+            "border": "2px",
+            "borderColor": "rgb(0, 0, 0)",
+            "radius": "0px",
+            "shadow": "none",
+            "focusColor": "rgb(0, 0, 0)",
+            "focusWidth": "3px",
+            "controls": [
+              {
+                "kind": "A",
+                "height": 36,
+                "width": 137.15625
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "network": [
+          {
+            "path": "/api/auth-admin/recovery/start",
+            "status": 401
+          },
+          {
+            "path": "/api/auth-admin/recovery/start",
+            "status": 200
+          },
+          {
+            "path": "/api/auth-admin/recovery/enroll",
+            "status": 200
+          },
+          {
+            "path": "/api/auth-admin/recovery/enroll",
+            "status": 200
+          },
+          {
+            "path": "/api/auth-admin/recovery/confirm",
+            "status": 200
+          },
+          {
+            "path": "/api/auth-admin/recovery/start",
+            "status": 401
+          }
+        ],
+        "measurements": [
+          {
+            "phase": "entry",
+            "density": {
+              "probe": "density",
+              "version": 2,
+              "url": "http://localhost:3175/admin-recovery",
+              "type": "card",
+              "contract": {
+                "density": 7,
+                "gutter": 16,
+                "gap": 16,
+                "pad": 16
+              },
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "mobile": true,
+              "main": "html.__variable_f8ec6e > body > main.lg-wrap",
+              "rail": null,
+              "avail": {
+                "left": 0,
+                "right": 390,
+                "width": 390
+              },
+              "contentFound": true,
+              "fill": 0.918,
+              "leftGap": 16,
+              "rightGap": 16,
+              "interiorBand": {
+                "px": 0,
+                "ratio": 0
+              },
+              "overflowX": 0,
+              "bars": 0,
+              "growth": [],
+              "emptyTracks": [],
+              "gapOffenders": [],
+              "padOffenders": [],
+              "sparseBlocks": [],
+              "centeredCaps": [],
+              "counts": {
+                "growth": 0,
+                "emptyTracks": 0,
+                "gapOffenders": 0,
+                "padOffenders": 0,
+                "sparseBlocks": 0,
+                "centeredCaps": 0
+              },
+              "verdict": {
+                "D1": "n/a",
+                "D2": "n/a",
+                "D3": "pass",
+                "D4": "n/a",
+                "D5": "n/a",
+                "D6": "n/a",
+                "overflow": "pass",
+                "pass": true
+              }
+            },
+            "width": 358,
+            "padding": "16px",
+            "gutter": "16px",
+            "gap": "16px",
+            "border": "2px",
+            "borderColor": "rgb(0, 0, 0)",
+            "radius": "0px",
+            "shadow": "none",
+            "focusColor": "rgb(180, 87, 0)",
+            "focusWidth": "2px",
+            "controls": [
+              {
+                "kind": "SELECT",
+                "height": 44,
+                "width": 322
+              },
+              {
+                "kind": "INPUT",
+                "height": 44,
+                "width": 322
+              },
+              {
+                "kind": "INPUT",
+                "height": 44,
+                "width": 322
+              },
+              {
+                "kind": "BUTTON",
+                "height": 44,
+                "width": 123.15625
+              },
+              {
+                "kind": "BUTTON",
+                "height": 44,
+                "width": 132.265625
+              },
+              {
+                "kind": "A",
+                "height": 44,
+                "width": 137.15625
+              }
+            ]
+          },
+          {
+            "phase": "owner-help",
+            "density": {
+              "probe": "density",
+              "version": 2,
+              "url": "http://localhost:3175/admin-recovery",
+              "type": "card",
+              "contract": {
+                "density": 7,
+                "gutter": 16,
+                "gap": 16,
+                "pad": 16
+              },
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "mobile": true,
+              "main": "html.__variable_f8ec6e > body > main.lg-wrap",
+              "rail": null,
+              "avail": {
+                "left": 0,
+                "right": 390,
+                "width": 390
+              },
+              "contentFound": true,
+              "fill": 0.918,
+              "leftGap": 16,
+              "rightGap": 16,
+              "interiorBand": {
+                "px": 0,
+                "ratio": 0
+              },
+              "overflowX": 0,
+              "bars": 0,
+              "growth": [],
+              "emptyTracks": [],
+              "gapOffenders": [],
+              "padOffenders": [],
+              "sparseBlocks": [],
+              "centeredCaps": [],
+              "counts": {
+                "growth": 0,
+                "emptyTracks": 0,
+                "gapOffenders": 0,
+                "padOffenders": 0,
+                "sparseBlocks": 0,
+                "centeredCaps": 0
+              },
+              "verdict": {
+                "D1": "n/a",
+                "D2": "n/a",
+                "D3": "pass",
+                "D4": "n/a",
+                "D5": "n/a",
+                "D6": "n/a",
+                "overflow": "pass",
+                "pass": true
+              }
+            },
+            "width": 358,
+            "padding": "16px",
+            "gutter": "16px",
+            "gap": "16px",
+            "border": "2px",
+            "borderColor": "rgb(0, 0, 0)",
+            "radius": "0px",
+            "shadow": "none",
+            "focusColor": "rgb(180, 87, 0)",
+            "focusWidth": "2px",
+            "controls": [
+              {
+                "kind": "SELECT",
+                "height": 44,
+                "width": 322
+              },
+              {
+                "kind": "A",
+                "height": 44,
+                "width": 137.15625
+              }
+            ]
+          },
+          {
+            "phase": "rejected",
+            "density": {
+              "probe": "density",
+              "version": 2,
+              "url": "http://localhost:3175/admin-recovery",
+              "type": "card",
+              "contract": {
+                "density": 7,
+                "gutter": 16,
+                "gap": 16,
+                "pad": 16
+              },
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "mobile": true,
+              "main": "html.__variable_f8ec6e > body > main.lg-wrap",
+              "rail": null,
+              "avail": {
+                "left": 0,
+                "right": 390,
+                "width": 390
+              },
+              "contentFound": true,
+              "fill": 0.918,
+              "leftGap": 16,
+              "rightGap": 16,
+              "interiorBand": {
+                "px": 0,
+                "ratio": 0
+              },
+              "overflowX": 0,
+              "bars": 0,
+              "growth": [],
+              "emptyTracks": [],
+              "gapOffenders": [],
+              "padOffenders": [],
+              "sparseBlocks": [],
+              "centeredCaps": [],
+              "counts": {
+                "growth": 0,
+                "emptyTracks": 0,
+                "gapOffenders": 0,
+                "padOffenders": 0,
+                "sparseBlocks": 0,
+                "centeredCaps": 0
+              },
+              "verdict": {
+                "D1": "n/a",
+                "D2": "n/a",
+                "D3": "pass",
+                "D4": "n/a",
+                "D5": "n/a",
+                "D6": "n/a",
+                "overflow": "pass",
+                "pass": true
+              }
+            },
+            "width": 358,
+            "padding": "16px",
+            "gutter": "16px",
+            "gap": "16px",
+            "border": "2px",
+            "borderColor": "rgb(0, 0, 0)",
+            "radius": "0px",
+            "shadow": "none",
+            "focusColor": "rgb(0, 0, 0)",
+            "focusWidth": "3px",
+            "controls": [
+              {
+                "kind": "SELECT",
+                "height": 44,
+                "width": 322
+              },
+              {
+                "kind": "INPUT",
+                "height": 44,
+                "width": 322
+              },
+              {
+                "kind": "INPUT",
+                "height": 44,
+                "width": 322
+              },
+              {
+                "kind": "BUTTON",
+                "height": 44,
+                "width": 123.15625
+              },
+              {
+                "kind": "BUTTON",
+                "height": 44,
+                "width": 132.265625
+              },
+              {
+                "kind": "A",
+                "height": 44,
+                "width": 137.15625
+              }
+            ]
+          },
+          {
+            "phase": "submitting",
+            "density": {
+              "probe": "density",
+              "version": 2,
+              "url": "http://localhost:3175/admin-recovery",
+              "type": "card",
+              "contract": {
+                "density": 7,
+                "gutter": 16,
+                "gap": 16,
+                "pad": 16
+              },
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "mobile": true,
+              "main": "html.__variable_f8ec6e > body > main.lg-wrap",
+              "rail": null,
+              "avail": {
+                "left": 0,
+                "right": 390,
+                "width": 390
+              },
+              "contentFound": true,
+              "fill": 0.918,
+              "leftGap": 16,
+              "rightGap": 16,
+              "interiorBand": {
+                "px": 0,
+                "ratio": 0
+              },
+              "overflowX": 0,
+              "bars": 0,
+              "growth": [],
+              "emptyTracks": [],
+              "gapOffenders": [],
+              "padOffenders": [],
+              "sparseBlocks": [],
+              "centeredCaps": [],
+              "counts": {
+                "growth": 0,
+                "emptyTracks": 0,
+                "gapOffenders": 0,
+                "padOffenders": 0,
+                "sparseBlocks": 0,
+                "centeredCaps": 0
+              },
+              "verdict": {
+                "D1": "n/a",
+                "D2": "n/a",
+                "D3": "pass",
+                "D4": "n/a",
+                "D5": "n/a",
+                "D6": "n/a",
+                "overflow": "pass",
+                "pass": true
+              }
+            },
+            "width": 358,
+            "padding": "16px",
+            "gutter": "16px",
+            "gap": "16px",
+            "border": "2px",
+            "borderColor": "rgb(0, 0, 0)",
+            "radius": "0px",
+            "shadow": "none",
+            "focusColor": "rgb(0, 0, 0)",
+            "focusWidth": "3px",
+            "controls": [
+              {
+                "kind": "SELECT",
+                "height": 44,
+                "width": 322
+              },
+              {
+                "kind": "INPUT",
+                "height": 44,
+                "width": 322
+              },
+              {
+                "kind": "INPUT",
+                "height": 44,
+                "width": 322
+              },
+              {
+                "kind": "BUTTON",
+                "height": 44,
+                "width": 123.15625
+              },
+              {
+                "kind": "BUTTON",
+                "height": 44,
+                "width": 132.265625
+              },
+              {
+                "kind": "A",
+                "height": 44,
+                "width": 137.15625
+              }
+            ]
+          },
+          {
+            "phase": "restricted",
+            "density": {
+              "probe": "density",
+              "version": 2,
+              "url": "http://localhost:3175/admin-recovery",
+              "type": "card",
+              "contract": {
+                "density": 7,
+                "gutter": 16,
+                "gap": 16,
+                "pad": 16
+              },
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "mobile": true,
+              "main": "html.__variable_f8ec6e > body > main.lg-wrap",
+              "rail": null,
+              "avail": {
+                "left": 0,
+                "right": 390,
+                "width": 390
+              },
+              "contentFound": true,
+              "fill": 0.918,
+              "leftGap": 16,
+              "rightGap": 16,
+              "interiorBand": {
+                "px": 0,
+                "ratio": 0
+              },
+              "overflowX": 0,
+              "bars": 0,
+              "growth": [],
+              "emptyTracks": [],
+              "gapOffenders": [],
+              "padOffenders": [],
+              "sparseBlocks": [],
+              "centeredCaps": [],
+              "counts": {
+                "growth": 0,
+                "emptyTracks": 0,
+                "gapOffenders": 0,
+                "padOffenders": 0,
+                "sparseBlocks": 0,
+                "centeredCaps": 0
+              },
+              "verdict": {
+                "D1": "n/a",
+                "D2": "n/a",
+                "D3": "pass",
+                "D4": "n/a",
+                "D5": "n/a",
+                "D6": "n/a",
+                "overflow": "pass",
+                "pass": true
+              }
+            },
+            "width": 358,
+            "padding": "16px",
+            "gutter": "16px",
+            "gap": "16px",
+            "border": "2px",
+            "borderColor": "rgb(0, 0, 0)",
+            "radius": "0px",
+            "shadow": "none",
+            "focusColor": "rgb(0, 0, 0)",
+            "focusWidth": "3px",
+            "controls": [
+              {
+                "kind": "BUTTON",
+                "height": 44,
+                "width": 132.265625
+              },
+              {
+                "kind": "A",
+                "height": 44,
+                "width": 137.15625
+              }
+            ]
+          },
+          {
+            "phase": "resumed",
+            "density": {
+              "probe": "density",
+              "version": 2,
+              "url": "http://localhost:3175/admin-recovery",
+              "type": "card",
+              "contract": {
+                "density": 7,
+                "gutter": 16,
+                "gap": 16,
+                "pad": 16
+              },
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "mobile": true,
+              "main": "html.__variable_f8ec6e > body > main.lg-wrap",
+              "rail": null,
+              "avail": {
+                "left": 0,
+                "right": 390,
+                "width": 390
+              },
+              "contentFound": true,
+              "fill": 0.918,
+              "leftGap": 16,
+              "rightGap": 16,
+              "interiorBand": {
+                "px": 0,
+                "ratio": 0
+              },
+              "overflowX": 0,
+              "bars": 0,
+              "growth": [],
+              "emptyTracks": [],
+              "gapOffenders": [],
+              "padOffenders": [],
+              "sparseBlocks": [],
+              "centeredCaps": [],
+              "counts": {
+                "growth": 0,
+                "emptyTracks": 0,
+                "gapOffenders": 0,
+                "padOffenders": 0,
+                "sparseBlocks": 0,
+                "centeredCaps": 0
+              },
+              "verdict": {
+                "D1": "n/a",
+                "D2": "n/a",
+                "D3": "pass",
+                "D4": "n/a",
+                "D5": "n/a",
+                "D6": "n/a",
+                "overflow": "pass",
+                "pass": true
+              }
+            },
+            "width": 358,
+            "padding": "16px",
+            "gutter": "16px",
+            "gap": "16px",
+            "border": "2px",
+            "borderColor": "rgb(0, 0, 0)",
+            "radius": "0px",
+            "shadow": "none",
+            "focusColor": "rgb(0, 0, 0)",
+            "focusWidth": "3px",
+            "controls": [
+              {
+                "kind": "SUMMARY",
+                "height": 44,
+                "width": 322
+              },
+              {
+                "kind": "INPUT",
+                "height": 44,
+                "width": 322
+              },
+              {
+                "kind": "BUTTON",
+                "height": 44,
+                "width": 143.171875
+              },
+              {
+                "kind": "A",
+                "height": 44,
+                "width": 137.15625
+              }
+            ]
+          },
+          {
+            "phase": "complete",
+            "density": {
+              "probe": "density",
+              "version": 2,
+              "url": "http://localhost:3175/admin-recovery",
+              "type": "card",
+              "contract": {
+                "density": 7,
+                "gutter": 16,
+                "gap": 16,
+                "pad": 16
+              },
+              "viewport": {
+                "width": 390,
+                "height": 844
+              },
+              "mobile": true,
+              "main": "html.__variable_f8ec6e > body > main.lg-wrap",
+              "rail": null,
+              "avail": {
+                "left": 0,
+                "right": 390,
+                "width": 390
+              },
+              "contentFound": true,
+              "fill": 0.918,
+              "leftGap": 16,
+              "rightGap": 16,
+              "interiorBand": {
+                "px": 0,
+                "ratio": 0
+              },
+              "overflowX": 0,
+              "bars": 0,
+              "growth": [],
+              "emptyTracks": [],
+              "gapOffenders": [],
+              "padOffenders": [],
+              "sparseBlocks": [],
+              "centeredCaps": [],
+              "counts": {
+                "growth": 0,
+                "emptyTracks": 0,
+                "gapOffenders": 0,
+                "padOffenders": 0,
+                "sparseBlocks": 0,
+                "centeredCaps": 0
+              },
+              "verdict": {
+                "D1": "n/a",
+                "D2": "n/a",
+                "D3": "pass",
+                "D4": "n/a",
+                "D5": "n/a",
+                "D6": "n/a",
+                "overflow": "pass",
+                "pass": true
+              }
+            },
+            "width": 358,
+            "padding": "16px",
+            "gutter": "16px",
+            "gap": "16px",
+            "border": "2px",
+            "borderColor": "rgb(0, 0, 0)",
+            "radius": "0px",
+            "shadow": "none",
+            "focusColor": "rgb(0, 0, 0)",
+            "focusWidth": "3px",
+            "controls": [
+              {
+                "kind": "A",
+                "height": 44,
+                "width": 137.15625
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "browserRegression": {
+    "passed": 10,
+    "firstExpiryNavigationTimeout": 1,
+    "isolatedExpiryPassed": 1
+  },
+  "gifs": [
+    {
+      "viewportWidth": 1920,
+      "name": "m7t5-1920.gif",
+      "bytes": 149017,
+      "sha256": "8cc69341eefe031b2abcd21aa4d736846102005c91ddc8946fb35a35cd69ab58"
+    },
+    {
+      "viewportWidth": 1440,
+      "name": "m7t5-1440.gif",
+      "bytes": 196065,
+      "sha256": "38a219c394a31bdbef752ce6dfab931a4ad0ee27ed9157cf1e3fcf13860282fd"
+    },
+    {
+      "viewportWidth": 390,
+      "name": "m7t5-390.gif",
+      "bytes": 125956,
+      "sha256": "112741d072b7b0a86258d3d9367c4f5f06b1ebb2159a1a6a562bdc3b17a9f5f3"
+    }
+  ]
+}

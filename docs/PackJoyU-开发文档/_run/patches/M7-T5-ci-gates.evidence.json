@@ -1,0 +1,36 @@
+{
+  "scope": "task-contract",
+  "tasks": {
+    "M7-T10": {
+      "contractHash": "d27bc4ee66f19606d33eb87b786a9d1c4ee61b4fd330249ab1df49548f420043",
+      "evidence": [
+        "补丁前后 M7-T10 的完整 context 与 effectivePaths 一致。依赖 M7-T9 的 delivery-acceptance，只有经 M7-T5、M7-T8、M7-T9 传播的前置哈希变化。",
+        "对照 origin/main 91027e9e，上游补列 CI 支持路径不改变 M7-T10 的生产依赖或测试语义。核查主干与本分支 package.json、pnpm-lock.yaml、Zod 补丁、审计例外、account/common 契约及两份验收测试的 Git 对象完全一致。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T5": {
+      "contractHash": "56e3c190d606398affed7de4761632ecc0ec5b427ea2a7e8a532b36ebc98b954",
+      "evidence": [
+        "19 节第 91 行及任务笔记列出的五项前置均已落地。复用恢复向导、OS-owner CLI、受限状态机及恢复 DTO；integration 阶段对外交付 admin-acceptance。第 10 节的 start、enroll、confirm 与 13 节 E-10/E-11/E-14/E-15 在本卡两份测试中按真实接口执行。",
+        "17 节要求 CI 从发布构建和专用 PostgreSQL 运行。补丁只增加 .github/workflows/ci.yml 支持路径，原三处产出、验收条款、A3 默认 322 条与生产注册点保持。核对 workflow 的两处执行入口、linux TTY 的实际子进程、Chromium 三个视口和截图遮盖。当前开放 PR #563 是独立草稿，仍以 main 为基底；补丁不改其分支。",
+        "tests/admin-recovery-concurrency.db.test.ts:204、:312、:329、:354 覆盖单管理员、实际行锁竞争和受限过期。e2e/admin-recovery-integration.spec.ts:84、:128、:221、:232、:257 观察无材料、重入、一次展示和普通登录。生产事务仍归 recovery-start.ts 与 recovery-enrollment.ts。独立 CI 入口按 Jev jev-1.14.0 复核取 A（0.92）。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T8": {
+      "contractHash": "0dc47fcd73fd9931044e095a2aa9c02487f7c43172a25f2fb568391a2e7b1386",
+      "evidence": [
+        "19 节第 94 行与任务笔记均以前置 M7-T5 的 admin-acceptance 作为恢复来源核对输入，对外仍提供 provenance-acceptance。本次补丁前后 M7-T8 的 context 与 effectivePaths 逐字段相同，仅上游契约哈希传播。该任务仍待派。"
+      ],
+      "verdict": "pass"
+    },
+    "M7-T9": {
+      "contractHash": "40fcb9cc057c3cbb4594a1dfe2a4b20d177e8a7798c18eda38f4d05ecc4c188e",
+      "evidence": [
+        "任务笔记以 M7-T8 的 provenance-acceptance 和运维交付任务为前置，产出 delivery-acceptance。补丁前后 M7-T9 的 context、effectivePaths、能力和验收条款相同，仅前置哈希传播。该任务仍待派。"
+      ],
+      "verdict": "pass"
+    }
+  }
+}

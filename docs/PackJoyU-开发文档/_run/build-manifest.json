@@ -37,16 +37,16 @@
     "_run/batches/batch-7-20261107.md": "aeacf1ad0959c2e9195f2ef4ff08581957cf544e3fbb5de907a3e8f07f5da260",
     "_run/batches/batch-9-20261111.md": "2c49c97e3546df3017a2829c7737c4d47f2b3a31e9869ecdba25f5cf52ec9012",
     "_run/presentation.json": "3714e330d7f61b22eed90eae41da9a4a88fb8d0bf6c80033b0fb51769cfa9610",
-    "_run/task-contracts.json": "4bb2e66fc23014b7b2b48554ea389530a525cb1c302a18b42856c3d1d94a1ba3"
+    "_run/task-contracts.json": "3b0116ac32e0136da4c4546f5f42c0d8629f194820070d95e1ceda57d5c8b865"
   },
   "products": {
     "_MOC.md": "cd9eb07a3d5c30768fdd33a531ecf77c0636ec2f05e42a5469773284765e998f",
-    "_run/dispatch.json": "4c43eeb95a231b065e0a0d2ea23d1a1d7528db89ce319d1b51e3e75a1dd92bad",
-    "_run/review.json": "32ca8f90d3fda8e4f28ff3cf87f8fc308ff3e7755bfb66e361d9f0a7337dd940",
-    "_run/task-reviews.json": "c445073ba174bc2b612e87639006687d5ab19a61465f724a8e280bc554a4c68e",
-    "docs-data.js": "244f21dfef9f940fa85992aeb97dc7fe20bd4aec3db11e60a3dae17dc69ea6f6",
+    "_run/dispatch.json": "a0b7b9287df7e3ddf6552e236be0e79ace5930d8cf39e528f41b2f204471cf5a",
+    "_run/review.json": "639cba44d7dda33390a099aa2af5e27fdab175122e0b24d66fa579212d7f6d48",
+    "_run/task-reviews.json": "8910b981b78634c9726365525dee3b4fbfa234edc96142e288ec3f30f27622d3",
+    "docs-data.js": "8c0013678f83520e673838188d568d0cf037f40b12f45bea030528902d4749a6",
     "index.html": "7fda3113b97fe22e225ace0a0558f6cd83712da9c6d043765516a883b3136276"
   },
   "schemaVersion": 1,
-  "sourceVersion": "ed667146e32ecc710cc88f96fb58188a2a3bcf4526560c7060efebb326b36122"
+  "sourceVersion": "0581079a549730c1a61f1157811e4c0f6898456c05313119e6e5dda30ad96c80"
 }

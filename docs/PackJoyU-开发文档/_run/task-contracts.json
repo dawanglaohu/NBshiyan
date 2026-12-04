@@ -3642,7 +3642,9 @@
       ],
       "stage": "integration",
       "wiring": [],
-      "supportPaths": [],
+      "supportPaths": [
+        ".github/workflows/ci.yml"
+      ],
       "outputPaths": [
         "e2e/admin-recovery-integration.spec.ts",
         "tests/admin-recovery-concurrency.db.test.ts",

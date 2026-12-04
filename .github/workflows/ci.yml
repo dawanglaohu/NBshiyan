@@ -906,6 +906,62 @@ jobs:
           grep -qx '# fail 0' /tmp/m3t20-http.tap
           # 精确 17：16（DB-only）或 18（重复执行）都不能被 pass>=1 的宽门吞掉。
           grep -Fqx $'tests/admin-self-rebind.db.test.ts\tpass=17\tfail=0\tskip=0\ttodo=0\tcancelled=0' /tmp/m3t20-http-gate.txt
+      - name: M7-T5 recovery concurrency and OS-owner TTY (4)
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/m7t5_recovery_http
+        run: |
+          set -euo pipefail
+          docker exec "${{ job.services.postgres.id }}" createdb -U postgres m7t5_recovery_http
+          pnpm exec prisma db push --skip-generate
+          EDGE_AUTH_SECRET=$(node --import tsx -p 'require("./scripts/e2e-edge-auth.ts").E2E_EDGE_AUTH_SECRET')
+          export EDGE_AUTH_SECRET
+          PORT=3100 HOSTNAME=127.0.0.1 node .next/standalone/server.js > "$RUNNER_TEMP/m7t5-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true; wait "$server" 2>/dev/null || true' EXIT
+          curl -fsS --retry 40 --retry-delay 1 --retry-connrefused "$AUTH_URL/admin-recovery" -o /dev/null
+          kill -0 "$server"
+          sudo env -i PATH="$PATH" HOME=/root USER=root LANG=C.UTF-8 NEXT_PUBLIC_SITE_URL="$NEXT_PUBLIC_SITE_URL" ADMIN_TOTP_KEY="$ADMIN_TOTP_KEY" \
+            DATABASE_URL="$DATABASE_URL" M7T5_TEST_DATABASE_URL="$DATABASE_URL" M7T5_REQUIRE_HTTP=1 \
+            node --import tsx --test --test-reporter=tap tests/admin-recovery-concurrency.db.test.ts | tee "$RUNNER_TEMP/m7t5.tap"
+          for expected in 'tests 4' 'pass 4' 'fail 0' 'cancelled 0' 'skipped 0' 'todo 0'; do
+            grep -Fxq "# $expected" "$RUNNER_TEMP/m7t5.tap"
+          done
+      - name: M7-T5 recovery browser acceptance (3 viewports)
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/m7t5_recovery_e2e
+          M7T5_E2E: '1'
+          M7T5_FRAMES_DIR: ${{ runner.temp }}/m7t5-frames
+          PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ runner.temp }}/m7t5-browser.json
+        run: |
+          set -euo pipefail
+          docker exec "${{ job.services.postgres.id }}" createdb -U postgres m7t5_recovery_e2e
+          pnpm exec prisma db push --skip-generate
+          trap 'if [[ -f .next/standalone-server.log ]]; then mv .next/standalone-server.log "$RUNNER_TEMP/m7t5-browser-server.log"; fi' EXIT
+          pnpm test:e2e e2e/admin-recovery-integration.spec.ts --project=chromium --retries=0 \
+            --output="$RUNNER_TEMP/m7t5-playwright" --reporter=list,json
+          python3 - "$PLAYWRIGHT_JSON_OUTPUT_FILE" <<'PY'
+          import json, sys
+          with open(sys.argv[1], encoding='utf-8') as source:
+              report = json.load(source)
+          stats = report['stats']
+          assert [stats[key] for key in ('expected', 'skipped', 'flaky', 'unexpected')] == [3, 0, 0, 0]
+          file, = report['suites']
+          sizes = ['1920×1080', '1440×900', '390×844']
+          assert sorted(s['title'] for s in file['suites']) == sorted(f'M7-T5 recovery {size}' for size in sizes)
+          for suite in file['suites']:
+              spec, = suite['specs']
+              test, = spec['tests']
+              result, = test['results']
+              assert (test['projectName'], test['expectedStatus'], result['status'], result['retry']) == ('chromium', 'passed', 'passed', 0)
+              print(suite['title'], 'passed')
+          PY
+      - name: Archive masked M7-T5 recovery frames
+        uses: actions/upload-artifact@v4
+        with:
+          name: m7t5-recovery-frames
+          path: ${{ runner.temp }}/m7t5-frames/
+          if-no-files-found: error
+          retention-days: 14
       # 各段使用同一构建产物并独立启动应用，逐源用例另用空白 PG 数据库。
       # 建单源码预算 5/3/3，认证源码预算 29/7/7；不是服务器请求实测计数。
       - name: 核对 A3 收集分区并准备执行器（291 + 14 + 14 + 2 + 1 = 322）

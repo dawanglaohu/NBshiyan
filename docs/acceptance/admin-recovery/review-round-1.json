@@ -1,0 +1,44 @@
+{
+  "reviewedHead": "1bfeff3bcd73cf6e11d8748151549e85fa5e2e7d",
+  "standaloneBuildId": "tArbpx3b5hifYgGzhKkL0",
+  "postgresql": "17.5",
+  "browserStartUtc": "2026-12-04T12:45:45.173Z",
+  "browserRuns": [
+    {
+      "viewport": "1920×1080",
+      "status": "failed",
+      "retry": 0,
+      "durationMs": 49999
+    },
+    {
+      "viewport": "1440×900",
+      "status": "passed",
+      "retry": 0,
+      "durationMs": 38371
+    },
+    {
+      "viewport": "390×844",
+      "status": "passed",
+      "retry": 0,
+      "durationMs": 30318
+    }
+  ],
+  "failure": {
+    "viewport": "1920×1080",
+    "call": "e2e/admin-recovery-integration.spec.ts:273",
+    "assertion": "e2e/admin-recovery-integration.spec.ts:21",
+    "expectedPath": "/admin/stats",
+    "observedPath": "/admin-login",
+    "visibleStatus": "Signing in…",
+    "assertionTimeoutMs": 7000,
+    "recoveryCompletedUtc": "2026-12-04T12:46:02.119Z",
+    "subsequentLoginSuccessUtc": "2026-12-04T12:46:36.905Z"
+  },
+  "httpTty": {
+    "passed": 4,
+    "skipped": 0
+  },
+  "nodeRegressions": 82,
+  "browserRegressions": 10,
+  "a3Collected": 322
+}
