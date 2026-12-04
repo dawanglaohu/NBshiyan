@@ -1158,10 +1158,10 @@
     "evidence": [
       "04-执行/19-模块任务拆分.md:88 和图谱/任务/M7-T2.md:5 列出设备、登录、首次绑定、恢复和全退五项前置。03-质量/13-边界问题与异常处理.md:7、75、102 与 03-质量/17-测试策略.md:13、58 要求实测同一 Auth.js 的初登、活动、SSR、退出及重开。集成层复用既有前后台入口，不注册新的生产接口。",
       "tests/admin-session-http-integration.test.ts:158、209、241、363、408、495、536 核 JWT/Set-Cookie、SessionActivityDTO 的两个到期字段、数据库活动时间与旧凭据处置。提交 6d7f74f 的独立 PG17 HTTP 复跑通过 13 条，跳过 0。",
-      "e2e/admin-session-integration.spec.ts:227 三种尺寸的记住设备、真实活动、同一 Chromium 磁盘 profile 恢复及普通退出通过。第 322 行的 expired 和 revoked 用例在第 332 行调用 signIn 时均未能在第 141 行的 15 秒时限内观察到 Credentials 响应，未到达第 361 行的受保护读取。实跑 3 通过、2 失败、0 跳过，两条浏览器拒绝路径待返工。",
-      ".github/workflows/ci.yml 原审查 head 只运行既有套件；HTTP 文件第 297 行有跳过条件，浏览器文件第 211 行须显式启用。补丁只登记 workflow 支撑路径，R2 要求独立具名 CI 实跑。PR #604 和 #563 也改同一工作流，接入时保留已有分段和用例。"
+      "e2e/admin-session-integration.spec.ts:227、322 在与构建时 NEXT_PUBLIC_SITE_URL 一致的 localhost:3152 实跑 5/5，零跳过、零重试。三个尺寸从公开登录进入、续期、同磁盘 profile 恢复与退出；expired、revoked 两例均在重开后首次 GET 得到 401 并清除原 cookie。此前使用 3178 的运行 3 通过、2 失败，二者均在第 141 行等待 Credentials 响应超时。该轮采用了不同的构建与运行 origin；单凭这一差异无法认定登录超时的根因。",
+      ".github/workflows/ci.yml 原审查 head 只运行既有套件；HTTP 文件第 297 行有跳过条件，浏览器文件第 211 行须显式启用。补丁只登记 workflow 支撑路径，R1 要求独立具名 CI 实跑。PR #604 和 #563 也改同一工作流，接入时保留已有分段和用例。"
     ],
-    "reviewed": "2026-12-04T00:37:20.328841+00:00",
+    "reviewed": "2026-12-04T00:45:04.430670+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
@@ -1223,9 +1223,9 @@
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
     "contractHash": "a9feb53e5ca7ba1a816bf3841c7469b7876e7e2be19577cc60dba8887859233a",
     "evidence": [
-      "04-执行/19-模块任务拆分.md:94 和图谱/任务/M7-T8.md 仍以 M7-T2 等上游的实际来源、head、检查和批准为输入。上游增加 CI 文件权限只改变证据采集位置；当前 M7-T2 浏览器拒绝路径和具名 CI 待复验。"
+      "04-执行/19-模块任务拆分.md:94 和图谱/任务/M7-T8.md 仍以 M7-T2 等上游的实际来源、head、检查和批准为输入。上游增加 CI 文件权限只改变证据采集位置；M7-T2 的浏览器拒绝路径已在构建同源复跑通过，具名 CI 仍待接入。"
     ],
-    "reviewed": "2026-12-04T00:35:48.982563+00:00",
+    "reviewed": "2026-12-04T00:44:43.141806+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
