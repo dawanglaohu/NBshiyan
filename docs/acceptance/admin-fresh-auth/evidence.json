@@ -1099,5 +1099,55 @@
       "bytes": 124092,
       "sha256": "ee89a3c5cf932eb3219607e41bd4e5e2061d71f26a24c13f2b88e70c9eb815e4"
     }
-  ]
+  ],
+  "reworkRound1": {
+    "reviewHead": "2fa446d4e3e2811857f2d7e81d2708a8477a8c9f",
+    "applicationSourceTree": "76c36da1d5811aef484845f6141d4818115b1c1d",
+    "testBlob": "7c2bb8cd947bc75aa699a360b463ef7d9fb6509f",
+    "browser": {
+      "project": "chromium",
+      "firstRun": {
+        "startTime": "2026-12-04T06:50:25.259Z",
+        "passed": 3,
+        "failed": 1,
+        "skipped": 0,
+        "retries": 0
+      },
+      "r1PassedOnFirstRun": true,
+      "existingMobileCase": {
+        "viewport": "390×844",
+        "firstRunFailure": "Network.getResponseBody response body unavailable",
+        "rerun": {
+          "startTime": "2026-12-04T06:52:20.595Z",
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "retries": 0
+        }
+      }
+    },
+    "expiredEnrollment": {
+      "endpoint": "POST /api/auth-admin/enroll/confirm",
+      "elapsedSteps": 2,
+      "tokenRemainingMs": 86347477,
+      "pendingRemainingMs": 548316,
+      "expired": {
+        "status": 401,
+        "error": "bad_totp",
+        "factorsPreserved": true,
+        "bindingPreserved": true,
+        "totpEnabled": false,
+        "passwordlessEnabled": false,
+        "credentialVersionIncrement": 0,
+        "failuresIncrement": 1
+      },
+      "fresh": {
+        "status": 200,
+        "totpEnabled": true,
+        "passwordlessEnabled": false,
+        "credentialVersionIncrement": 1,
+        "failures": 0
+      }
+    }
+  }
 }

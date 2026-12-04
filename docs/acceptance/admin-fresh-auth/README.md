@@ -26,7 +26,9 @@ pnpm test:e2e e2e/admin-fresh-auth-integration.spec.ts --project=chromium --retr
 | E-08 | 浏览器从真实个人信息开关提交 PATCH，并核对旧会话失效及模式持久化。数据库测试核对两次并发切换后验证器和密码仍可用。绑定错码、绑定令牌过期、重放以及最终待确认记录、期限、版本检查复跑 `tests/admin-enroll-current-state.db.test.ts`。 |
 | E-75 | 通过邮箱和 TOTP 登录并读取后台数据。仅会话及仅 TOTP 的重新验证和改密被拒，授权数与账号状态保持。独立的受限重绑只换验证器并记录恢复来源与结果，原密码保持有效。HTTP 多余密码字段由 `tests/admin-recovery-reentry.http.test.ts` 和 `tests/admin-recovery-confirm.db.test.ts` 的 R10 用例验证。 |
 
-绑定令牌和待确认记录仍有效时，提交已超出验证窗口的六位 TOTP 尚缺入口实测。
+R1 覆盖 E-08 的过期验证码。现有 1920×1080 集成用例用合成账号走首次绑定，生成当期六位 TOTP，等待该码超出窗口后通过界面的「确认绑定」提交。绑定令牌与待确认记录保持有效，随后在同一记录上提交新码作正向对照。
+
+2026-12-03（太平洋时间）以真实 standalone 和 PostgreSQL 17.5 实测。旧码跨过 2 个时间步时，绑定令牌和待确认记录分别剩余 86,347,477 毫秒和 548,316 毫秒。`POST /api/auth-admin/enroll/confirm` 返回 `401 bad_totp`。密码因素、待绑定验证器、恢复码、登录方式和凭证版本保持，失败次数增加 1。有效新码返回 200，启用验证器，保持无密码登录关闭，凭证版本增加 1，失败次数归零。[脱敏数据](evidence.json)
 
 ## 实测记录
 

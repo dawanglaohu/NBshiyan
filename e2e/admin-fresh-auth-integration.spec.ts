@@ -1,11 +1,13 @@
+import { execFileSync } from 'node:child_process';
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+import { setTimeout as delay } from 'node:timers/promises';
 import { expect, test, type Page } from '@playwright/test';
 import { PrismaClient } from '@prisma/client';
 import { authenticator } from 'otplib';
 import { AccountDTOSchema, ActionGrantDTOSchema } from '../src/lib/contracts/account';
-import { RecoveryEnrollDTOSchema, RecoveryStateDTOSchema } from '../src/lib/contracts/recovery';
+import { LegacyEnrollDTOSchema, RecoveryEnrollDTOSchema, RecoveryStateDTOSchema } from '../src/lib/contracts/recovery';
 import { decrypt, encrypt, hashSecret } from '../src/lib/server/admin/crypto';
 
 const ACCOUNT = '/api/admin/account';
@@ -50,6 +52,108 @@ async function freshCode(member: Actor) {
 
 function responseFor(page: Page, pathname: string, method: string) {
   return page.waitForResponse((response) => new URL(response.url()).pathname === pathname && response.request().method() === method);
+}
+
+async function checkExpiredEnrollmentCode(page: Page) {
+  const enroll = '/api/auth-admin/enroll';
+  const confirmPath = `${enroll}/confirm`;
+  const email = `m7t6-enroll-${randomUUID()}@example.test`;
+  const setup = execFileSync(process.execPath, ['scripts/create-admin.mjs'], {
+    stdio: 'pipe',
+    env: { ...process.env, ADMIN_SEED_EMAIL: email, ADMIN_SEED_PASSWORD: PASSWORD,
+      ADMIN_SEED_NAME: 'Enrollment acceptance', ADMIN_SEED_ROLE: 'ADMIN', ADMIN_SEED_TOTP_SECRET: '' },
+  });
+  const token = /#t=([A-Za-z0-9_-]{43})/.exec(String(setup))?.[1];
+  if (!token) throw new Error('Enrollment fixture did not receive a binding token');
+
+  await page.goto('/admin-enroll');
+  await page.getByLabel('绑定令牌', { exact: true }).fill(token);
+  await page.getByLabel('邮箱', { exact: true }).fill(email);
+  await page.getByLabel('初始密码', { exact: true }).fill(PASSWORD);
+  const started = responseFor(page, enroll, 'POST');
+  await page.getByRole('button', { name: '继续', exact: true }).click();
+  const enrollment = await started;
+  expect(enrollment.status()).toBe(200);
+  const { otpauthUri } = LegacyEnrollDTOSchema.parse(await enrollment.json());
+  const secret = new URL(otpauthUri).searchParams.get('secret');
+  if (!secret) throw new Error('Enrollment did not return authenticator material');
+  await expect(page.getByRole('heading', { name: '扫码并确认' })).toBeFocused();
+
+  const readState = () => db.user.findUniqueOrThrow({ where: { email } });
+  const pending = await readState();
+  const totpAt = (epoch: number) => authenticator.clone({ epoch, step: STEP_MS / 1000, window: 1 });
+  const issuedAt = Date.now();
+  const issuedStep = Math.floor(issuedAt / STEP_MS);
+  const oldCode = totpAt(issuedAt).generate(secret);
+  expect(totpAt(issuedAt).checkDelta(oldCode, secret)).toBe(0);
+
+  // A one-step lookback still accepts the original code during the following step.
+  await delay(Math.max(0, (issuedStep + 2) * STEP_MS + 500 - Date.now()));
+  await expect.poll(() => totpAt(Date.now()).checkDelta(oldCode, secret), { timeout: STEP_MS + 1_000 }).toBeNull();
+  const now = Date.now();
+  const elapsedSteps = Math.floor(now / STEP_MS) - issuedStep;
+  const tokenRemainingMs = (pending.enrollTokenExpiresAt?.getTime() ?? 0) - now;
+  const pendingRemainingMs = (pending.totpPendingUntil?.getTime() ?? 0) - now;
+  expect(elapsedSteps).toBeGreaterThanOrEqual(2);
+  expect(pending.enrollTokenHash === createHash('sha256').update(token).digest('hex')).toBe(true);
+  expect(tokenRemainingMs).toBeGreaterThan(0);
+  expect(pendingRemainingMs).toBeGreaterThan(0);
+  expect(pending.totpSecret !== null && decrypt(pending.totpSecret) === secret).toBe(true);
+  expect(pending).toMatchObject({ totpEnabled: false, passwordlessEnabled: false, totpLastStep: null });
+
+  async function submit(code: string) {
+    await page.getByLabel('6 位验证码').fill(code);
+    const response = responseFor(page, confirmPath, 'POST');
+    await page.getByRole('button', { name: '确认绑定', exact: true }).click();
+    const result = await response;
+    const body = result.request().postDataJSON();
+    expect(body.token === token && body.totp === code).toBe(true);
+    return result;
+  }
+
+  const denied = await submit(oldCode);
+  expect(denied.status()).toBe(401);
+  const deniedBody = await denied.json();
+  expect(deniedBody).toEqual({ error: 'bad_totp' });
+  await expect(page.getByRole('main').getByRole('alert')).toHaveText('验证码不正确或已过期');
+  const rejected = await readState();
+  const factorsPreserved = rejected.passwordHash === pending.passwordHash && rejected.totpSecret === pending.totpSecret
+    && JSON.stringify(rejected.recoveryCodes) === JSON.stringify(pending.recoveryCodes);
+  const bindingPreserved = rejected.enrollTokenHash === pending.enrollTokenHash
+    && rejected.enrollTokenExpiresAt?.getTime() === pending.enrollTokenExpiresAt?.getTime()
+    && rejected.totpPendingUntil?.getTime() === pending.totpPendingUntil?.getTime();
+  expect(factorsPreserved && bindingPreserved).toBe(true);
+  expect(rejected).toMatchObject({
+    totpEnabled: false, passwordlessEnabled: false, totpLastStep: null, sessionVersion: pending.sessionVersion,
+    totpEnrollFails: pending.totpEnrollFails + 1,
+  });
+
+  const validCode = totpAt(Date.now()).generate(secret);
+  const accepted = await submit(validCode);
+  expect(accepted.status()).toBe(200);
+  await expect(page.getByRole('heading', { name: '保存恢复码' })).toBeFocused();
+  const confirmed = await readState();
+  expect(confirmed).toMatchObject({
+    totpEnabled: true, passwordlessEnabled: false, sessionVersion: pending.sessionVersion + 1,
+    enrollTokenHash: null, enrollTokenExpiresAt: null, totpPendingUntil: null, totpEnrollFails: 0,
+  });
+  expect(confirmed.totpLastStep).not.toBeNull();
+  expect(confirmed.passwordHash === pending.passwordHash && confirmed.totpSecret === pending.totpSecret).toBe(true);
+  expect(confirmed.recoveryCodes).toHaveLength(10);
+
+  return {
+    endpoint: `POST ${confirmPath}`, elapsedSteps, tokenRemainingMs, pendingRemainingMs,
+    expired: {
+      status: denied.status(), error: deniedBody.error, factorsPreserved, bindingPreserved,
+      totpEnabled: rejected.totpEnabled, passwordlessEnabled: rejected.passwordlessEnabled,
+      credentialVersionIncrement: rejected.sessionVersion - pending.sessionVersion,
+      failuresIncrement: rejected.totpEnrollFails - pending.totpEnrollFails,
+    },
+    fresh: {
+      status: accepted.status(), totpEnabled: confirmed.totpEnabled, passwordlessEnabled: confirmed.passwordlessEnabled,
+      credentialVersionIncrement: confirmed.sessionVersion - pending.sessionVersion, failures: confirmed.totpEnrollFails,
+    },
+  };
 }
 
 async function signIn(page: Page, member: Actor, mode: 'password' | 'totp') {
@@ -126,7 +230,12 @@ for (const viewport of viewports) {
     test.use({ viewport, hasTouch: touch, isMobile: touch });
 
     test('M7T6_FRESH_AUTH visible mode change requires a fresh grant and persists once', async ({ page }, info) => {
-      test.setTimeout(105_000);
+      const checkEnrollment = viewport === viewports[0];
+      test.setTimeout(checkEnrollment ? 155_000 : 105_000);
+      if (checkEnrollment) {
+        const enrollment = await test.step('E-08 refuses an expired code while the binding is valid', () => checkExpiredEnrollmentCode(page));
+        await info.attach('expired-enrollment-observed', { body: JSON.stringify(enrollment), contentType: 'application/json' });
+      }
       const member = await actor(false);
       const loginCode = await openAccount(page, member, touch);
       const initialDevice = await db.adminDeviceSession.findFirstOrThrow({ where: { userId: member.user.id } });
