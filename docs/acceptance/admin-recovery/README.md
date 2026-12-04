@@ -48,8 +48,12 @@ M7T5_E2E=1 pnpm test:e2e e2e/admin-recovery-integration.spec.ts --project=chromi
 
 新增 HTTP 与 TTY 套件 4 条通过，既有 Node 回归 82 条通过。新增 Chromium 套件在 1920×1080、1440×900、390×844 各通过一条，零跳过和零重试。三个视口的测量覆盖入口、无材料提示、错误、提交中、受限状态、恢复重入和一次展示。移动视口保留探针原始不适用项，并单独检查 44px 触控目标。浏览器录像来自同次通过的真实请求与交互，录制时遮盖输入、URI、二维码与恢复码。构建身份、请求状态、计算样式、完整密度测量和 GIF 指纹见 [脱敏证据](evidence.json)。
 
+三份实录可按视口查看。[1920×1080](https://github.com/dawanglaohu/NBshiyan/blob/4e179e993eaa0d0c9956ddec8e9f63fdb78a0807/m7t5-1920.gif?raw=true)、[1440×900](https://github.com/dawanglaohu/NBshiyan/blob/4e179e993eaa0d0c9956ddec8e9f63fdb78a0807/m7t5-1440.gif?raw=true)、[390×844](https://github.com/dawanglaohu/NBshiyan/blob/4e179e993eaa0d0c9956ddec8e9f63fdb78a0807/m7t5-390.gif?raw=true)。
+
 既有浏览器回归 10 条通过。其中过期用例首轮在首页导航超时，在独立数据库和应用实例上按原超时设置复跑通过。默认 A3 收集 322 条。
+
+第 1 轮复跑中，1920×1080 在最终普通登录后等待后台导航超时，另两个视口通过。服务端已记录该账号恢复后的登录成功。见[分视口结果和审计时间](review-round-1.json)。
 
 ## CI 接线
 
-新浏览器文件通过 `M7T5_E2E=1` 独立收集，HTTP 套件通过 `M7T5_REQUIRE_HTTP=1` 强制实跑。审查方可在 `.github/workflows/ci.yml` 的现有 PG17 和 standalone 阶段增加 M7-T5 专用门，分别校验四条 HTTP 用例和三个 Chromium 视口均实跑、零跳过和零重试。真实 Linux OS-owner TTY 是该 HTTP 门的前置条件。现有 A3 默认收集数无需调整。
+CI 的 `e2e` 作业在 standalone 构建后创建两个专用 PostgreSQL 17 数据库。`M7T5_REQUIRE_HTTP=1` 在 Linux OS-owner 身份下运行四条 HTTP 与 TTY 用例。浏览器步骤设置 `M7T5_E2E=1`，按三个具名视口核对 Chromium 结果，每个视口须一次通过。默认 A3 仍收集 322 条。通过后的脱敏截图保存在该次作业的 `m7t5-recovery-frames` 产物中。

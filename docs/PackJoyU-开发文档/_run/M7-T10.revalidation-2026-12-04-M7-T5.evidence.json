@@ -1,0 +1,13 @@
+{
+  "scope": "task-contract",
+  "tasks": {
+    "M7-T10": {
+      "contractHash": "d27bc4ee66f19606d33eb87b786a9d1c4ee61b4fd330249ab1df49548f420043",
+      "evidence": [
+        "补丁前后 M7-T10 的完整 context 与 effectivePaths 一致。依赖 M7-T9 的 delivery-acceptance，只有经 M7-T5、M7-T8、M7-T9 传播的前置哈希变化。",
+        "对照 origin/main 91027e9e，上游补列 CI 支持路径不改变 M7-T10 的生产依赖或测试语义。核查主干与本分支 package.json、pnpm-lock.yaml、Zod 补丁、审计例外、account/common 契约及两份验收测试的 Git 对象完全一致。"
+      ],
+      "verdict": "pass"
+    }
+  }
+}
