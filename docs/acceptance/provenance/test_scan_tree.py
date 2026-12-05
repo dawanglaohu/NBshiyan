@@ -130,3 +130,67 @@ class ScanTreeTests(unittest.TestCase):
         with patch.dict(audit.WITNESSES, {389: path}):
             witness = audit.reuse_witness(389, "HEAD", baseline, head, [path])
         self.assertEqual(witness["linesFromCandidate"], 1)
+
+    def test_release_manifest_counts_and_checks_every_duplicate_row(self):
+        manifest = self.root / scan.MEDIA
+        valid = hashlib.sha256(b"image").hexdigest()
+        invalid = hashlib.sha256(b"other content").hexdigest()
+        for digests, expected_matches in (([invalid, valid], 1), ([valid, invalid], 1), ([valid, valid], 2)):
+            with self.subTest(digests=digests):
+                rows = [{"path": "public/image", "sha256": digest} for digest in digests]
+                manifest.write_text(json.dumps({"files": rows}), encoding="utf-8")
+                self.git("add", scan.MEDIA)
+                self.git("commit", "-qm", "media inventory")
+                report = scan.scan_release("HEAD")
+                self.assertEqual(report["manifestEntries"], 2)
+                self.assertEqual(report["matchingDigests"], expected_matches)
+                self.assertIn("duplicate-release-manifest-path", report["unmet"])
+                self.assertEqual("release-manifest-mismatch" in report["unmet"], expected_matches != 2)
+
+    def test_pr_rename_scans_both_endpoints_and_uses_github_policy_paths(self):
+        old, new = "src/lib/server/previous.txt", "docs/renamed.txt"
+        (self.root / old).parent.mkdir(parents=True)
+        (self.root / old).write_bytes(b"first line\nsecond line\nthird line\n")
+        workflow = self.root / audit.WORKFLOW
+        workflow.parent.mkdir(parents=True)
+        workflow.write_bytes(b"test policy\n")
+        self.git("add", old, audit.WORKFLOW)
+        self.git("commit", "-qm", "base")
+        base = self.git("rev-parse", "HEAD")
+        policy = self.git("rev-parse", "HEAD:" + audit.WORKFLOW)
+        self.git("checkout", "-qb", "candidate")
+        self.git("mv", old, new)
+        with (self.root / new).open("ab") as file:
+            file.write(b"candidate line\n")
+        self.git("commit", "-qam", "rename")
+        head = self.git("rev-parse", "HEAD")
+        self.git("checkout", "-q", "--detach", base)
+        self.git("merge", "-q", "--no-ff", "candidate", "-m", "Merge pull request #389 from candidate")
+        merge = self.git("rev-parse", "HEAD")
+        source = {"url": audit.WEB + "/pull/389", "headRefOid": head, "headRefName": "candidate",
+                  "baseRefName": "main"}
+        live = dict(source, number=389, state="MERGED", isDraft=False, headRepository={"nameWithOwner": audit.REPO},
+                    baseRefOid=base, mergeCommit={"oid": merge}, changedFiles=1, reviewDecision="",
+                    statusCheckRollup=[dict(workflowName=wf, name=name, status="COMPLETED", conclusion="SUCCESS")
+                                       for wf, name in audit.REQUIRED])
+        file_row = {"status": "renamed", "filename": new, "previous_filename": old}
+
+        def github(*args):
+            if args[0] == "pr":
+                return json.dumps(live).encode()
+            if any("/files?" in arg for arg in args):
+                return json.dumps(file_row).encode()
+            if any("/reviews?" in arg for arg in args):
+                return b""
+            self.fail("unexpected GitHub request")
+
+        with patch.object(audit, "gh", github), patch.object(audit, "POLICY_BLOB", policy), \
+                patch.dict(audit.WITNESSES, {389: new}):
+            row = audit.audit_pr(389, source, merge, "app[bot]")
+            self.assertEqual(row["prDiff"]["pathCount"], 2)
+            self.assertEqual(row["unmet"], [])
+            self.assertEqual(row["approval"]["status"], "not_required")
+            file_row["previous_filename"] = "different.txt"
+            incomplete = audit.audit_pr(389, source, merge, "app[bot]")
+            self.assertTrue(incomplete["unmet"])
+            self.assertEqual(incomplete["approval"]["status"], "policy-unverified")

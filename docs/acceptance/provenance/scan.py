@@ -114,12 +114,15 @@ def raise_walk_error(error):
 
 def scan_release(revision):
     tracked = set(git("ls-tree", "-rz", "--name-only", revision, "--", "public").decode().split("\0")) - {""}
-    media = {item["path"]: item["sha256"] for item in json.loads(git("show", revision + ":" + MEDIA))["files"]}
+    media = json.loads(git("show", revision + ":" + MEDIA))["files"]
+    media_paths = {item["path"] for item in media}
+    digests = {}
     issues, hits, seen = [], [], set()
-    matched = 0
     public = ROOT / "public"
     if not tracked or not media:
         issues.append("empty-release-inventory")
+    if len(media_paths) != len(media):
+        issues.append("duplicate-release-manifest-path")
     if is_link(public):
         raise ValueError("public-root-is-link")
     for root, dirs, files in os.walk(public, onerror=raise_walk_error):
@@ -136,8 +139,9 @@ def scan_release(revision):
             seen.add(path)
             data = entry.read_bytes()
             record(hits, path, inspect_blob(path, data))
-            if path in media and hashlib.sha256(data).hexdigest() == media[path]:
-                matched += 1
+            if path in media_paths:
+                digests[path] = hashlib.sha256(data).hexdigest()
+    matched = sum(item["path"] in digests and digests[item["path"]] == item["sha256"] for item in media)
     if seen != tracked or git("diff", "--no-ext-diff", "--name-only", "-z", revision, "--", "public"):
         issues.append("worktree-release-differs-from-revision")
     if matched != len(media):

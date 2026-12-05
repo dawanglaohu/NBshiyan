@@ -1,15 +1,15 @@
 {
   "task": "M7-T8",
-  "startedAt": "2026-12-05T09:12:13+00:00",
-  "finishedAt": "2026-12-05T09:12:54+00:00",
-  "revision": "3b611b058d149c32679ecf7fdd2c20ff1a7f1421",
-  "sourceUrl": "https://github.com/dawanglaohu/NBshiyan/blob/3b611b058d149c32679ecf7fdd2c20ff1a7f1421/docs/PackJoyU-开发文档/_run/publication-status.json",
+  "startedAt": "2026-12-05T12:48:49+00:00",
+  "finishedAt": "2026-12-05T12:50:08+00:00",
+  "revision": "1fdbbd3afa6e318a811063cb8f9da9a5338619c7",
+  "sourceUrl": "https://github.com/dawanglaohu/NBshiyan/blob/1fdbbd3afa6e318a811063cb8f9da9a5338619c7/docs/PackJoyU-开发文档/_run/publication-status.json",
   "sourceRecordedAt": "2026-10-20T02:29:06.522612+00:00",
   "reviewerApp": "packjoyu-security-reviewer[bot]",
   "candidates": [
     {
       "number": 386,
-      "queriedAt": "2026-12-05T09:12:15+00:00",
+      "queriedAt": "2026-12-05T12:48:52+00:00",
       "url": "https://github.com/dawanglaohu/NBshiyan/pull/386",
       "recordedHead": "df58d08c9a590f55f1ae5d4a3bf0bd303fa21227",
       "recordedBaseRef": "main",
@@ -58,10 +58,11 @@
         "findings": []
       },
       "policyUrl": "https://github.com/dawanglaohu/NBshiyan/blob/971b5b46faa0c468fc85372773de612bebd51c3c/.github/workflows/security-review.yml",
+      "githubFileCount": 14,
       "sensitivePaths": 0,
       "reuseWitness": {
         "path": "docs/content/articles/cmyk-vs-pantone-packaging.md",
-        "url": "https://github.com/dawanglaohu/NBshiyan/blob/3b611b058d149c32679ecf7fdd2c20ff1a7f1421/docs/content/articles/cmyk-vs-pantone-packaging.md",
+        "url": "https://github.com/dawanglaohu/NBshiyan/blob/1fdbbd3afa6e318a811063cb8f9da9a5338619c7/docs/content/articles/cmyk-vs-pantone-packaging.md",
         "linesFromCandidate": 86
       },
       "approval": {
@@ -73,7 +74,7 @@
     },
     {
       "number": 387,
-      "queriedAt": "2026-12-05T09:12:21+00:00",
+      "queriedAt": "2026-12-05T12:49:19+00:00",
       "url": "https://github.com/dawanglaohu/NBshiyan/pull/387",
       "recordedHead": "b8b4990236230984d17b2050199dbad6dcf62e39",
       "recordedBaseRef": "main",
@@ -122,10 +123,11 @@
         "findings": []
       },
       "policyUrl": "https://github.com/dawanglaohu/NBshiyan/blob/971b5b46faa0c468fc85372773de612bebd51c3c/.github/workflows/security-review.yml",
+      "githubFileCount": 2,
       "sensitivePaths": 0,
       "reuseWitness": {
         "path": "src/lib/seo/jsonld/product.ts",
-        "url": "https://github.com/dawanglaohu/NBshiyan/blob/3b611b058d149c32679ecf7fdd2c20ff1a7f1421/src/lib/seo/jsonld/product.ts",
+        "url": "https://github.com/dawanglaohu/NBshiyan/blob/1fdbbd3afa6e318a811063cb8f9da9a5338619c7/src/lib/seo/jsonld/product.ts",
         "linesFromCandidate": 50
       },
       "approval": {
@@ -137,7 +139,7 @@
     },
     {
       "number": 388,
-      "queriedAt": "2026-12-05T09:12:25+00:00",
+      "queriedAt": "2026-12-05T12:49:24+00:00",
       "url": "https://github.com/dawanglaohu/NBshiyan/pull/388",
       "recordedHead": "222016a4cef8d74fe5831ecccc8d566aae909b2a",
       "recordedBaseRef": "main",
@@ -275,10 +277,11 @@
         ]
       },
       "policyUrl": "https://github.com/dawanglaohu/NBshiyan/blob/971b5b46faa0c468fc85372773de612bebd51c3c/.github/workflows/security-review.yml",
+      "githubFileCount": 15,
       "sensitivePaths": 0,
       "reuseWitness": {
         "path": "src/components/admin/users/EnrollLinkPanel.tsx",
-        "url": "https://github.com/dawanglaohu/NBshiyan/blob/3b611b058d149c32679ecf7fdd2c20ff1a7f1421/src/components/admin/users/EnrollLinkPanel.tsx",
+        "url": "https://github.com/dawanglaohu/NBshiyan/blob/1fdbbd3afa6e318a811063cb8f9da9a5338619c7/src/components/admin/users/EnrollLinkPanel.tsx",
         "linesFromCandidate": 71
       },
       "approval": {
@@ -290,7 +293,7 @@
     },
     {
       "number": 389,
-      "queriedAt": "2026-12-05T09:12:29+00:00",
+      "queriedAt": "2026-12-05T12:49:31+00:00",
       "url": "https://github.com/dawanglaohu/NBshiyan/pull/389",
       "recordedHead": "aff2f8d9a93afb6929e9601aae24b50e504eda0f",
       "recordedBaseRef": "main",
@@ -339,10 +342,11 @@
         "findings": []
       },
       "policyUrl": "https://github.com/dawanglaohu/NBshiyan/blob/971b5b46faa0c468fc85372773de612bebd51c3c/.github/workflows/security-review.yml",
+      "githubFileCount": 3,
       "sensitivePaths": 0,
       "reuseWitness": {
         "path": "src/lib/seo/indexnow.ts",
-        "url": "https://github.com/dawanglaohu/NBshiyan/blob/3b611b058d149c32679ecf7fdd2c20ff1a7f1421/src/lib/seo/indexnow.ts",
+        "url": "https://github.com/dawanglaohu/NBshiyan/blob/1fdbbd3afa6e318a811063cb8f9da9a5338619c7/src/lib/seo/indexnow.ts",
         "linesFromCandidate": 7
       },
       "approval": {
@@ -354,7 +358,7 @@
     },
     {
       "number": 390,
-      "queriedAt": "2026-12-05T09:12:32+00:00",
+      "queriedAt": "2026-12-05T12:49:36+00:00",
       "url": "https://github.com/dawanglaohu/NBshiyan/pull/390",
       "recordedHead": "362c0c148664792113c6c1f0e3895ab6de5b6ba5",
       "recordedBaseRef": "main",
@@ -405,10 +409,11 @@
         "findings": []
       },
       "policyUrl": "https://github.com/dawanglaohu/NBshiyan/blob/971b5b46faa0c468fc85372773de612bebd51c3c/.github/workflows/security-review.yml",
+      "githubFileCount": 101,
       "sensitivePaths": 0,
       "reuseWitness": {
         "path": "docs/translations/recovered-20261019/source-manifest.json",
-        "url": "https://github.com/dawanglaohu/NBshiyan/blob/3b611b058d149c32679ecf7fdd2c20ff1a7f1421/docs/translations/recovered-20261019/source-manifest.json",
+        "url": "https://github.com/dawanglaohu/NBshiyan/blob/1fdbbd3afa6e318a811063cb8f9da9a5338619c7/docs/translations/recovered-20261019/source-manifest.json",
         "linesFromCandidate": 592
       },
       "approval": {
@@ -420,7 +425,7 @@
     },
     {
       "number": 391,
-      "queriedAt": "2026-12-05T09:12:41+00:00",
+      "queriedAt": "2026-12-05T12:49:48+00:00",
       "url": "https://github.com/dawanglaohu/NBshiyan/pull/391",
       "recordedHead": "a6fcbbd8789c97840ff470a59389dadc6dc18b20",
       "recordedBaseRef": "main",
@@ -473,10 +478,11 @@
         "findings": []
       },
       "policyUrl": "https://github.com/dawanglaohu/NBshiyan/blob/2e27ef531bc5f686bf653c132a07db43d4a594e1/.github/workflows/security-review.yml",
+      "githubFileCount": 38,
       "sensitivePaths": 2,
       "reuseWitness": {
         "path": "src/components/cms/cmsPages.tsx",
-        "url": "https://github.com/dawanglaohu/NBshiyan/blob/3b611b058d149c32679ecf7fdd2c20ff1a7f1421/src/components/cms/cmsPages.tsx",
+        "url": "https://github.com/dawanglaohu/NBshiyan/blob/1fdbbd3afa6e318a811063cb8f9da9a5338619c7/src/components/cms/cmsPages.tsx",
         "linesFromCandidate": 5
       },
       "approval": {
@@ -488,7 +494,7 @@
     },
     {
       "number": 392,
-      "queriedAt": "2026-12-05T09:12:47+00:00",
+      "queriedAt": "2026-12-05T12:49:58+00:00",
       "url": "https://github.com/dawanglaohu/NBshiyan/pull/392",
       "recordedHead": "2422c7b88d11b35ae56d90b3b418a8aebec0fec7",
       "recordedBaseRef": "main",
@@ -630,10 +636,11 @@
         ]
       },
       "policyUrl": "https://github.com/dawanglaohu/NBshiyan/blob/971b5b46faa0c468fc85372773de612bebd51c3c/.github/workflows/security-review.yml",
+      "githubFileCount": 11,
       "sensitivePaths": 2,
       "reuseWitness": {
         "path": "src/app/api/sanity/revalidate/route.ts",
-        "url": "https://github.com/dawanglaohu/NBshiyan/blob/3b611b058d149c32679ecf7fdd2c20ff1a7f1421/src/app/api/sanity/revalidate/route.ts",
+        "url": "https://github.com/dawanglaohu/NBshiyan/blob/1fdbbd3afa6e318a811063cb8f9da9a5338619c7/src/app/api/sanity/revalidate/route.ts",
         "linesFromCandidate": 11
       },
       "approval": {
