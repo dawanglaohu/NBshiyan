@@ -56,20 +56,20 @@ export function createRecoveryStartService(deps: {
   const verifyPassword = deps.verifyPassword ?? verifySecret;
 
   async function start(input: RecoveryStartInput): Promise<StartedRecovery> {
-    const now = clock();
     const token = randomBytes(32).toString('base64url');
     const tokenHash = hashRecoverySessionToken(token);
-    const expiresAt = new Date(now.getTime() + restrictedTtlMs);
     try {
       return await db.$transaction(async (tx) => {
         // 固定锁序：先锁 User 行，再重读当前 recoveryCodes/sv，禁止旧快照整组覆盖。
         const user = await repo.lockRecoveryUser(tx, input.email);
         if (!user || user.disabled || !user.totpEnabled) throw new AppError('bad_credentials');
 
+        let now: Date;
         let source: 'RECOVERY_CODE' | 'ADMIN' | 'SERVER_OWNER';
         let pendingPasswordHash: string | null = null;
         let passwordResetSource: string | null = null;
         if (input.credentialKind === 'PERMIT') {
+          now = clock();
           const permit = await repo.consumePermit(tx, hashRecoveryPermitToken(input.credential), user.id, user.sessionVersion, now);
           if (!permit) throw new AppError('bad_credentials');
           source = permit.source;
@@ -82,6 +82,7 @@ export function createRecoveryStartService(deps: {
           for (const hash of user.recoveryCodes) {
             if (await verifyPassword(hash, input.credential.replace(/[\s-]/g, '').toLowerCase())) { matched = hash; break; }
           }
+          now = clock();
           if (!matched || !(await repo.consumeRecoveryCode(tx, user.id, matched))) throw new AppError('bad_credentials');
           source = 'RECOVERY_CODE';
         }
@@ -90,6 +91,7 @@ export function createRecoveryStartService(deps: {
         const sessionVersion = await repo.bumpSessionVersion(tx, user.id, now);
         await repo.revokeOldDevices(tx, user.id, sessionVersion, now);
         await repo.revokeOldRecoverySessions(tx, user.id, now);
+        const expiresAt = new Date(now.getTime() + restrictedTtlMs);
         await repo.createRecoverySession(tx, {
           id: randomBytes(16).toString('hex'),
           tokenHash,

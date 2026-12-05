@@ -5,8 +5,8 @@ import assert from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
 import { PrismaClient, type User } from '@prisma/client';
 import { authenticator } from 'otplib';
-import { encrypt, hashSecret } from '../src/lib/server/admin/crypto';
-import { hashRecoveryPermitToken, hashRecoverySessionToken } from '../src/lib/server/admin/recovery-repo';
+import { encrypt, hashSecret, verifySecret } from '../src/lib/server/admin/crypto';
+import { createRecoveryRepo, hashRecoveryPermitToken, hashRecoverySessionToken } from '../src/lib/server/admin/recovery-repo';
 import { MemoryStore, setRateLimitStore } from '../src/lib/server/ratelimit';
 
 // 与 M3-T3 共用专用测试库；缺地址由 CI 的 M3T3_REQUIRE_DATABASE=true 拦截，本地默认跳过。
@@ -103,12 +103,23 @@ describe('POST /api/auth-admin/recovery/start (DB)', { concurrency: 1, skip }, (
     const code = newCode();
     const { user } = await makeAccount({ recoveryCodes: [await hashSecret(code), await hashSecret(newCode())] });
     const before = await db.user.findUniqueOrThrow({ where: { id: user.id } });
-    const started = await service.start({ email: user.email, credentialKind: 'RECOVERY_CODE', credential: code });
+    const verifiedAt = Date.now();
+    let now = verifiedAt - 2_000;
+    const timedService = createRecoveryStartService({
+      db, clock: () => new Date(now),
+      verifyPassword: async (hash, plain) => {
+        const valid = await verifySecret(hash, plain);
+        now = verifiedAt;
+        return valid;
+      },
+    });
+    const started = await timedService.start({ email: user.email, credentialKind: 'RECOVERY_CODE', credential: code });
     assert.equal(Buffer.from(started.token, 'base64url').length, 32);
-    const remaining = started.expiresAt.getTime() - Date.now();
-    assert.ok(remaining > 9 * 60_000 && remaining <= 10 * 60_000);
+    assert.equal(started.expiresAt.getTime() - verifiedAt, 10 * 60_000);
     const rows = await sessions(user.id);
     assert.equal(rows.length, 1);
+    assert.equal(rows[0].createdAt.getTime(), verifiedAt);
+    assert.equal(rows[0].expiresAt.getTime(), started.expiresAt.getTime());
     assert.equal(rows[0]?.tokenHash, hashRecoverySessionToken(started.token));
     assert.equal(JSON.stringify(rows).includes(started.token), false, 'session token plaintext never stored');
     assert.equal(rows[0]?.source, 'RECOVERY_CODE');
@@ -140,7 +151,7 @@ describe('POST /api/auth-admin/recovery/start (DB)', { concurrency: 1, skip }, (
     assert.equal((await sessions(user.id)).length, 1);
   });
 
-  test('E-13 PERMIT consumes a fresh 15min permit; replay, wrong target and expired permit are refused', { timeout: 180_000 }, async () => {
+  test('E-13 fresh permit is consumed at issuance of the restricted session and replay is refused', { timeout: 180_000 }, async () => {
     const { user: target } = await makeAccount();
     const { user: admin } = await makeAccount();
     const token = randomBytes(32).toString('base64url');
@@ -157,11 +168,26 @@ describe('POST /api/auth-admin/recovery/start (DB)', { concurrency: 1, skip }, (
       },
     });
     const before = await db.user.findUniqueOrThrow({ where: { id: target.id } });
-    const started = await service.start({ email: target.email, credentialKind: 'PERMIT', credential: token });
+    const lockedAt = Date.now();
+    let now = lockedAt - 2_000;
+    const repo = createRecoveryRepo();
+    const timedService = createRecoveryStartService({
+      db, clock: () => new Date(now),
+      repo: {
+        ...repo,
+        async lockRecoveryUser(tx, email) {
+          const user = await repo.lockRecoveryUser(tx, email);
+          now = lockedAt;
+          return user;
+        },
+      },
+    });
+    const started = await timedService.start({ email: target.email, credentialKind: 'PERMIT', credential: token });
     assert.equal(started.source, 'ADMIN');
     assert.equal((await sessions(target.id)).length, 1);
     const permit = await db.adminRecoveryPermit.findFirstOrThrow({ where: { targetUserId: target.id } });
-    assert.ok(permit.consumedAt, 'permit consumed in the same transaction');
+    assert.equal(permit.consumedAt?.getTime(), lockedAt);
+    assert.equal(started.expiresAt.getTime() - lockedAt, 10 * 60_000);
     assert.equal((await db.user.findUniqueOrThrow({ where: { id: target.id } })).totpSecret, before.totpSecret);
     const replay = await service.start({ email: target.email, credentialKind: 'PERMIT', credential: token }).then(() => null, (e) => e);
     assert.ok(replay, 'replayed permit must be refused');
