@@ -64,6 +64,40 @@ class ScanTreeTests(unittest.TestCase):
                          {"credential-signature", "backup-or-archive-content"})
         self.assertNotIn("x" * 36, json.dumps(report))
 
+    def test_totp_and_turnstile_assignments_are_redacted_in_release_and_git_diff(self):
+        credential_files = {}
+        for index, key in enumerate(("ADMIN_TOTP_KEY", "TURNSTILE_SECRET_KEY"), start=1):
+            value = f"synthetic-fixture-value-{index}"
+            credential_files[f"public/config-{index}.js"] = f'const {key} = "{value}"\n'
+            credential_files[f"public/config-{index}.template"] = f"export {key}={value}\n"
+        for path, content in credential_files.items():
+            (self.root / path).write_text(content, encoding="utf-8")
+        (self.root / "public/.env.example").write_text(
+            'NEXT_PUBLIC_TURNSTILE_SITE_KEY=synthetic-public-value\n'
+            'TURNSTILE_SITE_KEY="synthetic-public-value"\n'
+            'ADMIN_TOTP_KEY=\n'
+            'TURNSTILE_SECRET_KEY=""\n'
+            'ADMIN_TOTP_KEY=${ADMIN_TOTP_KEY}\n'
+            'TURNSTILE_SECRET_KEY="${TURNSTILE_SECRET_KEY}"\n',
+            encoding="utf-8",
+        )
+        self.git("add", "public")
+        self.git("commit", "-qm", "credential assignment fixtures")
+
+        expected = sorted(hashlib.sha256(path.encode()).hexdigest() for path in credential_files)
+        release = scan.scan_release("HEAD")
+        diff, _ = scan.scan_diff("HEAD^", "HEAD")
+        for surface, report in (("release", release), ("diff", diff)):
+            with self.subTest(surface=surface):
+                hits = report["findings"]
+                self.assertEqual(sorted(hit["pathId"] for hit in hits), expected)
+                for hit in hits:
+                    self.assertEqual(hit, {"area": "public/", "pathId": hit["pathId"],
+                                           "rules": ["credential-assignment"]})
+                serialized = json.dumps(report)
+                for key in ("ADMIN_TOTP_KEY", "TURNSTILE_SECRET_KEY", "synthetic-fixture-value"):
+                    self.assertNotIn(key, serialized)
+
     def test_reuse_witness_counts_only_surviving_candidate_lines(self):
         baseline = self.git("rev-parse", "HEAD")
         path = "public/image"

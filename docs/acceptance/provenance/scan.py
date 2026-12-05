@@ -17,7 +17,7 @@ BACKUP_PATH = re.compile(
     r"\.(?:bak|backup|bundle|dump|sqlite3?|db|sql|tgz|gz|bz2|xz|zst|zip|7z|tar|rar|key|pem|p12|pfx)$", re.I
 )
 # Source files require a quoted literal. Env and shell assignments may contain a bare value.
-KEY = rb"(?:[A-Za-z0-9_]*(?:PASSWORD|PASSWD|API_KEY|ACCESS_KEY|SECRET|TOKEN)|SMTP_PASS)"
+KEY = rb"(?:[A-Za-z0-9_]*(?:PASSWORD|PASSWD|API_KEY|ACCESS_KEY|SECRET|TOKEN)|SMTP_PASS|ADMIN_TOTP_KEY|TURNSTILE_SECRET_KEY)"
 LITERAL = rb"[A-Za-z0-9+/_.=@!%-]{8,}"
 CREDENTIAL = re.compile(rb"""(?i)(?<![A-Za-z0-9_])""" + KEY + rb"""["']?[ \t]*[:=][ \t]*["']""" +
                         LITERAL + rb"""["']""")

@@ -1,6 +1,6 @@
 # M7-T8 恢复来源核对
 
-**7 个候选中，3 个未见缺项，4 个仍有阻断。** 核对基线为 `3b611b058d149c32679ecf7fdd2c20ff1a7f1421`，GitHub 查询与扫描在 2026-12-05 05:15 UTC 完成。完整 SHA、逐项时间、检查作业、批准查询和阻断记录见[只读证据清单](evidence.json)。
+**7 个候选中，3 个未见缺项，4 个仍有阻断。** 核对基线为 `3b611b058d149c32679ecf7fdd2c20ff1a7f1421`，GitHub 查询与扫描在 2026-12-05 06:12 UTC 完成。完整 SHA、逐项时间、检查作业、批准查询和阻断记录见[只读证据清单](evidence.json)。
 
 | 恢复来源 | S1 HEAD → GitHub HEAD | 检查成功数 | 必需安全批准 | 扫描命中路径数¹ | 本次核对 |
 | --- | --- | ---: | --- | ---: | --- |
@@ -10,7 +10,7 @@
 | [#389 IndexNow](https://github.com/dawanglaohu/NBshiyan/pull/389) | `aff2f8d9` 一致 | 3/3 | 未触发 | 0 | 未见缺项 |
 | [#390 翻译源资料归档](https://github.com/dawanglaohu/NBshiyan/pull/390) | `362c0c14` → `34562490` | 3/3 | 未触发 | 0 | 来源 HEAD 不符 |
 | [#391 语言发布接线](https://github.com/dawanglaohu/NBshiyan/pull/391) | `a6fcbbd8` → `9ebf3c95` | 2/3 | 缺失，0 条评审 | 0 | 来源 HEAD 不符，安全门禁失败 |
-| [#392 Sanity 签名](https://github.com/dawanglaohu/NBshiyan/pull/392) | `2422c7b8` → `ff4411b9` | 2/6 | 缺失，3 条均为 COMMENTED | 4 | 来源 HEAD 不符，安全门禁失败，部署模板及测试路径待核实 |
+| [#392 Sanity 签名](https://github.com/dawanglaohu/NBshiyan/pull/392) | `2422c7b8` → `ff4411b9` | 2/6 | 缺失，3 条均为 COMMENTED | 5 | 来源 HEAD 不符，安全门禁失败，凭据特征命中待核实 |
 
 ¹ 按每个比较中的不同路径计数。本轮 PR 差异与实际合入差异命中相同路径，表内各计一次。凭据特征命中保留为阻断，测试或模板的目录名称不足以确认其中的值可公开。
 
