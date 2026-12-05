@@ -26,7 +26,7 @@ ENV_FILES = {".env", ".sh", ".envrc", ".ini", ".conf", ".yaml", ".yml", ".toml",
 TOKEN = re.compile(rb"(?:gh[pousr]_[A-Za-z0-9]{32,}|github_pat_[A-Za-z0-9_]{40,}|"
                    rb"(?:AKIA|ASIA)[A-Z0-9]{16}|xox[baprs]-[A-Za-z0-9-]{10,}|"
                    rb"sk-(?:proj-)?[A-Za-z0-9_-]{24,}|-----BEGIN (?:[A-Z0-9 ]*PRIVATE KEY(?: BLOCK)?)-----)")
-DB_PASSWORD = re.compile(rb"(?i)(?:postgres(?:ql)?|mysql|mongodb(?:\+srv)?|redis)://[^/\s:$]+:[^@\s/$]+@")
+DB_PASSWORD = re.compile(rb"(?i)(?:postgres(?:ql)?|mysql|mongodb(?:\+srv)?|rediss?)://[^/@\s:$]*:[^@\s/$]+@")
 MAGIC = (b"PGDMP", b"SQLite format 3\0", b"PK\x03\x04", b"PK\x05\x06", b"\x1f\x8b",
          b"7z\xbc\xaf\x27\x1c", b"Rar!", b"\x28\xb5\x2f\xfd", b"BZh", b"\xfd7zXZ\0",
          b"# v2 git bundle", b"# v3 git bundle")

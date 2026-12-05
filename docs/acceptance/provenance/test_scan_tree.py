@@ -98,6 +98,25 @@ class ScanTreeTests(unittest.TestCase):
                 for key in ("ADMIN_TOTP_KEY", "TURNSTILE_SECRET_KEY", "synthetic-fixture-value"):
                     self.assertNotIn(key, serialized)
 
+    def test_redis_password_only_uri_is_redacted_in_release_and_git_diff(self):
+        path = "public/runtime.template"
+        (self.root / path).write_bytes(b"SRH_CONNECTION_STRING=redis://:fixture-password@redis:6379\n")
+        (self.root / "public/defaults.template").write_bytes(
+            b"SRH_CONNECTION_STRING=redis://redis:6379\n"
+            b"SRH_CONNECTION_STRING=redis://:@redis:6379\n"
+            b"SRH_CONNECTION_STRING=redis://:${REDIS_PASSWORD}@redis:6379\n"
+        )
+        self.git("add", "public")
+        self.git("commit", "-qm", "Redis connection fixtures")
+        release = scan.scan_release("HEAD")
+        diff, _ = scan.scan_diff("HEAD^", "HEAD")
+        expected = {"area": "public/", "pathId": hashlib.sha256(path.encode()).hexdigest(),
+                    "rules": ["credential-uri"]}
+        for report in (release, diff):
+            self.assertEqual(report["findings"], [expected])
+            self.assertNotIn("fixture-password", json.dumps(report))
+        self.assertIn("release-scan-findings", release["unmet"])
+
     def test_reuse_witness_counts_only_surviving_candidate_lines(self):
         baseline = self.git("rev-parse", "HEAD")
         path = "public/image"
