@@ -1236,9 +1236,11 @@
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
     "contractHash": "0dc47fcd73fd9931044e095a2aa9c02487f7c43172a25f2fb568391a2e7b1386",
     "evidence": [
-      "19 节第 94 行与任务笔记均以前置 M7-T5 的 admin-acceptance 作为恢复来源核对输入，对外仍提供 provenance-acceptance。本次补丁前后 M7-T8 的 context 与 effectivePaths 逐字段相同，仅上游契约哈希传播。该任务仍待派。"
+      "19 节第 94 行、13 节第 111 行、17 节第 84 行与任务笔记均要求对每个实际复用候选实时核对来源、检查、指定批准及发布副本与差异。契约的 integration 阶段、docs/acceptance/provenance/ 产出与空 wiring 相符，未新增 HTTP 字段。",
+      "M7-T4、M7-T2、M7-T5、M7-T3、M7-T7 在基线 3b611b05 均已落地，各自提供 requires 所列能力；M7-T8 向 M7-T9 提供 provenance-acceptance。",
+      "PR #611 第 2 轮：055918ab 修复两个私密键，cf3b09df 覆盖部署使用的仅密码 Redis 连接串。发布副本与 Git 差异均有脱敏正例及公开或无值对照，目录实跑 10/10。基线 3b611b05 的 7 个真实候选保留全部未满足项，实扫 105 个公开文件无命中且 10 个媒体摘要一致。"
     ],
-    "reviewed": "2026-12-04T12:35:21.729532+00:00",
+    "reviewed": "2026-12-05T09:13:30.447510+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
