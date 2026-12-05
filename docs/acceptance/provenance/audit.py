@@ -157,15 +157,22 @@ def audit_pr(number, source, revision, reviewer):
         row["prDiff"] = delta
         if delta["findings"]:
             issues.append("pr-diff-findings")
-        if len(paths) != live["changedFiles"]:
-            issues.append("pr-file-count-unverified")
+        data = gh("api", "--paginate", f"repos/{REPO}/pulls/{number}/files?per_page=100",
+                  "--jq", ".[] | {filename,status,previous_filename} | @json")
+        files = [json.loads(line) for line in data.splitlines()]
+        filenames = {f["filename"] for f in files}
+        # GitHub's historical gate evaluated filename only. The local blob scan includes both ends of a rename.
+        endpoints = filenames | {f["previous_filename"] for f in files if f["status"] == "renamed"}
+        complete = len(filenames) == len(files) == live["changedFiles"] and endpoints == set(paths)
+        if not complete:
+            issues.append("pr-file-inventory-unverified")
         policy = oid("rev-parse", f"{base}:{WORKFLOW}")
         if policy != POLICY_BLOB:
             raise ValueError("unknown-approval-policy")
-        sensitive = sum(bool(SENSITIVE.search(p)) for p in paths)
-        if len(paths) == live["changedFiles"]:
+        sensitive = sum(bool(SENSITIVE.search(p)) for p in filenames)
+        if complete:
             required = sensitive > 0
-        row.update(policyUrl=f"{WEB}/blob/{base}/{WORKFLOW}", sensitivePaths=sensitive)
+        row.update(policyUrl=f"{WEB}/blob/{base}/{WORKFLOW}", githubFileCount=len(files), sensitivePaths=sensitive)
     except ERRORS:
         issues.append("pr-diff-or-policy-unverified")
     try:
