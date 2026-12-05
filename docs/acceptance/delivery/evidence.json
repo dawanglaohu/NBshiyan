@@ -1,0 +1,494 @@
+{
+  "task": "M7-T9",
+  "edge": "E-65",
+  "sourceHead": "87dc5d2b03d8125d660b8ec165aa45fa3f9950f9",
+  "evidenceDate": "2026-12-05",
+  "environment": {
+    "distribution": "WSL2, private Linux Docker daemon on a task-owned socket and storage",
+    "engine": "29.10.0",
+    "buildx": "0.35.0",
+    "buildKit": "0.34.0",
+    "zstd": "1.4.4",
+    "buildKitImage": "moby/buildkit:v0.34.0@sha256:b059f8d7226d0b326bc871af489a5dddf65e36af4d20d14251b072974d9ee87c",
+    "nodeStandalone": "22.17.0",
+    "pnpm": "10.34.6",
+    "next": "15.5.28",
+    "prisma": "6.19.3",
+    "playwright": "1.64.0",
+    "browser": "Windows Chromium, Playwright headless shell revision 1248",
+    "postgres": "17.11",
+    "postgresImageDigest": "sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24"
+  },
+  "distribution": {
+    "archiveHeadFromPaxHeader": "87dc5d2b03d8125d660b8ec165aa45fa3f9950f9",
+    "sourceSha256": {
+      "Dockerfile": "875d0a37bdedf98fb932eda65d1a30751714d5e74772b34577820285ed90bcea",
+      ".dockerignore": "380c7ebc2e8ddce0b027c80b49543d1bd3e7801771e53d7167550006e8311a0d",
+      "deploy/buildkitd.toml": "6b46269ff5417a435a9891b0d573860947a0954ad6917db359233c5e9d5a1f7f",
+      "deploy/build-offbox.sh": "2b88c2ca4ac1f2c0e7eb2c67049e187eaa0d6cc9b8b5402f58b6843d93362c05",
+      "deploy/import-and-scan.sh": "92a643b0b12d898831d49274d67f2c9dfdd532775d9170fa527b6ed9545ebec4",
+      "deploy/deploy.sh": "96a5c896cc6984232a38305617167b7e7f71b61b979b4843b2b7df6b65c6477c",
+      "prisma/schema.prisma": "0041e42725d4ea3755879544308c5571f98d42351ed0042ec652104169b3225f"
+    },
+    "commands": [
+      "git archive --format=tar -o <planning>/build-source.tar <sourceHead>",
+      "git get-tar-commit-id < <planning>/build-source.tar",
+      "docker buildx inspect --bootstrap m7t9-offbox",
+      "docker buildx build --builder m7t9-offbox --platform linux/amd64 --pull --load --provenance=false --sbom=false --target <runner|migrate> <reviewed labels and public args> <planning>/build-source",
+      "docker save <app SHA tag> <migrate SHA tag> | zstd -q -T0 -10 -o <tar.zst>",
+      "sha256sum <tar.zst>",
+      "import-and-scan.sh stages 2-10, with source identity and ancestry validated from the verified archive before running them"
+    ],
+    "build": {
+      "status": "passed",
+      "runnerBytes": 388406034,
+      "migrateBytes": 625039579
+    },
+    "manifest": {
+      "PIN_SHA": "87dc5d2b03d8125d660b8ec165aa45fa3f9950f9",
+      "PLATFORM": "linux/amd64",
+      "TARBALL": "nbshiyan-images-87dc5d2b03d8.tar.zst",
+      "TARBALL_SHA256": "a898e9ebc3856f412621d10744ee021904c168067fe926513303cba1bbe8c399",
+      "TAR_BYTES": "789922816",
+      "APP_TAG": "nbshiyan-app:87dc5d2b03d8",
+      "APP_CONFIG_ID": "sha256:3d26ffb315b98fe133ee5485efb0b1e034b5b49a6e9dc95bedddc7b8649a22ce",
+      "APP_MANIFEST_DIGEST": "sha256:98b69cdd9488beb8b086ac61365b4d565c53bf64c01fe3cb8ed9cc08c280185e",
+      "MIGRATE_TAG": "nbshiyan-migrate:87dc5d2b03d8",
+      "MIGRATE_CONFIG_ID": "sha256:627974ce8bc5ff3571f21c696dea15518dd1cb40f9d299397025a99d3a346438",
+      "MIGRATE_MANIFEST_DIGEST": "sha256:8ba54b88d3d93286d524e4b045bba6bd8f72fd8315fcb69b9fd7ec3b9e3a6775"
+    },
+    "loopbackFinding": {
+      "artifactPath": "static/chunks/7236-c45d4507c659cb68.js",
+      "sha256": "efbecd04e81b4aba178fd00954210ba5c7fb73ab8fe99f850ab6ca606b154302",
+      "literal": "http://localhost:3000/api/auth",
+      "origin": "next-auth@5.0.0-beta.32/lib/client.js:79, parseUrl default URL",
+      "gateSource": "deploy/import-and-scan.sh:181",
+      "affectedSupportPathsForReview": [
+        "deploy/import-and-scan.sh",
+        "deploy/tests/import-scan.test.sh"
+      ],
+      "jev": {
+        "model": "jev-1.14.0",
+        "planningLogLine": 2,
+        "adopt": "red_line",
+        "options": {
+          "A": "Retain failed gate, local evidence and independent checks. Leave ready PR unopened.",
+          "B": "Keep the red gate pending a scoped review of a narrow scanner change with positive and negative controls.",
+          "C": "Keep the red gate pending a scoped review of removing the literal from the authored dependency integration."
+        },
+        "line": "adjudicate: pick=A(high 0.82) spec_change=unsure(0.63) outside_stack=no(0.13) needs_owner=unsure(0.45) reversible=yes(0.83) adopt=red_line"
+      }
+    },
+    "firstImport": {
+      "status": "blocked",
+      "reason": "Original free-space gate",
+      "availableMiB": 3792,
+      "requiredMiB": 4307
+    },
+    "importRetry": {
+      "status": "failed",
+      "messages": [
+        "[import 07:46:42] PASS sha256 of nbshiyan-images-87dc5d2b03d8.tar.zst",
+        "[import 07:46:45] PASS disk: need 4307 MiB incl. reserve",
+        "[import 07:47:11] PASS tar holds only nbshiyan-app:87dc5d2b03d8 + nbshiyan-migrate:87dc5d2b03d8 with the expected digests",
+        "[import 07:47:57] PASS docker load: exactly nbshiyan-app:87dc5d2b03d8 + nbshiyan-migrate:87dc5d2b03d8 (tarball removed)",
+        "[import 07:48:17] PASS image IDs = manifest, platform linux/amd64, revision = 87dc5d2b03d8",
+        "[import 07:49:02] fs scan nbshiyan-app:87dc5d2b03d8: 12 secret values, hits=0, env/key files=0",
+        "[import 07:49:02] PASS build output contains https://geiom.com (68 files)",
+        "[import 07:49:02] PASS APP_ENV=production at build (no site-wide noindex rule)",
+        "[import 07:49:02] FAIL localhost/loopback URL in 1 served/baked files",
+        "[import 07:49:02] PASS no Turnstile test key",
+        "[import 07:49:02] PASS baked Turnstile site key = build-args.env (sha256)",
+        "[import 07:49:02] PASS build-args.env format (1 keys, all public, unquoted, LF)",
+        "[import 07:49:02] PASS required build arg NEXT_PUBLIC_TURNSTILE_SITE_KEY set",
+        "[import 07:49:02] PASS effective APP_ENV / NEXT_PUBLIC_SITE_URL / NEXT_PUBLIC_ADMIN_API are the production values",
+        "[import 07:50:04] PASS all 14 public build args: image = effective value (sha256)",
+        "[import 07:50:04] PASS next.config env in build = effective values (sha256)",
+        "[import 07:50:04] PASS MAIL_MOCK_ADAPTER_BUILD empty or unset in the build",
+        "[import 07:50:04] PASS 2 non-empty NEXT_PUBLIC_* values found in the build output",
+        "[import 07:50:50] fs scan nbshiyan-migrate:87dc5d2b03d8: 12 secret values, hits=0, env/key files=0",
+        "[import] FAIL: leak scan / production checks failed; loaded images removed. Do not deploy."
+      ]
+    }
+  },
+  "schema": {
+    "historicalSchemaFixture": "deploy/tests/fixtures/first-deploy-91db98e.sql",
+    "historicalTables": 14,
+    "preflightPlanSha256": "a0aed7453527da36a20be6a5aa098e11c613160f9363860eb750b175a007f4e1",
+    "commands": [
+      "deploy/backup-postgres.sh pre-deploy",
+      "prisma migrate diff --from-schema-datasource prisma/schema.prisma --to-schema-datamodel prisma/schema.prisma --script",
+      "deploy/plan-check.sh: plan_problems <plan.sql>",
+      "prisma db push --skip-generate --schema prisma/schema.prisma",
+      "prisma migrate diff --from-schema-datasource prisma/schema.prisma --to-schema-datamodel prisma/schema.prisma --exit-code"
+    ],
+    "status": "passed",
+    "boundary": "Independent execution of deploy.sh schema_sync using native locked Prisma CLI. The importer rejected the candidate, so the release migration container gate remains blocked.",
+    "observations": [
+      "[backup] nbshiyan-pre-deploy-20261205-0750.dump 36K; dir total 1 MB",
+      "schema plan: 81 statements, additive only",
+      "schema in sync (drift 0)"
+    ],
+    "executedPlanSha256": "a0aed7453527da36a20be6a5aa098e11c613160f9363860eb750b175a007f4e1"
+  },
+  "standalone": {
+    "commands": [
+      "pnpm@10.34.6 install --frozen-lockfile",
+      "next build",
+      "STANDALONE_TEST=1 node --import tsx --test tests/standalone-start.test.ts",
+      "M7T9_DELIVERY_SMOKE=1 playwright test e2e/delivery-smoke.spec.ts --config <isolated browser config>"
+    ],
+    "startupGuards": {
+      "status": "passed",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "browser": {
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "sourceBuild": "87dc5d2b03d8125d660b8ec165aa45fa3f9950f9",
+      "browserReport": {
+        "style": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(0, 0, 0)",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "border": "2px solid rgb(0, 0, 0)",
+          "radius": "0px",
+          "shadow": "none"
+        },
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/health",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/en",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/api/analytics/consent",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/api/analytics/events",
+            "status": 200
+          }
+        ],
+        "acceptedCatalogView": "1668c9a1-fa9e-49c8-a48c-24a20f5d9219",
+        "receivedAt": "2026-12-05T15:38:42.860Z"
+      }
+    }
+  },
+  "restore": {
+    "status": "passed",
+    "dataOrigin": "Synthetic administrator in a disposable PG17 source, created and read through the existing account path",
+    "commands": [
+      "pg_dump -Fc -Z 6 --no-owner",
+      "pg_restore --list",
+      "pg_restore --exit-on-error --single-transaction --no-owner -d <disposable PG database>",
+      "prisma migrate diff --from-schema-datasource prisma/schema.prisma --to-schema-datamodel prisma/schema.prisma --exit-code"
+    ],
+    "archiveSha256": "a00e39c6c8c8bfb439d3c4ef3b4da54c26ba6cd2d96bbb582771828385d20f54",
+    "orderedBusinessRowsSha256": "ba0c2fbbc5633bc8c601c24eef7c8e6e4ac45c5224a707ccb10d6ca34cef0ce1",
+    "matchingRows": true,
+    "schemaDriftExitCode": 0,
+    "realAccountRead": [
+      {
+        "preBackupAccountStatus": 200
+      },
+      {
+        "oldCookieStatus": 401,
+        "freshLoginAccountStatus": 200,
+        "restoredAccountIdMatches": true
+      }
+    ],
+    "invalidation": {
+      "userVersionIncrements": 1,
+      "deviceRevocations": 1,
+      "policy": [
+        "Clear recovery codes and pending enrollment hashes",
+        "Revoke recovery sessions",
+        "Consume grants, permits and login challenges"
+      ],
+      "scope": "Other credential populations were empty in this restored fixture; same-head recovery and fresh-auth have separate replay evidence"
+    },
+    "restoreVerifiedAt": "2026-12-05T15:36:33.474Z"
+  },
+  "rollback": {
+    "status": "partial",
+    "switch": "blocked: importer rejected candidate and removed its tags",
+    "previousImageDiagnostic": "Read-only previous image started on restored PG17; health and homepage 200, anonymous account 401.",
+    "previousHead": "1fdbbd3afa6e318a811063cb8f9da9a5338619c7",
+    "previousImageId": "sha256:6e7d82bbb300c8d7a1943b6a21f35edadef62d8a4beb06f6ddb9c7cea895d600",
+    "previousCi": "https://github.com/dawanglaohu/NBshiyan/actions/runs/47508118794",
+    "runtimeTreeDiff": "git diff --exit-code <previousHead>..<sourceHead> -- . :!docs yields no differences",
+    "database": "The same restored, isolated PG17 database during image switch",
+    "observations": [
+      "sha256:6e7d82bbb300c8d7a1943b6a21f35edadef62d8a4beb06f6ddb9c7cea895d600 nbshiyan-app:1fdbbd3afa6e true",
+      "GET /api/health -> HTTP 200 {\"ok\":true}",
+      "GET /en -> 200",
+      "GET /api/admin/account (no session) -> 401"
+    ],
+    "productionPrevious": "unverified",
+    "jev": {
+      "model": "jev-1.14.0",
+      "planningLogLine": 1,
+      "option": "A",
+      "options": {
+        "A": "Build prior reviewed main, verify actual image switch, record same runtime tree and unverified production previous",
+        "B": "Build an older substantively different reviewed main with compatible credentials",
+        "C": "Wait for a verified production previous manifest and leave rollback pending"
+      },
+      "line": "adjudicate: pick=A(high 0.76) spec_change=no(0.22) outside_stack=no(0.16) needs_owner=no(0.09) reversible=yes(0.77) adopt=take(A)"
+    }
+  },
+  "backupReporting": {
+    "status": "passed",
+    "command": "python3 deploy/ops-report.py --source backup",
+    "applicationRead": "GET /api/admin/stats?sources=backup with a freshly authenticated real admin",
+    "states": [
+      {
+        "report": "ops-report source=BACKUP status=NOT_CONNECTED http=200 accepted=true",
+        "state": "not_connected",
+        "coverage": "unavailable",
+        "completedAt": null
+      },
+      {
+        "report": "ops-report source=BACKUP status=OK http=200 accepted=true",
+        "state": "ok",
+        "coverage": "partial",
+        "completedAt": "2026-12-05T15:35:00.025Z"
+      },
+      {
+        "report": "ops-report source=BACKUP status=OK http=200 accepted=true",
+        "state": "ok",
+        "coverage": "full",
+        "completedAt": "2026-12-05T15:35:00.025Z"
+      }
+    ],
+    "productionSource": "not_connected",
+    "productionReason": "No authorized, verifiable production archive and restore attestation supplied to this acceptance"
+  },
+  "integration": {
+    "ci": "https://github.com/dawanglaohu/NBshiyan/actions/runs/47527649681",
+    "e2eJob": "https://github.com/dawanglaohu/NBshiyan/actions/runs/47527649681/job/145697655722",
+    "mailJob": "https://github.com/dawanglaohu/NBshiyan/actions/runs/47527649681/job/145697655904",
+    "sameHead": "87dc5d2b03d8125d660b8ec165aa45fa3f9950f9",
+    "visitorMedia": {
+      "status": "passed",
+      "chromium": 4,
+      "artifact": 15937953246,
+      "evidence": "main/visitor-media.txt"
+    },
+    "consultation": {
+      "conversationRoundTrip": {
+        "status": "passed",
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0
+      },
+      "operatorInbox": {
+        "status": "passed",
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0
+      },
+      "productContact": {
+        "status": "passed",
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0
+      },
+      "dedicatedEnabledBrowsers": {
+        "status": "passed",
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0
+      },
+      "remaining": [
+        "Dedicated disabled-load and lost-response/TLS variants carry historical M7-T4 evidence"
+      ]
+    },
+    "session": {
+      "status": "passed",
+      "chromium": 5,
+      "http": 13,
+      "artifact": 15937953246,
+      "evidence": "m7t2-session and m7t2-http"
+    },
+    "recovery": {
+      "status": "passed",
+      "chromium": 3,
+      "httpAndTty": 4,
+      "artifact": 15935959250,
+      "evidence": "M7-T5 recovery concurrency and OS-owner TTY and three Chromium cases"
+    },
+    "freshAuthorization": {
+      "status": "passed",
+      "chromium": 4,
+      "artifact": 15937953246,
+      "evidence": "main-fresh-auth/fresh-auth.txt"
+    },
+    "analytics": {
+      "status": "passed",
+      "chromium": 1,
+      "pg17": 6,
+      "artifact": 15937953246,
+      "evidence": "m7t3-analytics and m7t3-pg17"
+    },
+    "operations": {
+      "backupSourceRegression": {
+        "status": "passed",
+        "pg17": 17,
+        "skipped": 0
+      },
+      "outageAndSourceStates": {
+        "status": "passed",
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0
+      },
+      "realRestartAndCron": {
+        "status": "passed",
+        "startedAt": "2026-12-05T15:41:01.439Z",
+        "finishedAt": "2026-12-05T15:41:02.787Z",
+        "restarted": true,
+        "cronStatus": 200,
+        "generation": 1,
+        "smtpAttempts": 3,
+        "breakdown": {
+          "queued": 0,
+          "sending": 0,
+          "sent": 1,
+          "failed": 1,
+          "unknown": 1
+        },
+        "mail": "not_connected",
+        "protectedRoles": [
+          401,
+          403
+        ]
+      }
+    }
+  },
+  "legacyPages": [
+    {
+      "task": "M3-T21",
+      "paths": [
+        "/admin/inquiries",
+        "/admin/inquiries/<fixture-id>",
+        "notes form"
+      ],
+      "chromium": 9,
+      "artifact": 15937813613,
+      "reports": [
+        "admin-legacy-inquiries-visual.json",
+        "admin-legacy-inquiries-form.json",
+        "admin-legacy-inquiries-flow.json"
+      ],
+      "density": "desktop D1-D6 pass; mobile applicable D3 and overflow pass"
+    },
+    {
+      "task": "M3-T21",
+      "paths": [
+        "inquiry email thread and reply composer"
+      ],
+      "chromium": 3,
+      "artifact": 15936287072,
+      "modes": [
+        "http-real",
+        "http-disabled",
+        "off"
+      ],
+      "density": "1440x900 independent SMTP, UI and business artifact; 1920 and 390 standalone mail density lacks direct evidence"
+    },
+    {
+      "task": "M3-T22",
+      "paths": [
+        "/admin/mail/unassigned"
+      ],
+      "chromium": 4,
+      "artifact": 15937953246,
+      "gate": {
+        "http": 404,
+        "navigationEntries": 0,
+        "relatedRequests": 0,
+        "renderedComponent": false
+      },
+      "density": "404 overflow pass in three viewports; hidden business surface not applicable"
+    },
+    {
+      "task": "M3-T23",
+      "paths": [
+        "/admin/models",
+        "/admin/models/new"
+      ],
+      "chromium": 8,
+      "artifact": 15937813613,
+      "report": "admin-legacy-model.json",
+      "redirect": {
+        "allowedHttp": [
+          307,
+          308
+        ],
+        "destination": "/admin/models/new"
+      },
+      "density": "ADMIN/EDITOR desktop D1-D6 pass; mobile applicable D3 and overflow pass"
+    },
+    {
+      "task": "M3-T24",
+      "paths": [
+        "/admin/specs",
+        "/admin/specs/<category>"
+      ],
+      "chromium": 5,
+      "artifact": 15937813613,
+      "report": "admin-legacy-specs-visual.json",
+      "density": "both desktop surfaces D1-D6 pass; mobile applicable D3 and overflow pass"
+    },
+    {
+      "task": "M3-T25",
+      "paths": [
+        "/admin/settings",
+        "/admin/settings?section=org",
+        "image library",
+        "/admin/users"
+      ],
+      "chromium": 3,
+      "artifact": 15937953246,
+      "report": "main/legacy-settings-users.txt; Playwright attachments about-layout, org-layout, users-layout",
+      "density": "per-surface applicable viewport verdict and overflow pass"
+    }
+  ],
+  "releaseGates": {
+    "status": "blocked",
+    "distributionBlocker": "Auth.js next-auth 5.0.0-beta.32 client parseUrl default loopback literal rejected by import-and-scan.sh",
+    "sourceApprovals": [
+      "#388 credential-like scan findings",
+      "#390 source SHA mismatch",
+      "#391 and #392 source SHA/check/approval blockers"
+    ],
+    "productionBackupAndPreviousImage": "unverified",
+    "productionMergeDeployCleanupPurchase": "not executed",
+    "protectedBackupOrSecretsInDelivery": "only public build inputs and sanitized records committed; raw archive and authentication state kept in private staging"
+  },
+  "regression": {
+    "deploymentScriptAssertions": 195,
+    "standaloneAssertions": 3,
+    "opsReportAssertions": 17
+  }
+}
