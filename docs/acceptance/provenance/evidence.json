@@ -1,0 +1,649 @@
+{
+  "task": "M7-T8",
+  "startedAt": "2026-12-05T05:15:18+00:00",
+  "finishedAt": "2026-12-05T05:15:55+00:00",
+  "revision": "3b611b058d149c32679ecf7fdd2c20ff1a7f1421",
+  "sourceUrl": "https://github.com/dawanglaohu/NBshiyan/blob/3b611b058d149c32679ecf7fdd2c20ff1a7f1421/docs/PackJoyU-开发文档/_run/publication-status.json",
+  "sourceRecordedAt": "2026-10-20T02:29:06.522612+00:00",
+  "reviewerApp": "packjoyu-security-reviewer[bot]",
+  "candidates": [
+    {
+      "number": 386,
+      "queriedAt": "2026-12-05T05:15:19+00:00",
+      "url": "https://github.com/dawanglaohu/NBshiyan/pull/386",
+      "recordedHead": "df58d08c9a590f55f1ae5d4a3bf0bd303fa21227",
+      "recordedBaseRef": "main",
+      "recordedHeadRef": "recovery/seo-content-drafts",
+      "filesUrl": "https://github.com/dawanglaohu/NBshiyan/pull/386/files",
+      "checksUrl": "https://github.com/dawanglaohu/NBshiyan/pull/386/checks",
+      "reviewsUrl": "https://api.github.com/repos/dawanglaohu/NBshiyan/pulls/386/reviews",
+      "unmet": [],
+      "mergeCommit": "d3c87674229fb7ed4e1411551e5511b70f93329f",
+      "integratedHead": "df58d08c9a590f55f1ae5d4a3bf0bd303fa21227",
+      "integratedDiff": {
+        "from": "d45b10a370e20b5bf8c9fff9f975811bbe967985",
+        "to": "d3c87674229fb7ed4e1411551e5511b70f93329f",
+        "pathCount": 14,
+        "versionsScanned": 17,
+        "findings": []
+      },
+      "head": "df58d08c9a590f55f1ae5d4a3bf0bd303fa21227",
+      "base": "971b5b46faa0c468fc85372773de612bebd51c3c",
+      "baseRef": "main",
+      "headRef": "recovery/seo-content-drafts",
+      "state": "MERGED",
+      "isDraft": false,
+      "checks": [
+        {
+          "check": "CI/build-and-audit",
+          "result": "SUCCESS",
+          "url": "https://github.com/dawanglaohu/NBshiyan/actions/runs/39357123351/job/118414364359"
+        },
+        {
+          "check": "security-review/gate",
+          "result": "SUCCESS",
+          "url": "https://github.com/dawanglaohu/NBshiyan/actions/runs/39357123430/job/118414364806"
+        },
+        {
+          "check": "CI/e2e",
+          "result": "SUCCESS",
+          "url": "https://github.com/dawanglaohu/NBshiyan/actions/runs/39357123351/job/118414364149"
+        }
+      ],
+      "prDiff": {
+        "from": "971b5b46faa0c468fc85372773de612bebd51c3c",
+        "to": "df58d08c9a590f55f1ae5d4a3bf0bd303fa21227",
+        "pathCount": 14,
+        "versionsScanned": 17,
+        "findings": []
+      },
+      "policyUrl": "https://github.com/dawanglaohu/NBshiyan/blob/971b5b46faa0c468fc85372773de612bebd51c3c/.github/workflows/security-review.yml",
+      "sensitivePaths": 0,
+      "reuseWitness": {
+        "path": "docs/content/articles/cmyk-vs-pantone-packaging.md",
+        "url": "https://github.com/dawanglaohu/NBshiyan/blob/3b611b058d149c32679ecf7fdd2c20ff1a7f1421/docs/content/articles/cmyk-vs-pantone-packaging.md",
+        "linesFromCandidate": 86
+      },
+      "approval": {
+        "status": "not_required",
+        "reviewsRead": 0,
+        "headReviewStates": {},
+        "reviewerHeadReviews": []
+      }
+    },
+    {
+      "number": 387,
+      "queriedAt": "2026-12-05T05:15:23+00:00",
+      "url": "https://github.com/dawanglaohu/NBshiyan/pull/387",
+      "recordedHead": "b8b4990236230984d17b2050199dbad6dcf62e39",
+      "recordedBaseRef": "main",
+      "recordedHeadRef": "publish/recovered-jsonld-security-20261019",
+      "filesUrl": "https://github.com/dawanglaohu/NBshiyan/pull/387/files",
+      "checksUrl": "https://github.com/dawanglaohu/NBshiyan/pull/387/checks",
+      "reviewsUrl": "https://api.github.com/repos/dawanglaohu/NBshiyan/pulls/387/reviews",
+      "unmet": [],
+      "mergeCommit": "76c8ed7cfc3f10141f69dec27e36f9801a735777",
+      "integratedHead": "b8b4990236230984d17b2050199dbad6dcf62e39",
+      "integratedDiff": {
+        "from": "47e979641050bf101a8bf98da30aa283bea923cb",
+        "to": "76c8ed7cfc3f10141f69dec27e36f9801a735777",
+        "pathCount": 2,
+        "versionsScanned": 4,
+        "findings": []
+      },
+      "head": "b8b4990236230984d17b2050199dbad6dcf62e39",
+      "base": "971b5b46faa0c468fc85372773de612bebd51c3c",
+      "baseRef": "main",
+      "headRef": "publish/recovered-jsonld-security-20261019",
+      "state": "MERGED",
+      "isDraft": false,
+      "checks": [
+        {
+          "check": "CI/build-and-audit",
+          "result": "SUCCESS",
+          "url": "https://github.com/dawanglaohu/NBshiyan/actions/runs/39357150934/job/118414455039"
+        },
+        {
+          "check": "security-review/gate",
+          "result": "SUCCESS",
+          "url": "https://github.com/dawanglaohu/NBshiyan/actions/runs/39357150946/job/118414455086"
+        },
+        {
+          "check": "CI/e2e",
+          "result": "SUCCESS",
+          "url": "https://github.com/dawanglaohu/NBshiyan/actions/runs/39357150934/job/118414455090"
+        }
+      ],
+      "prDiff": {
+        "from": "971b5b46faa0c468fc85372773de612bebd51c3c",
+        "to": "b8b4990236230984d17b2050199dbad6dcf62e39",
+        "pathCount": 2,
+        "versionsScanned": 4,
+        "findings": []
+      },
+      "policyUrl": "https://github.com/dawanglaohu/NBshiyan/blob/971b5b46faa0c468fc85372773de612bebd51c3c/.github/workflows/security-review.yml",
+      "sensitivePaths": 0,
+      "reuseWitness": {
+        "path": "src/lib/seo/jsonld/product.ts",
+        "url": "https://github.com/dawanglaohu/NBshiyan/blob/3b611b058d149c32679ecf7fdd2c20ff1a7f1421/src/lib/seo/jsonld/product.ts",
+        "linesFromCandidate": 50
+      },
+      "approval": {
+        "status": "not_required",
+        "reviewsRead": 0,
+        "headReviewStates": {},
+        "reviewerHeadReviews": []
+      }
+    },
+    {
+      "number": 388,
+      "queriedAt": "2026-12-05T05:15:26+00:00",
+      "url": "https://github.com/dawanglaohu/NBshiyan/pull/388",
+      "recordedHead": "222016a4cef8d74fe5831ecccc8d566aae909b2a",
+      "recordedBaseRef": "main",
+      "recordedHeadRef": "recovery/admin-enroll-347",
+      "filesUrl": "https://github.com/dawanglaohu/NBshiyan/pull/388/files",
+      "checksUrl": "https://github.com/dawanglaohu/NBshiyan/pull/388/checks",
+      "reviewsUrl": "https://api.github.com/repos/dawanglaohu/NBshiyan/pulls/388/reviews",
+      "unmet": [
+        "integrated-diff-findings",
+        "pr-diff-findings"
+      ],
+      "mergeCommit": "2e27ef531bc5f686bf653c132a07db43d4a594e1",
+      "integratedHead": "222016a4cef8d74fe5831ecccc8d566aae909b2a",
+      "integratedDiff": {
+        "from": "d3c87674229fb7ed4e1411551e5511b70f93329f",
+        "to": "2e27ef531bc5f686bf653c132a07db43d4a594e1",
+        "pathCount": 15,
+        "versionsScanned": 25,
+        "findings": [
+          {
+            "area": "e2e/",
+            "pathId": "211d31a3309ca6fcd44c07436e58c3e0f25b506e8f74570844c0287056b295ae",
+            "rules": [
+              "credential-assignment"
+            ]
+          },
+          {
+            "area": "tests/",
+            "pathId": "aa51a5a6f0bd28a63ff9294f2c2ecf55d6266662798741dfe3b555ad8637b6a5",
+            "rules": [
+              "credential-assignment"
+            ]
+          },
+          {
+            "area": "tests/",
+            "pathId": "955e68b82da1e107ed631111ed5d89eae67dd4d8dc36aa099a30cd66a74cff5f",
+            "rules": [
+              "credential-assignment"
+            ]
+          },
+          {
+            "area": "tests/",
+            "pathId": "43d1e7294cb6481d22164855103a6e72d0c0e51f5ae2446704c0a85c5b629f25",
+            "rules": [
+              "credential-assignment"
+            ]
+          },
+          {
+            "area": "tests/",
+            "pathId": "120ba8a9a559a85140fbf0737e9195d7dd198c88aedb2cd6aae821185a3fa572",
+            "rules": [
+              "credential-assignment"
+            ]
+          },
+          {
+            "area": "tests/",
+            "pathId": "9804967ce68542b6817c7437242edb9629b60bb39e95715af0b102216b8cf708",
+            "rules": [
+              "credential-assignment"
+            ]
+          }
+        ]
+      },
+      "head": "222016a4cef8d74fe5831ecccc8d566aae909b2a",
+      "base": "971b5b46faa0c468fc85372773de612bebd51c3c",
+      "baseRef": "main",
+      "headRef": "recovery/admin-enroll-347",
+      "state": "MERGED",
+      "isDraft": false,
+      "checks": [
+        {
+          "check": "CI/build-and-audit",
+          "result": "SUCCESS",
+          "url": "https://github.com/dawanglaohu/NBshiyan/actions/runs/39358127789/job/118417630750"
+        },
+        {
+          "check": "security-review/gate",
+          "result": "SUCCESS",
+          "url": "https://github.com/dawanglaohu/NBshiyan/actions/runs/39358127827/job/118417630739"
+        },
+        {
+          "check": "CI/e2e",
+          "result": "SUCCESS",
+          "url": "https://github.com/dawanglaohu/NBshiyan/actions/runs/39358127789/job/118417630998"
+        }
+      ],
+      "prDiff": {
+        "from": "971b5b46faa0c468fc85372773de612bebd51c3c",
+        "to": "222016a4cef8d74fe5831ecccc8d566aae909b2a",
+        "pathCount": 15,
+        "versionsScanned": 25,
+        "findings": [
+          {
+            "area": "e2e/",
+            "pathId": "211d31a3309ca6fcd44c07436e58c3e0f25b506e8f74570844c0287056b295ae",
+            "rules": [
+              "credential-assignment"
+            ]
+          },
+          {
+            "area": "tests/",
+            "pathId": "aa51a5a6f0bd28a63ff9294f2c2ecf55d6266662798741dfe3b555ad8637b6a5",
+            "rules": [
+              "credential-assignment"
+            ]
+          },
+          {
+            "area": "tests/",
+            "pathId": "955e68b82da1e107ed631111ed5d89eae67dd4d8dc36aa099a30cd66a74cff5f",
+            "rules": [
+              "credential-assignment"
+            ]
+          },
+          {
+            "area": "tests/",
+            "pathId": "43d1e7294cb6481d22164855103a6e72d0c0e51f5ae2446704c0a85c5b629f25",
+            "rules": [
+              "credential-assignment"
+            ]
+          },
+          {
+            "area": "tests/",
+            "pathId": "120ba8a9a559a85140fbf0737e9195d7dd198c88aedb2cd6aae821185a3fa572",
+            "rules": [
+              "credential-assignment"
+            ]
+          },
+          {
+            "area": "tests/",
+            "pathId": "9804967ce68542b6817c7437242edb9629b60bb39e95715af0b102216b8cf708",
+            "rules": [
+              "credential-assignment"
+            ]
+          }
+        ]
+      },
+      "policyUrl": "https://github.com/dawanglaohu/NBshiyan/blob/971b5b46faa0c468fc85372773de612bebd51c3c/.github/workflows/security-review.yml",
+      "sensitivePaths": 0,
+      "reuseWitness": {
+        "path": "src/components/admin/users/EnrollLinkPanel.tsx",
+        "url": "https://github.com/dawanglaohu/NBshiyan/blob/3b611b058d149c32679ecf7fdd2c20ff1a7f1421/src/components/admin/users/EnrollLinkPanel.tsx",
+        "linesFromCandidate": 71
+      },
+      "approval": {
+        "status": "not_required",
+        "reviewsRead": 0,
+        "headReviewStates": {},
+        "reviewerHeadReviews": []
+      }
+    },
+    {
+      "number": 389,
+      "queriedAt": "2026-12-05T05:15:31+00:00",
+      "url": "https://github.com/dawanglaohu/NBshiyan/pull/389",
+      "recordedHead": "aff2f8d9a93afb6929e9601aae24b50e504eda0f",
+      "recordedBaseRef": "main",
+      "recordedHeadRef": "recovery/indexnow-shared-endpoint",
+      "filesUrl": "https://github.com/dawanglaohu/NBshiyan/pull/389/files",
+      "checksUrl": "https://github.com/dawanglaohu/NBshiyan/pull/389/checks",
+      "reviewsUrl": "https://api.github.com/repos/dawanglaohu/NBshiyan/pulls/389/reviews",
+      "unmet": [],
+      "mergeCommit": "d45b10a370e20b5bf8c9fff9f975811bbe967985",
+      "integratedHead": "aff2f8d9a93afb6929e9601aae24b50e504eda0f",
+      "integratedDiff": {
+        "from": "76c8ed7cfc3f10141f69dec27e36f9801a735777",
+        "to": "d45b10a370e20b5bf8c9fff9f975811bbe967985",
+        "pathCount": 3,
+        "versionsScanned": 6,
+        "findings": []
+      },
+      "head": "aff2f8d9a93afb6929e9601aae24b50e504eda0f",
+      "base": "971b5b46faa0c468fc85372773de612bebd51c3c",
+      "baseRef": "main",
+      "headRef": "recovery/indexnow-shared-endpoint",
+      "state": "MERGED",
+      "isDraft": false,
+      "checks": [
+        {
+          "check": "CI/build-and-audit",
+          "result": "SUCCESS",
+          "url": "https://github.com/dawanglaohu/NBshiyan/actions/runs/39357632058/job/118416012774"
+        },
+        {
+          "check": "security-review/gate",
+          "result": "SUCCESS",
+          "url": "https://github.com/dawanglaohu/NBshiyan/actions/runs/39357631993/job/118416012354"
+        },
+        {
+          "check": "CI/e2e",
+          "result": "SUCCESS",
+          "url": "https://github.com/dawanglaohu/NBshiyan/actions/runs/39357632058/job/118416012604"
+        }
+      ],
+      "prDiff": {
+        "from": "971b5b46faa0c468fc85372773de612bebd51c3c",
+        "to": "aff2f8d9a93afb6929e9601aae24b50e504eda0f",
+        "pathCount": 3,
+        "versionsScanned": 6,
+        "findings": []
+      },
+      "policyUrl": "https://github.com/dawanglaohu/NBshiyan/blob/971b5b46faa0c468fc85372773de612bebd51c3c/.github/workflows/security-review.yml",
+      "sensitivePaths": 0,
+      "reuseWitness": {
+        "path": "src/lib/seo/indexnow.ts",
+        "url": "https://github.com/dawanglaohu/NBshiyan/blob/3b611b058d149c32679ecf7fdd2c20ff1a7f1421/src/lib/seo/indexnow.ts",
+        "linesFromCandidate": 7
+      },
+      "approval": {
+        "status": "not_required",
+        "reviewsRead": 0,
+        "headReviewStates": {},
+        "reviewerHeadReviews": []
+      }
+    },
+    {
+      "number": 390,
+      "queriedAt": "2026-12-05T05:15:34+00:00",
+      "url": "https://github.com/dawanglaohu/NBshiyan/pull/390",
+      "recordedHead": "362c0c148664792113c6c1f0e3895ab6de5b6ba5",
+      "recordedBaseRef": "main",
+      "recordedHeadRef": "recovery/translation-source-drafts",
+      "filesUrl": "https://github.com/dawanglaohu/NBshiyan/pull/390/files",
+      "checksUrl": "https://github.com/dawanglaohu/NBshiyan/pull/390/checks",
+      "reviewsUrl": "https://api.github.com/repos/dawanglaohu/NBshiyan/pulls/390/reviews",
+      "unmet": [
+        "source-head-mismatch"
+      ],
+      "mergeCommit": "51113b0a3a7ada89fa4e30a84ebe41aa12e30251",
+      "integratedHead": "34562490f41f400ba2742389de302e231f9d306e",
+      "integratedDiff": {
+        "from": "2e27ef531bc5f686bf653c132a07db43d4a594e1",
+        "to": "51113b0a3a7ada89fa4e30a84ebe41aa12e30251",
+        "pathCount": 101,
+        "versionsScanned": 101,
+        "findings": []
+      },
+      "head": "34562490f41f400ba2742389de302e231f9d306e",
+      "base": "971b5b46faa0c468fc85372773de612bebd51c3c",
+      "baseRef": "main",
+      "headRef": "recovery/translation-source-drafts",
+      "state": "MERGED",
+      "isDraft": false,
+      "checks": [
+        {
+          "check": "CI/build-and-audit",
+          "result": "SUCCESS",
+          "url": "https://github.com/dawanglaohu/NBshiyan/actions/runs/39778072577/job/119821999124"
+        },
+        {
+          "check": "security-review/gate",
+          "result": "SUCCESS",
+          "url": "https://github.com/dawanglaohu/NBshiyan/actions/runs/39778072710/job/119821999252"
+        },
+        {
+          "check": "CI/e2e",
+          "result": "SUCCESS",
+          "url": "https://github.com/dawanglaohu/NBshiyan/actions/runs/39778072577/job/119821998557"
+        }
+      ],
+      "prDiff": {
+        "from": "971b5b46faa0c468fc85372773de612bebd51c3c",
+        "to": "34562490f41f400ba2742389de302e231f9d306e",
+        "pathCount": 101,
+        "versionsScanned": 101,
+        "findings": []
+      },
+      "policyUrl": "https://github.com/dawanglaohu/NBshiyan/blob/971b5b46faa0c468fc85372773de612bebd51c3c/.github/workflows/security-review.yml",
+      "sensitivePaths": 0,
+      "reuseWitness": {
+        "path": "docs/translations/recovered-20261019/source-manifest.json",
+        "url": "https://github.com/dawanglaohu/NBshiyan/blob/3b611b058d149c32679ecf7fdd2c20ff1a7f1421/docs/translations/recovered-20261019/source-manifest.json",
+        "linesFromCandidate": 592
+      },
+      "approval": {
+        "status": "not_required",
+        "reviewsRead": 0,
+        "headReviewStates": {},
+        "reviewerHeadReviews": []
+      }
+    },
+    {
+      "number": 391,
+      "queriedAt": "2026-12-05T05:15:43+00:00",
+      "url": "https://github.com/dawanglaohu/NBshiyan/pull/391",
+      "recordedHead": "a6fcbbd8789c97840ff470a59389dadc6dc18b20",
+      "recordedBaseRef": "main",
+      "recordedHeadRef": "recovery/i18n-phase0",
+      "filesUrl": "https://github.com/dawanglaohu/NBshiyan/pull/391/files",
+      "checksUrl": "https://github.com/dawanglaohu/NBshiyan/pull/391/checks",
+      "reviewsUrl": "https://api.github.com/repos/dawanglaohu/NBshiyan/pulls/391/reviews",
+      "unmet": [
+        "source-head-mismatch",
+        "nonpassing-check",
+        "required-approval-missing"
+      ],
+      "mergeCommit": "7ac5812dcfd3856fa7730f21b6b527ca9e64172a",
+      "integratedHead": "9ebf3c954d324ff108829860e94dd8a74c16e08b",
+      "integratedDiff": {
+        "from": "f50f621d6556f3403606e7ed803341764b3f6549",
+        "to": "7ac5812dcfd3856fa7730f21b6b527ca9e64172a",
+        "pathCount": 38,
+        "versionsScanned": 60,
+        "findings": []
+      },
+      "head": "9ebf3c954d324ff108829860e94dd8a74c16e08b",
+      "base": "2e27ef531bc5f686bf653c132a07db43d4a594e1",
+      "baseRef": "main",
+      "headRef": "recovery/i18n-phase0",
+      "state": "MERGED",
+      "isDraft": false,
+      "checks": [
+        {
+          "check": "security-review/gate",
+          "result": "FAILURE",
+          "url": "https://github.com/dawanglaohu/NBshiyan/actions/runs/39779144455/job/119825604556"
+        },
+        {
+          "check": "CI/build-and-audit",
+          "result": "SUCCESS",
+          "url": "https://github.com/dawanglaohu/NBshiyan/actions/runs/39779144450/job/119825605188"
+        },
+        {
+          "check": "CI/e2e",
+          "result": "SUCCESS",
+          "url": "https://github.com/dawanglaohu/NBshiyan/actions/runs/39779144450/job/119825605327"
+        }
+      ],
+      "prDiff": {
+        "from": "2e27ef531bc5f686bf653c132a07db43d4a594e1",
+        "to": "9ebf3c954d324ff108829860e94dd8a74c16e08b",
+        "pathCount": 38,
+        "versionsScanned": 60,
+        "findings": []
+      },
+      "policyUrl": "https://github.com/dawanglaohu/NBshiyan/blob/2e27ef531bc5f686bf653c132a07db43d4a594e1/.github/workflows/security-review.yml",
+      "sensitivePaths": 2,
+      "reuseWitness": {
+        "path": "src/components/cms/cmsPages.tsx",
+        "url": "https://github.com/dawanglaohu/NBshiyan/blob/3b611b058d149c32679ecf7fdd2c20ff1a7f1421/src/components/cms/cmsPages.tsx",
+        "linesFromCandidate": 5
+      },
+      "approval": {
+        "status": "missing",
+        "reviewsRead": 0,
+        "headReviewStates": {},
+        "reviewerHeadReviews": []
+      }
+    },
+    {
+      "number": 392,
+      "queriedAt": "2026-12-05T05:15:49+00:00",
+      "url": "https://github.com/dawanglaohu/NBshiyan/pull/392",
+      "recordedHead": "2422c7b88d11b35ae56d90b3b418a8aebec0fec7",
+      "recordedBaseRef": "main",
+      "recordedHeadRef": "publish/recovered-sanity-signatures-20261019",
+      "filesUrl": "https://github.com/dawanglaohu/NBshiyan/pull/392/files",
+      "checksUrl": "https://github.com/dawanglaohu/NBshiyan/pull/392/checks",
+      "reviewsUrl": "https://api.github.com/repos/dawanglaohu/NBshiyan/pulls/392/reviews",
+      "unmet": [
+        "integrated-diff-findings",
+        "source-head-mismatch",
+        "nonpassing-check",
+        "pr-diff-findings",
+        "required-approval-missing"
+      ],
+      "mergeCommit": "510cf8dc833b6a9ef54c1f103662b8224b2bf77d",
+      "integratedHead": "ff4411b9a29c4361157a2a092001e125d66d3252",
+      "integratedDiff": {
+        "from": "7ac5812dcfd3856fa7730f21b6b527ca9e64172a",
+        "to": "510cf8dc833b6a9ef54c1f103662b8224b2bf77d",
+        "pathCount": 11,
+        "versionsScanned": 18,
+        "findings": [
+          {
+            "area": "deploy/",
+            "pathId": "746a808efd0c3989d507848ad9cfd53cf95dd69847712e171bf25d622f9d4798",
+            "rules": [
+              "credential-uri"
+            ]
+          },
+          {
+            "area": "tests/",
+            "pathId": "b0d3c069ac56f4a2b26242c50cbe5cd0183c89503b7cf4a9b22587f866a9ef20",
+            "rules": [
+              "credential-assignment"
+            ]
+          },
+          {
+            "area": "tests/",
+            "pathId": "f1b07da7c68f582ff9c07935066c67b809db6a43094096e22f249ab6ccac0c04",
+            "rules": [
+              "credential-assignment"
+            ]
+          },
+          {
+            "area": "tests/",
+            "pathId": "7092994871e037e6039de148ccc50a7fb43077d914a8efac75ffb0e83218a96e",
+            "rules": [
+              "credential-assignment"
+            ]
+          }
+        ]
+      },
+      "head": "ff4411b9a29c4361157a2a092001e125d66d3252",
+      "base": "971b5b46faa0c468fc85372773de612bebd51c3c",
+      "baseRef": "main",
+      "headRef": "publish/recovered-sanity-signatures-20261019",
+      "state": "MERGED",
+      "isDraft": false,
+      "checks": [
+        {
+          "check": "security-review/gate",
+          "result": "FAILURE",
+          "url": "https://github.com/dawanglaohu/NBshiyan/actions/runs/39778693316/job/119824109435"
+        },
+        {
+          "check": "security-review/gate",
+          "result": "FAILURE",
+          "url": "https://github.com/dawanglaohu/NBshiyan/actions/runs/39781792053/job/119834625844"
+        },
+        {
+          "check": "security-review/gate",
+          "result": "FAILURE",
+          "url": "https://github.com/dawanglaohu/NBshiyan/actions/runs/39784461359/job/119843839723"
+        },
+        {
+          "check": "security-review/gate",
+          "result": "FAILURE",
+          "url": "https://github.com/dawanglaohu/NBshiyan/actions/runs/39785430181/job/119847235404"
+        },
+        {
+          "check": "CI/build-and-audit",
+          "result": "SUCCESS",
+          "url": "https://github.com/dawanglaohu/NBshiyan/actions/runs/39778693277/job/119828219189"
+        },
+        {
+          "check": "CI/e2e",
+          "result": "SUCCESS",
+          "url": "https://github.com/dawanglaohu/NBshiyan/actions/runs/39778693277/job/119828222260"
+        }
+      ],
+      "prDiff": {
+        "from": "971b5b46faa0c468fc85372773de612bebd51c3c",
+        "to": "ff4411b9a29c4361157a2a092001e125d66d3252",
+        "pathCount": 11,
+        "versionsScanned": 18,
+        "findings": [
+          {
+            "area": "deploy/",
+            "pathId": "746a808efd0c3989d507848ad9cfd53cf95dd69847712e171bf25d622f9d4798",
+            "rules": [
+              "credential-uri"
+            ]
+          },
+          {
+            "area": "tests/",
+            "pathId": "b0d3c069ac56f4a2b26242c50cbe5cd0183c89503b7cf4a9b22587f866a9ef20",
+            "rules": [
+              "credential-assignment"
+            ]
+          },
+          {
+            "area": "tests/",
+            "pathId": "f1b07da7c68f582ff9c07935066c67b809db6a43094096e22f249ab6ccac0c04",
+            "rules": [
+              "credential-assignment"
+            ]
+          },
+          {
+            "area": "tests/",
+            "pathId": "7092994871e037e6039de148ccc50a7fb43077d914a8efac75ffb0e83218a96e",
+            "rules": [
+              "credential-assignment"
+            ]
+          }
+        ]
+      },
+      "policyUrl": "https://github.com/dawanglaohu/NBshiyan/blob/971b5b46faa0c468fc85372773de612bebd51c3c/.github/workflows/security-review.yml",
+      "sensitivePaths": 2,
+      "reuseWitness": {
+        "path": "src/app/api/sanity/revalidate/route.ts",
+        "url": "https://github.com/dawanglaohu/NBshiyan/blob/3b611b058d149c32679ecf7fdd2c20ff1a7f1421/src/app/api/sanity/revalidate/route.ts",
+        "linesFromCandidate": 11
+      },
+      "approval": {
+        "status": "missing",
+        "reviewsRead": 3,
+        "headReviewStates": {
+          "COMMENTED": 3
+        },
+        "reviewerHeadReviews": []
+      }
+    }
+  ],
+  "releaseCopies": {
+    "scope": "public/",
+    "trackedPaths": 105,
+    "filesScanned": 105,
+    "extraPaths": 0,
+    "missingPaths": 0,
+    "mediaManifest": "docs/acceptance/visitor-media/runtime-media.json",
+    "manifestEntries": 10,
+    "matchingDigests": 10,
+    "findings": [],
+    "unmet": []
+  },
+  "unmet": [],
+  "evidenceStatus": "unmet"
+}
