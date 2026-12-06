@@ -1,0 +1,13 @@
+diff --git a/lib/client.js b/lib/client.js
+--- a/lib/client.js
++++ b/lib/client.js
+@@ -76,7 +76,8 @@ export function now() {
+  * @internal
+  */
+ export function parseUrl(url) {
+-    const defaultUrl = new URL("http://localhost:3000/api/auth");
++    const defaultOrigin = process.browser ? window.location.origin : "http://localhost:3000";
++    const defaultUrl = new URL("/api/auth", defaultOrigin);
+     if (url && !url.startsWith("http")) {
+         url = `https://${url}`;
+     }

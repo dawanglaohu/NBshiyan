@@ -186,7 +186,11 @@ async function real(page: Page, info: TestInfo, report: Record<string, unknown>)
   check(status.status() === 200 && (await status.json()).status === 'SENT', 'MAIL_SUCCESS_STATUS_HTTP');
   check((await getThread(page.request, created.id)).items.some((message) => message.id === success.id && message.status === 'SENT'), 'MAIL_SUCCESS_THREAD');
   await page.reload();
-  await expect(page.locator(`article.ml-msg[data-id="${success.id}"]`)).toContainText(subject);
+  const sentMessage = page.locator(`article.ml-msg[data-id="${success.id}"]`);
+  await expect(sentMessage).toContainText(subject);
+  const threadWidth = await page.locator('.ml-thread').evaluate(element => element.clientWidth);
+  const messageWidth = await sentMessage.evaluate(element => element.getBoundingClientRect().width);
+  expect(Math.abs(threadWidth - messageWidth)).toBeLessThanOrEqual(1);
   await frame(page, info, 'success-persisted', report);
 
   const preFailure = await stats(page.request);
@@ -252,6 +256,12 @@ function assertBoxesInViewport(boxes: Array<ViewportBox | null>) {
 
 async function showDisabledComposer(page: Page, report: Record<string, unknown>) {
   const composer = page.getByRole('region', { name: '回复客户', exact: true });
+  for (const field of ['主题', '正文']) {
+    await expect(composer.getByLabel(field, { exact: true })).toHaveCSS('color', 'rgb(0, 0, 0)');
+  }
+  const subjectLabel = composer.locator('label[for="ml-subj"]');
+  await expect(subjectLabel).toHaveCSS('font-size', '14px');
+  await expect(subjectLabel).toHaveCSS('line-height', '20px');
   const region = await composer.boundingBox();
   const frame = { regionHeight: region?.height ?? null, fitsViewport: !!region && region.height <= VIEWPORT.height, banner: null as ViewportBox | null, send: null as ViewportBox | null };
   report.disabledFrame = frame;
