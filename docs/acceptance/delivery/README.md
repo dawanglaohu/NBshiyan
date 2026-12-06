@@ -1,55 +1,44 @@
 # M7-T9 分发与隔离恢复验收
 
-验收基线为主干 `87dc5d2b03d8125d660b8ec165aa45fa3f9950f9`。发布判断以[交付证据](evidence.json)的逐项结果为准。GitHub 同一 SHA 的记录包括应用构建、PG17、Chromium 和独立邮件验收。[CI 运行](https://github.com/dawanglaohu/NBshiyan/actions/runs/47527649681)
+**隔离交付验收通过。** 主干基线为 `26e488e2360a34c1d3bf2f37fd8f4d8819d79cb4`。原导入器通过双镜像扫描并提升候选，候选和固定旧镜像均读回了同一恢复账号。本次未提供可核验的生产备份，清单将该来源登记为 `not_connected`。生产上一版镜像身份仍待核验。[机器可读证据](evidence.json) · [主干 CI](https://github.com/dawanglaohu/NBshiyan/actions/runs/47668589521)
 
-**分发门禁阻断。** 原导入器确认了两个镜像的 manifest、SHA、平台、revision 和公开参数，两镜像在隔离秘密值扫描中均为零命中。发布检查在 `static/chunks/7236-c45d4507c659cb68.js` 命中 `http://localhost:3000/api/auth`。该字面量来自锁定的 `next-auth@5.0.0-beta.32` 的 `parseUrl` 默认值。导入器退出 1，按原规则移除了加载标签。上游客户端产物修复合入 `main` 后，以该 SHA 重跑原导入器。取得已通过扫描的候选镜像 ID 后，在同一恢复库验收实际回退。
+## 镜像、schema 与回退
 
-独立 schema 演练复用原备份和 `schema_sync` 步骤，81 条 SQL 通过加法计划门禁，`db push` 后漂移为零。真实备份在一次性 PG17 恢复后读回同一账号，旧 cookie 返回 401。上一版镜像在该恢复库上启动，`/api/health` 和 `/en` 返回 200，匿名后台账号查询返回 401。候选的原导入拒绝使正式回退切换无法完成。
+| 检查 | 实测结果 |
+|---|---|
+| 构建与导入 | `git archive` 归档头与主干 SHA 一致。runner、migrate 均为 `linux/amd64`。包 SHA-256 为 `939d35ea312867299c86007f4a5715ef883230986323249816ec6ac789e2d8d8`。原 `deploy/import-and-scan.sh` 退出 0，归档内容、镜像 ID、平台、revision、公开参数及两镜像秘密值扫描均通过。 |
+| Schema | 从历史 14 表 fixture 开始，部署前备份完成。锁定的 migrate 镜像生成 81 条加法语句，原 `plan_problems` 放行，`db push --skip-generate` 后漂移退出 0。 |
+| Standalone | 用只读运行的候选 ID 启动。Chromium 实测首页白底、黑字、2px 黑边、0 圆角、无阴影。同意后点击目录，服务端确认了该次 `/en/products` 的 `page_view`。TLS 入口和应用均在本机隔离环境。 |
+| 备份恢复 | 从已登录的合成管理员与已收到分析事件的源库制作真实归档。一次性 PG17 执行单事务恢复，源库与恢复库业务行摘要一致，恢复库漂移退出 0。 |
+| 凭据与实际切换 | 恢复库投入服务前，在一个事务中使旧凭据失效。候选上旧 cookie 返回 401，新登录读回同一账号。停候选并启动固定旧镜像后，旧 cookie 仍为 401，恢复后会话读取同一账号返回 200，正常退出后返回 401。两侧数据库 OID 均为 `17758`。 |
+| E-65 | `deploy/ops-report.py --source backup` 上报后，通过管理员 `GET /api/admin/stats?sources=backup` 核对。只有归档时为 `not_connected/unavailable`。绑定完成元数据后为 `ok/partial`。同档验证后为 `ok/full`。后两次均显示归档完成时间 `2026-12-06T16:03:21.109Z`。 |
 
-## 第 1 轮返工（PR #613）
-
-- **R1 `blocked`。** 复查远端 `main` 仍为 `87dc5d2b03d8125d660b8ec165aa45fa3f9950f9`。该 SHA 的归档锁定了含同一默认 URL 的 Auth.js 版本。原导入退出 1 的结果继续生效，原扫描规则保留。当前没有解决该命中的已审主干输入，因此本轮没有新的导入退出 0、候选镜像或发布链回执。 [原导入证据](evidence.json) · [主干提交](https://github.com/dawanglaohu/NBshiyan/commit/87dc5d2b03d8125d660b8ec165aa45fa3f9950f9)
-- **R2 `blocked`。** 上一个已审版本 `1fdbbd3a` 的镜像在恢复库上独立启动过。候选尚未通过导入，因此没有本轮实际切换前后的镜像对、业务读取或失效凭据结果。生产 `previous` 身份仍未核验。 [原恢复与旧镜像证据](evidence.json)
-- **R3 已补证，视觉检查有未通过项。** 同一 `87dc5d2b` 的 standalone 用真实后台会话读取隔离库中的合成旧记录，邮件配置和往来邮件接口均返回 200。1920×1080 回复框通过 D1–D6，往来记录区的 D6 量得 920px 内部空带，高于 258px 上限。390×844 两区通过适用的 D3。两个尺寸的页面与邮件区域横向溢出均为 0。两个尺寸的主题与正文文字实测 `rgb(28, 28, 28)`，主题标签为 `13px` 且行高为 `normal`。模板把 `.ml` 和 `.ml-compose` 放在同一元素，邮件样式中的后代选择器未命中。 [两档计算样式与探针](r1-evidence.json) · [桌面往来记录](r1-mail/1920x1080-thread.png) · [桌面回复框](r1-mail/1920x1080-composer.png) · [手机往来记录](r1-mail/390x844-thread.png) · [手机回复框](r1-mail/390x844-composer.png)
-
-R3 使用既有 `http` 模式，发送保持禁用。两档新证据用于视觉和只读链路，1440×900 的同 SHA 业务报告记录实际 SMTP、451 重试与 off 回退。复跑的 off 运行时读取旧记录，邮件配置和往来接口仍为 404，回复框隐藏。未归类邮件仍返回 404，模型入口仍返回 307 到 `/admin/models/new`。本轮 Chromium 取得两条 HTTP 视觉失败与一条 off 回退通过，均无跳过或重试。 [1440×900 业务产物](https://github.com/dawanglaohu/NBshiyan/actions/runs/47527649681/artifacts/15936287072)
-
-复跑 R3 时将同一 SHA 的 standalone 以 `http` 邮件模式构建，通过 `M7T9_MAIL_LAYOUT=1 GITHUB_SHA=<archived-sha> NEXT_PUBLIC_ADMIN_MAIL=http pnpm test:e2e e2e/delivery-smoke.spec.ts` 运行两档测量。`DATABASE_URL` 指向本机一次性 `m7t9_r1_mail`，Turnstile 接到既有隔离测试服务。用 `NEXT_PUBLIC_ADMIN_MAIL=off` 重启后运行相同命令复核回退。Playwright 附件保留四张原生尺寸 PNG 和三条脱敏 JSON。
-
-## 分发与恢复
-
-| 验收项 | 复核入口 |
-| --- | --- |
-| 1．镜像、schema、standalone | 对照证据的 `distribution`、`schema` 和 `standalone`。由任务工作树核对完整 main SHA，再用 `git archive` 导出到任务 planning 的 `build-source`。沿 `deploy/build-offbox.sh` 的白名单、固定 BuildKit、两个 target、镜像检查和打包段执行。导入从 `deploy/import-and-scan.sh` 的 manifest 段开始，Git 祖先、归档身份与源文件校验在外层完成。 |
-| 2．恢复、回退与 E-65 | 对照 `restore`、`rollback` 和 `backupReporting`。在任务专用 PostgreSQL 上验证 custom-format dump、事务恢复、业务行摘要及真实应用读取。`pg_restore --list` 只检查档案目录。备份完成时间与恢复验证元数据须绑定同一档案，缺少可信来源时由报告器和统计接口显示 `not_connected`。 |
-| 3．集成终验与交付边界 | 对照 `integration` 和 `releaseGates`。备份、凭据、原始日志和受保护资产留在隔离环境。恢复候选的现有来源与批准缺项见 [M7-T8](../provenance/README.md)。 |
-| 4．旧业务逐页复核 | 对照下表的页面和 `legacyPages` 中的证据。以成功的首轮具名测试和实际产物为依据。两种桌面视口核 D1–D6，手机核适用项和横向溢出。 |
+候选应用 ID 为 `sha256:0097748f6a416cf17a305993667b65c4fc60e7e4c8d3432cc599db0d9ce10f71`，固定旧镜像 ID 为 `sha256:aaa3bdd8206a2552b67bce77dfe1025c9811844a9b6c0773283ceb006dce9c82`，旧镜像源码为 `1fdbbd3afa6e318a811063cb8f9da9a5338619c7`。两次启动使用不同容器、相同恢复数据库和相同凭据配置。完整版本、实际 ID、归档摘要、命令、回执与时间见[交付证据](evidence.json)。
 
 ## 旧业务页面
 
-| 任务 | 页面或区域 | 同 SHA 证据与业务结果 |
-| --- | --- | --- |
-| M3-T21 | 询盘列表、详情、备注表单 | 9 条 Chromium 通过。三尺寸列表、详情和表单的适用密度项及 overflow 通过。过滤、翻页、日期、状态、分配、备注与刷新持久，另有角色拒绝、错误和匿名化路径。 |
-| M3-T21 | 询盘详情内的往来邮件 | 1440×900 的 `http-real`、`http-disabled`、`off` 分别通过 1 条，包含 SMTP 实发、451 重试和关闭回退。1920×1080 与 390×844 的逐区样式、密度和溢出见第 1 轮 R3。 |
-| M3-T22 | 未归类邮件 | 4 条门禁用例通过。1920×1080、1440×900、390×844 均为 404、无横向溢出。侧栏入口、相关请求和实际组件均为零，受门禁保护的业务面无适用密度项。 |
-| M3-T23 | `/admin/models` → `/admin/models/new`，模型上传、检查、预览、确认发布 | 8 条 Chromium 通过。ADMIN/EDITOR 的三尺寸实测与两条宽屏粗指针用例。模型面包屑仍重定向到上传页。上传、GLB 请求、检查阻断、排序、二次确认和发布均走原入口。模型各工作区在桌面 D1–D6 通过，手机适用项和 overflow 通过。 |
-| M3-T24 | 规格列表、品类编辑器 | 5 条 Chromium 通过。列表和编辑器两档桌面 D1–D6 通过，手机适用项和 overflow 通过。ADMIN/EDITOR 可读写，SALES 页面 404、接口 403。八键 PUT、GET、刷新与无效 MOQ 拒绝有独立证据。 |
-| M3-T25 | `/admin/settings`、`/admin/settings?section=org`、图片库、`/admin/users` | 3 条具名 E-110 用例在三尺寸首次通过。覆盖设置页面和账号表的适用密度、CSS、焦点、保存与冲突。账号恢复仍从现有验证动作进入。 |
+| 任务与页面 | 同一主干 SHA 的验证 |
+|---|---|
+| M3-T21 询盘列表、详情、备注 | 9 个 Chromium 用例。过滤、分页、状态、分配、备注、角色限制和匿名化沿原业务 API。两档桌面和手机的适用密度、overflow 均通过。[视觉产物](https://github.com/dawanglaohu/NBshiyan/actions/runs/47668589521/artifacts/15998160939) |
+| M3-T21 详情内往来邮件、回复框 | 1920×1080 的往来记录 D6 空白带为 0px，上限 258px。390×844 两区 D3 通过，两档页面和区域 overflow 为 0。主题与正文为黑色，标签为 14px/20px。1440×900 的真实发送、451 后手动重试、禁发和 off 回退在独立 SMTP 作业通过。[邮件业务产物](https://github.com/dawanglaohu/NBshiyan/actions/runs/47668589521/artifacts/15995523299) |
+| M3-T22 未归类邮件 | 三尺寸及门禁共 4 例。未归类入口隐藏，直达 404，无相关请求。关闭页面不参与业务区域密度判定。[浏览器报告](https://github.com/dawanglaohu/NBshiyan/actions/runs/47668589521/artifacts/15997517848) |
+| M3-T23 模型上传和预览 | 8 例。两角色的上传、检查、预览、确认发布与宽屏触控通过。`/admin/models` 实测 307 到 `/admin/models/new`。[视觉产物](https://github.com/dawanglaohu/NBshiyan/actions/runs/47668589521/artifacts/15998160939) |
+| M3-T24 规格列表、品类编辑器 | 5 例。角色访问、八键 PUT/GET、刷新持久和无效 MOQ 拒绝通过，列表/编辑器三档适用密度和溢出通过。[视觉产物](https://github.com/dawanglaohu/NBshiyan/actions/runs/47668589521/artifacts/15998160939) |
+| M3-T25 站点设置、组织设置、图片库、账号表 | E-110 三档均通过，覆盖布局、焦点、保存及冲突。[具名结果](https://github.com/dawanglaohu/NBshiyan/actions/runs/47668589521/artifacts/15997517848) |
 
-具名测试与下载产物均来自上述 head。使用 `gh run view 47527649681 --log` 核对测试执行，用 `gh run download 47527649681 --dir <planning>/artifacts` 获取 JSON、PNG、录像与阶段记录。[浏览器作业](https://github.com/dawanglaohu/NBshiyan/actions/runs/47527649681/job/145697655722) · [邮件作业](https://github.com/dawanglaohu/NBshiyan/actions/runs/47527649681/job/145697655904)
+邮件桌面截图见[往来记录](mail-after/1920x1080-thread.png)与[回复框](mail-after/1920x1080-composer.png)。手机截图见[往来记录](mail-after/390x844-thread.png)与[回复框](mail-after/390x844-composer.png)。合成历史邮件用于真实读取与渲染，发送保持禁用。SMTP 业务证据来自同一 SHA 的独立作业。
 
-## 冒烟入口
+## 集成覆盖与生产边界
 
-从已经应用 schema 的本机隔离数据库启动 standalone。沿 17 节 E2E 环境配置运行 `M7T9_DELIVERY_SMOKE=1 pnpm test:e2e e2e/delivery-smoke.spec.ts --project=chromium`。用例读取健康接口和首页计算样式，由可见按钮取得同意，随后点击目录链接并核对真实 `page_view` 的服务端确认。Playwright 附件 `delivery-smoke` 保存样式、HTTP 状态和该次事件 ID。
+访客媒体、产品咨询、后台收件、会话、恢复、再授权、分析和旧业务逐页证据均绑定主干 `26e488e2360a`。运维补跑覆盖备份来源状态、服务重启后的 cron 消费与受保护角色拒绝。专用咨询 disabled-load 和 lost-response/TLS 变体沿用 M7-T4 历史证据。同头用例、对应产物和未完成项见[集成清单](evidence.json)。
 
-## 隔离演练命令
+生产部署仍需核验实际备份、上一版镜像及 M7-T8 的来源批准。演练使用一次性数据库、隔离 Docker 引擎与本机 HTTPS 转发。备份、密钥、会话和原始认证日志均留在隔离环境。[来源与批准](../provenance/README.md)
 
-在任务工作树运行 `git merge-base --is-ancestor "$PIN_SHA" origin/main`，将 `git archive --format=tar "$PIN_SHA"` 输出到 planning，用 `git get-tar-commit-id` 核归档身份，再解到 `build-source`。用 `sha256sum` 核对 Dockerfile、`.dockerignore`、BuildKit 配置、部署脚本和 schema。主候选和回退版本均从同一已有仓库的归档构建。
+## 复跑入口
 
-- 在专用 Docker socket 上执行 `build-offbox.sh` 的公开参数检查、Dockerfile 与 BuildKit pin、两个 `docker buildx build --platform linux/amd64 --pull --load --provenance=false --sbom=false` target、镜像预检及打包段。保留脚本原有 revision 和 build-arg 标签，归档由 `docker save`、`zstd` 和 `sha256sum` 生成。使用 `import-and-scan.sh` 从 manifest 检查开始的原子步骤校验和导入。在隔离引擎里确认目标镜像 tag 缺失后执行导入，证明实际由分发包恢复镜像。
-- 架构升级使用 `deploy.sh` 的 `schema_sync`，从部署目录调用 `backup-postgres.sh pre-deploy`。锁定 migrate 镜像运行 `prisma migrate diff --from-schema-datasource prisma/schema.prisma --to-schema-datamodel prisma/schema.prisma --script`，经 `deploy/plan-check.sh` 的 `plan_problems` 判定后执行 `prisma db push --skip-generate --schema prisma/schema.prisma`，随后同向 diff 加 `--exit-code`。候选通过导入后才可进入此步骤。
-- 带合成业务数据的恢复演练使用 `pg_dump -Fc -Z 6 --no-owner`，先经 `pg_restore --list` 验档案目录，再执行 `pg_restore --exit-on-error --single-transaction --no-owner -d <fresh-isolated-db>`。比对有序业务行的 SHA-256 与目标库的 Prisma 漂移，按一次事务使旧凭据失效，再以 Linux standalone 读取恢复库。对同一归档用 `python3 deploy/ops-report.py --source backup` 实际上报，在经过 Auth.js 登录的 `/api/admin/stats?sources=backup` 检查结果。
+1. 在当前任务工作树核对完整 SHA 已合入主干，以 `git archive --format=tar` 导出至 planning 的 `build-source`，用 `git get-tar-commit-id`、干净索引和源文件摘要核对归档。沿 `deploy/build-offbox.sh` 已审公开参数、BuildKit、双 target、预检和打包步骤执行。清除本次预检留下的 SHA 标签后，以原 `deploy/import-and-scan.sh` 校验并导入分发包。
+2. 在隔离 PG17 执行原 `deploy.sh` 的 `schema_sync`，使用导入通过的 migrate 镜像。顺序为 `backup-postgres.sh pre-deploy`、Prisma diff、`plan_problems`、`prisma db push --skip-generate`、同向 diff 加 `--exit-code`。
+3. 从有真实业务读取和分析回执的数据库执行 `deploy/backup-postgres.sh daily`。对同一归档执行 `pg_restore --list` 和 `pg_restore --exit-on-error --single-transaction --no-owner -d <fresh-db>`。比对有序业务行摘要。在恢复库完成会话版本提升、设备/恢复会话撤销、一次性材料核销。依次运行候选和固定旧镜像，核对健康、相同账号与旧凭据。
+4. 独立的本机 standalone 使用 17 节 E2E 配置。以 `M7T9_DELIVERY_SMOKE=1 pnpm test:e2e e2e/delivery-smoke.spec.ts` 核首页和真实事件。用 `M7T9_MAIL_LAYOUT=1 GITHUB_SHA=<sha> NEXT_PUBLIC_ADMIN_MAIL=http pnpm test:e2e e2e/delivery-smoke.spec.ts --project=chromium` 运行邮件两档，再以 `off` 重启复核关闭行为。邮件视觉用例限定本机一次性 `m7t9_r1_mail` 数据库。
 
-启动检查使用 `STANDALONE_TEST=1 node --import tsx --test tests/standalone-start.test.ts`。运维回归在一次性库运行 `M6T3_REQUIRE_DATABASE=true M6T3_TEST_DATABASE_URL=<isolated-pg-url> node --import tsx --test tests/ops-report.test.ts`。目录、仓库外归档和恢复验证时间的口径见 [18 节](../../PackJoyU-开发文档/04-执行/18-部署与运维.md)。本次导入阻断后的独立 schema 演练使用归档中的锁定 Prisma CLI `6.19.3`，正式候选迁移仍待导入门禁通过。
-
-备份恢复会带回旧会话版本和一次性材料。恢复数据库投入服务前先使受影响的设备、恢复会话、grant、permit、challenge 和一次性恢复材料失效，再验证新登录。旧版本若缺当前设备和版本守卫，后台继续维护关闭。生产操作须依据获准的目标镜像、备份与凭据处置记录。
+修复前的 `87dc5d2b` 导入及旧镜像诊断见[原始分发记录](https://github.com/dawanglaohu/NBshiyan/blob/662661a9f9ccdc41e578def333407f826817bdf4/docs/acceptance/delivery/evidence.json)。原始视觉失败、截图校验和与关闭回退见[历史实测](r1-evidence.json)。

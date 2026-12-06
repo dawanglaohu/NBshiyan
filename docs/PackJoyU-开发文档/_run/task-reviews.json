@@ -1248,11 +1248,11 @@
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
     "contractHash": "40fcb9cc057c3cbb4594a1dfe2a4b20d177e8a7798c18eda38f4d05ecc4c188e",
     "evidence": [
-      "19-模块任务拆分.md:95 和 18-部署与运维.md:143 要求从已审 main 的归档执行原导入、schema 与同库恢复/回退。当前契约字段与上一轮相同，R1/R2 仍依赖已通过导入的候选。",
-      "13-边界问题与异常处理.md:71、17-测试策略.md:44、任务笔记 M7-T9.md:30 对应 E-65 和同 head 真实证据。M7-T8、M3-T21 至 T25 的输入、有效路径与业务入口延续既有契约。",
-      "R3 两档已记录真实样式和密度，docs/acceptance/delivery/r1-evidence.json:41 与 e2e/delivery-smoke.spec.ts:209 对应实测及断言。登记的是契约复核，发布与视觉阻断保留。"
+      "19 节 M7-T9、18-部署与运维.md:143 和 17 节浏览器方法对应已审 main 26e488e2360a34c1d3bf2f37fd8f4d8819d79cb4。真实双镜像经原导入器退出 0，既有 schema_sync 完成备份、加法 plan、db push 和零漂移。证据见 docs/acceptance/delivery/evidence.json 的 distribution、schema、standalone。",
+      "13 节 E-65 对应 restore、rollback 和 backupReporting。实际恢复后的单库 OID 在两镜像相同，旧 cookie 均为 401，业务行及实际账号相符。报告器和 stats 依次输出 unavailable、partial、full；未提供生产归档与 previous 身份的证据。",
+      "M7-T8 和 M3-T21 至 T25 的来源、有效路径与接口语义沿原契约。e2e/delivery-smoke.spec.ts 保留真实页面、API 回执和关闭门禁。integration.sameHeadCI、mailViewports 和 legacyPages 逐项关联同头业务、计算样式和尺寸产物。上游产品修复独立合入 PR #614。"
     ],
-    "reviewed": "2026-12-06T05:48:29.023913+00:00",
+    "reviewed": "2026-12-06T16:41:39.150709+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },

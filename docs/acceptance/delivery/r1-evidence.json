@@ -10,7 +10,7 @@
     "gateSha256": "92a643b0b12d898831d49274d67f2c9dfdd532775d9170fa527b6ed9545ebec4",
     "originalImport": {
       "exitCode": 1,
-      "source": "evidence.json#distribution.importRetry",
+      "source": "https://github.com/dawanglaohu/NBshiyan/blob/662661a9f9ccdc41e578def333407f826817bdf4/docs/acceptance/delivery/evidence.json#L87-L111",
       "finding": "static/chunks/7236-c45d4507c659cb68.js",
       "literal": "http://localhost:3000/api/auth",
       "appConfigId": "sha256:3d26ffb315b98fe133ee5485efb0b1e034b5b49a6e9dc95bedddc7b8649a22ce",
@@ -27,7 +27,7 @@
     "actualSwitch": false,
     "productionPrevious": "unverified",
     "earlierIsolatedPreviousDiagnostic": {
-      "source": "evidence.json#rollback",
+      "source": "https://github.com/dawanglaohu/NBshiyan/blob/662661a9f9ccdc41e578def333407f826817bdf4/docs/acceptance/delivery/evidence.json#L226-L251",
       "head": "1fdbbd3afa6e318a811063cb8f9da9a5338619c7",
       "imageId": "sha256:6e7d82bbb300c8d7a1943b6a21f35edadef62d8a4beb06f6ddb9c7cea895d600",
       "observations": [
