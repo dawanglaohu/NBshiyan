@@ -1248,9 +1248,11 @@
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
     "contractHash": "40fcb9cc057c3cbb4594a1dfe2a4b20d177e8a7798c18eda38f4d05ecc4c188e",
     "evidence": [
-      "任务笔记以 M7-T8 的 provenance-acceptance 和运维交付任务为前置，产出 delivery-acceptance。补丁前后 M7-T9 的 context、effectivePaths、能力和验收条款相同，仅前置哈希传播。该任务仍待派。"
+      "19-模块任务拆分.md:95、18-部署与运维.md:143 及 M7-T9.md:21 同时锁定既有主干归档、双镜像导入、隔离 PG、真实恢复、凭据处理和交付清单。M7-T8 与 M3-T21 至 T25 均提供前置证据。",
+      "13-边界问题与异常处理.md:71（E-65）和 tests/ops-report.test.ts:338、:1032 对应 not_connected、完成时间与恢复验证。17-测试策略.md:41、:44 和 e2e/delivery-smoke.spec.ts:5 对应实际检查入口。",
+      "有效实现范围为 docs/acceptance/delivery/ 和 e2e/delivery-smoke.spec.ts，另核任务笔记受保护块。使用既有端点、DTO 和分析回执，无新增注册点。此项仅复核任务定义。实际导入与回退受阻，记录在 evidence.json:87、:226，未登记落地。"
     ],
-    "reviewed": "2026-12-04T12:36:08.105618+00:00",
+    "reviewed": "2026-12-06T01:25:56.440080+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
