@@ -1248,11 +1248,11 @@
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
     "contractHash": "40fcb9cc057c3cbb4594a1dfe2a4b20d177e8a7798c18eda38f4d05ecc4c188e",
     "evidence": [
-      "19-模块任务拆分.md:95、18-部署与运维.md:143 及 M7-T9.md:21 同时锁定既有主干归档、双镜像导入、隔离 PG、真实恢复、凭据处理和交付清单。M7-T8 与 M3-T21 至 T25 均提供前置证据。",
-      "13-边界问题与异常处理.md:71（E-65）和 tests/ops-report.test.ts:338、:1032 对应 not_connected、完成时间与恢复验证。17-测试策略.md:41、:44 和 e2e/delivery-smoke.spec.ts:5 对应实际检查入口。",
-      "有效实现范围为 docs/acceptance/delivery/ 和 e2e/delivery-smoke.spec.ts，另核任务笔记受保护块。使用既有端点、DTO 和分析回执，无新增注册点。此项仅复核任务定义。实际导入与回退受阻，记录在 evidence.json:87、:226，未登记落地。"
+      "19-模块任务拆分.md:95 和 18-部署与运维.md:143 要求从已审 main 的归档执行原导入、schema 与同库恢复/回退。当前契约字段与上一轮相同，R1/R2 仍依赖已通过导入的候选。",
+      "13-边界问题与异常处理.md:71、17-测试策略.md:44、任务笔记 M7-T9.md:30 对应 E-65 和同 head 真实证据。M7-T8、M3-T21 至 T25 的输入、有效路径与业务入口延续既有契约。",
+      "R3 两档已记录真实样式和密度，docs/acceptance/delivery/r1-evidence.json:41 与 e2e/delivery-smoke.spec.ts:209 对应实测及断言。登记的是契约复核，发布与视觉阻断保留。"
     ],
-    "reviewed": "2026-12-06T01:25:56.440080+00:00",
+    "reviewed": "2026-12-06T05:48:29.023913+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },

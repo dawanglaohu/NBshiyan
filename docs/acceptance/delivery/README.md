@@ -2,7 +2,7 @@
 
 验收基线为主干 `87dc5d2b03d8125d660b8ec165aa45fa3f9950f9`。发布判断以[交付证据](evidence.json)的逐项结果为准。GitHub 同一 SHA 的记录包括应用构建、PG17、Chromium 和独立邮件验收。[CI 运行](https://github.com/dawanglaohu/NBshiyan/actions/runs/47527649681)
 
-**分发门禁阻断。** 原导入器确认了两个镜像的 manifest、SHA、平台、revision 和公开参数，两镜像在隔离秘密值扫描中均为零命中。发布检查在 `static/chunks/7236-c45d4507c659cb68.js` 命中 `http://localhost:3000/api/auth`。该字面量来自锁定的 `next-auth@5.0.0-beta.32` 的 `parseUrl` 默认值。导入器退出 1，按原规则移除了加载标签。复核所需的支持路径是 `deploy/import-and-scan.sh` 和 `deploy/tests/import-scan.test.sh`。两处未纳入本任务有效范围。
+**分发门禁阻断。** 原导入器确认了两个镜像的 manifest、SHA、平台、revision 和公开参数，两镜像在隔离秘密值扫描中均为零命中。发布检查在 `static/chunks/7236-c45d4507c659cb68.js` 命中 `http://localhost:3000/api/auth`。该字面量来自锁定的 `next-auth@5.0.0-beta.32` 的 `parseUrl` 默认值。导入器退出 1，按原规则移除了加载标签。上游客户端产物修复合入 `main` 后，以该 SHA 重跑原导入器。取得已通过扫描的候选镜像 ID 后，在同一恢复库验收实际回退。
 
 独立 schema 演练复用原备份和 `schema_sync` 步骤，81 条 SQL 通过加法计划门禁，`db push` 后漂移为零。真实备份在一次性 PG17 恢复后读回同一账号，旧 cookie 返回 401。上一版镜像在该恢复库上启动，`/api/health` 和 `/en` 返回 200，匿名后台账号查询返回 401。候选的原导入拒绝使正式回退切换无法完成。
 

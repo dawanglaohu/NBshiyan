@@ -414,7 +414,9 @@
         "http-disabled",
         "off"
       ],
-      "density": "1440x900 independent SMTP, UI and business artifact; 1920 and 390 standalone mail density lacks direct evidence"
+      "density": "At 1920x1080 the thread's D6 band was 920px (limit 258px) and the composer passed D1-D6. At 390x844 both regions passed D3. Neither viewport had horizontal overflow. The composer field color and subject label typography failed at both sizes.",
+      "visualStatus": "evidence_collected_visual_checks_failed",
+      "visualEvidence": "r1-evidence.json#/R3"
     },
     {
       "task": "M3-T22",
@@ -477,6 +479,7 @@
   "releaseGates": {
     "status": "blocked",
     "distributionBlocker": "Auth.js next-auth 5.0.0-beta.32 client parseUrl default loopback literal rejected by import-and-scan.sh",
+    "legacyMailVisualBlocker": "r1-evidence.json#/R3",
     "sourceApprovals": [
       "#388 credential-like scan findings",
       "#390 source SHA mismatch",
