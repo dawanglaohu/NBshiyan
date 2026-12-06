@@ -1,0 +1,519 @@
+{
+  "task": "M7-T9",
+  "reviewRound": 1,
+  "pullRequest": 613,
+  "sourceHead": "87dc5d2b03d8125d660b8ec165aa45fa3f9950f9",
+  "R1": {
+    "status": "blocked",
+    "mainCheckedAt": "2026-12-06T01:49:11+00:00",
+    "remoteMain": "87dc5d2b03d8125d660b8ec165aa45fa3f9950f9",
+    "gateSha256": "92a643b0b12d898831d49274d67f2c9dfdd532775d9170fa527b6ed9545ebec4",
+    "originalImport": {
+      "exitCode": 1,
+      "source": "https://github.com/dawanglaohu/NBshiyan/blob/662661a9f9ccdc41e578def333407f826817bdf4/docs/acceptance/delivery/evidence.json#L87-L111",
+      "finding": "static/chunks/7236-c45d4507c659cb68.js",
+      "literal": "http://localhost:3000/api/auth",
+      "appConfigId": "sha256:3d26ffb315b98fe133ee5485efb0b1e034b5b49a6e9dc95bedddc7b8649a22ce",
+      "migrateConfigId": "sha256:627974ce8bc5ff3571f21c696dea15518dd1cb40f9d299397025a99d3a346438",
+      "candidatePromoted": false
+    },
+    "newImportRun": "not run: remote main still points at the original failing source",
+    "schemaAndStandalone": "Independent evidence remains in evidence.json. No passing candidate release chain recorded."
+  },
+  "R2": {
+    "status": "blocked",
+    "reason": "No candidate passed the original importer",
+    "candidateImageId": null,
+    "actualSwitch": false,
+    "productionPrevious": "unverified",
+    "earlierIsolatedPreviousDiagnostic": {
+      "source": "https://github.com/dawanglaohu/NBshiyan/blob/662661a9f9ccdc41e578def333407f826817bdf4/docs/acceptance/delivery/evidence.json#L226-L251",
+      "head": "1fdbbd3afa6e318a811063cb8f9da9a5338619c7",
+      "imageId": "sha256:6e7d82bbb300c8d7a1943b6a21f35edadef62d8a4beb06f6ddb9c7cea895d600",
+      "observations": [
+        "sha256:6e7d82bbb300c8d7a1943b6a21f35edadef62d8a4beb06f6ddb9c7cea895d600 nbshiyan-app:1fdbbd3afa6e true",
+        "GET /api/health -> HTTP 200 {\"ok\":true}",
+        "GET /en -> 200",
+        "GET /api/admin/account (no session) -> 401"
+      ]
+    }
+  },
+  "R3": {
+    "status": "evidence_collected_visual_checks_failed",
+    "build": {
+      "mode": "http",
+      "archiveCommit": "87dc5d2b03d8125d660b8ec165aa45fa3f9950f9",
+      "prisma": "6.19.3",
+      "postgres": "17.11",
+      "next": "15.5.28",
+      "standaloneSha256": {
+        ".next/standalone/server.js": "bad4909ad505fe44368a6409edf3a9efeebe2cde45309f6dc42c07088984d951",
+        ".next/standalone/.next/BUILD_ID": "f6801e79e19d7aa9936df29a41b657203db013d8489f3731099ec91e7322a9c3"
+      }
+    },
+    "browserAndDatabase": "Chromium with real loopback Next standalone and disposable PostgreSQL",
+    "scope": "A synthetic legacy row provides the rendered thread. Current business traffic verifies create and read. No SMTP sending is claimed for the new viewports.",
+    "findings": [
+      "1920x1080 thread failed D6 on the unchanged form-surface probe. The composer passed D1-D6.",
+      "Both 390x844 regions passed applicable D3 and overflow. Both pages and regions measured zero horizontal overflow at both widths.",
+      "Both viewports measured rgb(28, 28, 28) on subject/body and 13px/normal on the subject label. The targeted mail declarations specify --pj-fg and 14px/20px. Existing markup puts .ml and .ml-compose on the same element, so the descendant selectors do not match."
+    ],
+    "active": {
+      "passed": 0,
+      "failed": 2,
+      "skipped": 0,
+      "startedAt": "2026-12-06T01:47:20.500Z",
+      "records": [
+        {
+          "source": "87dc5d2b03d8125d660b8ec165aa45fa3f9950f9",
+          "mode": "http",
+          "viewport": {
+            "width": 1920,
+            "height": 1080
+          },
+          "browser": "156.0.8078.4",
+          "gates": {
+            "unassigned": 404,
+            "modelRedirect": 307,
+            "modelDestination": "/admin/models/new"
+          },
+          "inquiry": 201,
+          "detail": 200,
+          "config": 200,
+          "thread": 200,
+          "fixture": "synthetic legacy row read by real thread API",
+          "sendingEnabled": false,
+          "probeSha256": "7995bffe29d009bef30e7031032e170ad58d9cb908c73bd931330f3e6a446df0",
+          "threadDensity": {
+            "viewport": {
+              "width": 1920,
+              "height": 1080
+            },
+            "measured": "div.inq-detail > div.adm-g2 > div > section.adm-sec.ml",
+            "avail": {
+              "left": 200,
+              "right": 1920,
+              "width": 1720
+            },
+            "fill": 0.763,
+            "leftGap": 36,
+            "rightGap": 372,
+            "interiorBand": {
+              "px": 920,
+              "ratio": 0.535
+            },
+            "overflowX": 0,
+            "contentFound": true,
+            "verdict": {
+              "D1": "pass",
+              "D2": "pass",
+              "D3": "pass",
+              "D4": "pass",
+              "D5": "pass",
+              "D6": "fail",
+              "overflow": "pass",
+              "pass": false
+            },
+            "regionOverflowX": 0
+          },
+          "composerDensity": {
+            "viewport": {
+              "width": 1920,
+              "height": 1080
+            },
+            "measured": "div.inq-detail > div.adm-g2 > div > section.adm-sec.ml.ml-compose",
+            "avail": {
+              "left": 200,
+              "right": 1920,
+              "width": 1720
+            },
+            "fill": 0.763,
+            "leftGap": 36,
+            "rightGap": 372,
+            "interiorBand": {
+              "px": 0,
+              "ratio": 0
+            },
+            "overflowX": 0,
+            "contentFound": true,
+            "verdict": {
+              "D1": "pass",
+              "D2": "pass",
+              "D3": "pass",
+              "D4": "pass",
+              "D5": "pass",
+              "D6": "pass",
+              "overflow": "pass",
+              "pass": true
+            },
+            "regionOverflowX": 0
+          },
+          "styles": {
+            "message": {
+              "borderWidth": "2px",
+              "borderStyle": "solid",
+              "borderColor": "rgb(0, 0, 0)",
+              "radius": "0px",
+              "shadow": "none",
+              "image": "none",
+              "background": "rgb(255, 255, 255)",
+              "color": "rgb(0, 0, 0)",
+              "width": 336,
+              "height": 354,
+              "fontSize": "14px",
+              "lineHeight": "normal"
+            },
+            "banner": {
+              "borderWidth": "2px",
+              "borderStyle": "solid",
+              "borderColor": "rgb(0, 0, 0)",
+              "radius": "0px",
+              "shadow": "none",
+              "image": "none",
+              "background": "rgb(255, 255, 255)",
+              "color": "rgb(0, 0, 0)",
+              "width": 1312,
+              "height": 44,
+              "fontSize": "13px",
+              "lineHeight": "normal"
+            },
+            "subject": {
+              "borderWidth": "2px",
+              "borderStyle": "solid",
+              "borderColor": "rgb(0, 0, 0)",
+              "radius": "0px",
+              "shadow": "none",
+              "image": "none",
+              "background": "rgb(255, 255, 255)",
+              "color": "rgb(28, 28, 28)",
+              "width": 1312,
+              "height": 40,
+              "fontSize": "16px",
+              "lineHeight": "normal"
+            },
+            "body": {
+              "borderWidth": "2px",
+              "borderStyle": "solid",
+              "borderColor": "rgb(0, 0, 0)",
+              "radius": "0px",
+              "shadow": "none",
+              "image": "none",
+              "background": "rgb(255, 255, 255)",
+              "color": "rgb(28, 28, 28)",
+              "width": 1312,
+              "height": 194,
+              "fontSize": "16px",
+              "lineHeight": "normal"
+            },
+            "send": {
+              "borderWidth": "2px",
+              "borderStyle": "dashed",
+              "borderColor": "rgb(0, 0, 0)",
+              "radius": "0px",
+              "shadow": "none",
+              "image": "none",
+              "background": "rgb(255, 255, 255)",
+              "color": "rgb(0, 0, 0)",
+              "width": 68,
+              "height": 44,
+              "fontSize": "16px",
+              "lineHeight": "normal"
+            },
+            "label": {
+              "borderWidth": "0px",
+              "borderStyle": "none",
+              "borderColor": "rgb(0, 0, 0)",
+              "radius": "0px",
+              "shadow": "none",
+              "image": "none",
+              "background": "rgba(0, 0, 0, 0)",
+              "color": "rgb(0, 0, 0)",
+              "width": 1312,
+              "height": 18,
+              "fontSize": "13px",
+              "lineHeight": "normal"
+            }
+          },
+          "testStatus": "failed",
+          "frames": [
+            {
+              "path": "r1-mail/1920x1080-thread.png",
+              "sha256": "1d8f9f9ab8799a2a7622c0059ce8e371386465f1aee3208931623806e279606f"
+            },
+            {
+              "path": "r1-mail/1920x1080-composer.png",
+              "sha256": "7efd76dab8efa38d843c779a5716bbd91f09d4856b8835ab595f68b4f837eeaf"
+            }
+          ]
+        },
+        {
+          "source": "87dc5d2b03d8125d660b8ec165aa45fa3f9950f9",
+          "mode": "http",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "browser": "156.0.8078.4",
+          "gates": {
+            "unassigned": 404,
+            "modelRedirect": 307,
+            "modelDestination": "/admin/models/new"
+          },
+          "inquiry": 201,
+          "detail": 200,
+          "config": 200,
+          "thread": 200,
+          "fixture": "synthetic legacy row read by real thread API",
+          "sendingEnabled": false,
+          "probeSha256": "7995bffe29d009bef30e7031032e170ad58d9cb908c73bd931330f3e6a446df0",
+          "threadDensity": {
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "measured": "div.inq-detail > div.adm-g2 > div > section.adm-sec.ml",
+            "avail": {
+              "left": 0,
+              "right": 390,
+              "width": 390
+            },
+            "fill": 0.815,
+            "leftGap": 36,
+            "rightGap": 36,
+            "interiorBand": {
+              "px": 0,
+              "ratio": 0
+            },
+            "overflowX": 0,
+            "contentFound": true,
+            "verdict": {
+              "D1": "n/a",
+              "D2": "n/a",
+              "D3": "pass",
+              "D4": "n/a",
+              "D5": "n/a",
+              "D6": "n/a",
+              "overflow": "pass",
+              "pass": true
+            },
+            "regionOverflowX": 0
+          },
+          "composerDensity": {
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "measured": "div.inq-detail > div.adm-g2 > div > section.adm-sec.ml.ml-compose",
+            "avail": {
+              "left": 0,
+              "right": 390,
+              "width": 390
+            },
+            "fill": 0.815,
+            "leftGap": 36,
+            "rightGap": 36,
+            "interiorBand": {
+              "px": 0,
+              "ratio": 0
+            },
+            "overflowX": 0,
+            "contentFound": true,
+            "verdict": {
+              "D1": "n/a",
+              "D2": "n/a",
+              "D3": "pass",
+              "D4": "n/a",
+              "D5": "n/a",
+              "D6": "n/a",
+              "overflow": "pass",
+              "pass": true
+            },
+            "regionOverflowX": 0
+          },
+          "styles": {
+            "message": {
+              "borderWidth": "2px",
+              "borderStyle": "solid",
+              "borderColor": "rgb(0, 0, 0)",
+              "radius": "0px",
+              "shadow": "none",
+              "image": "none",
+              "background": "rgb(255, 255, 255)",
+              "color": "rgb(0, 0, 0)",
+              "width": 292.546875,
+              "height": 354,
+              "fontSize": "14px",
+              "lineHeight": "normal"
+            },
+            "banner": {
+              "borderWidth": "2px",
+              "borderStyle": "solid",
+              "borderColor": "rgb(0, 0, 0)",
+              "radius": "0px",
+              "shadow": "none",
+              "image": "none",
+              "background": "rgb(255, 255, 255)",
+              "color": "rgb(0, 0, 0)",
+              "width": 318,
+              "height": 82,
+              "fontSize": "13px",
+              "lineHeight": "normal"
+            },
+            "subject": {
+              "borderWidth": "2px",
+              "borderStyle": "solid",
+              "borderColor": "rgb(0, 0, 0)",
+              "radius": "0px",
+              "shadow": "none",
+              "image": "none",
+              "background": "rgb(255, 255, 255)",
+              "color": "rgb(28, 28, 28)",
+              "width": 318,
+              "height": 44,
+              "fontSize": "16px",
+              "lineHeight": "normal"
+            },
+            "body": {
+              "borderWidth": "2px",
+              "borderStyle": "solid",
+              "borderColor": "rgb(0, 0, 0)",
+              "radius": "0px",
+              "shadow": "none",
+              "image": "none",
+              "background": "rgb(255, 255, 255)",
+              "color": "rgb(28, 28, 28)",
+              "width": 318,
+              "height": 194,
+              "fontSize": "16px",
+              "lineHeight": "normal"
+            },
+            "send": {
+              "borderWidth": "2px",
+              "borderStyle": "dashed",
+              "borderColor": "rgb(0, 0, 0)",
+              "radius": "0px",
+              "shadow": "none",
+              "image": "none",
+              "background": "rgb(255, 255, 255)",
+              "color": "rgb(0, 0, 0)",
+              "width": 134.5625,
+              "height": 44,
+              "fontSize": "16px",
+              "lineHeight": "normal"
+            },
+            "label": {
+              "borderWidth": "0px",
+              "borderStyle": "none",
+              "borderColor": "rgb(0, 0, 0)",
+              "radius": "0px",
+              "shadow": "none",
+              "image": "none",
+              "background": "rgba(0, 0, 0, 0)",
+              "color": "rgb(0, 0, 0)",
+              "width": 318,
+              "height": 18,
+              "fontSize": "13px",
+              "lineHeight": "normal"
+            }
+          },
+          "testStatus": "failed",
+          "frames": [
+            {
+              "path": "r1-mail/390x844-thread.png",
+              "sha256": "8f09bcd3b345bc57d7a8551594bab280e5c4a486f1900f2171f7458dbe34c81e"
+            },
+            {
+              "path": "r1-mail/390x844-composer.png",
+              "sha256": "6b66330e0ce220cf72c18ee4c609d859d7b024fc06d38ff0bf2e5ee35843b0ef"
+            }
+          ]
+        }
+      ]
+    },
+    "offRuntimeFallback": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "startedAt": "2026-12-06T01:48:16.699Z",
+      "records": [
+        {
+          "source": "87dc5d2b03d8125d660b8ec165aa45fa3f9950f9",
+          "mode": "off",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "browser": "156.0.8078.4",
+          "gates": {
+            "unassigned": 404,
+            "modelRedirect": 307,
+            "modelDestination": "/admin/models/new"
+          },
+          "inquiry": 201,
+          "detail": 200,
+          "config": 404,
+          "thread": 404,
+          "legacyFallbackVisible": true,
+          "testStatus": "passed"
+        }
+      ]
+    },
+    "ci1440Business": {
+      "source": "87dc5d2b03d8125d660b8ec165aa45fa3f9950f9",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "run": "https://github.com/dawanglaohu/NBshiyan/actions/runs/47527649681",
+      "artifact": "https://github.com/dawanglaohu/NBshiyan/actions/runs/47527649681/artifacts/15936287072",
+      "reports": [
+        {
+          "mode": "http-real",
+          "file": "mail-evidence-http-real/admin-legacy-inquiries-mail-isolated-mail-business-http-real-mail-http-real/admin-legacy-inquiries-mail-http-real.json",
+          "sha256": "a0b1511e7add26159096e45d809af1cde97ddc9d59a004530e4d1e2f1c521eb9",
+          "frameCount": 5,
+          "businessChecks": {
+            "successfulPost201": true,
+            "sentPersisted": true,
+            "rcpt451BeforeData": true,
+            "failed502Persisted": true,
+            "visibleManualRetry201": true,
+            "sameMailId": true,
+            "retryCount": 1,
+            "legacyApi201": true,
+            "legacySourceMerged": true,
+            "acceptedBusinessDelta": 3
+          }
+        },
+        {
+          "mode": "http-disabled",
+          "file": "mail-evidence-http-disabled/admin-legacy-inquiries-mai-1fead-mail-business-http-disabled-mail-http-disabled/admin-legacy-inquiries-mail-http-disabled.json",
+          "sha256": "4803dac88c03749c96da369373101f41b6234bc61ac9840383e130fc3006a529",
+          "frameCount": 1,
+          "businessChecks": {
+            "config200SendingDisabled": true,
+            "visibleSendDisabled": true,
+            "send409": true,
+            "retry409": true,
+            "databaseUnchanged": true,
+            "acceptedDelta": 0
+          }
+        },
+        {
+          "mode": "off",
+          "file": "mail-evidence-off/admin-legacy-inquiries-mail-isolated-mail-business-off-mail-off/admin-legacy-inquiries-mail-off.json",
+          "sha256": "ffa6e23c553c62d1cbdbfc2abac0a0fc8a77b5bcaa92b01931bf58808cc7a3ba",
+          "frameCount": 1,
+          "businessChecks": {
+            "config404": true,
+            "sendEntriesHidden": true,
+            "legacyRecordFallback": true,
+            "fiveRoutes404": true,
+            "databaseUnchanged": true,
+            "acceptedDelta": 0
+          }
+        }
+      ]
+    }
+  }
+}

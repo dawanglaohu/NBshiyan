@@ -1,0 +1,1045 @@
+{
+  "task": "M7-T9",
+  "sourceHead": "26e488e2360a34c1d3bf2f37fd8f4d8819d79cb4",
+  "edge": "E-65",
+  "isolatedAcceptance": "passed",
+  "evidenceDate": "2026-12-06",
+  "repairs": {
+    "pullRequest": 614,
+    "sourceCommit": "c17dfa2b697720bcfc2512e0ac50134438ccd76f",
+    "originalGateAndProbeUnchanged": true,
+    "priorDistributionReport": "https://github.com/dawanglaohu/NBshiyan/blob/662661a9f9ccdc41e578def333407f826817bdf4/docs/acceptance/delivery/evidence.json",
+    "priorVisualReport": "r1-evidence.json",
+    "layoutDecision": {
+      "model": "jev-1.14.0",
+      "options": {
+        "A": "Use full-width message rows inside the available thread column on desktop, with each existing sender/direction header intact. Preserve the current aligned mobile bubbles.",
+        "B": "Keep left/right distinction using broad rows with a small bounded directional inset on desktop. Preserve the mobile bubbles and sender labels."
+      },
+      "selected": "A",
+      "confidence": 0.24,
+      "band": "low"
+    }
+  },
+  "environment": {
+    "ENGINE": "29.10.0",
+    "BUILDX": "github.com/docker/buildx v0.35.0 a319e5b15052cf6557ceb666eb8ff6e32380b782",
+    "BK": "buildkitd github.com/moby/buildkit v0.34.0 f5b59a1f2fb25a0cb7072c398cab9aed7835da4e",
+    "ZSTD": "*** zstd command line interface 64-bits v1.4.4, by Yann Collet ***",
+    "PG": "17.11",
+    "REDIS": "Redis server v=7.4.11 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=40ff01a501d8e4b6",
+    "WIN_BROWSER": "156.0.8078.4",
+    "nativeNode": "v22.17.0",
+    "next": "15.5.28",
+    "prisma": "6.19.3",
+    "@playwright/test": "1.64.0",
+    "mailAcceptanceTest": "e2e/delivery-smoke.spec.ts from 496ecb2276b90209520b57d22c481e3c78f624e5 against a standalone built from the recorded sourceHead.",
+    "candidateRuntime": {
+      "node": "v22.23.3",
+      "next": "15.5.28"
+    },
+    "pnpm": "10.34.6",
+    "migrateCli": "prisma                  : 6.19.3"
+  },
+  "distribution": {
+    "status": "passed",
+    "sourceArchiveSha256": "05e57490d631177d3b443a5c3324503ba7cb9860b948981bf0d2c90bcc8becd5",
+    "sourceSha256": {
+      "Dockerfile": "875d0a37bdedf98fb932eda65d1a30751714d5e74772b34577820285ed90bcea",
+      ".dockerignore": "380c7ebc2e8ddce0b027c80b49543d1bd3e7801771e53d7167550006e8311a0d",
+      "deploy/buildkitd.toml": "6b46269ff5417a435a9891b0d573860947a0954ad6917db359233c5e9d5a1f7f",
+      "deploy/build-offbox.sh": "2b88c2ca4ac1f2c0e7eb2c67049e187eaa0d6cc9b8b5402f58b6843d93362c05",
+      "deploy/import-and-scan.sh": "92a643b0b12d898831d49274d67f2c9dfdd532775d9170fa527b6ed9545ebec4",
+      "deploy/deploy.sh": "96a5c896cc6984232a38305617167b7e7f71b61b979b4843b2b7df6b65c6477c",
+      "prisma/schema.prisma": "0041e42725d4ea3755879544308c5571f98d42351ed0042ec652104169b3225f"
+    },
+    "manifest": {
+      "PIN_SHA": "26e488e2360a34c1d3bf2f37fd8f4d8819d79cb4",
+      "PLATFORM": "linux/amd64",
+      "TARBALL": "nbshiyan-images-26e488e2360a.tar.zst",
+      "TARBALL_SHA256": "939d35ea312867299c86007f4a5715ef883230986323249816ec6ac789e2d8d8",
+      "TAR_BYTES": "789929472",
+      "APP_TAG": "nbshiyan-app:26e488e2360a",
+      "APP_CONFIG_ID": "sha256:0097748f6a416cf17a305993667b65c4fc60e7e4c8d3432cc599db0d9ce10f71",
+      "APP_MANIFEST_DIGEST": "sha256:02c06b32086ba851d4367f424ec6ad6cdef1139ae87eeaaccac3205d1026e038",
+      "MIGRATE_TAG": "nbshiyan-migrate:26e488e2360a",
+      "MIGRATE_CONFIG_ID": "sha256:ff4c96a888f0647b8406ff83c67f31bb15f22da33eab43ed5b200b7ed78c5fee",
+      "MIGRATE_MANIFEST_DIGEST": "sha256:81a300f5a9bed2a01455d2299fd3984cef145154051136d30dceca62fb715c30"
+    },
+    "commands": [
+      "git archive --format=tar --output=<private-source.tar> <sourceHead>",
+      "git get-tar-commit-id < <private-source.tar>",
+      "git status --porcelain --ignored (private index over the archive, empty before build and import)",
+      "deploy/build-offbox.sh reviewed public-input, buildx runner+migrate, precheck and packaging stages using the verified archive",
+      "docker buildx build --platform linux/amd64 --pull --load --provenance=false --sbom=false --target <runner|migrate> <pinned labels and public args> <planning>/build-source",
+      "docker save <app tag> <migrate tag> | zstd -q -T0 -10 -o <package>",
+      "PIN_SHA=<sourceHead> IMPORT_DIR=<isolated-package> bash deploy/import-and-scan.sh"
+    ],
+    "importExitCode": 0,
+    "candidatePromoted": true,
+    "originalImporterReceipts": [
+      "PASS checkout 26e488e2360a clean, merged, perms ok",
+      "PASS sha256 of nbshiyan-images-26e488e2360a.tar.zst",
+      "PASS disk: need 4308 MiB incl. reserve",
+      "PASS tar holds only nbshiyan-app:26e488e2360a + nbshiyan-migrate:26e488e2360a with the expected digests",
+      "PASS docker load: exactly nbshiyan-app:26e488e2360a + nbshiyan-migrate:26e488e2360a (tarball removed)",
+      "PASS image IDs = manifest, platform linux/amd64, revision = 26e488e2360a",
+      "fs scan nbshiyan-app:26e488e2360a: 12 secret values, hits=0, env/key files=0",
+      "PASS build output contains https://geiom.com (68 files)",
+      "PASS APP_ENV=production at build (no site-wide noindex rule)",
+      "PASS no localhost/loopback URL in client bundle, prerendered pages or manifests",
+      "PASS no Turnstile test key",
+      "PASS baked Turnstile site key = build-args.env (sha256)",
+      "PASS build-args.env format (1 keys, all public, unquoted, LF)",
+      "PASS required build arg NEXT_PUBLIC_TURNSTILE_SITE_KEY set",
+      "PASS effective APP_ENV / NEXT_PUBLIC_SITE_URL / NEXT_PUBLIC_ADMIN_API are the production values",
+      "PASS all 14 public build args: image = effective value (sha256)",
+      "PASS next.config env in build = effective values (sha256)",
+      "PASS MAIL_MOCK_ADAPTER_BUILD empty or unset in the build",
+      "PASS 2 non-empty NEXT_PUBLIC_* values found in the build output",
+      "fs scan nbshiyan-migrate:26e488e2360a: 12 secret values, hits=0, env/key files=0",
+      "PASS leak scan: 0 hits, 0 env/key files, production checks ok"
+    ]
+  },
+  "schema": {
+    "status": "passed",
+    "historicalFixture": "deploy/tests/fixtures/first-deploy-91db98e.sql",
+    "orderedSteps": [
+      "deploy/backup-postgres.sh pre-deploy",
+      "prisma migrate diff --from-schema-datasource prisma/schema.prisma --to-schema-datamodel prisma/schema.prisma --script",
+      "deploy/plan-check.sh plan_problems",
+      "prisma db push --skip-generate --schema prisma/schema.prisma",
+      "prisma migrate diff --from-schema-datasource prisma/schema.prisma --to-schema-datamodel prisma/schema.prisma --exit-code"
+    ],
+    "additiveStatements": 81,
+    "planSha256": "a0aed7453527da36a20be6a5aa098e11c613160f9363860eb750b175a007f4e1",
+    "driftExitCode": 0,
+    "acceptedDataLoss": false
+  },
+  "standalone": {
+    "image": {
+      "stage": "source",
+      "database": "nbshiyan",
+      "databaseOid": "16384",
+      "pgSystemId": "7716204444111585314",
+      "imageId": "sha256:0097748f6a416cf17a305993667b65c4fc60e7e4c8d3432cc599db0d9ce10f71",
+      "source": "26e488e2360a34c1d3bf2f37fd8f4d8819d79cb4",
+      "containerId": "cf9a97e33c6fb940583f9ee3cdd19b773f065109f2a4553a5a4620a959e957f3",
+      "startedAndReadAt": "2026-12-06T16:01:19Z"
+    },
+    "browser": {
+      "status": "passed",
+      "sourceBuild": "26e488e2360a34c1d3bf2f37fd8f4d8819d79cb4",
+      "browserReport": {
+        "mode": "before",
+        "browser": "156.0.8078.4",
+        "health": 200,
+        "transport": "Chromium via a loopback-only TLS tunnel to the isolated image",
+        "home": 200,
+        "style": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(0, 0, 0)",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "border": "2px solid rgb(0, 0, 0)",
+          "radius": "0px",
+          "shadow": "none"
+        },
+        "consent": 200,
+        "eventStatus": 200,
+        "acceptedCatalogView": "b4e5660a-160d-4d7f-8267-bdd98efa46b5",
+        "receivedAt": "2026-12-06T16:03:01.518Z",
+        "preBackupAccount": 200
+      },
+      "observerNote": "The first credential-response listener timed out after a successful application login because the callback URL included an empty query. The recorded source run matched origin, pathname and POST method and verified the subsequent authenticated account read."
+    },
+    "repoSmoke": {
+      "command": "M7T9_DELIVERY_SMOKE=1 playwright test --config e2e/m7t9-r1.config.ts --output <private>/entry-smoke-frames (testMatch: delivery-smoke.spec.ts)",
+      "passed": 1,
+      "receipt": {
+        "style": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(0, 0, 0)",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "border": "2px solid rgb(0, 0, 0)",
+          "radius": "0px",
+          "shadow": "none"
+        },
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/api/health",
+            "status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/en",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/api/analytics/consent",
+            "status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/api/analytics/events",
+            "status": 200
+          }
+        ],
+        "acceptedCatalogView": "32c6a4ed-168e-4fed-bb4a-e8987247b125",
+        "receivedAt": "2026-12-06T16:13:12.367Z"
+      }
+    },
+    "startupGuards": {
+      "status": "passed",
+      "passed": 3,
+      "job": "https://github.com/dawanglaohu/NBshiyan/actions/runs/47668589521/job/146142166918"
+    }
+  },
+  "restore": {
+    "archiveOrigin": "Daily/weekly archive of the exercised disposable PostgreSQL database; synthetic administrator and accepted browser event",
+    "commands": [
+      "deploy/backup-postgres.sh daily",
+      "pg_restore --list",
+      "pg_restore --exit-on-error --single-transaction --no-owner -U nbshiyan -d m7t9_fixed_restored",
+      "prisma migrate diff --from-schema-datasource prisma/schema.prisma --to-schema-datamodel prisma/schema.prisma --exit-code"
+    ],
+    "archiveSha256": "2339f3eef7da475dffa37cc6ee6acb6c89985023577a979bcf080b1fd10c55ba",
+    "matchingOrderedBusinessRowsSha256": "0f0332175680bf9b0e97c02e390ff8f3adcde7290814ed0ef01c045dac41a951",
+    "restoredAnalyticsEventCount": 2,
+    "restoredDriftExitCode": 0,
+    "invalidation": "One transaction incremented account session versions, revoked devices and recovery sessions, cleared recovery codes and pending enrollment, and consumed outstanding grants, permits and login challenges.",
+    "applicationRead": {
+      "mode": "restored",
+      "browser": "156.0.8078.4",
+      "health": 200,
+      "transport": "Chromium via a loopback-only TLS tunnel to the isolated image",
+      "revokedPreBackupSession": 401,
+      "restoredAccount": 200,
+      "restoredIdMatches": true
+    },
+    "archiveBytes": 84555,
+    "invalidationRows": {
+      "accounts": 1,
+      "devices": 2,
+      "recoverySessions": 0,
+      "grants": 0,
+      "permits": 0,
+      "loginChallenges": 0
+    },
+    "status": "passed",
+    "matchingRows": true
+  },
+  "rollback": {
+    "status": "passed",
+    "switch": [
+      {
+        "stage": "restored",
+        "database": "m7t9_fixed_restored",
+        "databaseOid": "17758",
+        "pgSystemId": "7716204444111585314",
+        "imageId": "sha256:0097748f6a416cf17a305993667b65c4fc60e7e4c8d3432cc599db0d9ce10f71",
+        "source": "26e488e2360a34c1d3bf2f37fd8f4d8819d79cb4",
+        "containerId": "933cf8bbc5ba9208bdbee29ec5a621b2e44fce538622fb693c0d16dc1d323973",
+        "startedAndReadAt": "2026-12-06T16:04:18Z"
+      },
+      {
+        "stage": "previous",
+        "database": "m7t9_fixed_restored",
+        "databaseOid": "17758",
+        "pgSystemId": "7716204444111585314",
+        "imageId": "sha256:aaa3bdd8206a2552b67bce77dfe1025c9811844a9b6c0773283ceb006dce9c82",
+        "source": "1fdbbd3afa6e318a811063cb8f9da9a5338619c7",
+        "containerId": "ec153cbc8b5f9dbe0384100f86a53f75156c9f70d30e5c36174757abef7c8da8",
+        "startedAndReadAt": "2026-12-06T16:05:22Z"
+      }
+    ],
+    "previousApplicationRead": {
+      "mode": "previous",
+      "browser": "156.0.8078.4",
+      "health": 200,
+      "transport": "Chromium via a loopback-only TLS tunnel to the isolated image",
+      "revokedPreBackupSession": 401,
+      "home": 200,
+      "afterSignout": 401,
+      "restoredAccount": 200,
+      "restoredIdMatches": true
+    },
+    "productionPrevious": "unverified",
+    "previousHead": "1fdbbd3afa6e318a811063cb8f9da9a5338619c7",
+    "previousImageId": "sha256:aaa3bdd8206a2552b67bce77dfe1025c9811844a9b6c0773283ceb006dce9c82",
+    "database": "m7t9_fixed_restored"
+  },
+  "backupReporting": {
+    "command": "python3 deploy/ops-report.py --source backup",
+    "publicRead": "Authenticated GET /api/admin/stats?sources=backup",
+    "states": [
+      {
+        "state": "not_connected",
+        "coverage": "unavailable",
+        "completedAt": null,
+        "status": 200
+      },
+      {
+        "state": "ok",
+        "coverage": "partial",
+        "completedAt": "2026-12-06T16:03:21.109Z",
+        "status": 200
+      },
+      {
+        "state": "ok",
+        "coverage": "full",
+        "completedAt": "2026-12-06T16:03:21.109Z",
+        "status": 200
+      }
+    ],
+    "attestation": {
+      "archiveName": "nbshiyan-weekly-20261206-0803.dump",
+      "backupCompletedAt": "2026-12-06T16:03:21.109Z",
+      "restoreVerified": true,
+      "restoreVerifiedAt": "2026-12-06T16:04:46.046Z"
+    },
+    "productionSource": "not_connected",
+    "status": "passed"
+  },
+  "integration": {
+    "sameHeadCI": {
+      "sourceHead": "26e488e2360a34c1d3bf2f37fd8f4d8819d79cb4",
+      "url": "https://github.com/dawanglaohu/NBshiyan/actions/runs/47668589521",
+      "jobs": {
+        "e2e": "https://github.com/dawanglaohu/NBshiyan/actions/runs/47668589521/job/146142166382",
+        "mail-evidence": "https://github.com/dawanglaohu/NBshiyan/actions/runs/47668589521/job/146142166583",
+        "posix-storage-security": "https://github.com/dawanglaohu/NBshiyan/actions/runs/47668589521/job/146142166720",
+        "build-and-audit": "https://github.com/dawanglaohu/NBshiyan/actions/runs/47668589521/job/146142166918"
+      },
+      "mail1440": {
+        "artifactId": 15995523299,
+        "modes": {
+          "http-real": {
+            "report": "mail-evidence-http-real/admin-legacy-inquiries-mail-isolated-mail-business-http-real-mail-http-real/admin-legacy-inquiries-mail-http-real.json",
+            "sha256": "0586371e54b530f25cb99abc8ddc873989b1aabc8ec6ddf3057599e7d16d9799",
+            "actions": {
+              "successfulPost201": true,
+              "sentPersisted": true,
+              "rcpt451BeforeData": true,
+              "failed502Persisted": true,
+              "visibleManualRetry201": true,
+              "sameMailId": true,
+              "retryCount": 1,
+              "legacyApi201": true,
+              "legacySourceMerged": true,
+              "acceptedBusinessDelta": 3
+            },
+            "frames": [
+              {
+                "file": "mail-evidence-http-real/admin-legacy-inquiries-mail-isolated-mail-business-http-real-mail-http-real/inquiry-visual-mail-http-real-before-send.png",
+                "sha256": "e4844561e1f4c08508d203cfdda3913a34c4607f7f6ac2648a7933edd41e021e"
+              },
+              {
+                "file": "mail-evidence-http-real/admin-legacy-inquiries-mail-isolated-mail-business-http-real-mail-http-real/inquiry-visual-mail-http-real-success-persisted.png",
+                "sha256": "69dda25b27b3f143b3165946d27f3ff63a14a7f9351560061a659bcd7a72ab65"
+              },
+              {
+                "file": "mail-evidence-http-real/admin-legacy-inquiries-mail-isolated-mail-business-http-real-mail-http-real/inquiry-visual-mail-http-real-451-manual-retry-available.png",
+                "sha256": "f92f33c9442c23732515cf2d1d102cf0a00ad6d2c854af07abed974c6a9d70b6"
+              },
+              {
+                "file": "mail-evidence-http-real/admin-legacy-inquiries-mail-isolated-mail-business-http-real-mail-http-real/inquiry-visual-mail-http-real-manual-retry-sent.png",
+                "sha256": "c947dd33294e77846dee406ae1a21ae594d5440f0be1e66118c051d290a9789d"
+              },
+              {
+                "file": "mail-evidence-http-real/admin-legacy-inquiries-mail-isolated-mail-business-http-real-mail-http-real/inquiry-visual-mail-http-real-real-legacy-merged.png",
+                "sha256": "ed85ca2eae902b6395f29069eeb65de7b8e746574fe72cbd6348734445f44083"
+              }
+            ]
+          },
+          "http-disabled": {
+            "report": "mail-evidence-http-disabled/admin-legacy-inquiries-mai-1fead-mail-business-http-disabled-mail-http-disabled/admin-legacy-inquiries-mail-http-disabled.json",
+            "sha256": "26727b4ccf5dd4dbbc3c0fdcf498c734658947ca9bbd865a1bbbf07dfcf0fd64",
+            "actions": {
+              "config200SendingDisabled": true,
+              "visibleSendDisabled": true,
+              "send409": true,
+              "retry409": true,
+              "databaseUnchanged": true,
+              "acceptedDelta": 0
+            },
+            "frames": [
+              {
+                "file": "mail-evidence-http-disabled/admin-legacy-inquiries-mai-1fead-mail-business-http-disabled-mail-http-disabled/inquiry-visual-mail-http-disabled-disabled-no-send.png",
+                "sha256": "48516fbb9c5d86faff395b0514cda3db4756de439e5dd99e7780346218e6ce12"
+              }
+            ]
+          },
+          "off": {
+            "report": "mail-evidence-off/admin-legacy-inquiries-mail-isolated-mail-business-off-mail-off/admin-legacy-inquiries-mail-off.json",
+            "sha256": "e19d9fea7dd138aaca9646853416d644071c1fe82a46f025aea50e4af015c5f5",
+            "actions": {
+              "config404": true,
+              "sendEntriesHidden": true,
+              "legacyRecordFallback": true,
+              "fiveRoutes404": true,
+              "databaseUnchanged": true,
+              "acceptedDelta": 0
+            },
+            "frames": [
+              {
+                "file": "mail-evidence-off/admin-legacy-inquiries-mail-isolated-mail-business-off-mail-off/inquiry-visual-mail-off-off-legacy-fallback.png",
+                "sha256": "a06f5001e9774e65f9c91d37fff1d7121452fd44f94e0625740f6787e6e71d52"
+              }
+            ]
+          }
+        }
+      },
+      "legacyVisual": {
+        "artifactId": 15998160939,
+        "reports": {
+          "admin-legacy-inquiries-visual.json": [
+            {
+              "file": "main/admin-legacy-inquiries-vis-06e14--style-overflow-键盘-36-44-触控-chromium/admin-legacy-inquiries-visual.json",
+              "sha256": "992f121b784044a0f7e62cee55cb9b922f52e78ce3bebca9890a15c0fee03bb8",
+              "passingDensityMeasurements": 6
+            }
+          ],
+          "admin-legacy-inquiries-form.json": [
+            {
+              "file": "main/admin-legacy-inquiries-vis-c51b4-form-区-density-probe-与三尺寸动作-chromium/admin-legacy-inquiries-form.json",
+              "sha256": "b864e1881eeab46c19864833c02b2ddea7677c5d818a208c5df5af97624aac68",
+              "passingDensityMeasurements": 3
+            }
+          ],
+          "admin-legacy-model.json": [
+            {
+              "file": "main/admin-legacy-model-visual--05b90-eview-and-confirmed-publish-chromium/admin-legacy-model.json",
+              "sha256": "88cbd78c2e38e714501860ec05e49bb3ac502526b7e305f5b59cde24e5bbbdff",
+              "passingDensityMeasurements": 6
+            },
+            {
+              "file": "main/admin-legacy-model-visual--082ee-eview-and-confirmed-publish-chromium/admin-legacy-model.json",
+              "sha256": "47d5adb55af13175de548044b0db63bc5d71f4f24dd9e12ef8ccc246f685c9ec",
+              "passingDensityMeasurements": 6
+            },
+            {
+              "file": "main/admin-legacy-model-visual--1aa1a-kbox-label-are-44px-targets-chromium/admin-legacy-model.json",
+              "sha256": "b90366196c8d44bfd6a24cfc939b9ccac0bd68fedd913dcdc46ca9f23ceaa0fb",
+              "passingDensityMeasurements": 0
+            },
+            {
+              "file": "main/admin-legacy-model-visual--3e079-eview-and-confirmed-publish-chromium/admin-legacy-model.json",
+              "sha256": "c9b20f7b6888dd357ad1b7d6ecc4807664c4909bf95460399c6464adab1c823d",
+              "passingDensityMeasurements": 6
+            },
+            {
+              "file": "main/admin-legacy-model-visual--a8c65-kbox-label-are-44px-targets-chromium/admin-legacy-model.json",
+              "sha256": "c2fbd4bd4e51d4c9670969ce8b1e3520625eef4952da356bbfd1031f6c80d7b8",
+              "passingDensityMeasurements": 0
+            },
+            {
+              "file": "main/admin-legacy-model-visual--c1f9d-eview-and-confirmed-publish-chromium/admin-legacy-model.json",
+              "sha256": "1299208bfa11e3cf00757a7fd2c0a8c352b474e61dfc83ad58cdb8b028d4923e",
+              "passingDensityMeasurements": 6
+            },
+            {
+              "file": "main/admin-legacy-model-visual--c8228-eview-and-confirmed-publish-chromium/admin-legacy-model.json",
+              "sha256": "717c687bcd682d985f1d070011e9ebb72df31e6492c3a4eb87b0c890c2d56650",
+              "passingDensityMeasurements": 6
+            },
+            {
+              "file": "main/admin-legacy-model-visual--df07e-eview-and-confirmed-publish-chromium/admin-legacy-model.json",
+              "sha256": "4410af519e920a7cd7e24d6048c679f1a5295e254565e8581e510cc82313de0e",
+              "passingDensityMeasurements": 6
+            }
+          ],
+          "admin-legacy-specs-visual.json": [
+            {
+              "file": "main/admin-legacy-specs-visual--8fb67-y-probe-真判-D1–D6-与-overflow-chromium/admin-legacy-specs-visual.json",
+              "sha256": "08ea0f60978f572e921a9000418d67f2c71238a8927ed40b42a817d53c5f2636",
+              "passingDensityMeasurements": 6
+            }
+          ]
+        }
+      },
+      "integrationArtifact": {
+        "artifactId": 15997517848,
+        "passed": {
+          "main-chat-roundtrip": 5,
+          "main-chat-inbox": 3,
+          "main-product-contact": 5,
+          "m7t2-session": 5,
+          "m7t3-analytics": 1,
+          "m7t2-http": 13,
+          "m7t3-pg17": 6
+        },
+        "markers": {
+          "main/visitor-media.txt": {
+            "receipt": "M7T1_VISITOR_MEDIA_EXECUTED passed=4 skipped=0 retry=0 flaky=0 unexpected=0",
+            "file": "e2e-evidence/main/visitor-media.txt",
+            "sha256": "4ab1b23a355b7b59c558b893c332d740c9f4e101ecb0c145bbbcdbf87d03c883"
+          },
+          "main/legacy-settings-users.txt": {
+            "receipt": "M3T25_E110_EXECUTED passed=3 skipped=0 retry=0 flaky=0 unexpected=0",
+            "file": "e2e-evidence/main/legacy-settings-users.txt",
+            "sha256": "cf74c59eb117cf426813593f0aabb84bb613838ef114fcdb5fb548c676e24a84"
+          },
+          "main-fresh-auth/fresh-auth.txt": {
+            "receipt": "M7T6_FRESH_AUTH_PASSED=4",
+            "file": "e2e-evidence/main-fresh-auth/fresh-auth.txt",
+            "sha256": "f12b1ee68aeb54a041198d36fdece7973de3fcbd3e3d0a01ccc71bcceecbb053"
+          }
+        }
+      },
+      "standaloneStart": {
+        "passed": 3,
+        "job": "https://github.com/dawanglaohu/NBshiyan/actions/runs/47668589521/job/146142166918"
+      },
+      "legacyChromiumPasses": {
+        "admin-legacy-inquiries-visual": 9,
+        "admin-legacy-unassigned-gate": 4,
+        "admin-legacy-model-visual": 8,
+        "admin-legacy-specs-visual": 5,
+        "admin-legacy-settings-users-visual": 3
+      },
+      "recovery": {
+        "httpAndTty": 4,
+        "chromium": 3,
+        "artifactId": 15996770741
+      }
+    },
+    "dedicatedConsultationBrowsers": {
+      "passed": 3,
+      "failed": 0,
+      "flaky": 0,
+      "skipped": 0
+    },
+    "operationsSourceStates": {
+      "passed": 1,
+      "failed": 0,
+      "flaky": 0,
+      "skipped": 0
+    },
+    "realRestartAndCron": {
+      "startedAt": "2026-12-06T16:13:00.640Z",
+      "finishedAt": "2026-12-06T16:13:01.151Z",
+      "restarted": true,
+      "cronStatus": 200,
+      "generation": 1,
+      "smtpAttempts": 3,
+      "breakdown": {
+        "queued": 0,
+        "sending": 0,
+        "sent": 1,
+        "failed": 1,
+        "unknown": 1
+      },
+      "mail": "not_connected",
+      "protectedRoles": [
+        401,
+        403
+      ]
+    },
+    "pg17OpsRegression": {
+      "passed": 17,
+      "skipped": 0
+    },
+    "historicalOnly": [
+      "Dedicated disabled-load and lost-response/TLS consultation variants retain their M7-T4 historical evidence."
+    ],
+    "sameHead": "26e488e2360a34c1d3bf2f37fd8f4d8819d79cb4",
+    "ci": "https://github.com/dawanglaohu/NBshiyan/actions/runs/47668589521",
+    "e2eJob": "https://github.com/dawanglaohu/NBshiyan/actions/runs/47668589521/job/146142166382",
+    "mailJob": "https://github.com/dawanglaohu/NBshiyan/actions/runs/47668589521/job/146142166583"
+  },
+  "legacyPages": [
+    {
+      "task": "M3-T21",
+      "paths": [
+        "/admin/inquiries",
+        "/admin/inquiries/<id>",
+        "notes form"
+      ],
+      "chromium": 9,
+      "visualStatus": "passed",
+      "artifact": 15998160939,
+      "reports": [
+        "admin-legacy-inquiries-visual.json",
+        "admin-legacy-inquiries-form.json"
+      ],
+      "density": "Both desktop density verdicts and applicable mobile density/overflow pass."
+    },
+    {
+      "task": "M3-T21",
+      "paths": [
+        "inquiry email thread and reply composer"
+      ],
+      "chromium": 3,
+      "modes": [
+        "http-real",
+        "http-disabled",
+        "off"
+      ],
+      "artifact": 15995523299,
+      "visualStatus": "passed",
+      "visualEvidence": "#/mailViewports",
+      "density": "Desktop D1-D6 and mobile applicable D3 passed; zero horizontal overflow."
+    },
+    {
+      "task": "M3-T22",
+      "paths": [
+        "/admin/mail/unassigned"
+      ],
+      "chromium": 4,
+      "gate": {
+        "http": 404,
+        "navigationEntries": 0,
+        "relatedRequests": 0,
+        "renderedComponent": false
+      },
+      "artifact": 15997517848,
+      "density": "No horizontal overflow on the closed 404 surface at the three viewports. No visible mail workspace."
+    },
+    {
+      "task": "M3-T23",
+      "paths": [
+        "/admin/models",
+        "/admin/models/new"
+      ],
+      "chromium": 8,
+      "redirect": {
+        "http": 307,
+        "destination": "/admin/models/new"
+      },
+      "artifact": 15998160939,
+      "report": "admin-legacy-model.json",
+      "density": "ADMIN/EDITOR desktop D1-D6 and mobile applicable checks pass."
+    },
+    {
+      "task": "M3-T24",
+      "paths": [
+        "/admin/specs",
+        "/admin/specs/<category>"
+      ],
+      "chromium": 5,
+      "artifact": 15998160939,
+      "report": "admin-legacy-specs-visual.json",
+      "density": "List and editor desktop D1-D6 and mobile applicable checks pass."
+    },
+    {
+      "task": "M3-T25",
+      "paths": [
+        "/admin/settings",
+        "/admin/settings?section=org",
+        "image library",
+        "/admin/users"
+      ],
+      "chromium": 3,
+      "artifact": 15997517848,
+      "report": "main/legacy-settings-users.txt",
+      "density": "Three viewport-specific E-110 receipts include geometry, focus and business actions."
+    }
+  ],
+  "releaseGates": {
+    "isolatedDistribution": "passed",
+    "isolatedRollback": "passed",
+    "legacyMailVisual": "passed",
+    "productionRelease": "blocked_pending_source_approval_and_operator_evidence",
+    "provenance": "../provenance/README.md",
+    "productionBackup": "not_connected",
+    "productionPrevious": "unverified",
+    "productionDeployCleanupPurchase": "not executed",
+    "protectedBackupOrSecretsInDelivery": false,
+    "status": "blocked",
+    "distributionBlocker": null,
+    "legacyMailVisualBlocker": null,
+    "sourceApprovals": [
+      "#388 credential-like findings in provenance review",
+      "#390 source SHA mismatch",
+      "#391 and #392 source SHA/check/approval blockers"
+    ],
+    "productionBackupAndPreviousImage": "unverified"
+  },
+  "mailViewports": [
+    {
+      "source": "26e488e2360a34c1d3bf2f37fd8f4d8819d79cb4",
+      "mode": "http",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "browser": "156.0.8078.4",
+      "gates": {
+        "unassigned": 404,
+        "modelRedirect": 307,
+        "modelDestination": "/admin/models/new"
+      },
+      "inquiry": 201,
+      "detail": 200,
+      "config": 200,
+      "thread": 200,
+      "fixture": "synthetic legacy row read by real thread API",
+      "sendingEnabled": false,
+      "probeSha256": "7995bffe29d009bef30e7031032e170ad58d9cb908c73bd931330f3e6a446df0",
+      "threadDensity": {
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "measured": "div.inq-detail > div.adm-g2 > div > section.adm-sec.ml",
+        "avail": {
+          "left": 200,
+          "right": 1920,
+          "width": 1720
+        },
+        "fill": 0.763,
+        "leftGap": 36,
+        "rightGap": 372,
+        "interiorBand": {
+          "px": 0,
+          "ratio": 0
+        },
+        "overflowX": 0,
+        "contentFound": true,
+        "verdict": {
+          "D1": "pass",
+          "D2": "pass",
+          "D3": "pass",
+          "D4": "pass",
+          "D5": "pass",
+          "D6": "pass",
+          "overflow": "pass",
+          "pass": true
+        },
+        "regionOverflowX": 0
+      },
+      "composerDensity": {
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        },
+        "measured": "div.inq-detail > div.adm-g2 > div > section.adm-sec.ml.ml-compose",
+        "avail": {
+          "left": 200,
+          "right": 1920,
+          "width": 1720
+        },
+        "fill": 0.763,
+        "leftGap": 36,
+        "rightGap": 372,
+        "interiorBand": {
+          "px": 0,
+          "ratio": 0
+        },
+        "overflowX": 0,
+        "contentFound": true,
+        "verdict": {
+          "D1": "pass",
+          "D2": "pass",
+          "D3": "pass",
+          "D4": "pass",
+          "D5": "pass",
+          "D6": "pass",
+          "overflow": "pass",
+          "pass": true
+        },
+        "regionOverflowX": 0
+      },
+      "styles": {
+        "message": {
+          "borderWidth": "2px",
+          "borderStyle": "solid",
+          "borderColor": "rgb(0, 0, 0)",
+          "radius": "0px",
+          "shadow": "none",
+          "image": "none",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(0, 0, 0)",
+          "width": 1312,
+          "height": 354,
+          "fontSize": "14px",
+          "lineHeight": "normal"
+        },
+        "banner": {
+          "borderWidth": "2px",
+          "borderStyle": "solid",
+          "borderColor": "rgb(0, 0, 0)",
+          "radius": "0px",
+          "shadow": "none",
+          "image": "none",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(0, 0, 0)",
+          "width": 1312,
+          "height": 44,
+          "fontSize": "13px",
+          "lineHeight": "normal"
+        },
+        "subject": {
+          "borderWidth": "2px",
+          "borderStyle": "solid",
+          "borderColor": "rgb(0, 0, 0)",
+          "radius": "0px",
+          "shadow": "none",
+          "image": "none",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(0, 0, 0)",
+          "width": 1312,
+          "height": 40,
+          "fontSize": "16px",
+          "lineHeight": "normal"
+        },
+        "body": {
+          "borderWidth": "2px",
+          "borderStyle": "solid",
+          "borderColor": "rgb(0, 0, 0)",
+          "radius": "0px",
+          "shadow": "none",
+          "image": "none",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(0, 0, 0)",
+          "width": 1312,
+          "height": 194,
+          "fontSize": "16px",
+          "lineHeight": "normal"
+        },
+        "send": {
+          "borderWidth": "2px",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(0, 0, 0)",
+          "radius": "0px",
+          "shadow": "none",
+          "image": "none",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(0, 0, 0)",
+          "width": 68,
+          "height": 44,
+          "fontSize": "16px",
+          "lineHeight": "normal"
+        },
+        "label": {
+          "borderWidth": "0px",
+          "borderStyle": "none",
+          "borderColor": "rgb(0, 0, 0)",
+          "radius": "0px",
+          "shadow": "none",
+          "image": "none",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)",
+          "width": 1312,
+          "height": 20,
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        }
+      },
+      "frames": [
+        {
+          "file": "mail-after/1920x1080-thread.png",
+          "sha256": "008ad7dbbc021e2b54830189240f4b7bb404f54b0a56035fa3ccc5d3b86c93eb"
+        },
+        {
+          "file": "mail-after/1920x1080-composer.png",
+          "sha256": "e200155c2043b4e483c141a7e35e99804650e6438577733d705122cf8e3f911f"
+        }
+      ]
+    },
+    {
+      "source": "26e488e2360a34c1d3bf2f37fd8f4d8819d79cb4",
+      "mode": "http",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "browser": "156.0.8078.4",
+      "gates": {
+        "unassigned": 404,
+        "modelRedirect": 307,
+        "modelDestination": "/admin/models/new"
+      },
+      "inquiry": 201,
+      "detail": 200,
+      "config": 200,
+      "thread": 200,
+      "fixture": "synthetic legacy row read by real thread API",
+      "sendingEnabled": false,
+      "probeSha256": "7995bffe29d009bef30e7031032e170ad58d9cb908c73bd931330f3e6a446df0",
+      "threadDensity": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "measured": "div.inq-detail > div.adm-g2 > div > section.adm-sec.ml",
+        "avail": {
+          "left": 0,
+          "right": 390,
+          "width": 390
+        },
+        "fill": 0.815,
+        "leftGap": 36,
+        "rightGap": 36,
+        "interiorBand": {
+          "px": 0,
+          "ratio": 0
+        },
+        "overflowX": 0,
+        "contentFound": true,
+        "verdict": {
+          "D1": "n/a",
+          "D2": "n/a",
+          "D3": "pass",
+          "D4": "n/a",
+          "D5": "n/a",
+          "D6": "n/a",
+          "overflow": "pass",
+          "pass": true
+        },
+        "regionOverflowX": 0
+      },
+      "composerDensity": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "measured": "div.inq-detail > div.adm-g2 > div > section.adm-sec.ml.ml-compose",
+        "avail": {
+          "left": 0,
+          "right": 390,
+          "width": 390
+        },
+        "fill": 0.815,
+        "leftGap": 36,
+        "rightGap": 36,
+        "interiorBand": {
+          "px": 0,
+          "ratio": 0
+        },
+        "overflowX": 0,
+        "contentFound": true,
+        "verdict": {
+          "D1": "n/a",
+          "D2": "n/a",
+          "D3": "pass",
+          "D4": "n/a",
+          "D5": "n/a",
+          "D6": "n/a",
+          "overflow": "pass",
+          "pass": true
+        },
+        "regionOverflowX": 0
+      },
+      "styles": {
+        "message": {
+          "borderWidth": "2px",
+          "borderStyle": "solid",
+          "borderColor": "rgb(0, 0, 0)",
+          "radius": "0px",
+          "shadow": "none",
+          "image": "none",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(0, 0, 0)",
+          "width": 292.546875,
+          "height": 354,
+          "fontSize": "14px",
+          "lineHeight": "normal"
+        },
+        "banner": {
+          "borderWidth": "2px",
+          "borderStyle": "solid",
+          "borderColor": "rgb(0, 0, 0)",
+          "radius": "0px",
+          "shadow": "none",
+          "image": "none",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(0, 0, 0)",
+          "width": 318,
+          "height": 82,
+          "fontSize": "13px",
+          "lineHeight": "normal"
+        },
+        "subject": {
+          "borderWidth": "2px",
+          "borderStyle": "solid",
+          "borderColor": "rgb(0, 0, 0)",
+          "radius": "0px",
+          "shadow": "none",
+          "image": "none",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(0, 0, 0)",
+          "width": 318,
+          "height": 44,
+          "fontSize": "16px",
+          "lineHeight": "normal"
+        },
+        "body": {
+          "borderWidth": "2px",
+          "borderStyle": "solid",
+          "borderColor": "rgb(0, 0, 0)",
+          "radius": "0px",
+          "shadow": "none",
+          "image": "none",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(0, 0, 0)",
+          "width": 318,
+          "height": 194,
+          "fontSize": "16px",
+          "lineHeight": "normal"
+        },
+        "send": {
+          "borderWidth": "2px",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(0, 0, 0)",
+          "radius": "0px",
+          "shadow": "none",
+          "image": "none",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(0, 0, 0)",
+          "width": 134.5625,
+          "height": 44,
+          "fontSize": "16px",
+          "lineHeight": "normal"
+        },
+        "label": {
+          "borderWidth": "0px",
+          "borderStyle": "none",
+          "borderColor": "rgb(0, 0, 0)",
+          "radius": "0px",
+          "shadow": "none",
+          "image": "none",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)",
+          "width": 318,
+          "height": 20,
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        }
+      },
+      "frames": [
+        {
+          "file": "mail-after/390x844-thread.png",
+          "sha256": "fee883fbb385f8168dfa28d2e2546fdef1bbd25503aaabb452ad9b5baf7a5254"
+        },
+        {
+          "file": "mail-after/390x844-composer.png",
+          "sha256": "c996a5a28cad9fb4019536ba35d2435ff63450f0992d4bba20f31f45f119e5b7"
+        }
+      ]
+    },
+    {
+      "source": "26e488e2360a34c1d3bf2f37fd8f4d8819d79cb4",
+      "mode": "off",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "browser": "156.0.8078.4",
+      "gates": {
+        "unassigned": 404,
+        "modelRedirect": 307,
+        "modelDestination": "/admin/models/new"
+      },
+      "inquiry": 201,
+      "detail": 200,
+      "config": 404,
+      "thread": 404,
+      "legacyFallbackVisible": true
+    }
+  ]
+}
