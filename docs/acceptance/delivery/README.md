@@ -6,6 +6,16 @@
 
 独立 schema 演练复用原备份和 `schema_sync` 步骤，81 条 SQL 通过加法计划门禁，`db push` 后漂移为零。真实备份在一次性 PG17 恢复后读回同一账号，旧 cookie 返回 401。上一版镜像在该恢复库上启动，`/api/health` 和 `/en` 返回 200，匿名后台账号查询返回 401。候选的原导入拒绝使正式回退切换无法完成。
 
+## 第 1 轮返工（PR #613）
+
+- **R1 `blocked`。** 复查远端 `main` 仍为 `87dc5d2b03d8125d660b8ec165aa45fa3f9950f9`。该 SHA 的归档锁定了含同一默认 URL 的 Auth.js 版本。原导入退出 1 的结果继续生效，原扫描规则保留。当前没有解决该命中的已审主干输入，因此本轮没有新的导入退出 0、候选镜像或发布链回执。 [原导入证据](evidence.json) · [主干提交](https://github.com/dawanglaohu/NBshiyan/commit/87dc5d2b03d8125d660b8ec165aa45fa3f9950f9)
+- **R2 `blocked`。** 上一个已审版本 `1fdbbd3a` 的镜像在恢复库上独立启动过。候选尚未通过导入，因此没有本轮实际切换前后的镜像对、业务读取或失效凭据结果。生产 `previous` 身份仍未核验。 [原恢复与旧镜像证据](evidence.json)
+- **R3 已补证，视觉检查有未通过项。** 同一 `87dc5d2b` 的 standalone 用真实后台会话读取隔离库中的合成旧记录，邮件配置和往来邮件接口均返回 200。1920×1080 回复框通过 D1–D6，往来记录区的 D6 量得 920px 内部空带，高于 258px 上限。390×844 两区通过适用的 D3。两个尺寸的页面与邮件区域横向溢出均为 0。两个尺寸的主题与正文文字实测 `rgb(28, 28, 28)`，主题标签为 `13px` 且行高为 `normal`。模板把 `.ml` 和 `.ml-compose` 放在同一元素，邮件样式中的后代选择器未命中。 [两档计算样式与探针](r1-evidence.json) · [桌面往来记录](r1-mail/1920x1080-thread.png) · [桌面回复框](r1-mail/1920x1080-composer.png) · [手机往来记录](r1-mail/390x844-thread.png) · [手机回复框](r1-mail/390x844-composer.png)
+
+R3 使用既有 `http` 模式，发送保持禁用。两档新证据用于视觉和只读链路，1440×900 的同 SHA 业务报告记录实际 SMTP、451 重试与 off 回退。复跑的 off 运行时读取旧记录，邮件配置和往来接口仍为 404，回复框隐藏。未归类邮件仍返回 404，模型入口仍返回 307 到 `/admin/models/new`。本轮 Chromium 取得两条 HTTP 视觉失败与一条 off 回退通过，均无跳过或重试。 [1440×900 业务产物](https://github.com/dawanglaohu/NBshiyan/actions/runs/47527649681/artifacts/15936287072)
+
+复跑 R3 时将同一 SHA 的 standalone 以 `http` 邮件模式构建，通过 `M7T9_MAIL_LAYOUT=1 GITHUB_SHA=<archived-sha> NEXT_PUBLIC_ADMIN_MAIL=http pnpm test:e2e e2e/delivery-smoke.spec.ts` 运行两档测量。`DATABASE_URL` 指向本机一次性 `m7t9_r1_mail`，Turnstile 接到既有隔离测试服务。用 `NEXT_PUBLIC_ADMIN_MAIL=off` 重启后运行相同命令复核回退。Playwright 附件保留四张原生尺寸 PNG 和三条脱敏 JSON。
+
 ## 分发与恢复
 
 | 验收项 | 复核入口 |
@@ -20,7 +30,7 @@
 | 任务 | 页面或区域 | 同 SHA 证据与业务结果 |
 | --- | --- | --- |
 | M3-T21 | 询盘列表、详情、备注表单 | 9 条 Chromium 通过。三尺寸列表、详情和表单的适用密度项及 overflow 通过。过滤、翻页、日期、状态、分配、备注与刷新持久，另有角色拒绝、错误和匿名化路径。 |
-| M3-T21 | 询盘详情内的往来邮件 | `http-real`、`http-disabled`、`off` 分别通过 1 条。SMTP 受控实发和 451 旧业务分支有独立产物。禁发模式有可见禁用证据，off 模式按门禁登记。邮件独立套件采集了 1440×900，另两档缺邮件区域的独立密度产物。 |
+| M3-T21 | 询盘详情内的往来邮件 | 1440×900 的 `http-real`、`http-disabled`、`off` 分别通过 1 条，包含 SMTP 实发、451 重试和关闭回退。1920×1080 与 390×844 的逐区样式、密度和溢出见第 1 轮 R3。 |
 | M3-T22 | 未归类邮件 | 4 条门禁用例通过。1920×1080、1440×900、390×844 均为 404、无横向溢出。侧栏入口、相关请求和实际组件均为零，受门禁保护的业务面无适用密度项。 |
 | M3-T23 | `/admin/models` → `/admin/models/new`，模型上传、检查、预览、确认发布 | 8 条 Chromium 通过。ADMIN/EDITOR 的三尺寸实测与两条宽屏粗指针用例。模型面包屑仍重定向到上传页。上传、GLB 请求、检查阻断、排序、二次确认和发布均走原入口。模型各工作区在桌面 D1–D6 通过，手机适用项和 overflow 通过。 |
 | M3-T24 | 规格列表、品类编辑器 | 5 条 Chromium 通过。列表和编辑器两档桌面 D1–D6 通过，手机适用项和 overflow 通过。ADMIN/EDITOR 可读写，SALES 页面 404、接口 403。八键 PUT、GET、刷新与无效 MOQ 拒绝有独立证据。 |
