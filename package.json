@@ -68,6 +68,7 @@
     "patchedDependencies": {
       "@needle-tools/gltf-progressive@3.6.1": "patches/@needle-tools__gltf-progressive@3.6.1.patch",
       "next@15.5.28": "patches/next@15.5.28.patch",
+      "next-auth@5.0.0-beta.32": "patches/next-auth@5.0.0-beta.32.patch",
       "zod@4.6.7": "patches/zod@4.6.7.patch"
     }
   }
