@@ -589,6 +589,30 @@ describe('POST /api/analytics/events', { concurrency: false, skip }, () => {
     assert.equal(await countEvents(), 6);
   });
 
+  test('repeated event IDs get one receipt entry on initial submission and retry', async () => {
+    const first = page();
+    const second = page();
+    const events = [first, second, first];
+    const initial = await httpPost({ json: { events }, cookie: consentCookie });
+    assert.equal(await countEvents(), 2);
+    assert.equal(initial.status, 200, initial.text);
+    const receipt = AnalyticsReceiptDTOSchema.parse(initial.body);
+    assert.deepEqual(receipt.acceptedIds, [first.eventId, second.eventId]);
+    assert.deepEqual(receipt.duplicateIds, []);
+
+    const retry = await accept(events);
+    assert.deepEqual(retry.acceptedIds, []);
+    assert.deepEqual(retry.duplicateIds, [first.eventId, second.eventId]);
+    assert.equal(await countEvents(), 2);
+  });
+
+  test('a repeated ID with changed content rolls back even after a semantic duplicate', async () => {
+    const stored = page();
+    await accept([stored]);
+    const alias = { ...stored, eventId: randomUUID() };
+    await expectCode({ events: [page(), alias, page({}, randomUUID(), alias.eventId)] }, 409, 'idempotency_conflict');
+  });
+
   test('a concurrent duplicate insert is duplicate, not 500', async () => {
     const event = page();
     const [left, right] = await Promise.all([

@@ -59,7 +59,18 @@ export function createAnalyticsIngestService(deps: {
       if (slugs.length > 0 && !await catalogOrPublished(deps.repo, slugs)) {
         throw new AppError('invalid', { fieldErrors: { productSlug: 'Must be a published product.' } });
       }
-      const rows = parsed.data.events.map((event) => toRow(event, browserHash, deps.secret as Buffer, now));
+      const rowsById = new Map<string, NewAnalyticsEvent>();
+      for (const event of parsed.data.events) {
+        const row = toRow(event, browserHash, deps.secret, now);
+        const previous = rowsById.get(row.eventId);
+        if (previous && previous.payloadHash !== row.payloadHash) {
+          throw new AppError('idempotency_conflict', {
+            fieldErrors: { events: 'The same event ID has different content in this batch.' },
+          });
+        }
+        rowsById.set(row.eventId, row);
+      }
+      const rows = [...rowsById.values()];
       let outcomes: Array<'created' | 'duplicate'>;
       try {
         outcomes = await deps.repo.saveAll(rows, {
@@ -77,9 +88,9 @@ export function createAnalyticsIngestService(deps: {
       if (outcomes.length !== rows.length) throw new AppError('service_unavailable');
       const acceptedIds: string[] = [];
       const duplicateIds: string[] = [];
-      parsed.data.events.forEach((event, index) => {
-        if (outcomes[index] === 'duplicate') duplicateIds.push(event.eventId);
-        else acceptedIds.push(event.eventId);
+      rows.forEach((row, index) => {
+        if (outcomes[index] === 'duplicate') duplicateIds.push(row.eventId);
+        else acceptedIds.push(row.eventId);
       });
       return AnalyticsReceiptDTOSchema.parse({ acceptedIds, duplicateIds, receivedAt: now.toISOString() });
     },
