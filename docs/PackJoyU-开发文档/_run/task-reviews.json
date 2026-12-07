@@ -1291,6 +1291,20 @@
     "scope": "task-contract",
     "verdict": "pass"
   },
+  "R23-T81694951": {
+    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+    "contractHash": "0302129dc829256997ca2543d1bb72b5fbf950f545e07527089e8e36455b2da3",
+    "evidence": [
+      "第23批返工围栏 batch-23-20261206.md:71、任务笔记 R23-T81694951.md:16/24/28/32 与本轮契约哈希一致。M5-T6 和 M7-T10 均为 done。第19节的 M5-T6 行及第13节 E-47（:53）、第17节测试策略与第10节 POST /api/analytics/events（:44）共同约束本次仅修笔记。",
+      "旧说法来自 2026-10-25 的 28a52010。M5-T6.md:67/69 链接 batch-6-20261105.md:26，并对应 src/lib/server/analytics/ingest.ts:16/151 和 event-repo.ts:46、src/lib/catalog/catalog.ts:30。静态目录内部 key 直接准入，其余须有 categoryMeta 内已发布 READY 的 Model3D.category。",
+      "独立 PostgreSQL 17.5，Node 实跑 tests/analytics-ingest.test.ts 和 tests/analytics-ingest.http.db.test.ts，30/30 通过，零跳过。HTTP 用例 :464 的无模型 gift-cards（en/ru）返回 200、入库两行。:476/491 的页面 slug、伪造 key 和目录外 READY 模型返回 400 invalid，:311 核对整批零新增。",
+      "E-47 的字段、隐私、重放与配额由 tests/analytics-ingest.http.db.test.ts:419/480/557/721 覆盖。服务在 ingest.ts:47 开事务，路由 post.ts:109 调服务，仓储只接事务与查询依赖。本层未改产品或接口。",
+      "build_vault.py 重建并 --check 通过。对照 e30afc13，两张任务卡受保护区以外内容逐字相同，包含原验收。M5-T6.md:67/69/71 及 R23-T81694951.md:37/45 重建后仍可见，路径与链接落点存在。pnpm 10.34.9 run lint 退出 0，git diff --check 通过。"
+    ],
+    "reviewed": "2026-12-07T10:54:47.138460+00:00",
+    "scope": "task-contract",
+    "verdict": "pass"
+  },
   "R3-T09233008": {
     "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
     "contractHash": "8c1b50239b49af1d2a52a2f52f20f50ea08320a58396c7e888a7a62f59ccddce",
