@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import type { PrismaClient } from '@prisma/client';
+import { Prisma, type PrismaClient } from '@prisma/client';
 import { createEventsPost } from '../src/app/api/analytics/events/post';
 import { products } from '../src/data/products';
 import { categoryMeta } from '../src/lib/seo/categoryMeta';
@@ -57,6 +57,9 @@ function pageView(extra: Record<string, unknown> = {}) {
 
 function service(repo: AnalyticsEventRepo) {
   return createAnalyticsIngestService({
+    db: {
+      $transaction: (run: (tx: Prisma.TransactionClient) => Promise<unknown>) => run({} as Prisma.TransactionClient),
+    } as Pick<PrismaClient, '$transaction'>,
     repo,
     secret: SECRET,
     clock: () => new Date(NOW),
@@ -74,7 +77,7 @@ function recordingRepo(published: ReadonlySet<string> = new Set()) {
       for (const slug of slugs) if (published.has(slug)) found.add(slug);
       return found;
     },
-    async saveAll(rows) {
+    async saveAll(_tx, rows) {
       batches.push(rows.map((row) => ({ ...row })));
       return rows.map(() => 'created' as const);
     },
@@ -129,7 +132,7 @@ function sqlParts(query: unknown): { text: string; values: unknown[] } {
   return { text, values };
 }
 
-function fakeDb(options: { before: Identity | null; after: Identity | null; inserted: number }) {
+function repositoryFixture(options: { before: Identity | null; after: Identity | null; inserted: number }) {
   const queries: unknown[] = [];
   let reads = 0;
   const tx = {
@@ -147,10 +150,8 @@ function fakeDb(options: { before: Identity | null; after: Identity | null; inse
       return options.inserted;
     },
   };
-  const db = {
-    $transaction: async (fn: (client: typeof tx) => Promise<void>) => fn(tx),
-  };
-  return { db: db as unknown as PrismaClient, queries };
+  const repo = createAnalyticsEventRepo({ model3D: {} as PrismaClient['model3D'] });
+  return { repo, tx: tx as unknown as Prisma.TransactionClient, queries };
 }
 
 function down(code = 'P1001') {
@@ -253,8 +254,8 @@ test('a published READY Model3D slug outside the catalog is still stored', async
 });
 
 test('saveAll inserts with ON CONFLICT DO NOTHING and UTC timestamps', async () => {
-  const { db, queries } = fakeDb({ before: null, after: null, inserted: 1 });
-  const outcome = await createAnalyticsEventRepo(db).saveAll([row()]);
+  const { repo, tx, queries } = repositoryFixture({ before: null, after: null, inserted: 1 });
+  const outcome = await repo.saveAll(tx, [row()]);
   assert.deepEqual(outcome, ['created']);
   assert.equal(queries.length, 1);
   const sql = sqlParts(queries[0]);
@@ -275,8 +276,8 @@ test('a raced unique conflict returns duplicate without using create', async () 
     payloadHash: SAME_HASH,
     browserHash: HASH,
   };
-  const { db, queries } = fakeDb({ before: null, after: existing, inserted: 0 });
-  const outcome = await createAnalyticsEventRepo(db).saveAll([sample]);
+  const { repo, tx, queries } = repositoryFixture({ before: null, after: existing, inserted: 0 });
+  const outcome = await repo.saveAll(tx, [sample]);
   assert.deepEqual(outcome, ['duplicate']);
   assert.equal(queries.length, 1);
   assert.match(sqlParts(queries[0]).text, /ON CONFLICT DO NOTHING/);
@@ -290,11 +291,77 @@ test('a raced row with a different payload is a conflict', async () => {
     payloadHash: OTHER_HASH,
     browserHash: HASH,
   };
-  const { db } = fakeDb({ before: null, after: existing, inserted: 0 });
+  const { repo, tx } = repositoryFixture({ before: null, after: existing, inserted: 0 });
   await assert.rejects(
-    () => createAnalyticsEventRepo(db).saveAll([sample]),
+    () => repo.saveAll(tx, [sample]),
     (error: unknown) => error instanceof AnalyticsPayloadConflict,
   );
+});
+
+test('ingest owns the transaction and retries a rolled-back batch with a fresh transaction', async () => {
+  const txs: Prisma.TransactionClient[] = [];
+  const saves: Prisma.TransactionClient[] = [];
+  const markers: Array<{ tx: Prisma.TransactionClient; ids: string[] }> = [];
+  const db = {
+    async $transaction(run: (tx: Prisma.TransactionClient) => Promise<unknown>) {
+      const tx = {} as Prisma.TransactionClient;
+      txs.push(tx);
+      const result = await run(tx);
+      if (txs.length === 1) throw new Prisma.PrismaClientKnownRequestError('rolled back', { code: 'P2034', clientVersion: 'test' });
+      return result;
+    },
+  } as Pick<PrismaClient, '$transaction'>;
+  const repo: AnalyticsEventRepo = {
+    ...recordingRepo().repo,
+    async saveAll(tx) {
+      saves.push(tx);
+      return ['created', 'duplicate'];
+    },
+  };
+  const dependencies = {
+    db,
+    repo,
+    secret: SECRET,
+    clock: () => new Date(NOW),
+    markers: {
+      async bumpInTx(tx: Prisma.TransactionClient, inserted: readonly NewAnalyticsEvent[]) {
+        markers.push({ tx, ids: inserted.map((event) => event.eventId) });
+      },
+    },
+  };
+  const created = pageView();
+  const duplicate = pageView();
+  const receipt = await createAnalyticsIngestService(dependencies).accept({ events: [created, duplicate] }, HASH);
+  assert.equal(txs.length, 2);
+  assert.notEqual(txs[0], txs[1]);
+  for (const [index, tx] of txs.entries()) {
+    assert.equal(saves[index], tx);
+    assert.equal(markers[index].tx, tx);
+    assert.deepEqual(markers[index].ids, [created.eventId]);
+  }
+  assert.deepEqual(receipt.acceptedIds, [created.eventId]);
+  assert.deepEqual(receipt.duplicateIds, [duplicate.eventId]);
+});
+
+test('ingest bounds deadlock retries and propagates an unknown transaction outcome once', async () => {
+  const cases = [
+    { code: 'P2010', meta: { code: '40P01' }, attempts: 3 },
+    { code: 'P2010', meta: { code: '40001' }, attempts: 3 },
+    { code: 'P2028', meta: undefined, attempts: 1 },
+  ];
+  for (const { code, meta, attempts } of cases) {
+    const error = new Prisma.PrismaClientKnownRequestError('transaction failed', { code, meta, clientVersion: 'test' });
+    let calls = 0;
+    const ingest = createAnalyticsIngestService({
+      db: { async $transaction() { calls += 1; throw error; } },
+      repo: recordingRepo().repo,
+      secret: SECRET,
+      clock: () => new Date(NOW),
+      markers: { async bumpInTx() { assert.fail('failed transaction reached the marker'); } },
+    });
+    await assert.rejects(() => ingest.accept({ events: [pageView()] }, HASH), (failure) => failure === error);
+    assert.equal(calls, attempts, `${code} ${meta?.code ?? ''}`);
+  }
 });
 
 test('database unavailable while checking or saving becomes service_unavailable', async () => {

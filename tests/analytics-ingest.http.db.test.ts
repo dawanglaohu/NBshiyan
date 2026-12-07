@@ -126,6 +126,11 @@ test('AnalyticsEvent 进入 schema，并由 deploy.sh 现有 db push 消费', ()
   const deploy = readFileSync('deploy/deploy.sh', 'utf8');
   assert.match(schema, /enum AnalyticsEventKind \{[^}]*page_view[^}]*product_view[^}]*model_view_start[^}]*model_load_success[^}]*model_load_failure[^}]*chat_start/s);
   assertAnalyticsEventPrivacy(schema);
+  const receipts = modelBlock(schema, 'AnalyticsEventReceipt');
+  assert.match(receipts, /eventId\s+String\s+@id/);
+  assert.match(receipts, /@relation\(fields: \[canonicalEventId\], references: \[eventId\], onDelete: Cascade\)/);
+  assert.deepEqual([...receipts.matchAll(/^[ \t]+(\w+)[ \t]+\w+/gm)].map((match) => match[1]),
+    ['eventId', 'canonicalEventId', 'event']);
   const push = deploy.split(/\r?\n/).find((line) => line.includes('migrate db push'));
   assert.ok(push);
   assert.match(push, /db push --skip-generate --schema prisma\/schema\.prisma/);
@@ -611,6 +616,86 @@ describe('POST /api/analytics/events', { concurrency: false, skip }, () => {
     await accept([stored]);
     const alias = { ...stored, eventId: randomUUID() };
     await expectCode({ events: [page(), alias, page({}, randomUUID(), alias.eventId)] }, 409, 'idempotency_conflict');
+  });
+
+  test('a duplicate receipt binds its event ID across HTTP requests and rolls back a conflicting batch', async () => {
+    assert.ok(db);
+    const event = page();
+    const alias = { ...event, eventId: randomUUID() };
+    assert.deepEqual((await accept([event])).acceptedIds, [event.eventId]);
+    assert.deepEqual((await accept([alias])).duplicateIds, [alias.eventId]);
+    handler = makePost();
+    assert.deepEqual((await accept([alias])).duplicateIds, [alias.eventId]);
+    assert.equal(await countEvents(), 1);
+
+    const markers = await db.analyticsDayChange.findMany({ orderBy: { utcDate: 'asc' } });
+    const newEvent = page({ occurredAt: iso(-24 * 60 * 60 * 1000) });
+    const anotherAlias = { ...event, eventId: randomUUID() };
+    await expectCode({ events: [newEvent, anotherAlias, page({}, randomUUID(), alias.eventId)] }, 409, 'idempotency_conflict');
+    assert.deepEqual(await db.analyticsDayChange.findMany({ orderBy: { utcDate: 'asc' } }), markers);
+    await expectCode({ events: [alias] }, 409, 'idempotency_conflict', grantCookie());
+    assert.deepEqual((await accept([page({}, randomUUID(), anotherAlias.eventId)])).acceptedIds, [anotherAlias.eventId]);
+  });
+
+  test('concurrent semantic duplicates cannot bind one event ID to two canonical events', async () => {
+    const left = page();
+    const right = page();
+    await accept([left, right]);
+    const eventId = randomUUID();
+    const claims = [{ ...left, eventId }, { ...right, eventId }];
+    const results = await Promise.all(claims.map((event) => httpPost({ json: { events: [event] }, cookie: consentCookie })));
+    assert.deepEqual(results.map((result) => result.status).sort(), [200, 409]);
+    const winningIndex = results.findIndex((result) => result.status === 200);
+    assert.deepEqual(AnalyticsReceiptDTOSchema.parse(results[winningIndex].body).duplicateIds, [eventId]);
+    assert.equal(AppErrorDTOSchema.parse(results[1 - winningIndex].body).error, 'idempotency_conflict');
+    assert.deepEqual((await accept([claims[winningIndex]])).duplicateIds, [eventId]);
+    await expectCode({ events: [claims[1 - winningIndex]] }, 409, 'idempotency_conflict');
+    assert.equal(await countEvents(), 2);
+  });
+
+  test('a concurrent primary and alias claim share the same event ID', async () => {
+    const canonical = page();
+    await accept([canonical]);
+    const fresh = page();
+    const alias = { ...canonical, eventId: fresh.eventId };
+    const claims = [fresh, alias];
+    const results = await Promise.all(claims.map((event) => httpPost({ json: { events: [event] }, cookie: consentCookie })));
+    assert.deepEqual(results.map((result) => result.status).sort(), [200, 409]);
+    const winningIndex = results.findIndex((result) => result.status === 200);
+    const receipt = AnalyticsReceiptDTOSchema.parse(results[winningIndex].body);
+    assert.deepEqual(winningIndex === 0 ? receipt.acceptedIds : receipt.duplicateIds, [fresh.eventId]);
+    assert.equal(AppErrorDTOSchema.parse(results[1 - winningIndex].body).error, 'idempotency_conflict');
+    assert.deepEqual((await accept([claims[winningIndex]])).duplicateIds, [fresh.eventId]);
+    await expectCode({ events: [claims[1 - winningIndex]] }, 409, 'idempotency_conflict');
+    assert.equal(await countEvents(), winningIndex === 0 ? 2 : 1);
+  });
+
+  test('additive db push preserves legacy primary IDs and allows new duplicate receipts', async () => {
+    assert.ok(db);
+    assert.ok(url);
+    const legacy = page();
+    const alias = { ...legacy, eventId: randomUUID() };
+    await accept([legacy]);
+    const legacyRow = await db.analyticsEvent.findUniqueOrThrow({ where: { eventId: legacy.eventId as string } });
+
+    // 模拟只持久化主事件的升级前测试库，包括已返回但未留存的别名。
+    await accept([alias]);
+    await db.$executeRaw`DROP TABLE "AnalyticsEventReceipt"`;
+    const push = spawnSync(process.execPath, ['node_modules/prisma/build/index.js', 'db', 'push', '--skip-generate'], {
+      encoding: 'utf8',
+      env: { ...process.env, DATABASE_URL: url, PRISMA_HIDE_UPDATE_MESSAGE: '1' },
+      timeout: 60_000,
+    });
+    assert.equal(push.status, 0, `${push.stderr}`.replace(/postgres(?:ql)?:\/\/\S+/gi, 'postgresql://redacted'));
+    assert.deepEqual(await db.analyticsEvent.findMany(), [legacyRow]);
+    assert.equal(await db.analyticsEventReceipt.count(), 0);
+
+    assert.deepEqual((await accept([legacy])).duplicateIds, [legacy.eventId]);
+    await expectCode({ events: [page({}, randomUUID(), legacyRow.eventId)] }, 409, 'idempotency_conflict');
+    assert.deepEqual((await accept([alias])).duplicateIds, [alias.eventId]);
+    assert.deepEqual(await db.analyticsEventReceipt.findMany(), [{ eventId: alias.eventId, canonicalEventId: legacyRow.eventId }]);
+    await expectCode({ events: [page({}, randomUUID(), alias.eventId)] }, 409, 'idempotency_conflict');
+    assert.deepEqual(await db.analyticsEvent.findMany(), [legacyRow]);
   });
 
   test('a concurrent duplicate insert is duplicate, not 500', async () => {

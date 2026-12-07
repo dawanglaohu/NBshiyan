@@ -1,4 +1,5 @@
 import { createHmac } from 'node:crypto';
+import { Prisma, type PrismaClient } from '@prisma/client';
 import { products } from '../../../data/products';
 import {
   AnalyticsEventsRequestSchema,
@@ -9,7 +10,7 @@ import {
 import { isDbUnavailable } from '../designs';
 import { AppError } from '../http/errors';
 import type { AnalyticsDayMarkerSink } from './aggregate-day-state';
-import { AnalyticsPayloadConflict, type AnalyticsEventRepo, type NewAnalyticsEvent } from './event-repo';
+import { AnalyticsPayloadConflict, type AnalyticsEventRepo, type AnalyticsEventSaveOutcome, type NewAnalyticsEvent } from './event-repo';
 
 /** 目录产品的内部 key。分析事件不使用 categoryMeta 的本地化 URL slug。 */
 export const CATALOG_PRODUCT_SLUGS: ReadonlySet<string> = new Set(products.map((product) => product.slug));
@@ -25,22 +26,38 @@ export const ANALYTICS_EVENTS_IP_PREFIX = 'analytics:events:ip:';
 const PAST_MS = 48 * 60 * 60 * 1000;
 const FUTURE_MS = 5 * 60 * 1000;
 const PAYLOAD_LABEL = 'analytics-event-payload-v1';
+const MAX_BATCH_ATTEMPTS = 3;
 
 export type AnalyticsIngestService = {
   accept(raw: unknown, browserHash: string): Promise<AnalyticsReceiptDTO>;
 };
 
 export function createAnalyticsIngestService(deps: {
+  db: Pick<PrismaClient, '$transaction'>;
   repo: AnalyticsEventRepo;
   secret: Buffer | null;
   clock?: () => Date;
-  /**
-   * M5-T12：UTC 日 live marker 落点。**必填**，组合点默认注入；bump 与事件插入在
-   * `saveAll` 的同一个数据库事务里完成，任一方失败整批回滚。
-   */
   markers: AnalyticsDayMarkerSink;
 }): AnalyticsIngestService {
   const clock = deps.clock ?? (() => new Date());
+
+  async function saveBatch(rows: readonly NewAnalyticsEvent[], now: Date): Promise<AnalyticsEventSaveOutcome[]> {
+    for (let attempt = 1; ; attempt += 1) {
+      try {
+        return await deps.db.$transaction(async (tx) => {
+          const outcomes = await deps.repo.saveAll(tx, rows);
+          if (outcomes.length !== rows.length) throw new AppError('service_unavailable');
+          const inserted = rows.filter((_, index) => outcomes[index] === 'created');
+          if (inserted.length > 0) await deps.markers.bumpInTx(tx, inserted, now);
+          return outcomes;
+        }, { isolationLevel: Prisma.TransactionIsolationLevel.ReadCommitted, maxWait: 2_000, timeout: 5_000 });
+      } catch (error) {
+        // 只有数据库已确认回滚的事务才可重试，提交结果未知时交给客户端走幂等重放。
+        if (attempt >= MAX_BATCH_ATTEMPTS || !isRolledBackConflict(error)) throw error;
+      }
+    }
+  }
+
   return {
     async accept(raw, browserHash) {
       if (!Buffer.isBuffer(deps.secret) || deps.secret.length < 32) throw new AppError('service_unavailable');
@@ -71,11 +88,9 @@ export function createAnalyticsIngestService(deps: {
         rowsById.set(row.eventId, row);
       }
       const rows = [...rowsById.values()];
-      let outcomes: Array<'created' | 'duplicate'>;
+      let outcomes: AnalyticsEventSaveOutcome[];
       try {
-        outcomes = await deps.repo.saveAll(rows, {
-          onInserted: (tx, inserted) => deps.markers.bumpInTx(tx, inserted, now),
-        });
+        outcomes = await saveBatch(rows, now);
       } catch (error) {
         if (isPayloadConflict(error)) {
           throw new AppError('idempotency_conflict', {
@@ -85,7 +100,6 @@ export function createAnalyticsIngestService(deps: {
         if (isDbUnavailable(error)) throw new AppError('service_unavailable');
         throw error;
       }
-      if (outcomes.length !== rows.length) throw new AppError('service_unavailable');
       const acceptedIds: string[] = [];
       const duplicateIds: string[] = [];
       rows.forEach((row, index) => {
@@ -95,6 +109,12 @@ export function createAnalyticsIngestService(deps: {
       return AnalyticsReceiptDTOSchema.parse({ acceptedIds, duplicateIds, receivedAt: now.toISOString() });
     },
   };
+}
+
+function isRolledBackConflict(error: unknown): boolean {
+  if (!(error instanceof Prisma.PrismaClientKnownRequestError)) return false;
+  if (error.code === 'P2034') return true;
+  return error.code === 'P2010' && (error.meta?.code === '40P01' || error.meta?.code === '40001');
 }
 
 /** 批次里能按条计数时返回条数，否则按一次尝试计。超过 20 条仍算一次，交给 schema 拒绝。 */

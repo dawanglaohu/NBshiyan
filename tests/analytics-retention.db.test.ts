@@ -33,6 +33,7 @@ import {
   assertCurrentTimezoneRevision,
 } from '../src/lib/server/analytics/aggregate';
 import { ANALYTICS_ROLLUP_JOB_KEY } from '../src/lib/server/analytics/rollup';
+import { createAnalyticsEventRepo } from '../src/lib/server/analytics/event-repo';
 import { siteLocalDate } from '../src/lib/analytics/day-boundaries';
 
 const TZ = 'Asia/Shanghai';
@@ -1216,6 +1217,40 @@ describe('analytics retention job', { concurrency: false, skip, timeout: 180_000
     assert.equal(summary.counts?.candidateCount, 5);
     assert.equal(summary.counts?.deletedCount, 0);
     assert.equal(summary.versions?.timezoneRevision, 1);
+  });
+
+  test('回执跟随原始事件到期，dry-run 与未授权请求均保留回执', async () => {
+    assert.ok(db);
+    const events = await db.analyticsEvent.findMany({ where: { eventId: { in: ['ev-expired', 'ev-fresh'] } }, orderBy: { eventId: 'asc' } });
+    assert.equal(events.length, 2);
+    const aliases = events.map((event) => ({ ...event, eventId: `${event.eventId}-alias` }));
+    const repo = createAnalyticsEventRepo(db);
+    assert.deepEqual(await db.$transaction((tx) => repo.saveAll(tx, aliases)), ['duplicate', 'duplicate']);
+    const client = db;
+    const readReceipts = () => client.analyticsEventReceipt.findMany({ orderBy: { eventId: 'asc' } });
+    const receipts = await readReceipts();
+    assert.deepEqual(receipts, [
+      { eventId: 'ev-expired-alias', canonicalEventId: 'ev-expired' },
+      { eventId: 'ev-fresh-alias', canonicalEventId: 'ev-fresh' },
+    ]);
+
+    const dryRun = await runAnalyticsRetention({ db, context: context(NOW), clock: () => NOW, deleteAuthorized: true });
+    assert.equal(dryRun.kind, 'completed');
+    assert.equal(dryRun.status, 'SUCCEEDED');
+    assert.deepEqual(await readReceipts(), receipts);
+
+    const denied = await runAnalyticsRetention({ db, context: context(NOW, false), clock: () => NOW, deleteAuthorized: false });
+    assert.equal(denied.kind, 'completed');
+    assert.equal(denied.errorCode, 'forbidden');
+    assert.deepEqual(await readReceipts(), receipts);
+
+    const deletion = await runAnalyticsRetention({ db, context: context(NOW, false), clock: () => NOW, deleteAuthorized: true });
+    assert.equal(deletion.kind, 'completed');
+    assert.equal(deletion.status, 'PARTIAL');
+    assert.equal(deletion.errorCode, 'source_unavailable');
+    assert.equal(deletion.report.deletedEvents, 1);
+    assert.equal(await db.analyticsEvent.findUnique({ where: { eventId: 'ev-expired' } }), null);
+    assert.deepEqual(await readReceipts(), [receipts[1]]);
   });
 
   test('T12 真 PG：前一整页受保护后仍删除下一页，并保留存续 state 引用的 marker', async () => {

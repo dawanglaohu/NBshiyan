@@ -27,7 +27,7 @@
     "05-附录/23-变更记录.md": "b78c124dbc327e3794cdb6758d495dcad76fdabc363beb61c41febe633defa42",
     "05-附录/24-参考资料.md": "68a06d729c78c402bdd4d9445b30c271e45798afe34037ec6513d5d76f47e976",
     "README.md": "4c1a3de8ad2563b2ee5916cdda0af10fe338a7481cdab3e53eb06a98ec3f3ea8",
-    "_run/batches/batch-23-20261206.md": "7f4ffef1f14630748b11a4813afbe571eab2b07b13376df98cb7a26b72ed2cfa",
+    "_run/batches/batch-23-20261206.md": "9c5b66955fe216322397b016814b2efbe96a3de8936aa184d1d395e1938a52b8",
     "_run/batches/batch-3-20261022.md": "4ebdf76735cbe4c1db82c298d33f62a61ab64e60b807580948ce62415c7c7d79",
     "_run/batches/batch-3-20261024-r4.md": "6086a5a69ae3298900ed4d0170d08fd4af5bc99c7958feb035db8413732213db",
     "_run/batches/batch-3-20261024-r5.md": "296761c6ff8730524b65a0c05712498f9dfe40939e234049d3717342f2831e60",
@@ -42,12 +42,12 @@
   },
   "products": {
     "_MOC.md": "cd9eb07a3d5c30768fdd33a531ecf77c0636ec2f05e42a5469773284765e998f",
-    "_run/dispatch.json": "0e9fcbd3bbd009d9492116752d62af3c8c190294b297e9d2fb3575eb52b6c411",
-    "_run/review.json": "3c4045367950c8f1e45d7f7018c1becb55c9487ee255e9c345ffc667d2b2c969",
-    "_run/task-reviews.json": "4feeb2bbd43c54c94fec467668c2e9fb1d8fb2097f03a545d6364f57e707d4ea",
-    "docs-data.js": "4f9be2ba8ba6bc50664f803d5b1332bf53d6be71cfe1cb7efd5c344ab98e5071",
+    "_run/dispatch.json": "3432c1828dfd4190c63c61529cd39ac9bf14109ab1f0e3364b57e364c018535f",
+    "_run/review.json": "1c92f80da23ad77e0fadfd571d00c731ea9068b4c95fb61858b5e2f95a5d1823",
+    "_run/task-reviews.json": "1a1744a7eff948fdfce78d9fd64dd95841fc1f00213b5bd63613f812ba909270",
+    "docs-data.js": "a25cfa18b6edaec9c60385f762938b100fa2efaad55d343e630e0ba3e0630238",
     "index.html": "7fda3113b97fe22e225ace0a0558f6cd83712da9c6d043765516a883b3136276"
   },
   "schemaVersion": 1,
-  "sourceVersion": "a6e34bfdb98fea97b897932cb041a32c9bf071671f2d297df0e09b113712f527"
+  "sourceVersion": "1b609e9e14b5effe339fdb5460301207ea7020a81f0cb5a7c0171e66378c7f72"
 }

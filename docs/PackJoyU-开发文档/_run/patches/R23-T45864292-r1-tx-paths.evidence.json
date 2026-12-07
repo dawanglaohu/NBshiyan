@@ -1,0 +1,15 @@
+{
+  "scope": "task-contract",
+  "tasks": {
+    "R23-T45864292": {
+      "contractHash": "0f7671afe77a321ba3a47476540d4e62230a6ed68332761d8b3c452c6fd5595e",
+      "evidence": [
+        "任务以 M5-T6、M5-T11、M7-T10 的已落地能力为前置。第 09 节第 71、75 行、第 10 节第 44 行、第 13 节 E-47/E-48 与第 17 节的真实 HTTP/DB 验收一致。第 23 批收口源仅为本任务补入 src/lib/server/composition.ts、tests/analytics-ingest.test.ts 两个路径，其他开放 PR 在核对时与这两处没有重叠。",
+        "R1 复验 10a99d3d：src/app/api/analytics/events/route.ts:5 → post.ts:109 → src/lib/server/composition.ts:224 组装的采集服务。ingest.ts:44 持有整批事务与至多三次尝试；event-repo.ts:60 复用传入 tx，日标记使用同一 tx。第 08 节 30、42 行规定的调用方向与事务归属已满足。",
+        "测试 tests/analytics-ingest.test.ts:301、:346 验证事务身份、回滚后更换 tx 和未知提交结果只尝试一次。隔离 PostgreSQL 17.5 上采集服务、HTTP、保留三个测试文件共 77 项通过，零跳过。真实死锁仅重试一次；写完日标记后抛错，事件、两类回执及日标记全部回滚。lint 与 tsc --noEmit 通过。",
+        "prisma/schema.prisma:610、deploy/deploy.sh:94 负责表定义和实际部署入口；tests/analytics-ingest.http.db.test.ts:621、:640、:656、:673、:721 及 tests/analytics-retention.db.test.ts:1222 覆盖接受、判重、409 整批回滚、并发、旧库、限流与授权清理。任务笔记保留历史未记录别名无法回填的升级限制。"
+      ],
+      "verdict": "pass"
+    }
+  }
+}
