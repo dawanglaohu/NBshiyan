@@ -599,11 +599,20 @@ model AnalyticsEvent {
   viewId        String?
   durationMs    Int?
   failureReason String?
+  receipts      AnalyticsEventReceipt[]
 
   @@index([occurredAt])
   @@index([receivedAt])
   @@index([productSlug, occurredAt])
   @@index([viewId])
+}
+
+model AnalyticsEventReceipt {
+  eventId          String         @id
+  canonicalEventId String
+  event            AnalyticsEvent @relation(fields: [canonicalEventId], references: [eventId], onDelete: Cascade)
+
+  @@index([canonicalEventId])
 }
 
 // 一个已结束站点本地日的汇总是否在同一个事务里写完。siteDate 是站点时区的 YYYY-MM-DD，不是 UTC 日。
