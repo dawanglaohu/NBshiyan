@@ -28,26 +28,20 @@ export class AnalyticsPayloadConflict extends Error {
   }
 }
 
-export type SaveHooks = {
-  /**
-   * 与事件插入**同一事务**内回调，参数只含真正 `created` 的行（duplicate/conflict 不触发）。
-   * M5-T12 用它把 UTC 日 marker 与事件一起提交；回调抛错则整批回滚。
-   */
-  onInserted?: (tx: Prisma.TransactionClient, inserted: readonly NewAnalyticsEvent[]) => Promise<void>;
-};
+export type AnalyticsEventSaveOutcome = 'created' | 'duplicate';
 
 export type AnalyticsEventRepo = {
   publishedSlugs(slugs: readonly string[]): Promise<Set<string>>;
   saveAll(
+    tx: Prisma.TransactionClient,
     rows: readonly NewAnalyticsEvent[],
-    hooks?: SaveHooks,
-  ): Promise<Array<'created' | 'duplicate'>>;
+  ): Promise<AnalyticsEventSaveOutcome[]>;
 };
 
 const identity = { eventId: true, semanticKey: true, payloadHash: true, browserHash: true } as const;
 type Identity = { eventId: string; semanticKey: string; payloadHash: string; browserHash: string };
 
-export function createAnalyticsEventRepo(db: PrismaClient): AnalyticsEventRepo {
+export function createAnalyticsEventRepo(db: Pick<PrismaClient, 'model3D'>): AnalyticsEventRepo {
   return {
     async publishedSlugs(slugs) {
       const wanted = [...new Set(slugs)].filter((slug) => isListedCatalogKey(slug));
@@ -63,34 +57,22 @@ export function createAnalyticsEventRepo(db: PrismaClient): AnalyticsEventRepo {
       }
       return found;
     },
-    async saveAll(rows, hooks) {
-      for (let attempt = 0; ; attempt += 1) {
-        try {
-          return await db.$transaction(async (tx) => {
-            const outcomes: Array<'created' | 'duplicate'> = [];
-            const createdRows: NewAnalyticsEvent[] = [];
-            for (const row of rows) {
-              let existing = await findMatchingEvent(tx, row);
-              if (!existing) {
-                if (await insertEventAndReceipt(tx, row)) {
-                  createdRows.push(row);
-                  outcomes.push('created');
-                  continue;
-                }
-                existing = await findMatchingEvent(tx, row);
-                if (!existing) throw new AnalyticsPayloadConflict();
-              }
-              if (existing.eventId !== row.eventId) await claimDuplicateId(tx, row.eventId, existing.eventId);
-              outcomes.push('duplicate');
-            }
-            if (createdRows.length > 0 && hooks?.onInserted) await hooks.onInserted(tx, createdRows);
-            return outcomes;
-          }, { isolationLevel: Prisma.TransactionIsolationLevel.ReadCommitted, maxWait: 2_000, timeout: 5_000 });
-        } catch (error) {
-          // 两个批次可以按相反顺序认领 ID。只重试 PostgreSQL 已回滚的事务。
-          if (attempt >= 2 || !isTransactionConflict(error)) throw error;
+    async saveAll(tx, rows) {
+      const outcomes: AnalyticsEventSaveOutcome[] = [];
+      for (const row of rows) {
+        let existing = await findMatchingEvent(tx, row);
+        if (!existing) {
+          if (await insertEventAndReceipt(tx, row)) {
+            outcomes.push('created');
+            continue;
+          }
+          existing = await findMatchingEvent(tx, row);
+          if (!existing) throw new AnalyticsPayloadConflict();
         }
+        if (existing.eventId !== row.eventId) await claimDuplicateId(tx, row.eventId, existing.eventId);
+        outcomes.push('duplicate');
       }
+      return outcomes;
     },
   };
 }
@@ -124,18 +106,11 @@ async function insertEventAndReceipt(tx: Prisma.TransactionClient, row: NewAnaly
     return Number(await tx.$executeRaw(insertAnalyticsEvent(row))) === 1;
   } catch (error) {
     // 主事件的唯一冲突由 ON CONFLICT 吸收。回执主键冲突必须回滚整批。
-    if (postgresCode(error) === '23505') throw new AnalyticsPayloadConflict();
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2010' && error.meta?.code === '23505') {
+      throw new AnalyticsPayloadConflict();
+    }
     throw error;
   }
-}
-
-function postgresCode(error: unknown): unknown {
-  return error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2010' ? error.meta?.code : undefined;
-}
-
-function isTransactionConflict(error: unknown): boolean {
-  return (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2034')
-    || postgresCode(error) === '40P01' || postgresCode(error) === '40001';
 }
 
 /** timestamp(3) 用 UTC 墙钟写入，不把 JS Date 直接绑到该列。与 settings-repo 的 utc 相同。 */

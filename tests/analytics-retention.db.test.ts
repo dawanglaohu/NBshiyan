@@ -1224,7 +1224,8 @@ describe('analytics retention job', { concurrency: false, skip, timeout: 180_000
     const events = await db.analyticsEvent.findMany({ where: { eventId: { in: ['ev-expired', 'ev-fresh'] } }, orderBy: { eventId: 'asc' } });
     assert.equal(events.length, 2);
     const aliases = events.map((event) => ({ ...event, eventId: `${event.eventId}-alias` }));
-    assert.deepEqual(await createAnalyticsEventRepo(db).saveAll(aliases), ['duplicate', 'duplicate']);
+    const repo = createAnalyticsEventRepo(db);
+    assert.deepEqual(await db.$transaction((tx) => repo.saveAll(tx, aliases)), ['duplicate', 'duplicate']);
     const client = db;
     const readReceipts = () => client.analyticsEventReceipt.findMany({ orderBy: { eventId: 'asc' } });
     const receipts = await readReceipts();

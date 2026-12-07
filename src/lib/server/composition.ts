@@ -222,6 +222,7 @@ export function createAnalyticsIngestServices(deps: {
       randomId: deps.randomId,
     }),
     ingest: createAnalyticsIngestService({
+      db,
       repo: createAnalyticsEventRepo(db),
       secret,
       clock: deps.clock,
