@@ -89,9 +89,9 @@ test('8 个核心 token 在首页与产品页的 computed style 等于 11 节取
   expect(await css(page, 'body', 'color')).toBe(PJ.fg);
   expect(await css(page, 'body', 'font-size')).toBe(PJ.bodySize);
   expect(await css(page, 'body', 'line-height')).toBe(PJ.bodyLine);
-  // 首页首屏不能再有暖色渐变/阴影（11 节 Avoid）
+  // Hero copy sits above the dark media scrim.
   expect(await css(page, '.hero', 'background-image')).toBe('none');
-  expect(await css(page, '.hero', 'background-color')).toBe(PJ.bg);
+  expect(await css(page, '.hero h1', 'color')).toBe(PJ.bg);
 
   // ③ 强调色 token 本值 + ④ 边界宽度 + ⑤ 圆角（主控件）
   expect(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--pj-accent').trim())).toBe('#b45700');
@@ -223,8 +223,11 @@ test('深色区按钮的键盘焦点环反白为白色 2px + 2px offset，浅色
     expect(outline.offset, selector).toBe(PJ.focusOffset);
   }
 
-  // 浅色区对照：同一套 offset，颜色回到强调色
-  const light = await keyboardFocusOutline(page, '.hero .btn');
+  // 首屏叠加层上的焦点环同样使用白色。
+  const heroFocus = await keyboardFocusOutline(page, '.hero .btn');
+  expect(heroFocus.color).toBe(PJ.bg);
+  expect(heroFocus.offset).toBe(PJ.focusOffset);
+  const light = await keyboardFocusOutline(page, '.entry a:not(.theme-premium)');
   expect(light.color).toBe(PJ.accent);
   expect(light.offset).toBe(PJ.focusOffset);
 });
@@ -481,7 +484,7 @@ test('首页外壳铺满 publicBrand 边距，产品页与 .sx 公开页仍是 1
     { width: 1920, height: 1080 },
     { width: 1440, height: 900 },
   ] as const;
-  const shells = ['.hero > .container', '[data-testid="brand-scene"]', 'section.container:has(.entry)'];
+  const shells = ['.hero > .container', 'section.container:has(.entry)'];
   const columns: Record<number, number> = {};
 
   await page.setViewportSize(desktop[0]);
@@ -527,7 +530,7 @@ test('首页外壳铺满 publicBrand 边距，产品页与 .sx 公开页仍是 1
     expect(copy.h1).toBeLessThanOrEqual(960);
     expect(copy.pMax).toBeLessThanOrEqual(720);
     expect(copy.p).toBeLessThanOrEqual(720);
-    near(copy.pMax, 640);
+    near(copy.pMax, 540);
     if (viewport.width === 1440) {
       expect(copy.h1).toBeLessThanOrEqual(638);
       expect(copy.p).toBeLessThanOrEqual(638);

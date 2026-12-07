@@ -3,14 +3,12 @@ import { pageMetadata } from '@/lib/seo/pageMeta';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { categoryProducts as products } from '@/data/categories';
-import HeroVideo from '@/components/layout/HeroVideo';
-import BrandScene from '@/components/layout/BrandScene';
+import HeroCarousel from '@/components/layout/HeroCarousel';
 import AboutHomeBlock from '@/components/about/AboutHomeBlock';
 import CompanySummary from '@/components/about/CompanySummary';
 import { getAboutContent } from '@/lib/server/site-settings';
 import { isAboutVisible } from '@/lib/about/visibility';
 import { isPublishedLocale } from '@/lib/server/published-locales';
-import { BRAND_MEDIA } from '@/lib/home/brandMedia';
 
 const PREMIUM = new Set(['gift-boxes', 'wine-boxes']);
 // Home stats row (capacity / sampling / eco / certs) removed — all unconfirmed; section hidden
@@ -32,19 +30,19 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const about = aboutVisible && isPublishedLocale(locale) ? await getAboutContent(locale) : null;
   return (
     <main>
-      <section className="hero">
-        <div className="container hero-grid">
-          <div>
-          <h1>{t('headline')}</h1>
+      <HeroCarousel labels={{
+        previous: t('previousSlide'), next: t('nextSlide'), pause: t('pauseCarousel'), resume: t('resumeCarousel'),
+        city: t('brandSceneTitle'), production: t('productionVideo'), watch: t('watchFullVideo'), close: t('closeVideo'),
+      }}>
+        <div>
+          <h1 id="home-headline">{t('headline')}</h1>
           <p>{t('sub')}</p>
           <div className="actions">
             <Link className="btn" href="/contact">{t('ctaQuote')}</Link>
             <Link className="btn ghost" href="/products">{t('cta')}</Link>
           </div>
-          </div>
-          <HeroVideo labels={{ poster: t('heroPosterAlt'), skip: t('heroVideoSkip'), play: t('heroVideoPlay'), pause: t('heroVideoPause') }} />
         </div>
-      </section>
+      </HeroCarousel>
 
       <CompanySummary aboutVisible={aboutVisible} />
 
@@ -64,8 +62,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         {/* #308 手机端（≤767px）网格下面的「全部产品」入口；≥768 隐藏，桌面布局不变。箭头只是装饰，读屏只念文字 */}
         <Link className="entry-all" href="/products">{t('entryAll')} <span aria-hidden="true">→</span></Link>
       </section>
-
-      <BrandScene stillSrc={BRAND_MEDIA.scene.pauseStill} labels={{ alt: t('brandSceneAlt'), title: t('brandSceneTitle'), play: t('brandScenePlay'), pause: t('brandScenePause') }} />
 
       <section className="container" aria-labelledby="premium-h">
         <div className="premium-band theme-premium">

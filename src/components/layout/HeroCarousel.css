@@ -1,0 +1,101 @@
+.hero.hero-carousel {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(560px, 72svh, 680px);
+  padding: 80px 0 104px;
+  background: #162025;
+  color: white;
+}
+.hero-backdrop, .hero-slide, .hero-slide img, .hero-slide video, .hero-backdrop::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.hero-backdrop { z-index: -1; overflow: hidden; }
+.hero-slide { opacity: 0; transition: opacity 650ms ease-in-out; }
+.hero-slide[data-active="true"] { opacity: 1; }
+.hero-slide img, .hero-slide video { display: block; object-fit: cover; }
+.hero-backdrop::after {
+  content: "";
+  background: linear-gradient(90deg, rgb(9 19 24 / 85%) 0%, rgb(9 19 24 / 70%) 35%, rgb(9 19 24 / 13%) 76%),
+    linear-gradient(0deg, rgb(9 19 24 / 48%), transparent 26%);
+}
+.hero-copy { width: 100%; pointer-events: none; }
+.hero-copy > div { max-width: 620px; }
+.hero-copy h1 {
+  max-width: 620px;
+  margin: 0 0 20px;
+  font-size: clamp(48px, 5.4vw, 82px);
+  line-height: 1.02;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.hero-copy p { max-width: 540px; margin: 0 0 32px; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.5; }
+.hero-copy .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-copy .btn, .hero-carousel button { pointer-events: auto; }
+.hero-copy .btn:not(.ghost) { background: white; color: #141a1b; border-color: white; }
+.hero-copy .btn:not(.ghost):hover { background: #e9ede9; border-color: #e9ede9; }
+.hero-copy .btn.ghost { color: white; border-color: white; background: rgb(0 0 0 / 15%); }
+.hero-copy .btn.ghost:hover { background: rgb(0 0 0 / 55%); }
+.hero-pagination, .hero-watch {
+  position: absolute;
+  bottom: 22px;
+  display: flex;
+  align-items: center;
+  color: white;
+  background: rgb(9 19 24 / 75%);
+  border: 1px solid rgb(255 255 255 / 48%);
+  border-radius: 30px;
+}
+.hero-pagination { left: 50%; transform: translateX(-50%); padding: 0 4px; }
+.hero-pagination button, .hero-watch, .hero-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  cursor: pointer;
+  font: inherit;
+}
+.hero-pagination button {
+  width: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: inherit;
+  background: transparent;
+}
+.hero-pagination button:hover, .hero-watch:hover { background: rgb(20 30 34 / 95%); }
+.hero-dot::after { content: ""; width: 8px; height: 8px; border: 1px solid white; border-radius: 100%; }
+.hero-dot[aria-current]::after { width: 18px; border-radius: 8px; background: white; }
+.hero-chevron { width: 10px; height: 10px; border: solid currentColor; border-width: 2px 2px 0 0; transform: rotate(45deg); }
+.hero-chevron.previous { transform: rotate(-135deg); }
+.hero-play { width: 0; height: 0; border-block: 6px solid transparent; border-left: 10px solid currentColor; }
+.hero-pause { width: 10px; height: 12px; border-inline: 3px solid currentColor; }
+.hero-watch { right: 24px; padding: 0 16px; gap: 9px; font-size: 14px; }
+.hero-carousel :is(button, a):focus-visible { outline: 2px solid white; outline-offset: 2px; }
+.hero-dialog { width: min(960px, 94vw); padding: 10px; border: 0; background: #141a1b; color: white; }
+.hero-dialog::backdrop { background: rgb(0 0 0 / 80%); }
+.hero-dialog video { display: block; width: 100%; max-height: 75svh; }
+.hero-close { display: flex; margin: 0 0 6px auto; padding-inline: 14px; border: 1px solid white; background: transparent; color: white; }
+
+@media (min-width: 1489px) {
+  .hero-copy > div { margin-left: clamp(32px, 6vw, 144px); }
+}
+@media (max-width: 767px) {
+  .hero.hero-carousel { min-height: clamp(470px, 76svh, 620px); padding: 92px 0; }
+  .hero-copy h1 { max-width: 13em; font-size: clamp(39px, 9vw, 60px); }
+  .hero-copy p { margin-bottom: 24px; font-size: 17px; }
+  .hero-copy .actions { gap: 10px; }
+  .hero-backdrop::after {
+    background: linear-gradient(0deg, rgb(9 19 24 / 80%) 0%, rgb(9 19 24 / 69%) 55%, rgb(9 19 24 / 20%) 100%);
+  }
+  .hero-watch { top: 16px; right: 16px; bottom: auto; }
+  .hero-pagination { bottom: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide { transition: none; }
+}

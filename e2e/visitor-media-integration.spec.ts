@@ -1,8 +1,7 @@
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import sharp from 'sharp';
-import { expect, test, type Locator, type Page, type Response, type TestInfo } from '@playwright/test';
+import { expect, test, type Locator, type Page, type TestInfo } from '@playwright/test';
 
 const SLUG = 'corrugated-boxes';
 const MODEL = /^\/models\/corrugated-box\.anim\.0d57c36a(?:\.lod0)?\.glb$/;
@@ -10,7 +9,7 @@ const RELEASE_FILE = 'docs/brand-media/static/selected-media-release.json';
 const DERIVATIVE_FILE = 'docs/acceptance/visitor-media/runtime-media.json';
 const cases = [
   { locale: 'en', width: 1920, height: 1080, touch: false, size: '2000' },
-  { locale: 'ru', width: 1440, height: 900, touch: false, size: '1384' },
+  { locale: 'ru', width: 1440, height: 900, touch: false, size: '2000' },
   { locale: 'ru', width: 390, height: 844, touch: true, size: '1384' },
 ] as const;
 const words = {
@@ -28,7 +27,6 @@ function sha256(bytes: Buffer) {
 function watchNetwork(page: Page, origin: string) {
   const requests: string[] = [];
   const responses: NetworkHit[] = [];
-  const images = new Map<string, Response>();
   page.on('request', (request) => {
     const url = new URL(request.url());
     if (url.origin === origin) requests.push(url.pathname);
@@ -38,7 +36,6 @@ function watchNetwork(page: Page, origin: string) {
     if (url.origin !== origin) return;
     const src = url.pathname + url.search;
     const headers = response.headers();
-    if (headers['content-type']?.startsWith('image/') && response.status() === 200) images.set(src, response);
     responses.push({
       path: src,
       status: response.status(),
@@ -46,7 +43,7 @@ function watchNetwork(page: Page, origin: string) {
       type: headers['content-type'] ?? null,
     });
   });
-  return { requests, responses, images };
+  return { requests, responses };
 }
 
 async function checkBytes(page: Page, hits: NetworkHit[], src: string, expectedSha: string, mime: RegExp) {
@@ -73,32 +70,6 @@ async function imageSource(image: Locator) {
     if (src.origin !== location.origin) throw new Error('Unexpected image origin: ' + src.origin);
     return src.pathname + src.search;
   });
-}
-
-async function checkHeroPoster(page: Page, images: Map<string, Response>, src: string, expectedSha: string) {
-  const master = '/brand/video2-packjoyu-products-v3-poster-12233ms.jpg';
-  const optimizer = new URL(src, page.url());
-  expect(optimizer.pathname).toBe('/_next/image');
-  expect(optimizer.searchParams.get('url')).toBe(master);
-  await expect.poll(() => images.has(src)).toBe(true);
-  const optimized = images.get(src);
-  if (!optimized) throw new Error('No browser image response for ' + src);
-  const original = await page.request.get(master);
-  expect(optimized.status()).toBe(200);
-  expect(optimized.headers()['content-type']).toMatch(/^image\//);
-  expect(original.status()).toBe(200);
-  expect(original.headers()['content-type']).toMatch(/^image\/jpeg/);
-  const [output, input] = await Promise.all([optimized.body(), original.body()]);
-  expect(sha256(input)).toBe(expectedSha);
-  const pixels = (bytes: Buffer) => sharp(bytes).resize(192, 108).removeAlpha().raw().toBuffer();
-  const [a, b] = await Promise.all([pixels(output), pixels(input)]);
-  expect(a.length).toBe(b.length);
-  const meanAbsoluteRgbDiff = a.reduce((sum, sample, i) => sum + Math.abs(sample - b[i]), 0) / a.length;
-  expect(meanAbsoluteRgbDiff).toBeLessThan(4);
-  return {
-    src, status: optimized.status(), contentType: optimized.headers()['content-type'],
-    master, masterSha256: expectedSha, optimizedSha256: sha256(output), meanAbsoluteRgbDiff,
-  };
 }
 
 async function videoState(video: Locator) {
@@ -205,46 +176,32 @@ for (const { locale, width, height, touch, size } of cases) {
       };
       expect((await page.goto('/' + locale))?.status()).toBe(200);
       await rejectOptional(page, locale);
-      const hero = page.getByTestId('home-video');
-      const scene = page.getByTestId('brand-scene');
-      const heroVideo = hero.locator('video');
-      const cityVideo = page.getByTestId('brand-scene-video');
-      const poster = await imageSource(hero.locator('.hero-media-poster'));
-      const posterMaster = registered.get('/brand/video2-packjoyu-products-v3-poster-12233ms.jpg');
-      if (!posterMaster) throw new Error('Unregistered hero poster');
-      const heroPoster = await checkHeroPoster(page, network.images, poster, posterMaster);
-      await expect(heroVideo).toHaveCount(0);
-      await expect(cityVideo).toHaveCount(0);
-      expect(network.requests.filter((src) => src.endsWith('.mp4'))).toEqual([]);
-      await screenshot(page, info, '00-home-poster');
-
-      await hero.getByRole('button').click();
-      await expect.poll(async () => (await videoState(heroVideo)).currentTime).toBeGreaterThan(0);
-      const heroPlaying = await videoState(heroVideo);
-      expect(heroPlaying).toMatchObject({ muted: true, inline: true, sameOrigin: true, paused: false });
-      expect(heroPlaying.src).toBe(touch ? '/brand/video2-packjoyu-products-web-720p60-v3.mp4' : '/brand/video2-packjoyu-products-v3.mp4');
-      const heroResponse = await verifyMedia(heroPlaying.src, /^video\/mp4/);
-      await hero.locator('button[aria-pressed]').click();
-      await expect.poll(async () => (await videoState(heroVideo)).paused).toBe(true);
-
-      const cityStillSrc = await imageSource(page.getByTestId('brand-scene-still'));
+      const hero = page.locator('.hero-carousel');
+      const gif = hero.locator('img[src$=".gif"]');
+      const heroVideo = hero.locator('.hero-slide video');
+      const cityStillSrc = await imageSource(hero.locator('.hero-slide').first().locator('img').first());
       expect(cityStillSrc).toBe('/brand/packjoyu-industrial-city-v3-loop-poster-' + size + '.webp');
       const cityStill = await verifyMedia(cityStillSrc, /^image\/webp/);
-      await expect(cityVideo).toHaveCount(0);
-      const sceneControl = scene.getByRole('button');
-      await sceneControl.click();
-      await expect(cityVideo).toHaveAttribute('data-revealed', '1');
-      await expect.poll(async () => (await videoState(cityVideo)).currentTime).toBeGreaterThan(0);
-      const cityPlaying = await videoState(cityVideo);
-      expect(cityPlaying).toMatchObject({ muted: true, inline: true, sameOrigin: true, loop: true, paused: false, duration: 30.08 });
-      expect(cityPlaying.src).toBe('/brand/packjoyu-industrial-city-v3-loop-' + size + '.mp4');
-      const cityResponse = await verifyMedia(cityPlaying.src, /^video\/mp4/);
-      expect(network.requests.indexOf(heroPlaying.src)).toBeLessThan(network.requests.indexOf(cityPlaying.src));
+      await expect(gif).toHaveCount(0);
+      await expect(heroVideo).toHaveCount(0);
+      expect(network.requests.filter(src => /\.(mp4|gif)$/.test(src))).toEqual([]);
+      await screenshot(page, info, '00-home-poster');
+
+      await hero.locator('.hero-toggle').click();
+      const citySrc = await imageSource(gif);
+      const cityResponse = await verifyMedia(citySrc, /^image\/gif/);
       await screenshot(page, info, '01-city-playing');
-      await sceneControl.click();
-      await expect(scene).toHaveAttribute('data-user-paused', '1');
-      await expect.poll(async () => (await videoState(cityVideo)).paused).toBe(true);
-      const frozen = await videoState(cityVideo);
+      await hero.locator('.hero-dot').nth(1).click();
+      const poster = await imageSource(hero.locator('.hero-slide').last().locator('img'));
+      const heroPoster = await verifyMedia(poster, /^image\/jpeg/);
+      await expect.poll(async () => (await videoState(heroVideo)).currentTime).toBeGreaterThan(0);
+      const heroPlaying = await videoState(heroVideo);
+      expect(heroPlaying).toMatchObject({ muted: true, inline: true, loop: true, sameOrigin: true, paused: false });
+      expect(heroPlaying.src).toBe(touch ? '/brand/video2-packjoyu-products-web-720p60-v3.mp4' : '/brand/video2-packjoyu-products-v3.mp4');
+      const heroResponse = await verifyMedia(heroPlaying.src, /^video\/mp4/);
+      expect(network.requests.indexOf(citySrc)).toBeLessThan(network.requests.indexOf(heroPlaying.src));
+      await hero.locator('.hero-toggle').click();
+      await expect.poll(async () => (await videoState(heroVideo)).paused).toBe(true);
 
       const artwork = page.getByTestId('company-artwork');
       const artworkSrc = await imageSource(artwork);
@@ -252,19 +209,15 @@ for (const { locale, width, height, touch, size } of cases) {
       await expect(artwork).toHaveAttribute('alt', words[locale].alt);
       const company = await verifyMedia(artworkSrc, /^image\/webp/);
       await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-      await expect(scene).toHaveAttribute('data-in-view', '0');
-      await sceneControl.scrollIntoViewIfNeeded();
-      await expect(scene).toHaveAttribute('data-in-view', '1');
-      await expect(sceneControl).toHaveAttribute('aria-pressed', 'false');
-      expect(await videoState(cityVideo)).toEqual(frozen);
-      expect(await videoState(heroVideo)).toMatchObject({ paused: true });
-      const homepage = await geometry(page, ['header.site', '.hero-media', '.brand-scene-media', '[data-testid="company-artwork"]']);
+      await expect.poll(async () => (await videoState(heroVideo)).paused).toBe(true);
+      await expect(gif).toHaveCount(0);
+      const homepage = await geometry(page, ['header.site', '.hero-carousel', '.hero-copy', '[data-testid="company-artwork"]']);
       expect(homepage.overflowX).toBe(0);
-      expect(homepage.elements['.brand-scene-media'].width).toBeGreaterThan(0);
+      expect(homepage.elements['.hero-carousel'].width).toBe(width);
 
       const homeMedia = [...new Set(network.requests.filter((src) => /\.(?:gif|mp4|webm|jpe?g|png|webp|pdf)$/i.test(src)))];
-      expect(homeMedia.filter((src) => /\.gif$|\/hero(?:[/. -]|$)|\/held\/|\/reference\/|video2\.mp4|banner1_1654824049643|video_1654824102804/i.test(src))).toEqual([]);
-      expect(homeMedia.filter((src) => /\.(?:mp4|webm)$/i.test(src)).sort()).toEqual([heroPlaying.src, cityPlaying.src].sort());
+      expect(homeMedia.filter((src) => /\/hero(?:[/. -]|$)|\/held\/|\/reference\/|video2\.mp4|banner1_1654824049643|video_1654824102804/i.test(src))).toEqual([]);
+      expect(homeMedia.filter((src) => /\.(?:gif|mp4|webm)$/i.test(src)).sort()).toEqual([heroPlaying.src, citySrc].sort());
 
       await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
       if (touch) {
@@ -337,7 +290,7 @@ for (const { locale, width, height, touch, size } of cases) {
       expect(contact.overflowX).toBe(0);
       await context.scrollIntoViewIfNeeded();
       await screenshot(page, info, '05-inquiry-context');
-      const evidence = { locale, width, height, touch, homeMedia, heroPoster, heroResponse, heroPlaying, cityStill, cityResponse, cityPlaying, frozen, company, homepage, models, initial, dragged, zoomed, reset, product, contact, productSlug: SLUG, name };
+      const evidence = { locale, width, height, touch, homeMedia, heroPoster, heroResponse, heroPlaying, cityStill, cityResponse, citySrc, company, homepage, models, initial, dragged, zoomed, reset, product, contact, productSlug: SLUG, name };
       await info.attach('visitor-media', { body: Buffer.from(JSON.stringify(evidence, null, 2)), contentType: 'application/json' });
       if (process.env.M7T1_EVIDENCE_DIR) {
         await writeFile(path.join(process.env.M7T1_EVIDENCE_DIR, locale + '-' + width, 'evidence.json'), JSON.stringify(evidence, null, 2));
@@ -352,32 +305,20 @@ test('M7-T1 city pauses outside the viewport and preserves manual pause after re
   const network = watchNetwork(page, new URL(baseURL!).origin);
   expect((await page.goto('/en'))?.status()).toBe(200);
   await rejectOptional(page, 'en');
-  const scene = page.getByTestId('brand-scene');
-  const video = page.getByTestId('brand-scene-video');
-  await expect(scene).toHaveAttribute('data-in-view', '0');
-  expect(network.requests.some((src) => src.includes('industrial-city-v3-loop-') && src.endsWith('.mp4'))).toBe(false);
-  await scene.getByRole('button').scrollIntoViewIfNeeded();
-  await expect(video).toHaveAttribute('data-revealed', '1');
-  await expect.poll(async () => (await videoState(video)).paused).toBe(false);
-
-  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-  await expect(scene).toHaveAttribute('data-in-view', '0');
-  await expect.poll(async () => (await videoState(video)).paused).toBe(true);
-  await scene.getByRole('button').scrollIntoViewIfNeeded();
-  await expect.poll(async () => (await videoState(video)).paused).toBe(false);
-  await scene.getByRole('button').click();
-  await expect(scene).toHaveAttribute('data-user-paused', '1');
-  const before = await videoState(video);
-  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-  await expect(scene).toHaveAttribute('data-in-view', '0');
-  await scene.getByRole('button').scrollIntoViewIfNeeded();
-  await expect(scene).toHaveAttribute('data-in-view', '1');
-  await expect(scene).toHaveAttribute('data-page-visible', '1');
-  await expect(scene).toHaveAttribute('data-user-paused', '1');
-  const after = await videoState(video);
-  expect(after).toEqual(before);
+  const hero = page.locator('.hero-carousel');
+  const gif = hero.locator('img[src$=".gif"]');
+  await expect(gif).toBeVisible();
+  await page.locator('footer').scrollIntoViewIfNeeded();
+  await expect(gif).toHaveCount(0);
+  await hero.scrollIntoViewIfNeeded();
+  await expect(gif).toBeVisible();
+  await hero.getByRole('button', { name: 'Pause slideshow' }).click();
+  await page.locator('footer').scrollIntoViewIfNeeded();
+  await hero.scrollIntoViewIfNeeded();
+  await expect(gif).toHaveCount(0);
+  await expect(hero.getByRole('button', { name: 'Play slideshow' })).toBeVisible();
   await info.attach('city-lifecycle', {
-    body: Buffer.from(JSON.stringify({ before, after }, null, 2)),
+    body: Buffer.from(JSON.stringify({ requests: network.requests, slide: await hero.locator('[aria-current]').getAttribute('aria-label') })),
     contentType: 'application/json',
   });
 });

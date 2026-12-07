@@ -55,7 +55,7 @@ test('company media is an exact image whitelist and rejects everything else', as
     assert.equal(createHash('sha256').update(bytes).digest('hex'), item.sha256, item.path);
     assert.deepEqual(rasterSize(bytes), { width: item.width, height: item.height }, item.path);
   }
-  assert.equal(presentImages, 2);
+  assert.equal(presentImages, 3);
   for (const item of release.deliverables) {
     if (IMAGE_ROLES.has(item.role ?? '')) continue;
     assert.equal(releaseCompanyMedia(webPath(item.path)), null, item.path);
@@ -82,7 +82,6 @@ test('company media is an exact image whitelist and rejects everything else', as
 
   const trace = json('../docs/brand-content/company-page-trace.json') as { omittedBecausePublicBytesAbsent: string[] };
   assert.deepEqual(trace.omittedBecausePublicBytesAbsent, [
-    'public/brand/packjoyu-industrial-city-v3-loop.gif',
     'public/brand/packjoyu-industrial-city-v3-loop-preview.gif',
   ]);
 

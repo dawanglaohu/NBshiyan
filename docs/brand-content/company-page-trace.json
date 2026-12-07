@@ -19,7 +19,6 @@
   },
   "webPath": "/brand/company/company-introduction-v3-en.png",
   "omittedBecausePublicBytesAbsent": [
-    "public/brand/packjoyu-industrial-city-v3-loop.gif",
     "public/brand/packjoyu-industrial-city-v3-loop-preview.gif"
   ],
   "mappingModule": "src/lib/brand/company-media.ts",

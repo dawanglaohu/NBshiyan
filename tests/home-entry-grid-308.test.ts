@@ -53,10 +53,6 @@ test('≥768 不变：原来的 .entry 规则原样保留，「全部产品」�
   assert.ok(css.includes('.entry-all{display:none}'));
   assert.ok(css.indexOf('.entry-all{display:none}') < css.indexOf(mobile), '隐藏规则在媒体查询之前，手机端能覆盖');
 });
-test('#314 首屏设置没动：封面 sizes="50vw"、视频 99%', () => {
-  assert.match(readFileSync('src/components/layout/HeroVideo.tsx', 'utf8') + readFileSync('src/lib/home/heroVideo.ts', 'utf8'), /50vw/);
-  assert.match(css, /\.hero-media-video\{[^}]*transform:scale\(\.99\)/);
-});
 test('断词只靠 CSS hyphens:auto（RU 页 html lang=ru），产品名里没有硬连字符', () => {
   assert.match(readFileSync('src/app/[locale]/layout.tsx', 'utf8'), /<html lang=\{locale\}/);
   const needle = '@media (max-width:767px){\n  .entry{';
