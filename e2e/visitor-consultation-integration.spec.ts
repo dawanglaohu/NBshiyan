@@ -56,23 +56,15 @@ async function catalog(page: Page, locale: View['locale']) {
   return card;
 }
 
-async function submitInquiry(page: Page, card: Locator, locale: View['locale'], viaEmailEntry = false) {
+async function submitInquiry(page: Page, card: Locator, locale: View['locale']) {
   await Promise.all([
     page.waitForURL('/' + locale + '/contact?product=' + SLUG, { waitUntil: 'commit', timeout: 30_000 }),
     act(page, card.getByTestId('inquire-product')),
   ]);
   await expect(page.getByTestId('inquiry-product-context')).toBeVisible();
-  const emailEntry = page.locator('#inquiry-email-entry');
-  await expect(emailEntry).toBeVisible();
   const next = page.locator('.iq-actions button[type="submit"]');
-  if (viaEmailEntry) {
-    await act(page, emailEntry);
-    await expect(page.locator('#iq-email')).toBeFocused();
-    await evidence(page, process.env.M7T4_EVIDENCE_DIR, 'r1-disabled-email');
-  } else {
-    await act(page, next);
-    await act(page, next);
-  }
+  await act(page, next);
+  await act(page, next);
   await page.locator('#iq-name').fill('Consultation QA');
   await page.locator('#iq-email').fill('consultation-' + randomUUID() + '@example.test');
   await page.locator('#iq-company').fill('Packaging QA');
@@ -438,7 +430,7 @@ if (process.env.M7T4_ACCEPTANCE === '1' && process.env.M7T4_DEPLOY_MODE === 'dis
     await expect(card.getByTestId('chat-product')).toHaveCount(0);
     await expect(card.getByTestId('inquire-product')).toBeVisible();
     await evidence(page, process.env.M7T4_EVIDENCE_DIR, 'r1-disabled-product');
-    const ref = await submitInquiry(page, card, 'en', true);
+    const ref = await submitInquiry(page, card, 'en');
     await expect(page.getByTestId('contact-chat-unavailable')).toBeVisible();
     await expect(page.getByTestId('contact-chat-unavailable')).toHaveText('Human messaging is temporarily unavailable.');
     await expect(page.getByTestId('contact-human-chat')).toHaveCount(0);

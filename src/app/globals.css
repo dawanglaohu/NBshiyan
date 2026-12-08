@@ -102,21 +102,12 @@ section.block h2{font-size:var(--fs-h2);margin:0 0 24px}
 .wizard .iq-product-context-name{margin:0;font-size:16px;line-height:24px;font-weight:600}
 .wizard .iq-product-context-specs{margin:0;padding-left:20px;font-size:14px;line-height:20px;color:var(--ink-2)}
 .contact-intro{max-width:640px;color:var(--ink-2)}
-.contact-human{max-width:640px;margin:0 0 24px;color:var(--ink-2)}
-.contact-human a{font-weight:600;text-decoration:underline;text-underline-offset:2px}
-/* 11-UI:217 contact 询盘主体：操作面左对齐 minmax(0,800px) 表单 + 320px 联系方式旁栏；窄屏顺序堆叠。 */
 .contact-surface{max-width:1240px;margin-left:0;margin-right:auto;padding:48px 20px 96px}
-.contact-body{display:grid;grid-template-columns:minmax(0,800px) 320px;gap:24px;align-items:start}
+.contact-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,400px);grid-template-areas:"quote chat";gap:24px;align-items:start}
 .contact-body>*{min-width:0}
-.contact-rail .contact-human{max-width:none;margin:0}
-@media (max-width:1023px){.contact-body{grid-template-columns:minmax(0,1fr);gap:16px}}
-/* 填充只跟 aria-checked。id 压过 tokens 里的按钮 :hover，悬停只在能悬停的设备上加下划线。 */
-.contact-chat-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px;width:100%}
-/* 状态句在所有宽度独占一行，避免 768 与 1280 切换开关时折行跳动。 */
-.contact-chat-line .contact-chat-status{flex-basis:100%;width:100%;min-width:0}
-#contact-chat-switch{gap:8px;background:var(--pj-bg);color:var(--pj-fg)}
-#contact-chat-switch[aria-checked="true"]{background:var(--pj-inverse);color:var(--pj-on-inverse)}
-@media (hover:hover){#contact-chat-switch:not(:disabled):hover{text-decoration:underline;text-underline-offset:3px}}
+.contact-form{grid-area:quote}
+.contact-rail{grid-area:chat}
+@media (max-width:767px){.contact-body{grid-template-columns:minmax(0,1fr);grid-template-areas:"chat" "quote";gap:24px}}
 /* #307 成功卡片滚进可视区时不被吸顶页头挡住（手机端页头不吸顶） */
 /* 滚动落点 = 吸顶导航实际高度（全局 --header-h，实测 73px）+ 16px；
    ≤767px 导航不吸顶（position:static），只留 16px */

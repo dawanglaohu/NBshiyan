@@ -15,6 +15,7 @@ import { products } from '../src/data/products';
 import { shiftLocalDate } from '../src/lib/analytics/aggregate-plan';
 import { siteDayUtcBounds, siteLocalDate } from '../src/lib/analytics/day-boundaries';
 import { ConversationReceivedDTOSchema, MessageReceivedDTOSchema } from '../src/lib/contracts/chat';
+import { CHAT_NOTIFICATION_COOLDOWN_MS } from '../src/lib/server/chat/notification-policy';
 import {
   StatsApiErrorRateSchema,
   StatsDTOSchema,
@@ -1617,6 +1618,10 @@ describe('M6-T5 reliability sources over real HTTP routes & notification jobs (P
 
     const messageIds = [firstConv.message.id];
     for (let idx = 2; idx <= 5; idx += 1) {
+      await db.chatNotification.updateMany({
+        where: { conversationId: firstConv.conversationId },
+        data: { createdAt: new Date(Date.now() - CHAT_NOTIFICATION_COOLDOWN_MS) },
+      });
       const appended = MessageReceivedDTOSchema.parse(await (await appendMessage(
         makeRequest(`/api/chat/conversations/${firstConv.conversationId}/messages`, {
           cookie: visitorCookie,

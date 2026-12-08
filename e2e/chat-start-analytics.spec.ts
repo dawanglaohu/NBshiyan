@@ -109,7 +109,7 @@ test.describe('M4-T5 consent-gated chat_start analytics producer', () => {
 
     // Opening chat window alone must NOT emit chat_start
     await page.getByTestId('contact-human-chat').click();
-    await expect(page.getByTestId('chat-availability-status')).toHaveText('Offline message');
+    await expect(page.getByTestId('chat-availability-status')).toHaveText('Chat available');
     await page.waitForTimeout(200);
     expect(postedEvents.filter((e) => e.kind === 'chat_start')).toHaveLength(0);
 
@@ -202,7 +202,7 @@ test.describe('M4-T5 consent-gated chat_start analytics producer', () => {
     await chooseConsent(page.getByRole('button', { name: 'Reject all' }));
 
     await page.getByTestId('contact-human-chat').click();
-    await expect(page.getByTestId('chat-availability-status')).toHaveText('Offline message');
+    await expect(page.getByTestId('chat-availability-status')).toHaveText('Chat available');
     await page.getByLabel('Message').fill('Necessary inquiry while analytics declined');
     await page.getByTestId('chat-send').click();
     await expect(page.getByTestId('chat-receipt')).toContainText('Received, awaiting human handling');
@@ -214,7 +214,7 @@ test.describe('M4-T5 consent-gated chat_start analytics producer', () => {
     await chooseConsent(page.getByRole('button', { name: 'Accept all' }));
 
     await page.getByTestId('contact-human-chat').click();
-    await expect(page.getByTestId('chat-availability-status')).toHaveText('Offline message');
+    await expect(page.getByTestId('chat-availability-status')).toHaveText('Chat available');
     await page.getByTestId('chat-refresh').click();
     await page.getByLabel('Message').fill('Reply after post-consent');
     await page.getByTestId('chat-send').click();
@@ -236,7 +236,7 @@ test.describe('M4-T5 consent-gated chat_start analytics producer', () => {
 
     await page.goto('/en/contact?product=forged-nonexistent-slug&utm_secret=token123');
     await page.getByTestId('contact-human-chat').click();
-    await expect(page.getByTestId('chat-availability-status')).toHaveText('Offline message');
+    await expect(page.getByTestId('chat-availability-status')).toHaveText('Chat available');
 
     // Failed submit emits 0 chat_start
     let failOnce = true;
@@ -287,7 +287,7 @@ test.describe('M4-T5 consent-gated chat_start analytics producer', () => {
     await chooseConsent(page.getByRole('button', { name: 'Reject all' }));
 
     await page.getByTestId('contact-human-chat').click();
-    await expect(page.getByTestId('chat-availability-status')).toHaveText('Offline message');
+    await expect(page.getByTestId('chat-availability-status')).toHaveText('Chat available');
 
     // First real attempt writes to DB, then drops response across internal retries to enter manual retry;
     // when unblocked, capture the real HTTP JSON body directly via route.fetch() to verify duplicate=true safely.
@@ -404,7 +404,7 @@ test.describe('M4-T5 consent-gated chat_start analytics producer', () => {
     );
 
     await page.getByTestId('contact-human-chat').click();
-    await expect(page.getByTestId('chat-availability-status')).toHaveText('Offline message');
+    await expect(page.getByTestId('chat-availability-status')).toHaveText('Chat available');
 
     let dropStage = true;
     let forwarded = 0;

@@ -135,7 +135,7 @@ test.describe('M4-T9 chat polling, offline retry, and revocation stop', () => {
     await expect(page).toHaveURL(/\/en\/contact(?:\?.*)?$/);
 
     await page.getByTestId('contact-human-chat').click();
-    await expect(page.getByTestId('chat-availability-status')).toHaveText('Offline message');
+    await expect(page.getByTestId('chat-availability-status')).toHaveText('Chat available');
 
     const marker = randomUUID().slice(0, 8);
     await page.getByLabel('Message').fill(`Poll baseline [${marker}]`);
@@ -465,7 +465,7 @@ test.describe('M4-T9 chat polling, offline retry, and revocation stop', () => {
     await page.goto('/en/contact');
 
     await page.getByTestId('contact-human-chat').click();
-    await expect(page.getByTestId('chat-availability-status')).toHaveText('Offline message');
+    await expect(page.getByTestId('chat-availability-status')).toHaveText('Chat available');
 
     await page.getByLabel('Message').fill(`Msg #1 [${marker}]`);
     const cResPromise = page.waitForResponse(
@@ -780,7 +780,7 @@ test.describe('M4-T9 chat polling, offline retry, and revocation stop', () => {
     await consent(page, 'none');
     await page.goto('/en/contact');
     await page.getByTestId('contact-human-chat').click();
-    await expect(page.getByTestId('chat-availability-status')).toHaveText('Offline message');
+    await expect(page.getByTestId('chat-availability-status')).toHaveText('Chat available');
 
     const msgInput = page.getByLabel('Message');
     const emailInput = page.getByLabel('Email (optional)');
@@ -892,7 +892,7 @@ test.describe('M4-T9 chat polling, offline retry, and revocation stop', () => {
         [msg1Id, 1, firstDraft],
         [msg2Id, 2, `Truncated-append [${marker}]`],
       ]);
-      expect(adminDto.notifications.map((n) => n.messageId)).toEqual([msg1Id, msg2Id]);
+      expect(adminDto.notifications.map((n) => n.messageId)).toEqual([msg1Id]);
     } finally {
       await salesCtx.dispose();
     }
@@ -901,7 +901,7 @@ test.describe('M4-T9 chat polling, offline retry, and revocation stop', () => {
       where: { conversationId: convId },
       orderBy: { createdAt: 'asc' },
     });
-    expect(dbNotifications.map((n) => n.messageId)).toEqual([msg1Id, msg2Id]);
+    expect(dbNotifications.map((n) => n.messageId)).toEqual([msg1Id]);
 
     // Going offline mid-flight after dispatch must keep pending payload locked for identical retry
     const midOfflineMsg = `Mid-flight-offline [${marker}]`;
@@ -941,7 +941,6 @@ test.describe('M4-T9 chat polling, offline retry, and revocation stop', () => {
     await page.context().setOffline(false);
     await page.getByTestId('chat-retry').click();
     await expect(receipt).toHaveAttribute('data-seq', '3');
-    const msg3Id = (await receipt.getAttribute('data-message-id'))!;
     expect(midPayloads.length).toBeGreaterThanOrEqual(2);
     expect(new Set(midPayloads).size).toBe(1);
     expect(await readRetainUntil(convId)).toBe(retainUntilAfterMidFlightCommit);
@@ -951,12 +950,13 @@ test.describe('M4-T9 chat polling, offline retry, and revocation stop', () => {
       where: { conversationId: convId },
       orderBy: { createdAt: 'asc' },
     });
-    expect(dbNotificationsAfterMid.map((n) => n.messageId)).toEqual([msg1Id, msg2Id, msg3Id]);
+    expect(dbNotificationsAfterMid.map((n) => n.messageId)).toEqual([msg1Id]);
 
     // Verify unsaved offline draft stays only in tab memory, never web storage, and is not promised after reload
+    await page.evaluate(() => localStorage.removeItem('pj-chat-conversation'));
     await page.goto('/en/contact');
     await page.getByTestId('contact-human-chat').click();
-    await expect(page.getByTestId('chat-availability-status')).toHaveText('Offline message');
+    await expect(page.getByTestId('chat-availability-status')).toHaveText('Chat available');
 
     const offlineMsg = `Unsaved offline draft [${marker}]`;
     const offlineMail = `offline-${marker}@example.com`;
@@ -1001,7 +1001,7 @@ test.describe('M4-T9 chat polling, offline retry, and revocation stop', () => {
     await consent(page, 'none');
     await page.goto('/en/contact');
     await page.getByTestId('contact-human-chat').click();
-    await expect(page.getByTestId('chat-availability-status')).toHaveText('Offline message');
+    await expect(page.getByTestId('chat-availability-status')).toHaveText('Chat available');
 
     const retainedEmail = `same-${marker}@example.com`;
     await page.getByLabel('Email (optional)').fill(retainedEmail);
@@ -1073,7 +1073,7 @@ test.describe('M4-T9 chat polling, offline retry, and revocation stop', () => {
 
     // Start brand new session/conversation C2 -> must not reuse C1 even with same email, and tampering threadId/seq is rejected
     await page.getByTestId('chat-start-new').click();
-    await expect(page.getByTestId('chat-availability-status')).toHaveText('Offline message');
+    await expect(page.getByTestId('chat-availability-status')).toHaveText('Chat available');
     await page.getByLabel('Email (optional)').fill(retainedEmail);
     await page.getByLabel('Message').fill(`C2 fresh thread [${marker}]`);
     await page.getByTestId('chat-send').click();
@@ -1227,7 +1227,7 @@ test.describe('M4-T9 chat polling, offline retry, and revocation stop', () => {
       await page.goto('/en/contact');
 
       await page.getByTestId('contact-human-chat').click();
-      await expect(page.getByTestId('chat-availability-status')).toHaveText('Offline message');
+      await expect(page.getByTestId('chat-availability-status')).toHaveText('Chat available');
 
       // Force a single quick 500 -> show chat-retry cleanly with minimalist-flat controls
       await page.route('**/api/chat/conversations', async (route) => {

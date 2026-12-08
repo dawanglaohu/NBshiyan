@@ -11,6 +11,7 @@ import {
 } from '../../chat/rules';
 import { CHAT_VISITOR_POLICY } from '../config';
 import { AppError } from '../http/errors';
+import { CHAT_NOTIFICATION_COOLDOWN_MS } from './notification-policy';
 import {
   ChatSessionNoLongerValid,
   ChatTransactionBudgetExceeded,
@@ -89,6 +90,7 @@ export function createMessageAppender(db: ChatWriteDb, clock: () => Date) {
         await repo.insertNotification(tx, {
           id: randomUUID(), conversationId, messageId: message.id,
           stableMessageId: stableNotificationMessageId(message.id), availableAt: now, now,
+          suppressAfter: new Date(now.getTime() - CHAT_NOTIFICATION_COOLDOWN_MS),
         });
       }
       return message;

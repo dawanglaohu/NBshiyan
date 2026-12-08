@@ -21,7 +21,7 @@ const conversationFields = {
 
 type ConversationRow = Prisma.ChatConversationGetPayload<{ select: typeof conversationFields }>;
 export type InboxRow = ConversationRow & { lastReadSeq: number };
-export type InboxKey = { updatedAt: Date; id: string };
+export type InboxKey = { lastActivityAt: Date; id: string };
 
 function timestamp(date: Date) {
   return Prisma.sql`${date.toISOString()}::timestamptz AT TIME ZONE 'UTC'`;
@@ -39,8 +39,8 @@ export function createInboxRepo(db: QueryDb) {
         WHERE c."anonymizedAt" IS NULL AND c."retainUntil" > ${timestamp(now)}
           ${query.status ? Prisma.sql`AND c.status = ${query.status}::"ChatConversationStatus"` : Prisma.empty}
           ${query.unreadOnly ? Prisma.sql`AND c."lastSeq" > COALESCE(r."lastReadSeq", 0)` : Prisma.empty}
-          ${cursor ? Prisma.sql`AND (c."updatedAt", c.id) < (${timestamp(cursor.updatedAt)}, ${cursor.id})` : Prisma.empty}
-        ORDER BY c."updatedAt" DESC, c.id DESC
+          ${cursor ? Prisma.sql`AND (c."lastActivityAt", c.id) < (${timestamp(cursor.lastActivityAt)}, ${cursor.id})` : Prisma.empty}
+        ORDER BY c."lastActivityAt" DESC, c.id DESC
         LIMIT ${query.limit + 1}
       `),
 

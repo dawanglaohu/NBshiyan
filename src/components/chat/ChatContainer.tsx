@@ -97,9 +97,14 @@ type ChatContainerProps = {
   draftRef?: RefObject<ChatDraft | null>;
   productName?: string;
   onInquiryFallback?: () => void;
+  inline?: boolean;
+  visible?: boolean;
+  deferSession?: boolean;
+  focusRequest?: number;
+  resumeConversationId?: string | null;
 };
 
-type SessionPhase = 'checking' | 'ready' | 'unavailable';
+type SessionPhase = 'idle' | 'checking' | 'ready' | 'unavailable';
 
 function createInitialThread(persisted: PersistedChatThreadState | null): ThreadSnapshot {
   if (!persisted) {
@@ -166,6 +171,11 @@ export default function ChatContainer({
   draftRef,
   productName,
   onInquiryFallback,
+  inline = false,
+  visible = true,
+  deferSession = false,
+  focusRequest = 0,
+  resumeConversationId = null,
 }: ChatContainerProps) {
   const t = useTranslations('Chat');
   const titleId = useId();
@@ -194,9 +204,13 @@ export default function ChatContainer({
   const threadRef = useRef<ThreadSnapshot>(thread);
   threadRef.current = thread;
 
-  const [sessionPhase, setSessionPhase] = useState<SessionPhase>('checking');
+  const [sessionPhase, setSessionPhase] = useState<SessionPhase>(deferSession ? 'idle' : 'checking');
   const sessionPhaseRef = useRef<SessionPhase>(sessionPhase);
   sessionPhaseRef.current = sessionPhase;
+  const visibleRef = useRef(visible);
+  visibleRef.current = visible;
+  const resumeIdRef = useRef(resumeConversationId);
+  resumeIdRef.current = resumeConversationId;
   const localeRef = useRef<ClientLocale>(locale);
   localeRef.current = locale;
 
@@ -297,12 +311,12 @@ export default function ChatContainer({
   handleTerminalStopRef.current = handleTerminalStop;
 
   const syncVisibleReadNow = useCallback(async () => {
-    if (!mountedRef.current) return;
+    if (!mountedRef.current || !visibleRef.current) return;
     const snap = threadRef.current;
     const container = bodyScrollRef.current;
     if (
       !snap.conversation ||
-      snap.terminalReason !== null ||
+      (snap.terminalReason !== null && snap.terminalReason !== 'closed') ||
       sessionPhaseRef.current !== 'ready' ||
       !container
     ) {
@@ -434,7 +448,7 @@ export default function ChatContainer({
       }
 
       const nextSnapshot = commitThread((prev) => {
-        if (!prev.conversation || prev.conversation.id !== targetConversationId) return prev;
+        if (prev.conversation && prev.conversation.id !== targetConversationId) return prev;
         const nextConversation = mergeConversationSnapshot(prev.conversation, snapshot.conversation);
         const nextMessages = mergeChatMessages(prev.messages, snapshot.messages);
         const nextAuthors = mergeChatAuthors(prev.authors, snapshot.authors);
@@ -485,43 +499,49 @@ export default function ChatContainer({
       sessionAbortRef.current = controller;
       const attemptEpoch = epochRef.current;
 
+      sessionPhaseRef.current = 'checking';
       setSessionPhase('checking');
       setSessionError(null);
       if (options?.resetTerminal) {
         commitThread((prev) => ({ ...prev, terminalReason: null }));
       }
 
-      const result = await openChatSession(locale, { signal: controller.signal });
-      if (!mountedRef.current || controller.signal.aborted || attemptEpoch !== epochRef.current) return;
+      const resumeId = options?.resetTerminal || threadRef.current.conversation ? null : resumeIdRef.current;
+      const result = await (resumeId
+        ? fetchChatConversationUpdates(resumeId, 0, locale, { signal: controller.signal })
+        : openChatSession(locale, { signal: controller.signal }));
+      if (!mountedRef.current || controller.signal.aborted || attemptEpoch !== epochRef.current) return false;
 
       if (!result.ok) {
         const terminal = classifyChatFailureTerminal(result, { audience: 'visitor' });
         if (terminal) {
           handleTerminalStopRef.current(terminal);
           setSessionPhase('unavailable');
-          return;
+          return false;
         }
         setSessionPhase('unavailable');
         setSessionError(result.text || t('sessionUnavailable'));
-        return;
+        return false;
       }
 
-      if (!result.data.available) {
+      if ('conversation' in result.data) {
+        applyUpdatesRef.current(result.data.conversation.id, result.data);
+      } else if (!result.data.available) {
         setSessionPhase('unavailable');
         setSessionError(t('sessionUnavailable'));
-        return;
+        return false;
       }
 
+      sessionPhaseRef.current = 'ready';
       setSessionPhase('ready');
       setSessionError(null);
+      return true;
     },
     [commitThread, locale, t],
   );
 
   useEffect(() => {
     mountedRef.current = true;
-    panelRef.current?.focus();
-    void runSessionCheck();
 
     const poller = createChatPoller({
       audience: 'visitor',
@@ -588,7 +608,18 @@ export default function ChatContainer({
       }
       poller.dispose();
     };
-  }, [runSessionCheck]);
+  }, []);
+
+  useEffect(() => {
+    if ((!deferSession || resumeConversationId || focusRequest > 0) &&
+      (sessionPhaseRef.current === 'idle' || (!deferSession && sessionPhaseRef.current === 'checking'))) {
+      void runSessionCheck();
+    }
+  }, [deferSession, focusRequest, resumeConversationId, runSessionCheck]);
+
+  useEffect(() => {
+    if (visible && (!deferSession || focusRequest > 0)) panelRef.current?.focus();
+  }, [deferSession, focusRequest, visible]);
 
   useEffect(() => {
     pollerRef.current?.syncTarget();
@@ -596,7 +627,7 @@ export default function ChatContainer({
 
   useEffect(() => {
     const container = bodyScrollRef.current;
-    if (container && scrollToBottomPendingRef.current) {
+    if (visible && container && scrollToBottomPendingRef.current) {
       scrollToBottomPendingRef.current = false;
       container.scrollTop = container.scrollHeight;
       scrolledUpRef.current = false;
@@ -610,6 +641,7 @@ export default function ChatContainer({
     sessionPhase,
     thread.terminalReason,
     scheduleVisibleReadSync,
+    visible,
   ]);
 
   useEffect(() => {
@@ -629,14 +661,14 @@ export default function ChatContainer({
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return;
+      if (event.key !== 'Escape' || !visible || (inline && !panelRef.current?.contains(document.activeElement))) return;
       event.preventDefault();
       onClose();
       entryButtonRef.current?.focus();
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [entryButtonRef, onClose]);
+  }, [entryButtonRef, inline, onClose, visible]);
 
   useEffect(() => {
     const vv = window.visualViewport;
@@ -760,7 +792,7 @@ export default function ChatContainer({
 
   const executeSubmission = async () => {
     const activeThread = threadRef.current;
-    if (submittingRef.current || sessionPhaseRef.current !== 'ready' || activeThread.terminalReason !== null) {
+    if (submittingRef.current || !['idle', 'ready'].includes(sessionPhaseRef.current) || activeThread.terminalReason !== null) {
       return;
     }
 
@@ -812,6 +844,12 @@ export default function ChatContainer({
     setRefreshError(null);
     submittingRef.current = true;
     setSubmitting(true);
+
+    if (sessionPhaseRef.current === 'idle' && !(await runSessionCheck())) {
+      submittingRef.current = false;
+      if (mountedRef.current) setSubmitting(false);
+      return;
+    }
 
     sendAbortRef.current?.abort();
     const controller = new AbortController();
@@ -1026,7 +1064,7 @@ export default function ChatContainer({
           ? t('endedExpiredNotice')
           : null;
 
-  const composerDisabled = sessionPhase !== 'ready' || terminalReason !== null;
+  const composerDisabled = sessionPhase === 'checking' || sessionPhase === 'unavailable' || terminalReason !== null;
   const composerDisabledReason =
     terminalMessage ?? (sessionPhase === 'checking' ? t('checkingSession') : sessionError ?? t('sessionUnavailable'));
 
@@ -1039,12 +1077,14 @@ export default function ChatContainer({
     <section
       ref={panelRef}
       id={panelId}
-      className="pj-chat-panel"
+      className={`pj-chat-panel${inline ? ' pj-chat-panel-inline' : ''}`}
+      hidden={!visible}
       style={panelStyle}
       tabIndex={-1}
       role="region"
       aria-labelledby={titleId}
       data-testid="chat-panel"
+      data-live-chat={deferSession || undefined}
       data-conversation-id={conversation?.id ?? ''}
       data-last-seq={lastSeq}
       data-status={terminalReason ?? sessionPhase}
@@ -1052,12 +1092,12 @@ export default function ChatContainer({
       <header className="pj-chat-header">
         <div className="pj-chat-header-title-group">
           <h2 id={titleId} className="pj-chat-title">
-            {t('panelTitle')}
+            {t(deferSession ? 'liveTitle' : 'panelTitle')}
             {productName && <> · {productName}</>}
           </h2>
           {sessionPhase === 'ready' && terminalReason === null && (
             <span className="pj-chat-badge" data-testid="chat-availability-status">
-              {t('offlineMessage')}
+              {t(deferSession ? 'liveStatus' : 'offlineMessage')}
             </span>
           )}
         </div>
@@ -1097,9 +1137,9 @@ export default function ChatContainer({
           </Status>
         )}
 
-        {sessionPhase === 'ready' && terminalReason === null && (
+        {(sessionPhase === 'ready' || sessionPhase === 'idle') && terminalReason === null && (
           <p className="pj-chat-note" data-testid="chat-offline-note">
-            {t('offlineNote')}
+            {t(deferSession ? 'liveNote' : 'offlineNote')}
           </p>
         )}
 
@@ -1240,6 +1280,7 @@ export default function ChatContainer({
       )}
 
       <Composer
+        sendOnEnter={deferSession}
         showEmailField={conversation === null}
         email={email}
         bodyText={bodyText}

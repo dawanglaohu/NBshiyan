@@ -5,7 +5,6 @@ import { pageMetadata } from '@/lib/seo/pageMeta';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import InquiryWizard from '@/components/inquiry/InquiryWizard';
 import ContactChatEntry from '@/components/chat/ContactChatEntry';
-import HumanContactNotice from './HumanContactNotice';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -25,13 +24,12 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
       <h1 style={{ fontSize: 'var(--fs-h2)', marginTop: 0 }}>{t('title')}</h1>
       <p className="contact-intro">{t('intro')}</p>
       <div className="contact-body">
+        <aside className="contact-rail">
+          <ContactChatEntry available={chatAvailable} />
+        </aside>
         <div className="contact-form">
           <InquiryWizard />
         </div>
-        <aside className="contact-rail">
-          <HumanContactNotice chatAvailable={chatAvailable} />
-          <ContactChatEntry available={chatAvailable} />
-        </aside>
       </div>
     </main>
   );

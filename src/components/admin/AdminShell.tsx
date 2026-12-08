@@ -117,7 +117,7 @@ export default function AdminShell({ children, role }: { children: React.ReactNo
   const chatEnabled = !accountCleared && (currentRole === 'ADMIN' || currentRole === 'SALES');
 
   return (
-    <OperatorInboxProvider enabled={chatEnabled} showPage={path === chatPath}>
+    <OperatorInboxProvider enabled={chatEnabled} showPage={path === chatPath || path.startsWith(chatPath + '/')}>
     <MailGateContext.Provider value={mailGate}>
     <div className="adm" data-nav={open ? 'open' : 'closed'} data-mail={mailGate.state}>
       <AdminSessionActivity onUnauthorized={onUnauthorized} />
