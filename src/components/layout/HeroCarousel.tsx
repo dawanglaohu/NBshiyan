@@ -5,75 +5,101 @@ import { BRAND_MEDIA } from '@/lib/home/brandMedia';
 import './HeroCarousel.css';
 
 const CITY_DWELL_MS = 7000;
-const VIDEO_START_TIMEOUT_MS = 15000;
-type Phase = 'city' | 'starting' | 'playing' | 'ended' | 'unavailable';
+const POSTER_DWELL_MS = 8000;
+type Phase = 'city' | 'starting' | 'playing' | 'poster';
 
 function AnimatedMedia() {
-  const video = useRef<HTMLVideoElement>(null);
+  const player = useRef<HTMLVideoElement>(null);
   const [phase, setPhase] = useState<Phase>('city');
-  const [gif, setGif] = useState<'loading' | 'ready' | 'failed'>('loading');
+  const [gifFailed, setGifFailed] = useState(false);
+  const [file, setFile] = useState<'compact' | 'full' | null>(null);
 
   useEffect(() => {
-    if (gif === 'loading' || (phase !== 'city' && phase !== 'ended')) return;
-    const timer = window.setTimeout(() => setPhase('starting'), CITY_DWELL_MS);
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    setFile(connection?.saveData || matchMedia('(max-width: 767px)').matches ? 'compact' : 'full');
+  }, []);
+
+  useEffect(() => {
+    const video = player.current;
+    if (!video) return;
+    if (phase === 'starting') {
+      let current = true;
+      const fallback = () => { if (current) setPhase('poster'); };
+      const deadline = window.setTimeout(fallback, POSTER_DWELL_MS);
+      if (video.error) video.load();
+      video.muted = true;
+      if (video.readyState >= HTMLMediaElement.HAVE_METADATA) video.currentTime = 0;
+      video.play().catch(fallback);
+      return () => {
+        current = false;
+        window.clearTimeout(deadline);
+      };
+    }
+
+    if (phase === 'playing') {
+      // Let the whole film play, but leave a decoder that has stopped advancing.
+      let deadline: number;
+      const progress = () => {
+        window.clearTimeout(deadline);
+        deadline = window.setTimeout(() => setPhase('city'), POSTER_DWELL_MS);
+      };
+      progress();
+      video.addEventListener('timeupdate', progress);
+      return () => {
+        window.clearTimeout(deadline);
+        video.removeEventListener('timeupdate', progress);
+      };
+    }
+
+    video.pause();
+    const delay = phase === 'city' ? CITY_DWELL_MS : POSTER_DWELL_MS;
+    const timer = window.setTimeout(() => setPhase(phase === 'city' ? 'starting' : 'city'), delay);
     return () => window.clearTimeout(timer);
-  }, [gif, phase]);
-
-  useEffect(() => {
-    if (phase !== 'starting' || !video.current) return;
-    let current = true;
-    const unavailable = () => { if (current) setPhase('unavailable'); };
-    const timer = window.setTimeout(unavailable, VIDEO_START_TIMEOUT_MS);
-    // play() also restarts an ended video at the beginning of the next cycle.
-    video.current.play().catch(unavailable);
-    return () => {
-      current = false;
-      window.clearTimeout(timer);
-    };
   }, [phase]);
 
+  const filmActive = phase !== 'city';
   return <>
-    {gif !== 'failed' && (
-      // Render the approved animated GIF directly above its same-size poster.
-      // eslint-disable-next-line @next/next/no-img-element
-      <img className="hero-city-motion" src={BRAND_MEDIA.scene.gif} width={1384} height={720} alt=""
-        onLoad={() => setGif('ready')} onError={() => setGif('failed')} />
+    {!gifFailed && (
+      // eslint-disable-next-line @next/next/no-img-element -- Serve the original animation, including in the server HTML.
+      <img className="hero-city-motion" src={BRAND_MEDIA.scene.gif} width={1384} height={720}
+        alt="" onError={() => setGifFailed(true)} />
     )}
-    {gif !== 'loading' && phase !== 'unavailable' && (
-      <video ref={video} className="hero-film" data-visible={phase === 'playing'}
-        autoPlay={phase === 'starting' || phase === 'playing'} preload="auto" muted playsInline disablePictureInPicture disableRemotePlayback
-        poster={BRAND_MEDIA.video.poster} onPlaying={() => setPhase('playing')} onEnded={() => setPhase('ended')}
-        onError={event => {
-          if (event.target === event.currentTarget || !(event.target as Element).nextElementSibling) setPhase('unavailable');
-        }}>
-        <source media="(max-width: 767px)" src={BRAND_MEDIA.video.compact} type="video/mp4" />
-        <source src={BRAND_MEDIA.video.full} type="video/mp4" />
-      </video>
-    )}
+    <div className="hero-production" data-visible={filmActive}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- Keep a decoded production still underneath the player. */}
+      <img src={BRAND_MEDIA.video.poster} alt="" fetchPriority="low" />
+      <video ref={player} className="hero-film" data-visible={phase === 'playing'}
+        src={file ? BRAND_MEDIA.video[file] : undefined} poster={BRAND_MEDIA.video.poster}
+        autoPlay={phase === 'starting' || phase === 'playing'} preload="auto" muted playsInline
+        disablePictureInPicture disableRemotePlayback
+        onPlaying={event => {
+          if (phase === 'starting' || phase === 'playing') setPhase('playing');
+          else event.currentTarget.pause();
+        }}
+        onEnded={() => setPhase('city')}
+        onError={() => { if (filmActive) setPhase('poster'); }} />
+    </div>
   </>;
 }
 
 export default function HeroCarousel({ children }: { children: ReactNode }) {
   const region = useRef<HTMLElement>(null);
-  const [animate, setAnimate] = useState(false);
+  const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const connection = (navigator as Navigator & { connection?: EventTarget & { saveData: boolean } }).connection;
-    let inView = false;
-    const update = () => setAnimate(inView && !document.hidden && !motion.matches && !connection?.saveData);
-    const observer = new IntersectionObserver(([entry]) => {
+    const element = region.current!;
+    const bounds = element.getBoundingClientRect();
+    let inView = bounds.bottom > 0 && bounds.top < window.innerHeight;
+    const update = () => setVisible(inView && !document.hidden);
+    const observer = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;
       update();
     });
-    observer.observe(region.current!);
-    motion.addEventListener('change', update);
-    connection?.addEventListener('change', update);
+    if (observer) observer.observe(element);
+    else inView = true;
+    update();
     document.addEventListener('visibilitychange', update);
     return () => {
-      observer.disconnect();
-      motion.removeEventListener('change', update);
-      connection?.removeEventListener('change', update);
+      observer?.disconnect();
       document.removeEventListener('visibilitychange', update);
     };
   }, []);
@@ -81,12 +107,11 @@ export default function HeroCarousel({ children }: { children: ReactNode }) {
   return (
     <section ref={region} className="hero hero-carousel" aria-labelledby="home-headline">
       <div className="hero-backdrop" aria-hidden="true">
-        {/* Both responsive WebP posters show the GIF's first frame. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {/* eslint-disable-next-line @next/next/no-img-element -- The responsive WebP is the GIF's first-frame fallback. */}
         <img src={BRAND_MEDIA.scene.pauseStill}
           srcSet={BRAND_MEDIA.scene.pauseStill + ' 1384w, ' + BRAND_MEDIA.scene.largeStill + ' 2000w'}
-          sizes="100vw" fetchPriority="high" width={1384} height={720} alt="" />
-        {animate && <AnimatedMedia />}
+          sizes="100vw" width={1384} height={720} alt="" />
+        {visible && <AnimatedMedia />}
       </div>
       <div className="container hero-copy">{children}</div>
     </section>

@@ -1,3 +1,4 @@
+import sharp from 'sharp';
 import { expect, test, type Page } from './fixtures';
 async function dismissConsent(page: Page) {
   const bar = page.getByRole('region', { name: 'Cookie consent' });
@@ -78,35 +79,31 @@ test('the film ends naturally and a second cycle starts at the beginning', async
   }));
   expect(lastFrame).toBeCloseTo(duration, 1);
   await expect(video).toHaveAttribute('data-visible', 'false');
-  await expect(video).toHaveCSS('opacity', '0');
+  await expect(hero(page).locator('.hero-production')).toHaveCSS('opacity', '0');
   await expect(city(page)).toBeVisible();
   await expectFilmPlaying(page);
   expect(await video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeLessThan(4);
 });
 
-test('the GIF stays on screen for seven seconds even with pointer and keyboard focus inside the hero', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
+test('hover and CTA focus leave the seven-second city timer running', async ({ page }) => {
+  await page.addInitScript(() => {
+    const observer = new MutationObserver(() => {
+      const frame = document.querySelector('.hero-production');
+      if (frame && !performance.getEntriesByName('city-visible').length) performance.mark('city-visible');
+      if (frame?.getAttribute('data-visible') === 'true') {
+        performance.mark('film-visible');
+        observer.disconnect();
+      }
+    });
+    observer.observe(document, {childList:true, subtree:true, attributes:true, attributeFilter:['data-visible']});
+  });
   await openHome(page);
   await hero(page).hover();
   await hero(page).getByRole('link').first().focus();
-  const timing = page.evaluate(() => new Promise<number>(resolve => {
-    let started = 0;
-    const el = document.querySelector('.hero-backdrop')!;
-    el.addEventListener('load', e => {
-      if (!started && e.target instanceof HTMLImageElement && e.target.src.endsWith('.gif')) started = performance.now();
-    }, true);
-    const observer = new MutationObserver(() => {
-      if (el.querySelector('video[autoplay]')) {
-        observer.disconnect();
-        resolve(performance.now() - started);
-      }
-    });
-    observer.observe(el, {attributes:true, attributeFilter:['autoplay'], subtree:true});
-  }));
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  const elapsed = await timing;
-  expect(elapsed).toBeGreaterThanOrEqual(6800);
-  expect(elapsed).toBeLessThan(12000);
+  await expectFilmPlaying(page);
+  const dwell = await page.evaluate(() => performance.measure('city dwell', 'city-visible', 'film-visible').duration);
+  expect(dwell).toBeGreaterThanOrEqual(6800);
+  expect(dwell).toBeLessThan(12000);
 });
 
 test('both slides expose only the two business links', async ({page}) => {
@@ -127,32 +124,43 @@ test('production footage plays muted inline at normal speed with native looping 
   }))).toEqual({autoplay:true, muted:true, inline:true, loop:false, rate:1});
 });
 
-test('the city remains visible while the video is buffering', async ({page}) => {
+test('a pending city GIF cannot hold the video timer', async ({page}) => {
   let release!: () => void;
   const held = new Promise<void>(resolve => { release = resolve; });
-  const request = page.waitForRequest(r => r.url().endsWith('.mp4'));
-  await page.route('**/*.mp4', async route => { await held; await route.continue(); });
+  await page.route('**/*.gif', async route => { await held; await route.continue(); });
   try {
-    await openHome(page);
-    await request;
-    await expect(film(page)).toHaveAttribute('autoplay', '', {timeout:12000});
-    await expect(film(page)).toHaveCSS('opacity', '0');
-    await expect(city(page)).toBeVisible();
+    await page.goto('/en', {waitUntil:'domcontentloaded'});
+    await expectFilmPlaying(page);
+    expect(await city(page).evaluate((img: HTMLImageElement) => img.complete)).toBe(false);
   } finally {
     release();
+    await page.unrouteAll({behavior:'wait'});
   }
-  await expectFilmPlaying(page);
 });
 
-test('reduced motion keeps the uncropped city poster without fetching moving media', async ({page}) => {
+test('reduced motion and data saving still paint different city frames and play the compact film', async ({page}) => {
+  await page.setViewportSize({width:1440, height:900});
   await page.emulateMedia({reducedMotion:'reduce'});
-  const moving: string[] = [];
-  page.on('request', r => { if (/\.(gif|mp4)$/.test(r.url())) moving.push(r.url()); });
+  await page.addInitScript(() => Object.defineProperty(navigator, 'connection', {value: {saveData:true}}));
   await openHome(page);
-  await expect(hero(page).locator('.hero-backdrop img')).toHaveCSS('object-fit','contain');
-  await expect(city(page)).toHaveCount(0);
-  await expect(film(page)).toHaveCount(0);
-  expect(moving).toEqual([]);
+  await city(page).evaluate((img: HTMLImageElement) => img.decode());
+  const bounds = (await city(page).boundingBox())!;
+  // The airship is above the copy. Only its animated pixels change inside this crop.
+  const clip = {x:Math.round(bounds.x + bounds.width * .13), y:Math.round(bounds.y + bounds.height * .07),
+    width:Math.round(bounds.width * .22), height:Math.round(bounds.height * .18)};
+  const pixels = async () => sharp(await page.screenshot({clip})).removeAlpha().raw().toBuffer();
+  const first = await pixels();
+  await expect.poll(async () => {
+    const next = await pixels();
+    let changed = 0;
+    for (let n = 0; n < first.length; n += 3) {
+      if (Math.abs(next[n] - first[n]) > 15) changed++;
+    }
+    return changed;
+  }, {timeout:5000}).toBeGreaterThan(50);
+  await expectFilmPlaying(page);
+  await expect(film(page)).toHaveAttribute('src', /720p60/);
+  await expect(hero(page).locator('.hero-production')).toHaveCSS('transition-duration','0s');
 });
 
 test('missing GIF uses the city still and the production video still starts', async ({page}) => {
@@ -165,23 +173,27 @@ test('missing GIF uses the city still and the production video still starts', as
   await expectFilmPlaying(page);
 });
 
-test('failed video leaves the GIF and both links available', async ({page}) => {
-  await page.route('**/*.mp4', route => route.fulfill({status:404,body:''}));
-  const failed = page.waitForResponse(r => r.url().endsWith('.mp4') && r.status()===404);
+test('a failed film shows its poster, returns to the city and plays on the next cycle', async ({page}) => {
+  test.setTimeout(60000);
+  let broken = true;
+  await page.route('**/*.mp4', route => broken ? route.fulfill({status:404,body:''}) : route.continue());
   await openHome(page);
-  await failed;
-  await expect(film(page)).toHaveCount(0);
-  await expect(city(page)).toBeVisible();
-  await expect(hero(page).getByRole('link')).toHaveCount(2);
+  const production = hero(page).locator('.hero-production');
+  await expect(production).toHaveAttribute('data-visible', 'true', {timeout:15000});
+  await expect(production).toHaveCSS('opacity', '1');
+  await expect(film(page)).toHaveCSS('opacity', '0');
+  await expect(production.locator('img')).toBeVisible();
+  await expect(production).toHaveAttribute('data-visible', 'false', {timeout:18000});
+  broken = false;
+  await expectFilmPlaying(page);
 });
 
-test('enabling reduced motion during the film restores the city poster', async ({page}) => {
+test('changing reduced motion while the film plays keeps the current slide', async ({page}) => {
   await openHome(page);
   await expectFilmPlaying(page);
   await page.emulateMedia({reducedMotion:'reduce'});
-  await expect(film(page)).toHaveCount(0);
-  await expect(city(page)).toHaveCount(0);
-  await expect(hero(page).locator('.hero-backdrop img')).toBeVisible();
+  await expect(hero(page).locator('.hero-production')).toHaveCSS('transition-duration','0s');
+  await expectFilmPlaying(page);
 });
 
 test('both overlay links navigate to the localized destinations', async ({page}) => {

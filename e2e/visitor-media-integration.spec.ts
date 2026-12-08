@@ -182,12 +182,6 @@ for (const { locale, width, height, touch, size } of cases) {
       const cityStillSrc = await imageSource(hero.locator('img').first());
       expect(cityStillSrc).toBe('/brand/packjoyu-industrial-city-v3-loop-poster-' + size + '.webp');
       const cityStill = await verifyMedia(cityStillSrc, /^image\/webp/);
-      await expect(gif).toHaveCount(0);
-      await expect(heroVideo).toHaveCount(0);
-      expect(network.requests.filter(src => /\.(mp4|gif)$/.test(src))).toEqual([]);
-      await screenshot(page, info, '00-home-poster');
-
-      await page.emulateMedia({ reducedMotion: 'no-preference' });
       const citySrc = await imageSource(gif);
       const cityResponse = await verifyMedia(citySrc, /^image\/gif/);
       await screenshot(page, info, '01-city-playing');
@@ -198,8 +192,7 @@ for (const { locale, width, height, touch, size } of cases) {
       expect(heroPlaying.src).toBe(touch ? '/brand/video2-packjoyu-products-web-720p60-v3.mp4' : '/brand/video2-packjoyu-products-v3.mp4');
       const heroResponse = await verifyMedia(heroPlaying.src, /^video\/mp4/);
       expect(network.requests.indexOf(citySrc)).toBeLessThan(network.requests.indexOf(heroPlaying.src));
-      await page.emulateMedia({ reducedMotion: 'reduce' });
-      await expect(heroVideo).toHaveCount(0);
+      await expect(hero.locator('.hero-production')).toHaveCSS('transition-duration', '0s');
 
       const artwork = page.getByTestId('company-artwork');
       const artworkSrc = await imageSource(artwork);
@@ -207,8 +200,7 @@ for (const { locale, width, height, touch, size } of cases) {
       await expect(artwork).toHaveAttribute('alt', words[locale].alt);
       const company = await verifyMedia(artworkSrc, /^image\/webp/);
       await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-      await expect(heroVideo).toHaveCount(0);
-      await expect(gif).toHaveCount(0);
+      await expect(gif).toHaveCount(1);
       const homepage = await geometry(page, ['header.site', '.hero-carousel', '.hero-copy', '[data-testid="company-artwork"]']);
       expect(homepage.overflowX).toBe(0);
       expect(homepage.elements['.hero-carousel'].width).toBe(width);
@@ -313,7 +305,8 @@ test('M7-T1 city pauses outside the viewport and respects reduced motion after r
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.locator('footer').scrollIntoViewIfNeeded();
   await hero.scrollIntoViewIfNeeded();
-  await expect(gif).toHaveCount(0);
+  await expect(gif).toBeVisible();
+  await expect(hero.locator('.hero-production')).toHaveCSS('transition-duration', '0s');
   await expect(hero.getByRole('button')).toHaveCount(0);
   await info.attach('city-lifecycle', {
     body: Buffer.from(JSON.stringify({ requests: network.requests, reducedMotion: await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches) })),
