@@ -1,9 +1,12 @@
-import { test, expect } from './fixtures';
+import { test, expect, type Page } from './fixtures';
 
-for (const width of [1280, 768, 390]) {
-  test(`Contact defaults to live chat in English and Russian @${width}`, async ({ page }) => {
+async function checkContact(page: Page, widths: number[]) {
+  for (const width of widths) {
     await page.setViewportSize({ width, height: 900 });
-    for (const [locale, title] of [['en', 'Live chat'], ['ru', 'Онлайн-чат']]) {
+    for (const [locale, title, consentName] of [
+      ['en', 'Live chat', 'Cookie consent'],
+      ['ru', 'Онлайн-чат', 'Согласие на использование cookie'],
+    ]) {
       await page.goto('/' + locale + '/contact');
       const panel = page.getByRole('region', { name: title, exact: true });
       await expect(panel).toBeVisible();
@@ -11,11 +14,34 @@ for (const width of [1280, 768, 390]) {
       await expect(page.locator('#contact-chat-switch, #inquiry-email-entry')).toHaveCount(0);
       await expect(page.getByTestId('contact-human-chat')).toHaveAttribute('aria-expanded', 'true');
       if (width < 768) {
-        const chat = await panel.boundingBox();
-        const quote = await page.locator('.contact-form').boundingBox();
+        const banner = page.getByRole('region', { name: consentName, exact: true });
+        const launcher = page.locator('#floating-human-contact');
+        const menuButton = page.locator('header.site .menu-btn');
+        await expect(banner).toBeVisible();
+        const [chat, quote, bubble, consentBox, menu] = await Promise.all([
+          panel.boundingBox(), page.locator('.contact-form').boundingBox(),
+          launcher.boundingBox(), banner.boundingBox(), menuButton.boundingBox(),
+        ]);
         expect(chat!.y + chat!.height).toBeLessThan(quote!.y);
+        expect(bubble!.y + bubble!.height).toBeLessThan(consentBox!.y);
+        expect(menu!.y + menu!.height).toBeLessThan(chat!.y);
+        await menuButton.tap();
+        await expect(page.locator('#mobile-menu')).toBeVisible();
+        await page.keyboard.press('Escape');
+        await expect(page.locator('#mobile-menu')).toBeHidden();
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     }
-  });
+  }
 }
+
+test('Contact defaults to live chat in English and Russian on desktop', async ({ page }) => {
+  await checkContact(page, [1280, 768]);
+});
+
+test.describe('Touch viewports', () => {
+  test.use({ isMobile: true, hasTouch: true });
+  test('Contact shows chat above quote and keeps top menu and chat launcher clear', async ({ page }) => {
+    await checkContact(page, [320, 390]);
+  });
+});

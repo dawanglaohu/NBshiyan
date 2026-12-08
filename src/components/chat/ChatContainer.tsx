@@ -329,6 +329,9 @@ export default function ChatContainer({
     if (contiguousSeq <= 0) return;
 
     const containerRect = container.getBoundingClientRect();
+    const viewport = window.visualViewport;
+    const viewportTop = viewport?.offsetTop ?? 0;
+    const viewportBottom = viewportTop + (viewport?.height ?? document.documentElement.clientHeight);
     const items = Array.from(
       container.querySelectorAll<HTMLElement>('[data-testid="chat-message-item"][data-seq]'),
     ).map((el) => {
@@ -342,8 +345,8 @@ export default function ChatContainer({
     const maxVisibleSeq = selectMaxVisibleContiguousSeq({
       contiguousSeq,
       visibilityState,
-      containerTop: containerRect.top,
-      containerBottom: containerRect.bottom,
+      containerTop: Math.max(containerRect.top, viewportTop),
+      containerBottom: Math.min(containerRect.bottom, viewportBottom),
       items,
     });
 
@@ -611,8 +614,10 @@ export default function ChatContainer({
   }, []);
 
   useEffect(() => {
-    if ((!deferSession || resumeConversationId || focusRequest > 0) &&
-      (sessionPhaseRef.current === 'idle' || (!deferSession && sessionPhaseRef.current === 'checking'))) {
+    const phase = sessionPhaseRef.current;
+    const request = sessionAbortRef.current;
+    const needsCheck = phase === 'idle' || (phase === 'checking' && (!request || request.signal.aborted));
+    if ((!deferSession || resumeConversationId || focusRequest > 0) && needsCheck) {
       void runSessionCheck();
     }
   }, [deferSession, focusRequest, resumeConversationId, runSessionCheck]);
@@ -658,6 +663,21 @@ export default function ChatContainer({
     document.addEventListener('visibilitychange', onVisibilityChange);
     return () => document.removeEventListener('visibilitychange', onVisibilityChange);
   }, [scheduleVisibleReadSync]);
+
+  useEffect(() => {
+    if (!visible) return;
+    const viewport = window.visualViewport;
+    window.addEventListener('scroll', scheduleVisibleReadSync, { passive: true });
+    window.addEventListener('resize', scheduleVisibleReadSync);
+    viewport?.addEventListener('scroll', scheduleVisibleReadSync, { passive: true });
+    viewport?.addEventListener('resize', scheduleVisibleReadSync);
+    return () => {
+      window.removeEventListener('scroll', scheduleVisibleReadSync);
+      window.removeEventListener('resize', scheduleVisibleReadSync);
+      viewport?.removeEventListener('scroll', scheduleVisibleReadSync);
+      viewport?.removeEventListener('resize', scheduleVisibleReadSync);
+    };
+  }, [scheduleVisibleReadSync, visible]);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {

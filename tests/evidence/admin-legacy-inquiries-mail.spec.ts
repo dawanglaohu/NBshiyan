@@ -89,7 +89,7 @@ async function createInquiry(page: Page): Promise<{ id: string; ref: string }> {
   await page.getByRole('button', { name: 'Next' }).click();
   await page.getByRole('button', { name: 'Next' }).click();
   await page.getByLabel(/^Name/).fill('Synthetic Mail Evidence');
-  await page.getByLabel(/Business email|Email/).fill(syntheticEmail);
+  await page.locator('form.wizard').getByLabel(/Business email|Email/).fill(syntheticEmail);
   await page.getByLabel(/Company/).fill('Synthetic Mail Evidence Company');
   await page.getByLabel(/Country/).selectOption('DE');
   await page.getByRole('checkbox', { name: /agree|consent|privacy/i }).check();
