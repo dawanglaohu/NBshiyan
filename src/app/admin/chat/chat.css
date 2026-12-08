@@ -19,7 +19,6 @@
 .operator-chat-workspace .operator-chat-list time { grid-column: 1 / -1; }
 
 .operator-chat-list a[aria-current='page'] { border-color: var(--pj-accent); }
-.operator-chat-placeholder { margin: 0; padding: var(--pj-admin-card-pad); }
 
 @media (max-width: 900px) {
   .operator-chat-workspace { grid-template-columns: minmax(0, 1fr); }

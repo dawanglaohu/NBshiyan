@@ -132,10 +132,10 @@ async function density(page: Page) {
   const source = await readFile('docs/PackJoyU-开发文档/_run/density_probe.js', 'utf8');
   const result = await page.evaluate((source) => {
     const probe = new Function(source + '\nreturn densityProbe;')();
-    return probe({ type: 'work', density: 7, gutter: 16, gap: 16, pad: 16, main: '.operator-chat', rail: '.adm-side' });
+    return probe({ type: 'work', density: 7, gutter: 16, gap: 16, pad: 16, main: '.operator-chat-workspace, .operator-chat', rail: '.adm-side' });
   }, source);
   expect(result.overflowX).toBe(0);
-  if (page.viewportSize()!.width > 390) expect(result.verdict.pass).toBe(true);
+  if (page.viewportSize()!.width > 390) expect(result.verdict.pass, JSON.stringify(result.verdict)).toBe(true);
   return result;
 }
 

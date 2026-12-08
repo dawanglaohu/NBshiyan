@@ -191,7 +191,7 @@ async function density(page: Page, folder: string | undefined, name: string) {
     const probe = new Function(source + '\nreturn densityProbe;')();
     return probe({
       type: 'work', density: 7, gutter: 16, gap: 16, pad: 16,
-      main: '.operator-chat', rail: '.adm-side',
+      main: '.operator-chat-workspace, .operator-chat', rail: '.adm-side',
     });
   }, source);
   await writeFile(path.join(folder, name + '-density.json'), JSON.stringify(result, null, 2));
