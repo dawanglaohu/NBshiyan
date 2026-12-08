@@ -163,14 +163,19 @@ test('reduced motion and data saving still paint different city frames and play 
   await expect(hero(page).locator('.hero-production')).toHaveCSS('transition-duration','0s');
 });
 
-test('missing GIF uses the city still and the production video still starts', async ({page}) => {
-  await page.route('**/*.gif', route => route.fulfill({status:404,body:''}));
+test('a missing GIF uses its still and retries on return from the film', async ({page}) => {
+  test.setTimeout(60000);
+  let missing = true;
+  await page.route('**/*.gif', route => missing ? route.fulfill({status:404,body:''}) : route.continue());
   const failed = page.waitForResponse(r => r.url().endsWith('.gif') && r.status()===404);
   await openHome(page);
   await failed;
   await expect(city(page)).toHaveCount(0);
   await expect(hero(page).locator('.hero-backdrop img').first()).toBeVisible();
   await expectFilmPlaying(page);
+  missing = false;
+  await expect(city(page)).toHaveCount(1, {timeout:30000});
+  await expect.poll(() => city(page).evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth === 1384)).toBe(true);
 });
 
 test('a failed film shows its poster, returns to the city and plays on the next cycle', async ({page}) => {

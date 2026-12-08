@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { BRAND_MEDIA } from '@/lib/home/brandMedia';
 import './HeroCarousel.css';
 
@@ -9,12 +9,21 @@ const POSTER_DWELL_MS = 8000;
 type Phase = 'city' | 'starting' | 'playing' | 'poster';
 
 function AnimatedMedia() {
+  const cityImage = useRef<HTMLImageElement>(null);
   const player = useRef<HTMLVideoElement>(null);
   const [phase, setPhase] = useState<Phase>('city');
   const [gifFailed, setGifFailed] = useState(false);
   const [file, setFile] = useState<'compact' | 'full' | null>(null);
 
+  const returnToCity = useCallback(() => {
+    setGifFailed(false);
+    setPhase('city');
+  }, []);
+
   useEffect(() => {
+    // A cached image can finish with an error before React attaches onError.
+    const city = cityImage.current;
+    if (city?.complete && !city.naturalWidth) setGifFailed(true);
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
     setFile(connection?.saveData || matchMedia('(max-width: 767px)').matches ? 'compact' : 'full');
   }, []);
@@ -41,7 +50,7 @@ function AnimatedMedia() {
       let deadline: number;
       const progress = () => {
         window.clearTimeout(deadline);
-        deadline = window.setTimeout(() => setPhase('city'), POSTER_DWELL_MS);
+        deadline = window.setTimeout(returnToCity, POSTER_DWELL_MS);
       };
       progress();
       video.addEventListener('timeupdate', progress);
@@ -53,15 +62,15 @@ function AnimatedMedia() {
 
     video.pause();
     const delay = phase === 'city' ? CITY_DWELL_MS : POSTER_DWELL_MS;
-    const timer = window.setTimeout(() => setPhase(phase === 'city' ? 'starting' : 'city'), delay);
+    const timer = window.setTimeout(phase === 'city' ? () => setPhase('starting') : returnToCity, delay);
     return () => window.clearTimeout(timer);
-  }, [phase]);
+  }, [phase, returnToCity]);
 
   const filmActive = phase !== 'city';
   return <>
     {!gifFailed && (
       // eslint-disable-next-line @next/next/no-img-element -- Serve the original animation, including in the server HTML.
-      <img className="hero-city-motion" src={BRAND_MEDIA.scene.gif} width={1384} height={720}
+      <img ref={cityImage} className="hero-city-motion" src={BRAND_MEDIA.scene.gif} width={1384} height={720}
         alt="" onError={() => setGifFailed(true)} />
     )}
     <div className="hero-production" data-visible={filmActive}>
@@ -75,7 +84,7 @@ function AnimatedMedia() {
           if (phase === 'starting' || phase === 'playing') setPhase('playing');
           else event.currentTarget.pause();
         }}
-        onEnded={() => setPhase('city')}
+        onEnded={returnToCity}
         onError={() => { if (filmActive) setPhase('poster'); }} />
     </div>
   </>;
