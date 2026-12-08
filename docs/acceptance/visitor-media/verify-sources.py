@@ -190,7 +190,7 @@ def verify(originals_dir):
         require(item['releaseAllowed'], 'Selected item is held: ' + item['path'])
         require(item['sha256'] == item['source']['sha256'], 'Selection and source disagree')
         checked_file(item['source'])
-        if item['role'] in ('animated_gif', 'gif_preview'):
+        if item['role'] == 'gif_preview':
             require(not (ROOT / item['path']).exists(), 'Retired public GIF returned: ' + item['path'])
         else:
             checked_file(item)

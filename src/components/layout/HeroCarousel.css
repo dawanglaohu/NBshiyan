@@ -1,0 +1,62 @@
+.hero.hero-carousel {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  width: 100%;
+  aspect-ratio: 1384 / 720;
+  background: #162025;
+  color: white;
+}
+.hero-backdrop, .hero-backdrop img, .hero-production, .hero-film, .hero-backdrop::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.hero-backdrop { z-index: -1; overflow: hidden; }
+.hero-backdrop img { display: block; object-fit: contain; }
+.hero-production { opacity: 0; transition: opacity 650ms ease-in-out; }
+.hero-production[data-visible="true"] { opacity: 1; }
+.hero-production img, .hero-film { display: block; object-fit: cover; }
+.hero-film { opacity: 0; }
+.hero-film[data-visible="true"], .hero-production[data-visible="false"] .hero-film { opacity: 1; }
+.hero-backdrop:has(.hero-production[data-visible="true"]) .hero-city-motion { visibility: hidden; transition: visibility 0s 650ms; }
+.hero-backdrop::after {
+  content: "";
+  background: linear-gradient(90deg, rgb(0 0 0 / 55%), rgb(0 0 0 / 25%) 50%, transparent 85%);
+}
+.hero-copy { width: 100%; pointer-events: none; }
+.hero-copy > div { max-width: 620px; }
+.hero-copy h1 {
+  max-width: 620px;
+  margin: 0 0 20px;
+  font-size: clamp(48px, 5.4vw, 82px);
+  line-height: 1.02;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.hero-copy p { max-width: 540px; margin: 0 0 32px; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.5; }
+.hero-copy :is(h1, p) { text-shadow: 0 1px 4px rgb(0 0 0 / 85%); }
+.hero-copy .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-copy .btn { pointer-events: auto; }
+.hero-copy .btn:not(.ghost) { background: white; color: #141a1b; border-color: white; }
+.hero-copy .btn:not(.ghost):hover { background: #e9ede9; border-color: #e9ede9; }
+.hero-copy .btn.ghost { color: white; border-color: white; background: rgb(0 0 0 / 28%); }
+.hero-copy .btn.ghost:hover { background: rgb(0 0 0 / 55%); }
+.hero-copy a:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+
+@media (min-width: 1489px) {
+  .hero-copy > div { margin-left: clamp(32px, 6vw, 144px); }
+}
+@media (max-width: 767px) {
+  .hero-copy > div { max-width: 31rem; padding-block: 6px; }
+  .hero-copy h1 { font-size: clamp(21px, 5.6vw, 42px); margin-bottom: 5px; }
+  .hero-copy p { max-width: 32ch; font-size: clamp(13px, 2.7vw, 17px); line-height: 1.25; margin-bottom: 8px; }
+  .hero-copy .actions { gap: 6px; flex-wrap: nowrap; }
+  .hero-copy .btn { min-width: 0; min-height: 44px; padding: 4px 8px; font-size: 13px; line-height: 1.15; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-production, .hero-backdrop .hero-city-motion { transition: none; }
+}

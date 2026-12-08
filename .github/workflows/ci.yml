@@ -1072,7 +1072,7 @@ jobs:
             'M7-T1 selected media to real GLB and inquiry en 1920',
             'M7-T1 selected media to real GLB and inquiry ru 1440',
             'M7-T1 selected media to real GLB and inquiry ru 390',
-            'M7-T1 city pauses outside the viewport and preserves manual pause after returning',
+            'M7-T1 city pauses outside the viewport and respects reduced motion after returning',
           ].sort());
           const settingsVisual = groups.main.filter(row => row.file === 'admin-legacy-settings-users-visual.spec.ts');
           assert.deepEqual(settingsVisual.map(row => row.titlePath.at(-1)).sort(), ['1440×900', '1920×1080', '390×844']);

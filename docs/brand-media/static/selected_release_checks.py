@@ -10,8 +10,6 @@ from PIL import Image
 REQUIRED_ROLES = {'static_image', 'animated_gif', 'gif_pause_still', 'gif_preview', 'video_1080p', 'video_720p', 'video_poster'}
 VIDEO_ROLES = {'video_1080p', 'video_720p'}
 RETIRED_GIF_COPIES = {
-    'public/brand/packjoyu-industrial-city-v3-loop.gif':
-        'docs/brand-media/static/held/packjoyu-industrial-city-v3-loop.gif',
     'public/brand/packjoyu-industrial-city-v3-loop-preview.gif':
         'docs/brand-media/static/held/packjoyu-industrial-city-v3-loop-preview.gif',
 }

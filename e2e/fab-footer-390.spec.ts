@@ -294,26 +294,8 @@ for (const vp of PHONE) {
         x: launcherBox!.x + launcherBox!.width / 2, y: launcherBox!.y + launcherBox!.height / 2,
       }, 'chat launcher');
 
-      if (vp.width === 390 && loc.path === '/ru') {
-        expect(await page.evaluate(() => window.scrollY)).toBe(0);
-        const skip = page.getByRole('button', { name: 'Пропустить видео' });
-        const play = page.getByRole('button', { name: 'Смотреть видео' });
-        await expect(skip.or(play)).toBeVisible();
-        if (await play.isVisible()) await play.click();
-        await expect(skip).toBeVisible();
-        expect(await page.evaluate(() => window.scrollY)).toBe(0);
-        const skipBox = await skip.boundingBox();
-        expect(skipBox).not.toBeNull();
-        const point = pointInOverlap(skipBox!, zone, skipBox!.width);
-        expect(point, `skip ${JSON.stringify(skipBox)} zone ${JSON.stringify(zone)}`).not.toBeNull();
-        expect(point!.x).toBeGreaterThan(skipBox!.x + skipBox!.width / 2);
-        const hit = await hitAt(page, point!);
-        expect(hit.inFab, hit.desc).toBe(false);
-        await assertHitsOwner(page, skip, point!, 'Пропустить видео');
-      }
-
-      if (vp.width === 390 && loc.path === '/en') {
-        const link = page.locator('.entry').getByRole('link', { name: 'Color Boxes' });
+      if (vp.width === 390) {
+        const link = page.locator(`.entry a[href="${loc.path}/products#color-boxes"]`);
         await expect(link).toBeVisible();
         let linkBox = await link.boundingBox();
         expect(linkBox).not.toBeNull();

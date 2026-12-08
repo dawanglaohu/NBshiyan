@@ -1,0 +1,1312 @@
+{
+  "scope": "task-contract",
+  "patch": "home-carousel-619",
+  "runtimeHead": "68b750b046ad132bcb6b464d0eb4141fcb7835d6",
+  "sharedReview": {
+    "decision": "首页可见时保持无按钮自动轮播；减少动态效果仅关闭切帧过渡，3D 仍遵守 E-99。",
+    "sources": [
+      "00-概览/01-概述与目标.md",
+      "01-约束/04-开发条件.md",
+      "01-约束/05-技术栈.md",
+      "02-设计/07-前端架构.md",
+      "02-设计/11-UI.md",
+      "02-设计/12-UX.md",
+      "03-质量/13-边界问题与异常处理.md",
+      "03-质量/15-性能与容量假设.md",
+      "03-质量/17-测试策略.md",
+      "04-执行/19-模块任务拆分.md",
+      "05-附录/22-决策记录.md",
+      "_run/task-contracts.json"
+    ],
+    "releaseFilesChecked": 127,
+    "cityGifSha256": "1381f0b922e2853d7f0b97b72f9d7582f27c6ee2504fddf0bfef5a85512a9291",
+    "scope": "逐个比较补丁前后 task、edges、definition、effectivePaths 和其他上下文字段，仅复核变更条款。对共享章节引用核对源行差异和各任务既有契约；保留四个未复核任务原有状态。"
+  },
+  "tasks": {
+    "ANALYTICS-ROLLUP": {
+      "contractHash": "96706f8306a43cf5e634eb462ac6fa898fc5e68ff4afc0d529e96a7d27a2ad7b",
+      "verdict": "pass",
+      "evidence": [
+        "统计按天汇总（ANALYTICS-ROLLUP）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 216650a32e85，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 prisma/schema.prisma:494。"
+      ]
+    },
+    "BACKFILL-MJS": {
+      "contractHash": "67cbd312bbdb724e2ef829939f144f561c5ce09e3f39b89d5aeb36d06e740bca",
+      "verdict": "pass",
+      "evidence": [
+        "hardExpiresAt 回填改为可在生产运行的脚本（BACKFILL-MJS）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 cb6ff2b78968，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 scripts/backfill-hard-expires-at.mjs:15。"
+      ]
+    },
+    "BE-350A": {
+      "contractHash": "edf316475908a5ac1c146c82c84a263335874dd9f18b9da8b5a6f77028583034",
+      "verdict": "pass",
+      "evidence": [
+        "/media/ 缓存头改为短缓存（BE-350A）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 a1a2162ab818，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/lib/server/public-assets-media.ts:15。"
+      ]
+    },
+    "BE-I18N-P0": {
+      "contractHash": "591b9a9a32681e39bd6261bce66f82c5af6bd92967311c5e61df4c4e0fa99690",
+      "verdict": "pass",
+      "evidence": [
+        "第 0 期 i18n 后端（BE-I18N-P0）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 075e8e2490af，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/i18n/published-locale-list.ts:5。"
+      ]
+    },
+    "BE-RATELIMIT-P3": {
+      "contractHash": "aa9a1d1089604570834ac3222625e540c5eb0c3bcd1c18f7c4e8a2b88281eb64",
+      "verdict": "pass",
+      "evidence": [
+        "限流 P3 与 TCP Redis 存储（BE-RATELIMIT-P3）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 44e328901247，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/lib/server/ratelimit/redis.ts:251。"
+      ]
+    },
+    "BE-RESET-STDIN-TTY": {
+      "contractHash": "144edd3a0994cfc2d3436f46010f9066993f969b0658f785ea6aba590c9307cd",
+      "verdict": "pass",
+      "evidence": [
+        "reset 脚本要求标准输入也是终端（BE-RESET-STDIN-TTY）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 e6c8a4b860ab，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 scripts/admin-reset-initial-password-lib.mjs:550。"
+      ]
+    },
+    "BE-RESET-TTY": {
+      "contractHash": "9c42bb7653cc71f21ed83de05d42a4a8209b9bd18fe03c18c9585a3953ac78b0",
+      "verdict": "pass",
+      "evidence": [
+        "管理员重置文档改为带终端执行（BE-RESET-TTY）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 d4056b2c275e，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 deploy/README.md:153。"
+      ]
+    },
+    "CATALOG-MERGE": {
+      "contractHash": "330cef616324e551a5fb2ff50d17c73b6441bc6d9b9da7b8e644d10fb1a06b01",
+      "verdict": "pass",
+      "evidence": [
+        "按品类合并 3D 目录（CATALOG-MERGE）：核对共享源差异 01、05、07、11、12、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 f15e297537eb，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/lib/catalog/catalog.ts:37。"
+      ]
+    },
+    "CI-DB-TESTS": {
+      "contractHash": "218a870496fda54f23f3952a35335460bac7aaa5aba69179d20fa811f2a6f724",
+      "verdict": "pass",
+      "evidence": [
+        "数据库测试接进 PostgreSQL 17（CI-DB-TESTS）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 f209b4854720，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 .github/workflows/ci.yml:93。"
+      ]
+    },
+    "CI-DEVICE-SERIAL": {
+      "contractHash": "70bd2895a0236cd64befafa8f0276356bc1f4d97aacaa1a5e98cb8de876dca05",
+      "verdict": "pass",
+      "evidence": [
+        "设备会话回归串行执行并在失败时打印 TAP（CI-DEVICE-SERIAL）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 b88acb709248，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 .github/workflows/ci.yml:125。"
+      ]
+    },
+    "CITY-STILL-WEBP": {
+      "contractHash": "387849fad08ada24fca910235b9ab5dababb6c15e2ee163485688ffa61a7ca69",
+      "verdict": "pass",
+      "evidence": [
+        "首页城市场景静帧改用响应式 WebP（CITY-STILL-WEBP）：核对共享源差异 01、05、07、11、12、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 33b03e8b5f0b，任务行、输入输出、有效路径、边界行及注册点逐项一致。"
+      ]
+    },
+    "CLIENT-API-DEADLINE": {
+      "contractHash": "9e8529aa5e41a97f3c9da51f3c6a1d808ec890d1c07a2f05b588ec8e9af98d6c",
+      "verdict": "pass",
+      "evidence": [
+        "deadline 必须打断卡住的正文读取（CLIENT-API-DEADLINE）：核对共享源差异 01、05、07、11、12、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 f3ded8899639，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/lib/client/api.ts:217。"
+      ]
+    },
+    "DEP-AUDIT-1": {
+      "contractHash": "2977890d46c34e9b3147492ef2e44b85fe3237b766fe6f93d8774b64be4cbe63",
+      "verdict": "pass",
+      "evidence": [
+        "依赖扫描修复与 zod 临时豁免（DEP-AUDIT-1）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 438b3075d9c6，任务行、输入输出、有效路径、边界行及注册点逐项一致。"
+      ]
+    },
+    "DEPLOY-FIX-1": {
+      "contractHash": "ed8e85c673aefac334386be31af329fd93e3cfb38f6889e8e031654ab55ea35e",
+      "verdict": "pass",
+      "evidence": [
+        "首页海报移出 docs（DEPLOY-FIX-1）：核对共享源差异 01、05、07、11、12、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 f5fd1feac02c，任务行、输入输出、有效路径、边界行及注册点逐项一致。"
+      ]
+    },
+    "DOCKER-UPLOADS-1": {
+      "contractHash": "c9b0b89abd06d697843373861830115294fa2ba37dbf49dab22828b9f4fbfe56",
+      "verdict": "pass",
+      "evidence": [
+        "dockerignore 不再排除上传路由（DOCKER-UPLOADS-1）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 01b06e0210ca，任务行、输入输出、有效路径、边界行及注册点逐项一致。"
+      ]
+    },
+    "E2E-CONSENT-FIX": {
+      "contractHash": "aec4ddc06199778473591d8cd6f6bc12e7e106a0b271691aee213f454f3bd962",
+      "verdict": "pass",
+      "evidence": [
+        "分析同意导航去重用例在 Node 侧读取回执（E2E-CONSENT-FIX）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 8d9a37ee46ff，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 e2e/analytics-consent.spec.ts:253。"
+      ]
+    },
+    "FE-404-TITLE": {
+      "contractHash": "5bd8044544d7d46070dbc9c5a251146d6eea6367e4d4de2f6b6c38c4a72e1b56",
+      "verdict": "pass",
+      "evidence": [
+        "404 页标题进 head（FE-404-TITLE）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 8e72e7024538，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/app/[locale]/not-found.tsx:17。"
+      ]
+    },
+    "FE-FAB-390": {
+      "contractHash": "b78c5814eb83726dac32a2363d2e445b0a34eacb772d16f4a1380a49475e1065",
+      "verdict": "pass",
+      "evidence": [
+        "390px 下展开的浮动按钮不再遮挡页脚链接（FE-FAB-390）：核对共享源差异 01、05、07、11、12、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 3735fb1ec654，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/app/globals.css:65。"
+      ]
+    },
+    "GATE-HARDEN": {
+      "contractHash": "0b9cb924aac8467329ae4dcdcbfbf9ff9a8ca049f8ac9a4155fc3c534cb53374",
+      "verdict": "pass",
+      "evidence": [
+        "安全审查 gate 防止 workflow 绕过（GATE-HARDEN）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 b70887a7b25b，任务行、输入输出、有效路径、边界行及注册点逐项一致。"
+      ]
+    },
+    "GATE-HARDEN-2": {
+      "contractHash": "ebc077797789b6cede4ee63e6ae532ad9934a618f897584018b5dea72186a634",
+      "verdict": "pass",
+      "evidence": [
+        "gate 合入后的路径清单后续（GATE-HARDEN-2）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 91c8dbe8e345，任务行、输入输出、有效路径、边界行及注册点逐项一致。"
+      ]
+    },
+    "GATE-PATHS-1": {
+      "contractHash": "9bdc21962d3ff1aa9b27fc08d48e3c8e92daa8b9abbf49b8ef48b9796d6aa29f",
+      "verdict": "pass",
+      "evidence": [
+        "安全审查补齐构建与部署敏感路径（GATE-PATHS-1）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 5acc9b1a6bea，任务行、输入输出、有效路径、边界行及注册点逐项一致。"
+      ]
+    },
+    "GATE-PATHS-2": {
+      "contractHash": "3e8bb5e33dcae3145ae7a4d4866278295d396d137de485334bda183cafd19332",
+      "verdict": "pass",
+      "evidence": [
+        "安全审查补齐认证与后台路径（GATE-PATHS-2）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 a34ec1de59b0，任务行、输入输出、有效路径、边界行及注册点逐项一致。"
+      ]
+    },
+    "GIFT-CARD-ASSETS": {
+      "contractHash": "cd53d3a09507d8f6dc34a4ea9f61c925550aab71c06a8f2b29283e750a91444b",
+      "verdict": "pass",
+      "evidence": [
+        "贺卡 D 方案模型、海报与两张 OG 图（GIFT-CARD-ASSETS）：核对共享源差异 01、05、07、11、12、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 989684a95f1f，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/data/products.ts:16。"
+      ]
+    },
+    "GIFT-CARDS-RENAME": {
+      "contractHash": "2b6b1e5e7a142957ff03d9400ac712a78e6cacdc1a8209fd9614db0e96833b94",
+      "verdict": "pass",
+      "evidence": [
+        "礼品卡品类 slug 与 SEO 元数据改为贺卡（GIFT-CARDS-RENAME）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 dc4070e5cc38，任务行、输入输出、有效路径、边界行及注册点逐项一致。"
+      ]
+    },
+    "GUARD-503": {
+      "contractHash": "e28d96869d788898379f9e06e646319cc5b8eb19ee1a0b1d919fa53d03426637",
+      "verdict": "pass",
+      "evidence": [
+        "数据库故障时保留后台登录并返回 503（GUARD-503）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 7e63b7195953，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/lib/server/admin/page-access.ts:15。"
+      ]
+    },
+    "HOTFIX-LOGIN-EMPTY": {
+      "contractHash": "8f68f96896b3d029ce7713db3e0e6070c49e4f824eb1c432b020b7b9342ac85b",
+      "verdict": "pass",
+      "evidence": [
+        "默认登录页空框不再挡住登录（HOTFIX-LOGIN-EMPTY）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 cfce1d42616b，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/auth.ts:22。"
+      ]
+    },
+    "M1-T1": {
+      "contractHash": "d1d5799a9563d130557bc9bd812b3849dcee4689eac519f20e1d6a769606af6d",
+      "verdict": "pass",
+      "evidence": [
+        "接入8个核心品牌变量及既有路径真实冒烟（M1-T1）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 7052fdcef318，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/styles/tokens.css:27。"
+      ]
+    },
+    "M1-T2": {
+      "contractHash": "c4b47b4175b0d03aec2f15209678928366ff463630781a16f85b6eba6cab36e6",
+      "verdict": "pass",
+      "evidence": [
+        "导出新增领域共享schema与DTO（M1-T2）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 6e783e0635b2，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/lib/contracts/common.ts:3。"
+      ]
+    },
+    "M1-T3": {
+      "contractHash": "c7289f3028d6ac61aa059c9613a8839f1522ab99f3df7d626cf9e6e70838592d",
+      "verdict": "pass",
+      "evidence": [
+        "制作JPG换标及视频海报发布副本（M1-T3）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对应实现或验收位置 docs/brand-media/static/selected_release_checks.py:1。",
+        "核对支持路径迁移。公开城市 GIF 依选定记录逐字节验 SHA，预览 GIF 仍只从归档校验；docs/brand-media/static/selected_release_checks.py:31、docs/acceptance/visitor-media/verify-sources.py:193。素材核验通过，releaseAllowed=true。"
+      ]
+    },
+    "M1-T4": {
+      "contractHash": "dd8417c33ee60042c18236c59ea181f751bd4005200e2aef9c13cfa4a60c0996",
+      "verdict": "pass",
+      "evidence": [
+        "接入首页城市与生产视频轮播（M1-T4）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对应实现或验收位置 src/lib/navigation/routes.ts:2。",
+        "核对 19 节任务与 E-21–E-25。e2e/home-media.spec.ts:119 在媒体响应未返回时验证城市仍可见；e2e/home-media.spec.ts:151 验证减少动态和省流量时城市像素真实变化、720p 视频播放、过渡时长为零。检查离屏卸载、恢复、出错下一轮重试和无手动控件。"
+      ]
+    },
+    "M1-T5": {
+      "contractHash": "6146fa285f903f0baf239aec9048c94acb734456bb9f458156bc45bc92c7901b",
+      "verdict": "pass",
+      "evidence": [
+        "集成己方公司内容与选定图稿（M1-T5）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 c3b352c8d84c，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 scripts/export-company-plate.mjs:17。"
+      ]
+    },
+    "M1-T6": {
+      "contractHash": "d3e858d1d475c2e8fa17b8ff84ac5fb669ca7a7ece58893d754b311440695d1c",
+      "verdict": "pass",
+      "evidence": [
+        "核验已确认GIF及发布媒体集合（M1-T6）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 3fd4f6e208d1，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 docs/brand-media/animation/verify-media-integrity.py:1。",
+        "docs/acceptance/visitor-media/verify-sources.py:193 保留两个归档 GIF 的顺序、时序、品牌发布集合及同尺寸静帧核验，公开原尺寸 GIF 与已确认来源一致。"
+      ]
+    },
+    "M1-T7": {
+      "contractHash": "7d45487a639d773bb5416b9770318709fa6ad461078aae6962fbd2d5fa95145d",
+      "verdict": "pass",
+      "evidence": [
+        "补齐共享视觉变量与原生UI包装（M1-T7）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 3b0782100826，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/styles/tokens.css:24。"
+      ]
+    },
+    "M1-T8": {
+      "contractHash": "e960b521ddf2c2e85f2fe67f13019097574176d526a8dd2b38f79c9a09b345fb",
+      "verdict": "pass",
+      "evidence": [
+        "接通统一fetch取消与错误适配（M1-T8）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 a5b20e178344，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/lib/client/api.ts:24。"
+      ]
+    },
+    "M1-T9": {
+      "contractHash": "f2ff53475cdbf6de5fa392ff8986c6dd809e668cebe3ddfff164df344bfdfa44",
+      "verdict": "pass",
+      "evidence": [
+        "复用已确认素材交付公司图稿工程（M1-T9）：核对共享源差异 01、04、05、11、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 56afbd19260f，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 docs/brand-content/source/verify_company_visuals.py:36。"
+      ]
+    },
+    "M2-T1": {
+      "contractHash": "cc75bbc6ddf09ec80e036794d412e52aca1623d6bdf5a2d163a85df2f8b37d4d",
+      "verdict": "pass",
+      "evidence": [
+        "扩展产品卡视口与精简信息区（M2-T1）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 855e6188f95f，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/lib/seo/mock.ts:25。"
+      ]
+    },
+    "M2-T2": {
+      "contractHash": "55f33f3faefafab9762b27bde586b8f46d6d14f386008f0781fab42b6939a63c",
+      "verdict": "pass",
+      "evidence": [
+        "修正模型直接拖动与滚轮焦点（M2-T2）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 8d5988628f10，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/lib/three/model-pointer.ts:43。"
+      ]
+    },
+    "M2-T3": {
+      "contractHash": "690e712f6ab0671b8494f4f4b255ef2fee766f6dc874a2dc6f5e781b0db35996",
+      "verdict": "pass",
+      "evidence": [
+        "接通模型键盘触屏与复位控件（M2-T3）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 fa277dc926fd，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/lib/three/model-accessibility.ts:24。"
+      ]
+    },
+    "M2-T4": {
+      "contractHash": "ac26c2d3ab5e5281b5c21d674c221ea16418d6273e65a64a99a908da274da4cb",
+      "verdict": "pass",
+      "evidence": [
+        "定义模型分析事件生命周期纯规则（M2-T4）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 8e2d6eec8bad，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/lib/analytics/model-events.ts:77。"
+      ]
+    },
+    "M2-T5": {
+      "contractHash": "050e2a7d8aef680bca8e70c9852ec78a318ea4fb836791af990f9bfeb731b7e7",
+      "verdict": "pass",
+      "evidence": [
+        "连接产品上下文到既有询盘表单（M2-T5）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 68701aa0e8e5，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/components/quote/InquireProductLink.tsx:8。"
+      ]
+    },
+    "M2-T6": {
+      "contractHash": "9051f3f2c5f691f8e3ed78f952147bae1d560142a0820e064eeee6f545e7a911",
+      "verdict": "pass",
+      "evidence": [
+        "接通真实模型失败与海报回退（M2-T6）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 7d3808b250e5，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/lib/three/model-fallback.ts:15。"
+      ]
+    },
+    "M2-T7": {
+      "contractHash": "bfab9de53d544cf0e5636794b9ac3f174766f3d6940113149fc59825e1232b04",
+      "verdict": "pass",
+      "evidence": [
+        "把真实GLB生命周期接入分析采集（M2-T7）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 0b6f781d3f7f，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/components/analytics/model-events-producer.ts:114。"
+      ]
+    },
+    "M2-T8": {
+      "contractHash": "0e35c424d6efd5c2556ce736cc4188e41e04fe2700033403c81d60744e5c4d4e",
+      "verdict": "pass",
+      "evidence": [
+        "贯通产品咨询与人工收件回复（M2-T8）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 e178b9b5cea9，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/app/[locale]/products/page.tsx:62。"
+      ]
+    },
+    "M3-T1": {
+      "contractHash": "bc9f998cd216010c1f1b482888928be79044238597afbbfbef7a1a0c04914ee1",
+      "verdict": "pass",
+      "evidence": [
+        "将真实Auth.js会话绑定当前设备与权限（M3-T1）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 78ca99f44f91，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 prisma/schema.prisma:75。"
+      ]
+    },
+    "M3-T10": {
+      "contractHash": "930f7b95b0ca743770ceaa0f51e238ca82cb1b87460471f072eb9ebafcf8a56a",
+      "verdict": "pass",
+      "evidence": [
+        "接通首次绑定表单与一次展示材料（M3-T10）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 adf2ff112520，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/components/layout/SiteFooter.tsx:42。"
+      ]
+    },
+    "M3-T11": {
+      "contractHash": "96f44509d87f494e17d92b18d3044fb2e6f48287568c8aeb5d3e2d8f20dff2bf",
+      "verdict": "pass",
+      "evidence": [
+        "接通独立恢复及受限重绑向导（M3-T11）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 57b88c74403f，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/components/admin/auth/LoginForm.tsx:485。"
+      ]
+    },
+    "M3-T12": {
+      "contractHash": "182ed235ea91e218149bff04f0f9d06896dae35ca8f7cb3e7185b2421fbc081a",
+      "verdict": "pass",
+      "evidence": [
+        "接通个人安全页与共享新鲜验证对话框（M3-T12）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 8c57ea8d42a4，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/components/admin/AdminShell.tsx:148。"
+      ]
+    },
+    "M3-T13": {
+      "contractHash": "e5638410bfe9ce769df287abcb50150da9eaec5103e930e0a1bab2f7e77508f9",
+      "verdict": "pass",
+      "evidence": [
+        "接通退出全部设备确认与结果核实（M3-T13）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 2421c99c90bc，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/components/admin/account/DevicesContainer.tsx:110。"
+      ]
+    },
+    "M3-T14": {
+      "contractHash": "31786c537a2acfcf05df92b6d90eeb81d167620dd2d3813b2b369a1e4952cdaf",
+      "verdict": "pass",
+      "evidence": [
+        "接通新API配置、错误映射与脱敏计数（M3-T14）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 9519e5ccff35，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 prisma/schema.prisma:402。"
+      ]
+    },
+    "M3-T15": {
+      "contractHash": "f25ee796e0ede58faa7c3593171f419757ac7c4fe183af730a0f882798312ec4",
+      "verdict": "pass",
+      "evidence": [
+        "通过真实活动写回会话期限并验证四条Auth.js路径（M3-T15）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 102242231db3，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/app/api/admin/account/session/activity/route.ts:6。"
+      ]
+    },
+    "M3-T16": {
+      "contractHash": "30c0a0ec9e24a8fcaab7efb977090b3ef51c863cc8bc7433238eaac39b51f2ce",
+      "verdict": "pass",
+      "evidence": [
+        "原子切换本人登录方式与密码（M3-T16）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 9b2edc6cc569，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/lib/server/admin/account-repo.ts:42。"
+      ]
+    },
+    "M3-T17": {
+      "contractHash": "69e3b53e43cf0b077798d1281300fb08a3c846c1ab7fdcdc3b21c3aab881f7e7",
+      "verdict": "pass",
+      "evidence": [
+        "提供本人设备列表及目标撤销API（M3-T17）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 3ef34bc415f5，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/lib/server/admin/device-repo.ts:45。"
+      ]
+    },
+    "M3-T18": {
+      "contractHash": "a4c09a8320ed281cddd793c817ab32e1535fdf5d1f6a34cd76e3c46b7ff0aa96",
+      "verdict": "pass",
+      "evidence": [
+        "提供受OS权限保护的本地恢复预授权CLI（M3-T18）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 381b50f7eb02，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 scripts/admin-authorize-recovery.mjs:23。"
+      ]
+    },
+    "M3-T19": {
+      "contractHash": "2d55ec9a5a61d76b543179cffff977d263bec12b79a38498244bfd13af2db427",
+      "verdict": "pass",
+      "evidence": [
+        "原子核销恢复码或permit为受限会话（M3-T19）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 f4ee3fbcfcd6，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 prisma/schema.prisma:92。"
+      ]
+    },
+    "M3-T2": {
+      "contractHash": "5ff90ac2a458970a59a7239ba44a4f3e28df9f15b7dac9a9d2c598cb3d751abb",
+      "verdict": "pass",
+      "evidence": [
+        "校验登录方式并原子核销当前验证器时间步（M3-T2）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 e8c2062ed32c，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/auth.ts:21。"
+      ]
+    },
+    "M3-T20": {
+      "contractHash": "7475f28f5ff64281058c680cb6df9ed241fb759bac90847093c5a85340139b7d",
+      "verdict": "pass",
+      "evidence": [
+        "将本人换验证器接入受限重绑（M3-T20）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 29d324c6ab44，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/app/api/admin/account/2fa/reset/route.ts:22。"
+      ]
+    },
+    "M3-T21": {
+      "contractHash": "a8ea8793862b63fa49d4f252826d88e5bce2d37638555e106faaf15a80caa5e7",
+      "verdict": "pass",
+      "evidence": [
+        "迁移原询盘列表、详情与往来邮件视觉（M3-T21）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 6005bdfa1fdd，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/components/admin/InquiryDetail.tsx:83。"
+      ]
+    },
+    "M3-T22": {
+      "contractHash": "3456c79088d2892da732b1fd7dfd7ea2a7f342dff490755c238644d25b85990d",
+      "verdict": "pass",
+      "evidence": [
+        "迁移未归类邮件样式并保持关闭门禁（M3-T22）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 85ef679ac241，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/components/admin/mail/UnassignedInbox.tsx:12。"
+      ]
+    },
+    "M3-T23": {
+      "contractHash": "b6b06766a47adb0dd3c64a6baa80dbc16891ad4954e9b1bf3737c4644d5534d4",
+      "verdict": "pass",
+      "evidence": [
+        "迁移既有模型上传和预览工作流视觉（M3-T23）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 d94b8ac031db，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/components/admin/models/ModelUpload.tsx:34。"
+      ]
+    },
+    "M3-T24": {
+      "contractHash": "b4ace669b01c676ba2594bc5d1e710c3617a432d02b41d61b44ca99490a922f7",
+      "verdict": "pass",
+      "evidence": [
+        "迁移规格列表及品类编辑器视觉（M3-T24）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 be28f8008909，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/components/admin/specs/specs.css:43。"
+      ]
+    },
+    "M3-T25": {
+      "contractHash": "ef408a2bd1ee4adff77bd994be4e04d7b71fd7c54e888a0c3c0390aa4a721fc1",
+      "verdict": "pass",
+      "evidence": [
+        "统一既有站点设置和账号表完整视觉（M3-T25）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 549a440cdc5f，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/components/admin/settings/SettingsSections.tsx:11。"
+      ]
+    },
+    "M3-T3": {
+      "contractHash": "084adfcaf9184471a0e0959199d3a11600abab0788ff4b8eaafae39db95ca992",
+      "verdict": "pass",
+      "evidence": [
+        "签发一次性新鲜本人授权（M3-T3）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 036dac9ef677，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 prisma/schema.prisma:145。"
+      ]
+    },
+    "M3-T4": {
+      "contractHash": "c958da10f159458473a365978526403738b4f5ff0425cf49dff355bbdd36f574",
+      "verdict": "pass",
+      "evidence": [
+        "签发管理员目标恢复permit（M3-T4）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 fcc2758139ce，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 prisma/schema.prisma:90。"
+      ]
+    },
+    "M3-T5": {
+      "contractHash": "c577f679f268b4f884466b3e921064d1f54f0d7aad3f4f1066ce3c1473444f86",
+      "verdict": "pass",
+      "evidence": [
+        "接通受限重入绑定与最终一次确认（M3-T5）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 5491580a60de，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/lib/server/admin/recovery-enrollment.ts:63。"
+      ]
+    },
+    "M3-T6": {
+      "contractHash": "d15992bf0f40cdd47354954ef851f9f57ce6ac569c7b8494b809ea64b8ac2dc0",
+      "verdict": "pass",
+      "evidence": [
+        "接通唯一登录页和明确方式字段（M3-T6）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 3120e5b10b7e，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/components/layout/SiteFooter.tsx:42。"
+      ]
+    },
+    "M3-T7": {
+      "contractHash": "605797a53b9bf0ef77f33b4f1c3454a55abaa085663eadc2b9c5d76357bd5817",
+      "verdict": "pass",
+      "evidence": [
+        "统一后台外壳并只上报真实活动（M3-T7）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 9402efd551b3，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/lib/client/account.ts:28。"
+      ]
+    },
+    "M3-T8": {
+      "contractHash": "afdde49e6710a1df9b5bad1a8a5c77f1c711b2fa4aa618017af1bd7e3889483c",
+      "verdict": "pass",
+      "evidence": [
+        "显示本人设备并退出指定设备（M3-T8）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 bb2027cf1e5d，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/app/admin/account/page.tsx:22。"
+      ]
+    },
+    "M3-T9": {
+      "contractHash": "b131f9eca51f1c03e2bb288f64a885c5652699966228d1468439dee13ee89e33",
+      "verdict": "pass",
+      "evidence": [
+        "在账号行复用验证对话框授权恢复（M3-T9）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 8f105f43b20c，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/components/admin/AdminShell.tsx:25。"
+      ]
+    },
+    "M4-T1": {
+      "contractHash": "c2cf0241ed135ba7d573819bc0dee4c0745100ea685e7b5770bb729effa94b68",
+      "verdict": "pass",
+      "evidence": [
+        "原子保存咨询首消息及唯一通知出箱（M4-T1）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 d907c4537a46，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 prisma/schema.prisma:662。"
+      ]
+    },
+    "M4-T10": {
+      "contractHash": "a271fc30a32bf611bde178572689c93e50044368daa9ead3e135b5b5c00a862b",
+      "verdict": "pass",
+      "evidence": [
+        "幂等追加访客消息并更新咨询保留期限（M4-T10）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 c2d0bee63283，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/app/api/chat/conversations/[id]/messages/route.ts:22。"
+      ]
+    },
+    "M4-T11": {
+      "contractHash": "b80994584fd521e6256d3547d292b49fb24c19451d2339cca428fe2ef8a2f8a8",
+      "verdict": "pass",
+      "evidence": [
+        "保存真实人工回复并关闭咨询（M4-T11）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 388fd8b5f9a3，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/app/api/admin/chat/conversations/[id]/messages/route.ts:8。"
+      ]
+    },
+    "M4-T12": {
+      "contractHash": "2c5cbb059f9c6489ef903a4d11c072d264bcf3c48e13c30c234398b284537b4a",
+      "verdict": "pass",
+      "evidence": [
+        "注册既有邮件队列真实POST调度（M4-T12）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 095fc8a8801e，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/app/api/admin/cron/mail-queue/route.ts:15。"
+      ]
+    },
+    "M4-T13": {
+      "contractHash": "048e8103706056418f296fc85cca80a83bd29cab69579fc83d9912057a6fbc06",
+      "verdict": "pass",
+      "evidence": [
+        "在隔离授权策略下原子匿名化过期咨询（M4-T13）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 21b98a13c313，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/lib/server/composition.ts:348。"
+      ]
+    },
+    "M4-T14": {
+      "contractHash": "e6fd120c27da0f49a5f5febd7ae02804578b925f122f133453315a196db8386e",
+      "verdict": "pass",
+      "evidence": [
+        "在真实双端会话接通人工回复与关闭（M4-T14）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 63b91b206e3e，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/app/admin/chat/[id]/page.tsx:15。"
+      ]
+    },
+    "M4-T15": {
+      "contractHash": "d30d7c69268b59b15e34e1110aed8257a6ea01fc391d64f77c306bf60d2eedcf",
+      "verdict": "pass",
+      "evidence": [
+        "移除Tawk接线并说明必要人工咨询（M4-T15）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 099cb3b3d2cd，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 security-headers.ts:7。"
+      ]
+    },
+    "M4-T2": {
+      "contractHash": "409a625aa597a04462cc8a4042be54269138527c7718e9a57f2c3d77dd96a9f5",
+      "verdict": "pass",
+      "evidence": [
+        "读取访客消息页并单调推进读位置（M4-T2）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 7dcd1c213dc0，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/app/api/chat/conversations/[id]/route.ts:35。"
+      ]
+    },
+    "M4-T3": {
+      "contractHash": "86ed0ecbbca6a9743d29a1e9606e0c2fab9223727c8fc686d008d5b77cf15b5b",
+      "verdict": "pass",
+      "evidence": [
+        "查询当前授权运营的收件箱及读状态（M4-T3）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 f3a068e7c338，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/app/api/admin/chat/conversations/route.ts:9。"
+      ]
+    },
+    "M4-T4": {
+      "contractHash": "a25b7f0979e165a2883e775c948abad377b1a17d59efec8769fef601d568f655",
+      "verdict": "pass",
+      "evidence": [
+        "消费持久聊天通知并注册每分钟作业（M4-T4）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 aa0fc3c824dc，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/app/api/admin/cron/operations/route.ts:15。"
+      ]
+    },
+    "M4-T5": {
+      "contractHash": "c57b8579804f6cabf76a7fe6a4eec96ae744452aecd9bc6631442f69c340d5a4",
+      "verdict": "pass",
+      "evidence": [
+        "接通访客聊天打开与消息编辑器（M4-T5）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 bc450fa57fb6，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/app/[locale]/contact/page.tsx:26。"
+      ]
+    },
+    "M4-T6": {
+      "contractHash": "5779f05eb9bb7353eb0a69f584b8bf935c80caff229a49d92864c9db5802d94f",
+      "verdict": "pass",
+      "evidence": [
+        "接通运营收件箱和只读会话页（M4-T6）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 8478c3e65e93，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/lib/server/admin/layout-gate.ts:22。"
+      ]
+    },
+    "M4-T7": {
+      "contractHash": "eec0caad2923cfa90683244c5d2d8cc2c9ec6822b3b9a2f002283bd4f659f58c",
+      "verdict": "pass",
+      "evidence": [
+        "注册聊天保留候选与默认拒绝真实清理（M4-T7）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 4e3d32281beb，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/lib/server/config.ts:178。"
+      ]
+    },
+    "M4-T8": {
+      "contractHash": "90731db6f46f112e427c74af16ce4c741db7ba8ecdc207e16ec78035b1a7baa8",
+      "verdict": "pass",
+      "evidence": [
+        "建立主动联系才签发的必要cookie（M4-T8）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 903fe1a63385，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 prisma/schema.prisma:460。"
+      ]
+    },
+    "M4-T9": {
+      "contractHash": "7bb479c7a26d0e0df8e3f89b0d3e01f6fd16b7248e8f296bdedd0d2364300ca2",
+      "verdict": "pass",
+      "evidence": [
+        "集成聊天轮询、断网重试与失权停止（M4-T9）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 671712420350，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/lib/client/chat-poller.ts:75。"
+      ]
+    },
+    "M5-T1": {
+      "contractHash": "3b2bee79376ff00f0c2888dd1341f46d5cdd37dba581c395536e2fd4a9886467",
+      "verdict": "pass",
+      "evidence": [
+        "建立JobState租约与代次仓储原语（M5-T1）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 66c67c252590，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 prisma/schema.prisma:415。"
+      ]
+    },
+    "M5-T10": {
+      "contractHash": "8c724d46c9bd4ce6af8110cba40cd04a2bacceb95694174755fed63f6816ef4a",
+      "verdict": "pass",
+      "evidence": [
+        "呈现ADMIN时区表单与保存反馈（M5-T10）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 83f4f560208e，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/components/admin/AdminShell.tsx:21。"
+      ]
+    },
+    "M5-T11": {
+      "contractHash": "eeef1b88d4bf92d28991cc9abdf44a9f8a170a01fe84ed5eaeab11f0f52898ed",
+      "verdict": "pass",
+      "evidence": [
+        "注册默认dry-run的分析保留任务（M5-T11）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 10e705866122，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/lib/server/analytics/retention.ts:63。"
+      ]
+    },
+    "M5-T12": {
+      "contractHash": "1ff97ff4b781a6269560d570c9f8f0041396915338e0d4c79245f1e0a6985d84",
+      "verdict": "pass",
+      "evidence": [
+        "补齐13个自然月无身份日聚合的3D耗时、配对终态与日级独立访客（M5-T12）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 2181616c91ea，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 prisma/schema.prisma:767。"
+      ]
+    },
+    "M5-T2": {
+      "contractHash": "48105ffd1f70bcd36df297bdd0a73deb421e3f353f24a30e898dfe007c097edc",
+      "verdict": "pass",
+      "evidence": [
+        "接通服务端分析同意签名cookie（M5-T2）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 f9a9cb0e7e0f，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/app/api/analytics/consent/route.ts:5。"
+      ]
+    },
+    "M5-T3": {
+      "contractHash": "7ddf9eedd2d60949d8c69279930f1cee03b3ba3be69a94e6b54646c11c8fd7c1",
+      "verdict": "pass",
+      "evidence": [
+        "以一致快照重算并原子替换日聚合（M5-T3）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 8f680ae9c1ac，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/lib/server/analytics/aggregate.ts:167。"
+      ]
+    },
+    "M5-T4": {
+      "contractHash": "19e2a8351dc2096654ab43b38f11d42483a6ff242301738678c4d96dcbddccd0",
+      "verdict": "pass",
+      "evidence": [
+        "接通时区设置HTTP与重算范围查询（M5-T4）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 831678f1b3d7，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/app/api/admin/settings/analytics/route.ts:9。"
+      ]
+    },
+    "M5-T5": {
+      "contractHash": "8ea82b74e841703dff1328c1d37a583b88d0964fa4d8bc79652e8cf643a8f590",
+      "verdict": "pass",
+      "evidence": [
+        "实现分析保留候选与覆盖边界计划器（M5-T5）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 dbd06494068e，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/lib/server/analytics/retention-plan.ts:6。"
+      ]
+    },
+    "M5-T6": {
+      "contractHash": "154a1456c6197ec7422b5a74b4e2750aa04217410c6091677383350134fa1db6",
+      "verdict": "pass",
+      "evidence": [
+        "持久化严格白名单分析事件（M5-T6）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 783e753ef3d9，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 prisma/schema.prisma:460。"
+      ]
+    },
+    "M5-T7": {
+      "contractHash": "f9220aee8d650681bb11d8d2e621ae543327190630ae9cf6e6b389f76111a412",
+      "verdict": "pass",
+      "evidence": [
+        "接通同意UI、页面事件与隐私说明（M5-T7）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 a9db96afd1de，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/lib/client/analytics.ts:47。"
+      ]
+    },
+    "M5-T8": {
+      "contractHash": "b0fad21c340fe65d9d2b36d321f2b9ec6ed4e74f031ee4509de878c741139281",
+      "verdict": "pass",
+      "evidence": [
+        "注册聚合作业并接通真实5分钟cron（M5-T8）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 9ada54d52436，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/lib/server/jobs/registry.ts:13。"
+      ]
+    },
+    "M5-T9": {
+      "contractHash": "2683021a6da08d202b63fbde0a81bf187da8507aa73f061f1de7ac463cdaea31",
+      "verdict": "pass",
+      "evidence": [
+        "建立版本化IANA时区与自然日仓储规则（M5-T9）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 207b8f84f7e5，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/lib/analytics/day-boundaries.ts:4。"
+      ]
+    },
+    "M6-T1": {
+      "contractHash": "aa1d902d5be60d0b53b54c2056d0acdf4822ce89e1782edea4373ddb7751adb9",
+      "verdict": "pass",
+      "evidence": [
+        "定义统计查询范围与核心来源DTO（M6-T1）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 7f0aed46cfb1，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/lib/server/ops/stats-query.ts:54。"
+      ]
+    },
+    "M6-T2": {
+      "contractHash": "26957e20ebf7b1cedd9a10a081635b508b7d7cca1ea44722dc98bbdffe071679",
+      "verdict": "pass",
+      "evidence": [
+        "接入询盘与聊天只读业务计数（M6-T2）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 2b1827f4b0fa，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/lib/server/ops/business-source.ts:31。"
+      ]
+    },
+    "M6-T3": {
+      "contractHash": "b46372a1edd06b73f2c103b3ac8f554b4a3fab97830089eaf64ce28e80b4da8c",
+      "verdict": "pass",
+      "evidence": [
+        "登记存储备份报告与运维采样（M6-T3）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 e17807f7e793，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 prisma/schema.prisma:812。"
+      ]
+    },
+    "M6-T4": {
+      "contractHash": "75b511a71bd8a211068ebceb46bbd411ed0f2d9d2e9b1f7bdae6fda42d5b8be4",
+      "verdict": "pass",
+      "evidence": [
+        "交付可导航的核心数据看板页面（M6-T4）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 3ca5f3564d78，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/lib/navigation/routes.ts:13。"
+      ]
+    },
+    "M6-T5": {
+      "contractHash": "cb70d33909cc228c69c3111c9d051cb399df657f97ab92393149d09a92545092",
+      "verdict": "pass",
+      "evidence": [
+        "接入HTTP和邮件可靠性来源（M6-T5）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 8f28eb8d0b30，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/lib/contracts/ops.ts:121。"
+      ]
+    },
+    "M6-T6": {
+      "contractHash": "841c996c3322faefcaefb4748d9225c38b45930928adeede7afc968946e643e1",
+      "verdict": "pass",
+      "evidence": [
+        "接通受角色限制的真实统计HTTP入口（M6-T6）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 6618fd5109cc，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/app/api/admin/stats/route.ts:9。"
+      ]
+    },
+    "M6-T7": {
+      "contractHash": "311856ed40dcc061dd09daa99c45b50f7b809049eb4b5eb0402dd1f924f4de6e",
+      "verdict": "pass",
+      "evidence": [
+        "完成看板逐源状态与故障呈现（M6-T7）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 1c8017712fb6，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/components/admin/stats/SourceCard.tsx:190。"
+      ]
+    },
+    "M7-T1": {
+      "contractHash": "70736369bdde873c766470f0a53e797eb7a371d997987dba01826b5b8ff3d6d9",
+      "verdict": "pass",
+      "evidence": [
+        "终验公开媒体与3D访客路径（M7-T1）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对应实现或验收位置 e2e/visitor-media-integration.spec.ts:49。",
+        "e2e/visitor-media-integration.spec.ts:166 在双语及三种视口对同源发布字节、GLB 操作、产品到询价链路做端到端核对；桌面原件、两份 GIF 361 帧顺序和循环及选定成片海报已经 verify-sources.py 重新验证。"
+      ]
+    },
+    "M7-T10": {
+      "contractHash": "f7c6ad0e371ff76e3a45b37d75cdd365fb93a53f3692a230a2c4ccc0295b2a6f",
+      "verdict": "pass",
+      "evidence": [
+        "zod 3→4 迁移并删除扫描豁免（M7-T10）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 d27bc4ee66f1，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/app/api/inquiries/route.ts:49。"
+      ]
+    },
+    "M7-T2": {
+      "contractHash": "33de533f0794b38f76ca2838a5fac24fcb3b9d9a96a7e103c4bce80b00023aa1",
+      "verdict": "pass",
+      "evidence": [
+        "终验真实会话跨路径持久与撤销（M7-T2）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 403a202c29b7，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 tests/admin-session-http-integration.test.ts:363。"
+      ]
+    },
+    "M7-T3": {
+      "contractHash": "20f0310d38a8b36c430e487fe7a1d4071d7cd456900a16445005b1d554ab35a4",
+      "verdict": "pass",
+      "evidence": [
+        "终验同意到分析看板及统计日界线（M7-T3）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 e4249fa46578，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 e2e/analytics-integration.spec.ts:116。"
+      ]
+    },
+    "M7-T4": {
+      "contractHash": "0ede0ee7fdb9d92bb11259b2f705ac8198e4b5c4be3093739bb9a316accbfb8d",
+      "verdict": "pass",
+      "evidence": [
+        "终验询盘聊天闭环与容量降级（M7-T4）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 b679fd0f973a，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 e2e/visitor-consultation-integration.spec.ts:227。"
+      ]
+    },
+    "M7-T5": {
+      "contractHash": "9109b635b8ff8dda98dd631957f876129abd647a264a19a6b38fd202d372f511",
+      "verdict": "pass",
+      "evidence": [
+        "终验受限恢复与单管理员兜底（M7-T5）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 56e3c190d606，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 e2e/admin-recovery-integration.spec.ts:154。"
+      ]
+    },
+    "M7-T6": {
+      "contractHash": "8a6f08fa7c71c20216ad926953bbdf74e4764ff36c7bbb3086fe9a45afa5559d",
+      "verdict": "pass",
+      "evidence": [
+        "终验新鲜本人授权与忘密码隔离（M7-T6）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 537add8dbf8e，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 e2e/admin-fresh-auth-integration.spec.ts:100。"
+      ]
+    },
+    "M7-T7": {
+      "contractHash": "2f8479c33683f623526160b83743193754a465694f0a85cd21b458d83ad7adab",
+      "verdict": "pass",
+      "evidence": [
+        "终验运维来源与通知重启消费（M7-T7）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 627638e3b8e3，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 e2e/operations-sources-integration.spec.ts:31。"
+      ]
+    },
+    "M7-T8": {
+      "contractHash": "68b18b0a66beb48a0c17095020f7c46b4dfd03536bcfb44c0eca6f418f36c509",
+      "verdict": "pass",
+      "evidence": [
+        "核对恢复候选的当前来源与安全批准（M7-T8）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 0dc47fcd73fd，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 docs/acceptance/provenance/README.md:5。"
+      ]
+    },
+    "M7-T9": {
+      "contractHash": "237e0261f05641b60b19dfb4e9e2fe958cc5b8c2d48c5211366187da7daed642",
+      "verdict": "pass",
+      "evidence": [
+        "验收既有分发脚本与隔离备份恢复链（M7-T9）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 40fcb9cc057c，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 docs/acceptance/delivery/README.md:5。"
+      ]
+    },
+    "MAIN-E2E-FIX": {
+      "contractHash": "de45e3dc30a62d6b72beec6c3559d6d2f6ef5cf2769672ad2369212250aecb09",
+      "verdict": "pass",
+      "evidence": [
+        "修复 main 上 analytics 数据库测试的品类规则（MAIN-E2E-FIX）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 9a16ed51a628，任务行、输入输出、有效路径、边界行及注册点逐项一致。"
+      ]
+    },
+    "POST-LAUNCH-P3": {
+      "contractHash": "20067758437ee0d79b79e72c543619756ad4627fdb37c1b7dab12ef112a9aa31",
+      "verdict": "pass",
+      "evidence": [
+        "上线后小任务（POST-LAUNCH-P3）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 956eeee05132，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 next.config.ts:37。",
+        "原清理范围是未引用的媒体。本次首页明确消费发布清单中的原尺寸 GIF；已退役的预览副本仍禁止出现在 public。其余缓存、状态码和部署要求沿用原验收。"
+      ]
+    },
+    "R23-T45864292": {
+      "contractHash": "36a50b732b532c07ce3023504e57945deb8d4b2c786020ae2838734bbab6c4e6",
+      "verdict": "pass",
+      "evidence": [
+        "跨请求拒绝已判重事件 ID 的载荷冲突（R23-T45864292）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 0f7671afe77a，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 prisma/schema.prisma:610。"
+      ]
+    },
+    "R23-T81694951": {
+      "contractHash": "f29e5fd5c1a19677cc71fbe973d33e3181e2914c78f2b31fcd642210795c9eb8",
+      "verdict": "pass",
+      "evidence": [
+        "在 M5-T6 笔记中标出历史产品准入规则并链接当前实测依据（R23-T81694951）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 0302129dc829，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 docs/PackJoyU-开发文档/图谱/任务/M5-T6.md:67。"
+      ]
+    },
+    "R3-T09233008": {
+      "contractHash": "940f3167d2ece14d507b8f6e72945d1eeef37f4545c7127ba6d09544599d2c6d",
+      "verdict": "pass",
+      "evidence": [
+        "在适用平台执行存储权限与符号链接安全验收（R3-T09233008）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 8c1b50239b49，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 tests/prod-env-check.test.ts:11。"
+      ]
+    },
+    "R3-T09598683": {
+      "contractHash": "72782ebfede26333585259ce723f3eedb8fc970e40a623c3d7ff2300b9159a01",
+      "verdict": "pass",
+      "evidence": [
+        "让首页在扣除公开品牌边距后铺满宽度（R3-T09598683）：核对共享源差异 01、05、07、11、12、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 e3379e5626ec，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/styles/tokens.css:14。"
+      ]
+    },
+    "R3-T12074461": {
+      "contractHash": "1311d57ab63a2525b975fdbe1f0d46eb6570ea414c48429948a0f2ab0dc03ad7",
+      "verdict": "pass",
+      "evidence": [
+        "把 11 节首页铺满写成从 1489px 起，并把 48px 与 24px 写成目标值（R3-T12074461）：核对共享源差异 01、05、07、11、12、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 a16de80a1bea，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 docs/PackJoyU-开发文档/02-设计/11-UI.md:197。"
+      ]
+    },
+    "R3-T21757567": {
+      "contractHash": "4c2acc8fd5cd78126f8db95417219ee9ff7db76b483c37862f265469b51b98e6",
+      "verdict": "pass",
+      "evidence": [
+        "让内容导入用例使用实际Python并执行全部保护断言（R3-T21757567）：核对共享源差异 01、05、07、11、12、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 ca662a96851b，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 tests/sanity-import.test.ts:13。"
+      ]
+    },
+    "R3-T22883505": {
+      "contractHash": "c8b5db3fb4dd55d604bf1c4e4e7de15be118e36d61aeae62f90d15ef4da390a2",
+      "verdict": "pass",
+      "evidence": [
+        "补齐Linux独立产物与适用后台密度实证（R3-T22883505）：核对共享源差异 01、05、07、11、12、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 a1453a4eee17，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 .github/workflows/ci.yml:30。"
+      ]
+    },
+    "R3-T56876634": {
+      "contractHash": "c1c62f1c1e351093706cfb0db30d3be2973e584a74152ce4a6792891106140d9",
+      "verdict": "pass",
+      "evidence": [
+        "给公司图稿逐件登记选定输入路径、SHA 与用途（R3-T56876634）：核对共享源差异 01、05、07、11、12、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 f61860ca6f4d，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 tests/company-visuals-selected-input.test.ts:79。"
+      ]
+    },
+    "R3-T71889698": {
+      "contractHash": "add71619e597eb2f667a312f08e00ab7e395fafc0a63cd4b6498978846fdba4f",
+      "verdict": "pass",
+      "evidence": [
+        "保留令牌签发审计并修正重置并发测试预期（R3-T71889698）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 8e838a87fdb4，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 scripts/admin-reset-initial-password-lib.mjs:153。"
+      ]
+    },
+    "R3-T75625096": {
+      "contractHash": "5f64d0375fd0e5d99ece5d20785d1171080965ed9b998159739c6226a3e81a4f",
+      "verdict": "pass",
+      "evidence": [
+        "修正已登录后台适用工作面的密度失败（R3-T75625096）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 b37744109816，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/app/admin/admin.css:145。"
+      ]
+    },
+    "R3-T86511435": {
+      "contractHash": "be42076b72ff9aa8778f2ee69c6f16953a39fcf628059c0727b8ec43c4d269fa",
+      "verdict": "pass",
+      "evidence": [
+        "在一次性 PostgreSQL 17 上重跑本批数据库验收（R3-T86511435）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 dbf5110a5d1b，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 tests/job-leases.db.test.ts:10。"
+      ]
+    },
+    "R3-T87287564": {
+      "contractHash": "4be85f7558e81ba1f1f271722e78c4842c22803050624d57233af644e7b1cb9f",
+      "verdict": "pass",
+      "evidence": [
+        "统一文件身份比较以通过Windows路径负例（R3-T87287564）：核对共享源差异 01、05、07、11、12、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 9d8bfac9e9cd，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 scripts/lint-ru-yo.mjs:13。"
+      ]
+    },
+    "R3-T92231765": {
+      "contractHash": "d2c508cd4f858da00805c3dea9f9a12514db22a3f3def7bdb55bf99e215f5c76",
+      "verdict": "pass",
+      "evidence": [
+        "使源码断言与Shell验证在实际检出换行下可靠执行（R3-T92231765）：核对共享源差异 01、05、07、11、12、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 030c8b6a4388，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 tests/admin-enroll-hardening-347-348.test.ts:265。"
+      ]
+    },
+    "R4-T16305211": {
+      "contractHash": "91e3d1286b788894a81a8eba443f48d0e6879ba6258af321c9d1858970c53829",
+      "verdict": "pass",
+      "evidence": [
+        "对齐 E-20 的独立聊天开关与当前联系页（R4-T16305211）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 aaa1463fa718，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/app/globals.css:84。"
+      ]
+    },
+    "R4-T64765902": {
+      "contractHash": "8008d20297b4d2ccd4c2d1d222a3dbe804da190ddfe7e86ec9de4673568f026b",
+      "verdict": "pass",
+      "evidence": [
+        "去掉只被测试引用的 isAdminPath（R4-T64765902）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 148c9a36317c，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/lib/consent.ts:29。"
+      ]
+    },
+    "R4-T76958784": {
+      "contractHash": "cba4c65950b8a41522c4f0a99223d33852496cf5520d4e5bbd5b0903662de14e",
+      "verdict": "pass",
+      "evidence": [
+        "在隐私页写明聊天 cookie 的 7 天、30 天与 90 天设计默认（R4-T76958784）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 7390c718321e，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 e2e/chat-consent-migration.spec.ts:88。"
+      ]
+    },
+    "R4-T78812657": {
+      "contractHash": "f5ec64a027e827c32292c244a93e241110229223b7c9405ced3cabe42578eccf",
+      "verdict": "pass",
+      "evidence": [
+        "对齐普通会话的 12 小时绝对截止与 E-01（R4-T78812657）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 5e6f00368cef，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/lib/server/config.ts:9。"
+      ]
+    },
+    "R5-T10248697": {
+      "contractHash": "a0c8b02013ceacf39a9369134ffbf0f1f965f5f499ecf2a4474dba670dfdf9e5",
+      "verdict": "pass",
+      "evidence": [
+        "跳过本地午夜的自然日仍能算出左闭右开边界（R5-T10248697）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 a9cd2fb9a58f，任务行、输入输出、有效路径、边界行及注册点逐项一致。"
+      ]
+    },
+    "R5-T59021355": {
+      "contractHash": "504c6a15ec2e1ebf86a38b2c384a4ef8386a6a8d01fb4b79073ec0484c5ad9b9",
+      "verdict": "pass",
+      "evidence": [
+        "普通登录拒绝非空恢复码且不建设备会话（R5-T59021355）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 c8cf3af54041，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/lib/server/admin/login.ts:243。"
+      ]
+    },
+    "R7-T14077261": {
+      "contractHash": "6d7385cc56723d0f7dea85f8be431809e022340cc2c6bf1c3c1b05b0e468583d",
+      "verdict": "pass",
+      "evidence": [
+        "补 M5-T3 E-82 超范围日的非空服务路径与原有数据保留用例（R7-T14077261）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 16e38c4ad5b2，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 tests/analytics-aggregate.db.test.ts:369。"
+      ]
+    },
+    "R7-T21418022": {
+      "contractHash": "c59eb6a4ef6b0f5a16bb4ef34ca6bfcd00d0e9a6ded0af4ba4d39a42e9eccafb",
+      "verdict": "pass",
+      "evidence": [
+        "修复 M5-T3 非 UTC 会话下的聚合时间语义（R7-T21418022）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 bd224cea14ce，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/lib/server/analytics/aggregate-repo.ts:123。"
+      ]
+    },
+    "R7-T31416198": {
+      "contractHash": "4314104fea979c8d1d0be014edf984f22c077d26ec6847b2e4d4380c4eaf6953",
+      "verdict": "pass",
+      "evidence": [
+        "补 M5-T3 同一连接内非 UTC 会话的时间边界证据（R7-T31416198）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 981e4f8c69fe，任务行、输入输出、有效路径、边界行及注册点逐项一致。"
+      ]
+    },
+    "R9-T71605271": {
+      "contractHash": "2f70e4df829658c729bfbdeac69164aa5ffbbf9ba333ec48c5e2afb9c18d07a0",
+      "verdict": "pass",
+      "evidence": [
+        "contact 布局按确认的 11-UI:217 约束闭合三尺寸验收（R9-T71605271）：核对共享源差异 01、05、07、11、12、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 ad54f1c69ca5，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/app/[locale]/contact/page.tsx:19。"
+      ]
+    },
+    "RETENTION-CLEANUP": {
+      "contractHash": "bb5107d52bf9fa885023f16ea9acc3c3f8525336ee07077323ae621ec720b818",
+      "verdict": "pass",
+      "evidence": [
+        "保留期清理（RETENTION-CLEANUP）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 a3ddf4cc9b26，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/lib/server/retention.ts:5。"
+      ]
+    },
+    "SEO-1": {
+      "contractHash": "57a4665052747c863b8f5deb50a753930bd38270f7d94dafde85114b4fd448af",
+      "verdict": "pass",
+      "evidence": [
+        "/about 进入 sitemap 并带 1600 图（SEO-1）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 15d168ad9338，任务行、输入输出、有效路径、边界行及注册点逐项一致。"
+      ]
+    },
+    "SEO-2": {
+      "contractHash": "df075a64e711d20ccde67afc9837afdb66d91ba08d8dc3c8ffddcbed4b62e491",
+      "verdict": "pass",
+      "evidence": [
+        "静态 /og jpg 的缓存头（SEO-2）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 98be97fd5c40，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 next.config.ts:31。"
+      ]
+    },
+    "SEO-4": {
+      "contractHash": "a2640aa163f3d55d723174c09635138f20e0e7850203963392ab97afd1649dda",
+      "verdict": "pass",
+      "evidence": [
+        "生产环境只认 APP_ENV（SEO-4）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 289c8513534b，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/lib/site.ts:7。"
+      ]
+    },
+    "SEO-5": {
+      "contractHash": "42636f712bb406e0d2a58dac55f40fb3c627840a3db116ec81bee7fa2006b53b",
+      "verdict": "pass",
+      "evidence": [
+        "404 页只留一个 robots meta（SEO-5）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 926aadd939a0，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 src/app/[locale]/not-found.tsx:13。"
+      ]
+    },
+    "SEO-6": {
+      "contractHash": "55d2c03bf9490e83e18e6eb033820aa10d0a89f4e9c93ff5c9ccff6f80e3eed0",
+      "verdict": "pass",
+      "evidence": [
+        "首页城市场景 GIF 改为视频（SEO-6）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 ac94a5354451，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+        "对应实现或验收位置 e2e/home-media.spec.ts:222。",
+        "独立品牌场景时期的两个 MP4 衍生副本及 WebP 帧图仍在 runtime-media.json 并已校验 SHA；本次首页请求的动画由当前 M1-T4/E-23 指定为原始 GIF。"
+      ]
+    },
+    "SEO-7": {
+      "contractHash": "3f853d2b22c31da1dc85fbece7a0cc1e0f0c7a0ea8226b4e733d3af9124a9801",
+      "verdict": "pass",
+      "evidence": [
+        "/about 的 sitemap 与页面统一规则（SEO-7）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+        "对照原已验收契约 37ffe8a34ae8，任务行、输入输出、有效路径、边界行及注册点逐项一致。"
+      ]
+    }
+  }
+}
