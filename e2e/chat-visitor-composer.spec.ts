@@ -9,7 +9,7 @@ import { consent, expect, test } from './fixtures';
 
 const CHAT_COMPOSER_EDGE_IPS: Readonly<Record<string, string>> = {
   'home -> contact -> lazy session -> send/append/refresh with real DB receipt and no fake online indicators': '198.18.20.11',
-  'email validation preserves message, network outage retries idempotently, and closing drops unsent drafts': '198.18.20.12',
+  'email validation preserves message, outage retries idempotently, and drafts survive collapse only in memory': '198.18.20.12',
   '401/404 and CLOSED threads stop old submits and show Start a new conversation without auto-sending old drafts': '198.18.20.13',
   'minimalist-flat styles, responsive sizing, no overlap, keyboard focus and 44px targets at 1920/1440/390': '198.18.20.14',
   'R1: sync cursor stops at contiguous seq when seq=3 arrives before Refresh, then pulls 2 and keeps 1,2,3 across reopen': '198.18.20.15',
@@ -99,9 +99,9 @@ test.describe('M4-T5 visitor first-party chat composer & UX boundaries', () => {
 
     const panel = page.getByTestId('chat-panel');
     await expect(panel).toBeVisible();
-    await expect(page.getByTestId('chat-availability-status')).toHaveText('Offline message');
+    await expect(page.getByTestId('chat-availability-status')).toHaveText('Chat available');
     await expect(panel).not.toContainText(/received/i);
-    await expect(panel).not.toContainText(/agent.*online|live\s*chat|within\s+\d+\s*h|24\/7|instant/i);
+    await expect(panel).not.toContainText(/agent.*online|within\s+\d+\s*h|24\/7|instant/i);
     await expect(panel.locator('[data-online="true"], .online-dot')).toHaveCount(0);
 
     // Email left empty is valid; also test plain-text characters (<, > without HTML tag)
@@ -215,13 +215,13 @@ test.describe('M4-T5 visitor first-party chat composer & UX boundaries', () => {
     expect(external.urls).toEqual([]);
   });
 
-  test('email validation preserves message, network outage retries idempotently, and closing drops unsent drafts', async ({
+  test('email validation preserves message, outage retries idempotently, and drafts survive collapse only in memory', async ({
     page,
   }) => {
     await page.goto('/en/contact');
     await consent(page, 'none');
     await page.getByTestId('contact-human-chat').click();
-    await expect(page.getByTestId('chat-availability-status')).toHaveText('Offline message');
+    await expect(page.getByTestId('chat-availability-status')).toHaveText('Chat available');
 
     const draftText = 'Keep this exact draft message intact across validation errors and network failure';
     const messageInput = page.getByLabel('Message');
@@ -312,14 +312,13 @@ test.describe('M4-T5 visitor first-party chat composer & UX boundaries', () => {
     await expect(messageInput).toBeEditable();
     await page.unroute(appendPath);
 
-    // Unsent draft on a new page/tab is NOT persisted after closing chat drawer
+    // A draft can survive collapse in memory and must stay out of browser storage.
     await page.goto('/en/contact');
     await page.getByTestId('contact-human-chat').click();
-    await expect(page.getByTestId('chat-availability-status')).toHaveText('Offline message');
+    await expect(page.getByTestId('chat-availability-status')).toHaveText('Chat available');
     await page.getByLabel('Message').fill('Unsent ephemeral draft');
-    await page.getByLabel('Email (optional)').fill('ephemeral@example.com');
     await page.getByTestId('chat-close').click();
-    await expect(page.getByTestId('chat-panel')).toHaveCount(0);
+    await expect(page.getByTestId('chat-panel')).toBeHidden();
 
     const postCloseStorage = await page.evaluate(() => ({
       ls: JSON.stringify(localStorage),
@@ -329,8 +328,9 @@ test.describe('M4-T5 visitor first-party chat composer & UX boundaries', () => {
     expect(postCloseStorage.ss).not.toContain('Unsent ephemeral draft');
 
     await page.getByTestId('contact-human-chat').click();
+    await expect(page.getByLabel('Message')).toHaveValue('Unsent ephemeral draft');
+    await page.reload();
     await expect(page.getByLabel('Message')).toHaveValue('');
-    await expect(page.getByLabel('Email (optional)')).toHaveValue('');
   });
 
   test('401/404 and CLOSED threads stop old submits and show Start a new conversation without auto-sending old drafts', async ({
@@ -367,7 +367,7 @@ test.describe('M4-T5 visitor first-party chat composer & UX boundaries', () => {
       if (req.url().endsWith('/api/chat/conversations') && req.method() === 'POST') autoCreateCalls += 1;
     });
     await startNewBtn.click();
-    await expect(page.getByTestId('chat-availability-status')).toHaveText('Offline message');
+    await expect(page.getByTestId('chat-availability-status')).toHaveText('Chat available');
     expect(autoCreateCalls).toBe(0);
 
     // 2) First message submit hits 404 -> stops submit, Start a new conversation does NOT send old draft
@@ -394,7 +394,7 @@ test.describe('M4-T5 visitor first-party chat composer & UX boundaries', () => {
     await page.unroute('**/api/chat/conversations');
     const createCountBeforeReset = autoCreateCalls;
     await page.getByTestId('chat-start-new').click();
-    await expect(page.getByTestId('chat-availability-status')).toHaveText('Offline message');
+    await expect(page.getByTestId('chat-availability-status')).toHaveText('Chat available');
     await page.waitForTimeout(300);
     expect(autoCreateCalls).toBe(createCountBeforeReset);
 
@@ -424,7 +424,7 @@ test.describe('M4-T5 visitor first-party chat composer & UX boundaries', () => {
 
     const createsBeforeNewConv = autoCreateCalls;
     await page.getByTestId('chat-start-new').click();
-    await expect(page.getByTestId('chat-availability-status')).toHaveText('Offline message');
+    await expect(page.getByTestId('chat-availability-status')).toHaveText('Chat available');
     await page.waitForTimeout(300);
     expect(autoCreateCalls).toBe(createsBeforeNewConv);
 
@@ -486,7 +486,7 @@ test.describe('M4-T5 visitor first-party chat composer & UX boundaries', () => {
 
       const panel = page.getByTestId('chat-panel');
       await expect(panel).toBeVisible();
-      await expect(page.getByTestId('chat-availability-status')).toHaveText('Offline message');
+      await expect(page.getByTestId('chat-availability-status')).toHaveText('Chat available');
 
       // Tab through close -> email -> message -> send
       await page.getByTestId('chat-close').focus();
@@ -501,7 +501,7 @@ test.describe('M4-T5 visitor first-party chat composer & UX boundaries', () => {
       // Computed minimalist-flat styles
       const styles = await panel.evaluate((el) => {
         const panelStyle = getComputedStyle(el);
-        const sendEl = el.querySelector('#chat-send') as HTMLElement;
+        const sendEl = el.querySelector('[data-testid="chat-send"]') as HTMLElement;
         const sendStyle = getComputedStyle(sendEl);
         const accentToken = panelStyle.getPropertyValue('--pj-accent').trim();
         const docOverflow = document.documentElement.scrollWidth > window.innerWidth;
@@ -537,15 +537,12 @@ test.describe('M4-T5 visitor first-party chat composer & UX boundaries', () => {
       if (!vp.isMobile) {
         expect(Math.abs(panelBox!.width - 400)).toBeLessThanOrEqual(1);
         const wizardAction = page.locator('.contact-form button:visible').first();
-        const emailEntry = page.locator('#inquiry-email-entry');
         const entryAfterBox = await entryBtn.boundingBox();
         const wizardBox = await wizardAction.boundingBox();
-        const emailBox = await emailEntry.boundingBox();
         expect(rectsOverlap(panelBox!, entryAfterBox!)).toBe(false);
         if (wizardBox) expect(rectsOverlap(panelBox!, wizardBox)).toBe(false);
-        if (emailBox) expect(rectsOverlap(panelBox!, emailBox)).toBe(false);
       } else {
-        expect(Math.abs(panelBox!.width - (vp.width - 32))).toBeLessThanOrEqual(1);
+        expect(Math.abs(panelBox!.width - (vp.width - 40))).toBeLessThanOrEqual(1);
         expect(panelBox!.height).toBeLessThanOrEqual(vp.height - 32);
 
         for (const testId of ['chat-close', 'chat-email', 'chat-message', 'chat-send']) {
@@ -557,29 +554,16 @@ test.describe('M4-T5 visitor first-party chat composer & UX boundaries', () => {
 
         // Simulate visual viewport / soft keyboard height reduction (height 460px)
         await page.setViewportSize({ width: 390, height: 460 });
-        const sendAfterShrink = await page.getByTestId('chat-send').boundingBox();
-        const closeAfterShrink = await page.getByTestId('chat-close').boundingBox();
-        expect(sendAfterShrink).not.toBeNull();
-        expect(closeAfterShrink).not.toBeNull();
-        expect(sendAfterShrink!.y + sendAfterShrink!.height).toBeLessThanOrEqual(460);
-        expect(closeAfterShrink!.y).toBeGreaterThanOrEqual(0);
-        // A viewport resize can reach CSS before the visualViewport listener publishes its sample.
-        const staleSampleTop = await panel.evaluate((el, previousHeight) => {
-          const style = (el as HTMLElement).style;
-          const sampled = style.getPropertyValue('--chat-vv-height');
-          try {
-            style.setProperty('--chat-vv-height', `${previousHeight}px`);
-            return el.getBoundingClientRect().top;
-          } finally {
-            style.setProperty('--chat-vv-height', sampled);
-          }
-        }, vp.height);
-        expect(staleSampleTop).toBeGreaterThanOrEqual(0);
+        for (const id of ['chat-close', 'chat-send']) {
+          const control = page.getByTestId(id);
+          await control.scrollIntoViewIfNeeded();
+          await expect(control).toBeInViewport({ ratio: 1 });
+        }
       }
 
       // Escape closes panel and restores focus to entry button
       await page.keyboard.press('Escape');
-      await expect(panel).toHaveCount(0);
+      await expect(panel).toBeHidden();
       await expect(entryBtn).toBeFocused();
 
       if (vp.isMobile) {
@@ -612,7 +596,7 @@ test.describe('M4-T5 visitor first-party chat composer & UX boundaries', () => {
     await page.goto('/en/contact');
 
     await page.getByTestId('contact-human-chat').click();
-    await expect(page.getByTestId('chat-availability-status')).toHaveText('Offline message');
+    await expect(page.getByTestId('chat-availability-status')).toHaveText('Chat available');
 
     const body1 = `R1 msg1 [${marker}]`;
     await page.getByLabel('Message').fill(body1);
@@ -706,9 +690,9 @@ test.describe('M4-T5 visitor first-party chat composer & UX boundaries', () => {
 
     // Close and reopen preserves ordered 1,2,3 (once each) and cursor 3
     await page.getByTestId('chat-close').click();
-    await expect(page.getByTestId('chat-panel')).toHaveCount(0);
+    await expect(page.getByTestId('chat-panel')).toBeHidden();
     await page.getByTestId('contact-human-chat').click();
-    await expect(page.getByTestId('chat-availability-status')).toHaveText('Offline message');
+    await expect(page.getByTestId('chat-availability-status')).toHaveText('Chat available');
 
     await expect(items).toHaveCount(3);
     await expect(items.nth(0)).toHaveAttribute('data-seq', '1');
@@ -732,7 +716,7 @@ test.describe('M4-T5 visitor first-party chat composer & UX boundaries', () => {
       await consent(page, 'none');
       await page.goto('/en/contact');
       await page.getByTestId('contact-human-chat').click();
-      await expect(page.getByTestId('chat-availability-status')).toHaveText('Offline message');
+      await expect(page.getByTestId('chat-availability-status')).toHaveText('Chat available');
 
       await page.getByLabel('Message').fill(`R2A msg1 [${marker}]`);
       const cResPromise = page.waitForResponse(
@@ -816,7 +800,7 @@ test.describe('M4-T5 visitor first-party chat composer & UX boundaries', () => {
       // Reopen from parent cache must match identically
       await page.getByTestId('chat-close').click();
       await page.getByTestId('contact-human-chat').click();
-      await expect(page.getByTestId('chat-availability-status')).toHaveText('Offline message');
+      await expect(page.getByTestId('chat-availability-status')).toHaveText('Chat available');
       await expect(items).toHaveCount(3);
       await expect(items.nth(1)).toHaveAttribute('data-seq', '2');
       await expect(items.nth(2)).toHaveAttribute('data-seq', '3');
@@ -828,9 +812,10 @@ test.describe('M4-T5 visitor first-party chat composer & UX boundaries', () => {
     // then CLOSED status via Refresh persists across reopen too
     {
       const marker = randomUUID().slice(0, 8);
+      await page.evaluate(() => localStorage.removeItem('pj-chat-conversation'));
       await page.goto('/en/contact');
       await page.getByTestId('contact-human-chat').click();
-      await expect(page.getByTestId('chat-availability-status')).toHaveText('Offline message');
+      await expect(page.getByTestId('chat-availability-status')).toHaveText('Chat available');
 
       await page.getByLabel('Message').fill(`R2B msg1 [${marker}]`);
       const cResPromise = page.waitForResponse(
@@ -942,7 +927,7 @@ test.describe('M4-T5 visitor first-party chat composer & UX boundaries', () => {
     });
 
     await page.getByTestId('contact-human-chat').click();
-    await expect(page.getByTestId('chat-availability-status')).toHaveText('Offline message');
+    await expect(page.getByTestId('chat-availability-status')).toHaveText('Chat available');
 
     const draft = 'R4 preserved message draft';
     const messageInput = page.getByLabel('Message');

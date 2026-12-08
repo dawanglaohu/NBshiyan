@@ -1,11 +1,12 @@
 'use client';
 
-import type { FormEvent, RefObject } from 'react';
+import { useId, type FormEvent, type RefObject } from 'react';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/Button';
 import { Input, Textarea } from '@/components/ui/Input';
 
 type ComposerProps = {
+  sendOnEnter?: boolean;
   showEmailField: boolean;
   email: string;
   bodyText: string;
@@ -23,6 +24,7 @@ type ComposerProps = {
 };
 
 export default function Composer({
+  sendOnEnter = false,
   showEmailField,
   email,
   bodyText,
@@ -39,13 +41,14 @@ export default function Composer({
   onSubmit,
 }: ComposerProps) {
   const t = useTranslations('Chat');
+  const id = useId();
 
   return (
     <form className="pj-chat-composer" onSubmit={onSubmit} noValidate data-testid="chat-composer">
       {showEmailField && (
         <Input
           ref={emailInputRef}
-          id="chat-email"
+          id={`${id}-email`}
           name="email"
           type="email"
           autoComplete="email"
@@ -65,7 +68,7 @@ export default function Composer({
 
       <Textarea
         ref={bodyInputRef}
-        id="chat-message"
+        id={`${id}-message`}
         name="message"
         rows={3}
         context="public"
@@ -77,6 +80,11 @@ export default function Composer({
         placeholder={t('messagePlaceholder')}
         value={bodyText}
         onChange={(event) => onBodyChange(event.target.value)}
+        onKeyDown={(event) => {
+          if (!sendOnEnter || event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing) return;
+          event.preventDefault();
+          if (!event.repeat && !submitting && !awaitingReceipt) event.currentTarget.form?.requestSubmit();
+        }}
         data-testid="chat-message"
       />
 
@@ -85,7 +93,6 @@ export default function Composer({
           type="submit"
           variant="primary"
           context="public"
-          id="chat-send"
           data-testid="chat-send"
           busy={submitting}
           busyLabel={t('sending')}

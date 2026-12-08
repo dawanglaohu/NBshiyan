@@ -3,8 +3,9 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
 import { useQuote } from './QuoteProvider';
+import { FloatingChatEntry } from '@/components/chat/ContactChatEntry';
 
-// 右下角悬浮按钮组：询价清单、客服、回到顶部；手机上收成一个按钮
+// 询价清单和回到顶部按钮在手机上收成一个菜单。
 export default function FloatingActions() {
   const t = useTranslations('Fab');
   const q = useTranslations('Quote');
@@ -56,12 +57,12 @@ export default function FloatingActions() {
         <button type="button" className="item" aria-label={`${t('quote')} (${items.length})`} title={t('quote')} onClick={() => setOpen(true)} aria-hidden={menuHidden || undefined} inert={menuHidden || undefined}>
           🧾{items.length > 0 && <span className="badge">{items.length}</span>}
         </button>
-        <Link id="floating-human-contact" className="item" href="/contact" aria-label={t('chat')} title={t('chat')} aria-hidden={menuHidden || undefined} inert={menuHidden || undefined}>💬</Link>
         <button type="button" className="item" aria-label={t('top')} title={t('top')} onClick={toTop} aria-hidden={menuHidden || undefined} inert={menuHidden || undefined}>↑</button>
         <button type="button" className="toggle" aria-expanded={expanded} aria-label={t('menu')} onClick={() => setExpanded((v) => !v)}>
           {expanded ? '×' : '☰'}{!expanded && items.length > 0 && <span className="badge">{items.length}</span>}
         </button>
       </div>
+      <div hidden={open}><FloatingChatEntry /></div>
       {open && (
         <>
           <div className="drawer-mask" onClick={() => setOpen(false)} />

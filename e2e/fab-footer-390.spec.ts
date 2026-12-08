@@ -40,6 +40,7 @@ async function waitForFabHeight(page: Page) {
     const raw = getComputedStyle(document.documentElement).getPropertyValue('--fab-h').trim();
     return /^\d+px$/.test(raw) && parseFloat(raw) > 0;
   });
+  await expect(page.locator('#floating-human-contact')).toBeVisible();
 }
 
 type Box = { x: number; y: number; width: number; height: number };
@@ -70,8 +71,8 @@ async function scrollToBottom(page: Page) {
   }).toBe(true);
 }
 
-function zoneAboveToggle(fab: Box, toggle: Box): Box {
-  return { x: fab.x, y: fab.y, width: fab.width, height: toggle.y - fab.y };
+function zoneAboveLauncher(fab: Box, launcher: Box): Box {
+  return { x: fab.x, y: fab.y, width: fab.width, height: launcher.y - fab.y };
 }
 
 function sampleZone(zone: Box): Pt[] {
@@ -107,10 +108,9 @@ function pointInOverlap(target: Box, zone: Box, withinRightPx: number): Pt | nul
 async function hitAt(page: Page, point: Pt) {
   return page.evaluate(({ x, y }) => {
     const hit = document.elementFromPoint(x, y);
-    const fab = document.querySelector('.fab');
     const className = hit && 'className' in hit ? String((hit as HTMLElement).className) : '';
     return {
-      inFab: !!hit && !!fab && (hit === fab || fab.contains(hit)),
+      inFab: !!hit?.closest('.fab, #floating-human-contact'),
       desc: hit ? `${hit.tagName}.${className}` : 'null',
     };
   }, point);
@@ -156,7 +156,8 @@ async function hitReport(page: Page): Promise<Hit[]> {
 
 async function assertCollapsedMenu(page: Page) {
   const items = page.locator('.fab .item');
-  await expect(items).toHaveCount(3);
+  await expect(items).toHaveCount(2);
+  await expect(page.locator('#floating-human-contact')).toBeVisible();
   for (const item of await items.all()) {
     expect(await item.evaluate((el) => getComputedStyle(el).visibility)).toBe('hidden');
     await expect(item).toHaveAttribute('aria-hidden', 'true');
@@ -197,7 +198,7 @@ async function exerciseFooter(page: Page, locale: Locale, expanded: boolean) {
   if (expanded) {
     const cookieBox = await page.locator('#cookie-settings-link').boundingBox();
     expect(cookieBox).not.toBeNull();
-    const fabs = page.locator('.fab button, .fab a');
+    const fabs = page.locator('.fab button, .fab a, #floating-human-contact');
     const n = await fabs.count();
     expect(n).toBeGreaterThan(0);
     for (let i = 0; i < n; i++) {
@@ -264,7 +265,7 @@ async function assertContactClearance(page: Page, directPad: string) {
 async function assertHomeClearance(page: Page, locale: Locale) {
   await expect(page).toHaveURL(new RegExp(`${locale.path}$`));
   await expect.poll(async () => (await metrics(page)).pad).toBe('254px');
-  await expect.poll(async () => (await metrics(page)).fab).toBe('238px');
+  await expect.poll(async () => (await metrics(page)).fab).toBe('176px');
   await assertStay(page);
 }
 
@@ -279,12 +280,19 @@ for (const vp of PHONE) {
       const fabBox = await fab.boundingBox();
       const toggle = page.getByRole('button', { name: loc.menu });
       const toggleBox = await toggle.boundingBox();
+      const launcher = page.locator('#floating-human-contact');
+      await expect(launcher).toBeVisible();
+      const launcherBox = await launcher.boundingBox();
       expect(fabBox).not.toBeNull();
       expect(toggleBox).not.toBeNull();
-      const zone = zoneAboveToggle(fabBox!, toggleBox!);
-      expect(zone.height).toBeGreaterThan(150);
+      expect(launcherBox).not.toBeNull();
+      const zone = zoneAboveLauncher(fabBox!, launcherBox!);
+      expect(zone.height).toBeGreaterThanOrEqual(44);
       expect(zone.width).toBeGreaterThan(40);
       await assertPassesThrough(page, sampleZone(zone));
+      await assertHitsOwner(page, launcher, {
+        x: launcherBox!.x + launcherBox!.width / 2, y: launcherBox!.y + launcherBox!.height / 2,
+      }, 'chat launcher');
 
       if (vp.width === 390) {
         const link = page.locator(`.entry a[href="${loc.path}/products#color-boxes"]`);

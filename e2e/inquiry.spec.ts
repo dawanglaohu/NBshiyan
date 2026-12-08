@@ -8,7 +8,7 @@ async function toStep3(page: import('@playwright/test').Page, path = '/en/contac
 }
 async function fillContact(page: import('@playwright/test').Page) {
   await page.getByLabel(/^Name/).fill('QA E2E');
-  await page.getByLabel(/Business email|Email/).fill('qa@acme-test.com');
+  await page.locator('form.wizard').getByLabel(/Business email|Email/).fill('qa@acme-test.com');
   await page.getByLabel(/Company/).fill('Acme');
   await page.getByLabel(/Country/).selectOption('DE');
   await page.getByRole('checkbox', { name: /agree|consent|privacy/i }).check();
@@ -45,7 +45,7 @@ test('#98 回归：第 3 步 Back → Next 后联系人信息保留', async ({ p
   await page.getByRole('button', { name: 'Back', exact: true }).click();
   await page.getByRole('button', { name: 'Next' }).click();
   await expect(page.getByLabel(/^Name/)).toHaveValue('QA E2E');
-  await expect(page.getByLabel(/Business email|Email/)).toHaveValue('qa@acme-test.com');
+  await expect(page.locator('form.wizard').getByLabel(/Business email|Email/)).toHaveValue('qa@acme-test.com');
   await expect(page.getByLabel(/Company/)).toHaveValue('Acme');
   await expect(page.getByLabel(/Country/)).toHaveValue('DE');
   await expect(page.getByRole('checkbox', { name: /agree|consent|privacy/i })).toBeChecked();

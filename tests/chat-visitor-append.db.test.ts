@@ -1,3 +1,4 @@
+import { CHAT_NOTIFICATION_COOLDOWN_MS } from '../src/lib/server/chat/notification-policy';
 import { after, before, beforeEach, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -137,6 +138,13 @@ describe('M4-T10 visitor append through route handlers and PostgreSQL', {
     return body;
   }
 
+  async function expireNotificationCooldown(conversationId: string) {
+    await db.chatNotification.updateMany({
+      where: { conversationId },
+      data: { createdAt: new Date(Date.now() - CHAT_NOTIFICATION_COOLDOWN_MS) },
+    });
+  }
+
   async function snapshot(id: string) {
     const conversation = await db.chatConversation.findUniqueOrThrow({
       where: { id }, include: { messages: { orderBy: { seq: 'asc' } } },
@@ -166,7 +174,6 @@ describe('M4-T10 visitor append through route handlers and PostgreSQL', {
     await lost.body?.cancel();
     const saved = await snapshot(id);
     const message = saved.messages[1];
-    const outbox = saved.notifications.find((row) => row.messageId === message.id);
     assert.equal(saved.lastSeq, 2);
     assert.equal(saved.visitorReadSeq, 0);
     assert.equal(saved.messages.length, 2);
@@ -174,9 +181,7 @@ describe('M4-T10 visitor append through route handlers and PostgreSQL', {
     assert.equal(message.authorId, null);
     assert.equal(message.clientMessageId, body.clientMessageId);
     assert.equal(message.bodyText, body.bodyText);
-    assert.equal(saved.notifications.length, 2);
-    assert.equal(outbox?.status, 'QUEUED');
-    assert.equal(outbox?.stableMessageId, `${message.id}@chat.packjoyu`);
+    assert.deepEqual(saved.notifications.map((row) => row.messageId), [saved.messages[0].id]);
     assert.ok(saved.lastActivityAt > past);
     assert.deepEqual(saved.lastActivityAt, message.createdAt);
     assert.equal(saved.retainUntil.getTime(), message.createdAt.getTime() + CHAT_RETENTION_MS);
@@ -222,8 +227,7 @@ describe('M4-T10 visitor append through route handlers and PostgreSQL', {
     const saved = await snapshot(id);
     assert.equal(saved.lastSeq, 3);
     assert.deepEqual(saved.messages.map((message) => message.seq), [1, 2, 3]);
-    assert.deepEqual(new Set(saved.notifications.map((row) => row.messageId)), new Set(saved.messages.map((row) => row.id)));
-    assert.equal(saved.notifications.length, 3);
+    assert.deepEqual(saved.notifications.map((row) => row.messageId), [saved.messages[0].id]);
   });
 
   test('closed and anonymized consultations reject both new writes and replay', async () => {
@@ -298,6 +302,7 @@ describe('M4-T10 visitor append through route handlers and PostgreSQL', {
 
   test('E-90 an outbox insert failure rolls back the message, seq, retention and session activity', async () => {
     const { id, cookie, visitor } = await seed();
+    await expireNotificationCooldown(id);
     const saved = await snapshot(id);
     const activity = await db.chatVisitorSession.findUniqueOrThrow({ where: { id: visitor.id } });
     const body = payload();
@@ -329,6 +334,7 @@ describe('M4-T10 visitor append through route handlers and PostgreSQL', {
     const firstToken = notificationToken(claim);
     assert.ok(await notifications.startAttempt(firstToken));
     assert.equal(await notifications.finish(firstToken, { kind: 'sent' }), true);
+    await expireNotificationCooldown(id);
 
     const response = await send(id, cookie, payload());
     assert.equal(response.status, 200);
@@ -377,6 +383,7 @@ describe('M4-T10 visitor append through route handlers and PostgreSQL', {
 
   test('lock timeout returns 503 service_unavailable without mutating rows or session, and retry with same key succeeds', async () => {
     const { id, cookie, visitor } = await seed();
+    await expireNotificationCooldown(id);
     const saved = await snapshot(id);
     const activity = await db.chatVisitorSession.findUniqueOrThrow({ where: { id: visitor.id } });
     const body = payload();

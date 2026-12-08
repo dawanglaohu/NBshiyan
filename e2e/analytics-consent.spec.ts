@@ -647,6 +647,7 @@ test('390 下确认 toast 显示期间悬浮按钮中心命中自身', async ({ 
     await page.reload();
     const accept = page.getByRole('button', { name: item.accept });
     await expect(accept).toBeVisible();
+    await expect(page.locator('#floating-human-contact')).toBeVisible();
     const before = await page.evaluate(() => {
       const root = document.documentElement;
       const footer = document.querySelector('.site-footer');

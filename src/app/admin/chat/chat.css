@@ -1,3 +1,30 @@
+.operator-chat-workspace {
+  display: grid;
+  grid-template-columns: minmax(250px, .8fr) minmax(0, 1.5fr);
+  align-items: start;
+  gap: var(--pj-admin-block-gap);
+}
+
+.operator-chat-workspace .operator-chat-list {
+  max-height: 65vh;
+  overflow-y: auto;
+  padding: 4px;
+}
+
+.operator-chat-workspace .operator-chat-list a {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.operator-chat-workspace .operator-chat-identity,
+.operator-chat-workspace .operator-chat-list time { grid-column: 1 / -1; }
+
+.operator-chat-list a[aria-current='page'] { border-color: var(--pj-accent); }
+
+@media (max-width: 900px) {
+  .operator-chat-workspace { grid-template-columns: minmax(0, 1fr); }
+  .operator-chat-workspace:has(a[aria-current='page']) .operator-chat-list { max-height: 12rem; }
+}
+
 .operator-chat {
   display: grid;
   gap: var(--pj-admin-block-gap);

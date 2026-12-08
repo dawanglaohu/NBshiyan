@@ -1,5 +1,4 @@
 import { test, expect, type Page } from './fixtures';
-import { expectEmailFieldClearOfHeader } from './email-field';
 import { isThirdPartyChatUrl, thirdPartyChatDomSelector } from './third-party-chat';
 
 const VIEWPORTS = [
@@ -14,51 +13,21 @@ async function rejectAnalytics(page: Page) {
   });
 }
 
-async function fabPaint(page: Page, selector: string) {
-  return page.locator(selector).evaluate((el) => {
-    const c = getComputedStyle(el);
-    const box = el.getBoundingClientRect();
-    return {
-      borderTopWidth: c.borderTopWidth,
-      borderRadius: c.borderTopLeftRadius,
-      backgroundColor: c.backgroundColor,
-      color: c.color,
-      boxShadow: c.boxShadow,
-      width: Math.round(box.width),
-      height: Math.round(box.height),
-    };
-  });
-}
-
-async function openHumanContact(page: Page, width: number) {
-  if (width < 768) await page.getByRole('button', { name: 'Quick actions' }).click();
-  const entry = page.locator('#floating-human-contact');
-  await expect(entry).toBeVisible();
-  expect(await fabPaint(page, '#floating-human-contact')).toEqual(await fabPaint(page, '.fab button[aria-label="Back to top"]'));
-  await entry.click();
-  await expect(page).toHaveURL(/\/en\/contact$/);
-}
-
 for (const viewport of VIEWPORTS) {
-  test(`拒分析：浮钮进联系页，聊天关闭时询盘和邮箱仍可点 @${viewport.width}`, async ({ page, external }) => {
+  test(`拒分析：悬浮按钮直接打开聊天且报价入口可用 @${viewport.width}`, async ({ page, external }) => {
     await page.setViewportSize(viewport);
     await rejectAnalytics(page);
     const app: string[] = [];
     page.on('request', (request) => app.push(request.url()));
     await page.goto('/en');
-    await openHumanContact(page, viewport.width);
-    await expect(page.locator('#chat-availability')).toHaveCount(0);
-    await expect(page.locator('#human-contact-notice')).toContainText('The inquiry form and email always work');
+    await page.getByRole('button', { name: 'Open live chat', exact: true }).click();
+    await expect(page.getByRole('region', { name: 'Live chat' })).toBeVisible();
+    await expect(page.getByTestId('chat-message')).toBeEditable();
+    await expect(page).toHaveURL(/\/en$/);
+    await page.goto('/en/contact');
+    await expect(page.getByRole('region', { name: 'Live chat' })).toBeVisible();
+    await expect(page.getByTestId('chat-message')).toBeEditable();
     await expect(page.locator('.iq-step')).toContainText('Step 1 of 3');
-
-    const email = page.locator('#inquiry-email-entry');
-    await email.focus();
-    await expect(email).toBeFocused();
-    await email.click();
-    await expectEmailFieldClearOfHeader(page);
-    const submit = page.locator('form button[type="submit"]');
-    await expect(submit).toBeEnabled();
-    await submit.click({ trial: true });
 
     const watched = [...external.urls, ...app];
     expect(watched.filter((url) => isThirdPartyChatUrl(url) || /\/api\/analytics|\/api\/rum/i.test(url))).toEqual([]);

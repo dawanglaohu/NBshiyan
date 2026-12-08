@@ -57,6 +57,7 @@ import {
 import type { ClientLocale } from './api-errors';
 
 export const CHAT_BODY_MAX_POINTS = 4_000;
+export const CHAT_PANEL_OPENED_EVENT = 'pj:chat-panel-opened';
 export const CHAT_EMAIL_MAX_LENGTH = 254;
 const CHAT_SYNC_MAX_PAGES = 50;
 
