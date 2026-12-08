@@ -6,10 +6,12 @@ const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf
 const css = read('../src/app/globals.css');
 const fab = read('../src/components/quote/FloatingActions.tsx');
 
-const narrowPad = 'padding-bottom:calc(var(--fab-h, 0px) + 16px + env(safe-area-inset-bottom))';
+const narrowPad = 'padding-bottom:calc(var(--fab-h, 0px) + var(--footer-chat-clearance, 0px) + 16px + env(safe-area-inset-bottom))';
 
-test('footer clearance at ≤480px follows the measured FAB height and does not apply above that', () => {
-  assert.match(css, /@media \(max-width:480px\)\{\.site-footer\{padding-bottom:calc\(var\(--fab-h, 0px\) \+ 16px \+ env\(safe-area-inset-bottom\)\)\}/);
+test('footer clearance at ≤480px accounts for the measured FAB and the chat launcher', () => {
+  assert.match(css, /@media \(max-width:480px\)\{\s*\.site-footer\{padding-bottom:calc\(var\(--fab-h, 0px\) \+ var\(--footer-chat-clearance, 0px\) \+ 16px \+ env\(safe-area-inset-bottom\)\)\}/);
+  assert.match(css, /body:has\(#floating-human-contact\) \.site-footer\{--footer-chat-clearance:62px\}/);
+  assert.match(css, /body:has\(\.fab-quote\):has\(#floating-human-contact\) \.site-footer\{--footer-chat-clearance:78px\}/);
   const wide = css.indexOf('.site-footer{margin-top:64px;padding:48px 0 24px;');
   const phone96 = css.indexOf('.site-footer{padding-bottom:96px}');
   const narrow = css.indexOf(narrowPad);

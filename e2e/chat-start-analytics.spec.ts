@@ -234,6 +234,7 @@ test.describe('M4-T5 consent-gated chat_start analytics producer', () => {
       }
     });
 
+    await page.evaluate(() => localStorage.removeItem('pj-chat-conversation'));
     await page.goto('/en/contact?product=forged-nonexistent-slug&utm_secret=token123');
     await page.getByTestId('contact-human-chat').click();
     await expect(page.getByTestId('chat-availability-status')).toHaveText('Chat available');

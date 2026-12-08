@@ -515,7 +515,7 @@ test.describe('M4-T9 chat polling, offline retry, and revocation stop', () => {
       const body = document.querySelector('.pj-chat-body') as HTMLElement;
       body.scrollTop = 0;
       body.dispatchEvent(new Event('scroll'));
-      const textarea = document.getElementById('chat-message') as HTMLTextAreaElement;
+      const textarea = document.querySelector<HTMLTextAreaElement>('[data-testid="chat-message"]')!;
       textarea.focus();
       return {
         scrollTop: body.scrollTop,
@@ -526,6 +526,7 @@ test.describe('M4-T9 chat polling, offline retry, and revocation stop', () => {
     });
     expect(bodyMetricsBefore.scrollHeight).toBeGreaterThan(bodyMetricsBefore.clientHeight + 40);
     expect(bodyMetricsBefore.scrollTop).toBe(0);
+    await expect(page.getByTestId('chat-message')).toBeFocused();
 
     // Now test out-of-order + cross-page arrival for seq=15 and seq=16
     const t15 = new Date(baseTime + 15_000);
@@ -649,7 +650,7 @@ test.describe('M4-T9 chat polling, offline retry, and revocation stop', () => {
     expect(new Set(afterArrival.ids).size).toBe(16);
     expect(afterArrival.seqs).toEqual(Array.from({ length: 16 }, (_, i) => i + 1));
     expect(afterArrival.scrollTop).toBe(0);
-    expect(afterArrival.activeId).toBe('chat-message');
+    expect(afterArrival.activeId).toBe(bodyMetricsBefore.activeId);
 
     const newMsgBtn = page.getByTestId('chat-new-messages');
     await expect(newMsgBtn).toBeVisible();

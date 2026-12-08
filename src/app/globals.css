@@ -200,7 +200,12 @@ fieldset.field{border:0;padding:0;margin:0 0 16px}
 @media (max-width:767px){.site-footer{padding-bottom:96px}.site-footer .cols{grid-template-columns:1fr}}
 /* ≤480：底边距跟随展开后的悬浮按钮组高度，最后一行停在按钮上方。更宽的视口不套这条。
    品类名折行后，行内链接的包围盒中心会落在两行之间的空隙里，点不中 <a>。块级后整框都是链接。 */
-@media (max-width:480px){.site-footer{padding-bottom:calc(var(--fab-h, 0px) + 16px + env(safe-area-inset-bottom))}.site-footer ul.cats a{display:block}}
+@media (max-width:480px){
+  .site-footer{padding-bottom:calc(var(--fab-h, 0px) + var(--footer-chat-clearance, 0px) + 16px + env(safe-area-inset-bottom))}
+  body:has(#floating-human-contact) .site-footer{--footer-chat-clearance:62px}
+  body:has(.fab-quote):has(#floating-human-contact) .site-footer{--footer-chat-clearance:78px}
+  .site-footer ul.cats a{display:block}
+}
 /* #63 头部：手机端单行 Logo + 语言 + 菜单，链接进抽屉 */
 header.site .nav-mobile{display:none;align-items:center;gap:8px}
 header.site .lang{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;font-weight:700;text-decoration:none}

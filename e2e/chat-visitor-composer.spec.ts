@@ -9,7 +9,7 @@ import { consent, expect, test } from './fixtures';
 
 const CHAT_COMPOSER_EDGE_IPS: Readonly<Record<string, string>> = {
   'home -> contact -> lazy session -> send/append/refresh with real DB receipt and no fake online indicators': '198.18.20.11',
-  'email validation preserves message, network outage retries idempotently, and closing drops unsent drafts': '198.18.20.12',
+  'email validation preserves message, outage retries idempotently, and drafts survive collapse only in memory': '198.18.20.12',
   '401/404 and CLOSED threads stop old submits and show Start a new conversation without auto-sending old drafts': '198.18.20.13',
   'minimalist-flat styles, responsive sizing, no overlap, keyboard focus and 44px targets at 1920/1440/390': '198.18.20.14',
   'R1: sync cursor stops at contiguous seq when seq=3 arrives before Refresh, then pulls 2 and keeps 1,2,3 across reopen': '198.18.20.15',
