@@ -262,6 +262,16 @@ for (const [index, viewport] of VIEWPORTS.entries()) {
         visitorNetwork: requests.filter((request) => new URL(request.url()).pathname.startsWith('/api/'))
           .map((request) => [request.method(), new URL(request.url()).pathname]),
       }, null, 2));
+      if (viewport.locale === 'en') {
+        const launcher = visitor.getByRole('button', { name: 'Open live chat', exact: true });
+        await launcher.press('Enter');
+        const floating = visitor.getByRole('region', { name: 'Live chat', exact: true });
+        await expect(floating).toBeVisible();
+        await expect(visitor.locator('[data-testid="chat-panel"]:visible')).toHaveCount(1);
+        await entry.click();
+        await expect(floating).toBeHidden();
+        await expect(visitor.locator('[data-testid="chat-panel"]:visible').getByRole('heading')).toContainText(name);
+      }
     } finally {
       await Promise.all([visitor.context().close(), operator.context().close()]);
     }

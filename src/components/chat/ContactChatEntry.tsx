@@ -6,7 +6,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/Button';
 import { useQuote } from '@/components/quote/QuoteProvider';
 import { usePathname, useRouter } from '@/i18n/navigation';
-import { resolveChatProductSlug, sanitizeChatSourcePath } from '@/lib/client/chat';
+import { CHAT_PANEL_OPENED_EVENT, resolveChatProductSlug, sanitizeChatSourcePath } from '@/lib/client/chat';
 import { IdSchema } from '@/lib/contracts/common';
 import { PUBLIC_ROUTES } from '@/lib/navigation/routes';
 import ChatContainer, { type PersistedChatThreadState } from './ChatContainer';
@@ -77,7 +77,17 @@ export default function ContactChatEntry({ available, floating = false }: { avai
   }, []);
 
   const close = useCallback(() => setOpen(false), []);
+  useEffect(() => {
+    if (!floating) return;
+    const onPanelOpened = (event: Event) => {
+      if ((event as CustomEvent).detail === 'product') close();
+    };
+    window.addEventListener(CHAT_PANEL_OPENED_EVENT, onPanelOpened);
+    return () => window.removeEventListener(CHAT_PANEL_OPENED_EVENT, onPanelOpened);
+  }, [close, floating]);
+
   function openChat(button: HTMLButtonElement) {
+    if (floating) window.dispatchEvent(new CustomEvent(CHAT_PANEL_OPENED_EVENT, { detail: 'floating' }));
     returnFocusRef.current = button;
     setOpen(true);
     setFocusRequest((request) => request + 1);
