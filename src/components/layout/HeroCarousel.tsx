@@ -66,14 +66,14 @@ function AnimatedMedia() {
     return () => window.clearTimeout(timer);
   }, [phase, returnToCity]);
 
-  const filmActive = phase !== 'city';
+  const showProduction = phase === 'playing' || phase === 'poster';
   return <>
     {!gifFailed && (
-      // eslint-disable-next-line @next/next/no-img-element -- Serve the original animation, including in the server HTML.
-      <img ref={cityImage} className="hero-city-motion" src={BRAND_MEDIA.scene.gif} width={1384} height={720}
+      // eslint-disable-next-line @next/next/no-img-element -- Serve the original animation directly.
+      <img ref={cityImage} className="hero-city-motion" src={BRAND_MEDIA.scene.gif} fetchPriority="low" width={1384} height={720}
         alt="" onError={() => setGifFailed(true)} />
     )}
-    <div className="hero-production" data-visible={filmActive}>
+    <div className="hero-production" data-visible={showProduction}>
       {/* eslint-disable-next-line @next/next/no-img-element -- Keep a decoded production still underneath the player. */}
       <img src={BRAND_MEDIA.video.poster} alt="" fetchPriority="low" />
       <video ref={player} className="hero-film" data-visible={phase === 'playing'}
@@ -85,14 +85,14 @@ function AnimatedMedia() {
           else event.currentTarget.pause();
         }}
         onEnded={returnToCity}
-        onError={() => { if (filmActive) setPhase('poster'); }} />
+        onError={() => { if (phase === 'starting' || phase === 'playing') setPhase('poster'); }} />
     </div>
   </>;
 }
 
 export default function HeroCarousel({ children }: { children: ReactNode }) {
   const region = useRef<HTMLElement>(null);
-  const [visible, setVisible] = useState(true);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const element = region.current!;
@@ -119,7 +119,7 @@ export default function HeroCarousel({ children }: { children: ReactNode }) {
         {/* eslint-disable-next-line @next/next/no-img-element -- The responsive WebP is the GIF's first-frame fallback. */}
         <img src={BRAND_MEDIA.scene.pauseStill}
           srcSet={BRAND_MEDIA.scene.pauseStill + ' 1384w, ' + BRAND_MEDIA.scene.largeStill + ' 2000w'}
-          sizes="100vw" width={1384} height={720} alt="" />
+          sizes="100vw" fetchPriority="high" width={1384} height={720} alt="" />
         {visible && <AnimatedMedia />}
       </div>
       <div className="container hero-copy">{children}</div>

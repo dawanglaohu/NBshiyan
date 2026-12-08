@@ -90,18 +90,18 @@ test('hover and CTA focus leave the seven-second city timer running', async ({ p
     const observer = new MutationObserver(() => {
       const frame = document.querySelector('.hero-production');
       if (frame && !performance.getEntriesByName('city-visible').length) performance.mark('city-visible');
-      if (frame?.getAttribute('data-visible') === 'true') {
-        performance.mark('film-visible');
+      if (frame?.querySelector('video[autoplay]')) {
+        performance.mark('film-start');
         observer.disconnect();
       }
     });
-    observer.observe(document, {childList:true, subtree:true, attributes:true, attributeFilter:['data-visible']});
+    observer.observe(document, {childList:true, subtree:true, attributes:true, attributeFilter:['autoplay']});
   });
   await openHome(page);
   await hero(page).hover();
   await hero(page).getByRole('link').first().focus();
   await expectFilmPlaying(page);
-  const dwell = await page.evaluate(() => performance.measure('city dwell', 'city-visible', 'film-visible').duration);
+  const dwell = await page.evaluate(() => performance.measure('city dwell', 'city-visible', 'film-start').duration);
   expect(dwell).toBeGreaterThanOrEqual(6800);
   expect(dwell).toBeLessThan(12000);
 });
@@ -117,7 +117,17 @@ test('both slides expose only the two business links', async ({page}) => {
 });
 
 test('production footage plays muted inline at normal speed with native looping disabled', async ({page}) => {
-  await openHome(page);
+  let release!: () => void;
+  const held = new Promise<void>(resolve => { release = resolve; });
+  await page.route('**/*.mp4', async route => { await held; await route.continue(); });
+  try {
+    await openHome(page);
+    await expect(film(page)).toHaveAttribute('autoplay', '', {timeout:12000});
+    await expect(hero(page).locator('.hero-production')).toHaveAttribute('data-visible', 'false', {timeout:500});
+    await expect(city(page)).toBeVisible();
+  } finally {
+    release();
+  }
   await expectFilmPlaying(page);
   expect(await film(page).evaluate((v: HTMLVideoElement) => ({
     autoplay:v.autoplay, muted:v.muted, inline:v.playsInline, loop:v.loop, rate:v.playbackRate,
