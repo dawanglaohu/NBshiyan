@@ -267,6 +267,7 @@ export function createChatRepo(db: ChatWriteDb) {
     /**
      * 出箱记录与消息同事务写入。messageId 上的唯一约束保证消息幂等命中不会出现第二条通知；
      * 通知行只放投递状态与稳定 Message-ID，不复制正文、email 或 token。
+     * 追加消息时在调用方持有会话行锁期间判断节流，避免并行追加同时入队。
      */
     async insertNotification(tx: ChatTx, row: {
       id: string;
@@ -275,13 +276,13 @@ export function createChatRepo(db: ChatWriteDb) {
       stableMessageId: string;
       availableAt: Date;
       now: Date;
+      suppressAfter?: Date;
     }): Promise<void> {
       await tx.$executeRaw`
         INSERT INTO "ChatNotification" (
           "id", "conversationId", "messageId", "status", "attempts", "availableAt",
-          "leaseVersion", "leaseOwner", "stableMessageId", "lockedUntil", "requestStartedAt",
-          "lastErrorCode", "providerMessageId", "sentAt", "createdAt", "updatedAt"
-        ) VALUES (
+          "leaseVersion", "stableMessageId", "createdAt", "updatedAt"
+        ) SELECT
           ${row.id},
           ${row.conversationId},
           ${row.messageId},
@@ -289,16 +290,16 @@ export function createChatRepo(db: ChatWriteDb) {
           ${0},
           ${utc(row.availableAt)},
           ${0},
-          ${null},
           ${row.stableMessageId},
-          ${null},
-          ${null},
-          ${null},
-          ${null},
-          ${null},
           ${utc(row.now)},
           ${utc(row.now)}
-        )
+        ${row.suppressAfter ? Prisma.sql`WHERE NOT EXISTS (
+          SELECT 1
+          FROM "ChatMessage" AS m
+          JOIN "ChatNotification" AS n ON n."messageId" = m."id"
+          WHERE m."conversationId" = ${row.conversationId}
+            AND n."createdAt" > ${utc(row.suppressAfter)}
+        )` : Prisma.empty}
       `;
     },
 

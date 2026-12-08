@@ -11,13 +11,16 @@ for (const viewport of [
   { width: 1440, height: 900 },
   { width: 390, height: 844 },
 ] as const) {
-  test(`联系页第 1 步跳到邮箱字段，label 不被页头挡住 @${viewport.width}`, async ({ page }) => {
+  test(`报价向导独立进入联系方式步骤 @${viewport.width}`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await preset(page);
     await page.goto('/en/contact');
     await expect(page.locator('.iq-step')).toContainText('Step 1 of 3');
     await expect(page.locator('#iq-email')).toHaveCount(0);
-    await page.locator('#inquiry-email-entry').click();
+    const next = page.locator('.iq-actions button[type="submit"]');
+    await next.click();
+    await next.click();
+    await page.locator('#iq-email').focus();
     await expect(page).not.toHaveURL(/mailto:/);
     await expectEmailFieldClearOfHeader(page);
   });

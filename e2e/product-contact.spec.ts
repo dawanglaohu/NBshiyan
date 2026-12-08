@@ -132,10 +132,10 @@ async function density(page: Page) {
   const source = await readFile('docs/PackJoyU-开发文档/_run/density_probe.js', 'utf8');
   const result = await page.evaluate((source) => {
     const probe = new Function(source + '\nreturn densityProbe;')();
-    return probe({ type: 'work', density: 7, gutter: 16, gap: 16, pad: 16, main: '.operator-chat', rail: '.adm-side' });
+    return probe({ type: 'work', density: 7, gutter: 16, gap: 16, pad: 16, main: '.operator-chat-workspace, .operator-chat', rail: '.adm-side' });
   }, source);
   expect(result.overflowX).toBe(0);
-  if (page.viewportSize()!.width > 390) expect(result.verdict.pass).toBe(true);
+  if (page.viewportSize()!.width > 390) expect(result.verdict.pass, JSON.stringify(result.verdict)).toBe(true);
   return result;
 }
 
@@ -262,6 +262,16 @@ for (const [index, viewport] of VIEWPORTS.entries()) {
         visitorNetwork: requests.filter((request) => new URL(request.url()).pathname.startsWith('/api/'))
           .map((request) => [request.method(), new URL(request.url()).pathname]),
       }, null, 2));
+      if (viewport.locale === 'en') {
+        const launcher = visitor.getByRole('button', { name: 'Open live chat', exact: true });
+        await launcher.press('Enter');
+        const floating = visitor.getByRole('region', { name: 'Live chat', exact: true });
+        await expect(floating).toBeVisible();
+        await expect(visitor.locator('[data-testid="chat-panel"]:visible')).toHaveCount(1);
+        await entry.click();
+        await expect(floating).toBeHidden();
+        await expect(visitor.locator('[data-testid="chat-panel"]:visible').getByRole('heading')).toContainText(name);
+      }
     } finally {
       await Promise.all([visitor.context().close(), operator.context().close()]);
     }

@@ -50,7 +50,7 @@ export function createOperatorReadService(deps: {
         const now = clock();
         const repo = createInboxRepo(tx);
         const rows = await repo.list(userId, now, query, cursor && {
-          updatedAt: new Date(cursor.updatedAt),
+          lastActivityAt: new Date(cursor.updatedAt),
           id: cursor.id,
         });
         const unreadTotal = await repo.unreadTotal(userId, now);
@@ -62,7 +62,7 @@ export function createOperatorReadService(deps: {
         const hasMore = rows.length > query.limit;
         const last = items.at(-1);
         const nextCursor = hasMore && last
-          ? Buffer.from(JSON.stringify({ updatedAt: last.updatedAt, id: last.id })).toString('base64url')
+          ? Buffer.from(JSON.stringify({ updatedAt: last.lastActivityAt, id: last.id })).toString('base64url')
           : null;
         return { items, hasMore, nextCursor, unreadTotal };
       }, { isolationLevel: 'RepeatableRead' });

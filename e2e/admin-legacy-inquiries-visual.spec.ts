@@ -78,7 +78,7 @@ async function createSyntheticInquiry(page: Page, tag: string, site: EdgeTestSit
   await page.getByRole('button', { name: 'Next' }).click();
   await page.getByRole('button', { name: 'Next' }).click();
   await page.getByLabel(/^Name/).fill(`QA ${tag}`);
-  await page.getByLabel(/Business email|Email/).fill(`qa-${tag}@acme-test.com`);
+  await page.locator('form.wizard').getByLabel(/Business email|Email/).fill(`qa-${tag}@acme-test.com`);
   await page.getByLabel(/Company/).fill(`Acme ${tag}`);
   await page.getByLabel(/Country/).selectOption('DE');
   await page.getByRole('checkbox', { name: /agree|consent|privacy/i }).check();

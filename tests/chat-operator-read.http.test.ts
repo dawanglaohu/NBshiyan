@@ -9,6 +9,7 @@ import { authenticator } from 'otplib';
 import { AdminChatSyncDTOSchema, ChatSummaryPageDTOSchema, ChatSyncDTOSchema, ConversationReceivedDTOSchema, MessageReceivedDTOSchema } from '../src/lib/contracts/chat';
 import { AppErrorDTOSchema } from '../src/lib/contracts/errors';
 import { encrypt, hashSecret } from '../src/lib/server/admin/crypto';
+import { CHAT_NOTIFICATION_COOLDOWN_MS } from '../src/lib/server/chat/notification-policy';
 import { MemoryStore, setRateLimitStore } from '../src/lib/server/ratelimit';
 
 const url = process.env.M4T3_TEST_DATABASE_URL ? new URL(process.env.M4T3_TEST_DATABASE_URL) : null;
@@ -192,12 +193,15 @@ describe('M4-T3 operator inbox HTTP', { skip: !url && 'no dedicated M4T3_TEST_DA
     assert.equal((await inbox(sales.cookie)).items[0]?.id, id);
   });
 
-  test('E-34: keyset ordering uses id for equal timestamps; total spans all pages and filters', async () => {
+  test('E-34: inbox follows last message time after closure, breaks ties by ID, and totals across pages', async () => {
     const ids = [];
     for (let i = 0; i < 4; i++) ids.push((await conversation()).conversationId);
     ids.sort().reverse();
-    await db.chatConversation.updateMany({ data: { updatedAt: new Date() } });
-    await db.chatConversation.update({ where: { id: ids[2] }, data: { status: 'CLOSED' } });
+    const messageTime = new Date();
+    await db.chatConversation.updateMany({ data: { updatedAt: messageTime, lastActivityAt: messageTime } });
+    await db.chatConversation.update({
+      where: { id: ids[2] }, data: { status: 'CLOSED', updatedAt: new Date(messageTime.getTime() + 1000) },
+    });
     const first = await inbox(admin.cookie, '?limit=2');
     assert.deepEqual(first.items.map((item) => item.id), ids.slice(0, 2));
     assert.equal(first.unreadTotal, 4);
@@ -282,6 +286,9 @@ describe('M4-T3 operator inbox HTTP', { skip: !url && 'no dedicated M4T3_TEST_DA
     const statuses = ['QUEUED', 'SENDING', 'SENT', 'FAILED', 'UNKNOWN', 'DISABLED'] as const;
     const ids = [message.id];
     for (const status of statuses.slice(1)) {
+      await db.chatNotification.updateMany({
+        where: { conversationId: id }, data: { createdAt: new Date(Date.now() - CHAT_NOTIFICATION_COOLDOWN_MS) },
+      });
       const res = await append(request(`${visitorPath}/${id}/messages`, cookie, {
         clientMessageId: randomUUID(), bodyText: `Message for ${status}`,
       }), context(id));

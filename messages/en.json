@@ -333,13 +333,6 @@
     "metaDescription": "Tell us about your packaging project and request a quote from PackJoyU.",
     "title": "Request a quote",
     "intro": "Three short steps. Only your contact details are required — pick “Not sure” for anything you have not decided yet.",
-    "humanBody": "The inquiry form and email always work, whatever you choose in cookie settings.",
-    "emailEntry": "Go to the email field",
-    "chatSwitch": "Live chat",
-    "chatStateOn": "On",
-    "chatStateOff": "Off",
-    "chatOff": "Chat is off. The inquiry form and email still work.",
-    "chatOn": "Live chat isn't available right now. Please use the inquiry form or email us.",
     "ogImageAlt": "PackJoyU: Request a quote for custom packaging"
   },
   "Inquiry": {
@@ -748,6 +741,11 @@
   },
   "Chat": {
     "entryButton": "Contact a person",
+    "liveTitle": "Live chat",
+    "liveStatus": "Chat available",
+    "liveNote": "The PackJoyU team replies here. You can return to this chat in the same browser.",
+    "launcherLabel": "Open live chat",
+    "launcherUnread": "Open live chat, unread reply",
     "panelTitle": "Human support",
     "offlineMessage": "Offline message",
     "offlineNote": "Team members are currently offline. Leave a message below for human follow-up during business hours.",

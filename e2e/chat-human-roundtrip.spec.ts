@@ -69,9 +69,9 @@ async function home(page: Page) {
 
 async function contact(page: Page) {
   await home(page);
-  await page.locator('.hero a[href*="/contact"]').first().click();
+  if (page.viewportSize()?.width === 390) await page.locator('header.site .menu-btn').click();
+  await page.locator('header.site [data-testid="contact-link"]:visible').click();
   await expect(page).toHaveURL(/\/en\/contact(?:\?.*)?$/);
-  await page.getByTestId('contact-human-chat').click();
   await expect(page.getByTestId('chat-message')).toBeEditable();
 }
 
@@ -113,7 +113,7 @@ async function createThread(visitor: Page, bodyText: string) {
   await contact(visitor);
   await visitor.getByLabel('Message', { exact: true }).fill(bodyText);
   const [response] = await Promise.all([
-    waitResponse(visitor, 'POST', VISITOR_API), visitor.getByTestId('chat-send').click(),
+    waitResponse(visitor, 'POST', VISITOR_API), visitor.getByTestId('chat-message').press('Enter'),
   ]);
   expect([200, 201]).toContain(response.status());
   await expect(visitor.locator('[data-sender="OPERATOR"]')).toHaveCount(0);
@@ -191,7 +191,7 @@ async function density(page: Page, folder: string | undefined, name: string) {
     const probe = new Function(source + '\nreturn densityProbe;')();
     return probe({
       type: 'work', density: 7, gutter: 16, gap: 16, pad: 16,
-      main: '.operator-chat', rail: '.adm-side',
+      main: '.operator-chat-workspace, .operator-chat', rail: '.adm-side',
     });
   }, source);
   await writeFile(path.join(folder, name + '-density.json'), JSON.stringify(result, null, 2));
@@ -261,7 +261,7 @@ for (const [index, viewport] of VIEWPORTS.entries()) {
       await openInbox(sales);
       const row = admin.getByTestId('chat-thread-link-' + id);
       await expect(row).toBeVisible();
-      await expect(row.locator('.operator-chat-unread')).toHaveText('Unread');
+      await expect(row.locator('.operator-chat-unread')).toHaveText('1 unread message');
       await density(admin, folder, 'inbox');
       await capture(admin, folder, '01-operator-inbox');
       const initial = [await openThread(admin, id), await openThread(sales, id)];
@@ -292,6 +292,14 @@ for (const [index, viewport] of VIEWPORTS.entries()) {
       await density(admin, folder, 'thread');
 
       const operators = [admin, sales];
+      const visitorPanel = visitor.getByTestId('chat-panel');
+      if (mobile) {
+        await visitor.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+        await expect(visitorPanel).not.toBeInViewport();
+      } else {
+        await visitor.getByTestId('chat-close').click();
+        await expect(visitorPanel).toBeHidden();
+      }
       await Promise.all(operators.map((page, i) => page.getByLabel('Reply message', { exact: true }).fill(replies[i])));
       await editor.scrollIntoViewIfNeeded();
       await capture(admin, folder, '02-operator-reply-draft');
@@ -307,6 +315,19 @@ for (const [index, viewport] of VIEWPORTS.entries()) {
       const stored = await db.chatMessage.findMany({ where: { conversationId: id }, orderBy: { seq: 'asc' } });
       expect(stored.map(({ seq }) => seq)).toEqual([1, 2, 3]);
       expect(stored[0].authorId).toBeNull();
+      if (mobile) {
+        const replies = visitorPanel.locator('[data-sender="OPERATOR"]');
+        await expect(replies).toHaveCount(2);
+        await waitResponse(visitor, 'GET', VISITOR_API + '/' + id);
+        const readSeq = async () => (await db.chatConversation.findUniqueOrThrow({ where: { id } })).visitorReadSeq;
+        expect(await readSeq()).toBeLessThan(2);
+        await replies.last().scrollIntoViewIfNeeded();
+        await expect.poll(readSeq).toBe(3);
+      } else {
+        await expect(visitor.getByTestId('chat-launcher-unread')).toBeVisible();
+        await visitor.getByRole('button', { name: 'Open live chat, unread reply' }).click();
+        await expect(visitor.getByTestId('chat-launcher-unread')).toHaveCount(0);
+      }
       // Chromium can evict a write response body. Correlate its request key with the stored row and both GETs.
       for (const [i, { clientMessageId, bodyText }] of posted.entries()) {
         const message = stored.find((row) => row.clientMessageId === clientMessageId);
@@ -334,6 +355,10 @@ for (const [index, viewport] of VIEWPORTS.entries()) {
       }
       await visitor.getByText(sortedReplies.at(-1)!.bodyText, { exact: true }).scrollIntoViewIfNeeded();
       await capture(visitor, folder, '03-visitor-human-replies');
+
+      await visitor.reload();
+      await expect(visitor.getByTestId('chat-panel')).toHaveAttribute('data-conversation-id', id);
+      await expect(visitor.getByTestId('chat-message-item')).toHaveCount(3);
 
       const attempts = new Map<Page, number>();
       const latestAfterConflict = new Map<Page, Response>();

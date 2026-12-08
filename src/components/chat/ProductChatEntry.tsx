@@ -1,12 +1,12 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useLocale, useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/Button';
 import { usePathname, useRouter } from '@/i18n/navigation';
-import { sanitizeChatSourcePath } from '@/lib/client/chat';
+import { CHAT_PANEL_OPENED_EVENT, sanitizeChatSourcePath } from '@/lib/client/chat';
 import { PUBLIC_ROUTES } from '@/lib/navigation/routes';
 import type { ChatDraft, PersistedChatThreadState } from './ChatContainer';
 
@@ -30,6 +30,15 @@ export default function ProductChatEntry({ available, slug, name, open, onOpenCh
   const draftRef = useRef<ChatDraft | null>(null);
   const [thread, setThread] = useState<PersistedChatThreadState | null>(null);
 
+  useEffect(() => {
+    if (!open) return;
+    const onPanelOpened = (event: Event) => {
+      if ((event as CustomEvent).detail === 'floating') onOpenChange(null);
+    };
+    window.addEventListener(CHAT_PANEL_OPENED_EVENT, onPanelOpened);
+    return () => window.removeEventListener(CHAT_PANEL_OPENED_EVENT, onPanelOpened);
+  }, [onOpenChange, open]);
+
   if (!available) {
     return <p role="status" data-testid="chat-product-unavailable" data-slug={slug}>{t('deploymentUnavailable')}</p>;
   }
@@ -45,7 +54,10 @@ export default function ProductChatEntry({ available, slug, name, open, onOpenCh
         data-slug={slug}
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
-        onClick={() => onOpenChange(open ? null : slug)}
+        onClick={() => {
+          if (!open) window.dispatchEvent(new CustomEvent(CHAT_PANEL_OPENED_EVENT, { detail: 'product' }));
+          onOpenChange(open ? null : slug);
+        }}
       >
         {t('entryButton')}<span className="sr-only"> · {name}</span>
       </Button>

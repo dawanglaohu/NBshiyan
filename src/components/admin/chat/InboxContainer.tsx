@@ -110,7 +110,7 @@ export function OperatorInboxLink({ active }: { active: boolean }) {
   );
 }
 
-export default function InboxContainer() {
+export default function InboxContainer({ selectedId }: { selectedId?: string }) {
   const { allowed, unread, selection, setSelection, page, failed, refresh } = useOperatorInbox();
   const { filters, cursors } = selection;
 
@@ -159,16 +159,16 @@ export default function InboxContainer() {
               {page.items.map((item) => (
                 <li key={item.id}>
                   <Link href={ADMIN_ROUTES.chat.path + '/' + encodeURIComponent(item.id)} prefetch={false}
-                    data-testid={'chat-thread-link-' + item.id}>
+                    data-testid={'chat-thread-link-' + item.id} aria-current={item.id === selectedId ? 'page' : undefined}>
                     <span className="operator-chat-identity">
                       <strong>{item.email ?? item.productSlug ?? item.sourcePath ?? 'Visitor'}</strong>
                       <span>{item.id}</span>
                     </span>
                     <span>{item.status === 'OPEN' ? 'Open' : 'Closed'}</span>
                     <span className={item.lastSeq > item.lastReadSeq ? 'operator-chat-unread' : undefined}>
-                      {item.lastSeq > item.lastReadSeq ? 'Unread' : 'No unread messages'}
+                      {unreadMessageLabel(item.lastSeq - item.lastReadSeq)}
                     </span>
-                    <time dateTime={item.updatedAt}>{formatChatTime(item.updatedAt)}</time>
+                    <time dateTime={item.lastActivityAt}>{formatChatTime(item.lastActivityAt)}</time>
                   </Link>
                 </li>
               ))}
