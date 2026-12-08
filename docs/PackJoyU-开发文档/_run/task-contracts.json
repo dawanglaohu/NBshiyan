@@ -90,14 +90,13 @@
       "stage": "integration",
       "wiring": [],
       "supportPaths": [
-        "src/components/layout/HeroVideo.tsx",
-        "src/components/layout/BrandScene.tsx",
+        "src/components/layout/HeroCarousel.tsx",
+        "src/components/layout/HeroCarousel.css",
         "src/lib/home/brandMedia.ts",
         "src/app/[locale]/page.tsx",
         "src/app/globals.css",
         "messages/en.json",
         "messages/ru.json",
-        "tests/hero-video.test.ts",
         "tests/home-brand-media.test.ts",
         "design/og-src/render-og.mjs",
         "public/og/home-en.jpg",
@@ -150,7 +149,7 @@
         "src/lib/navigation/routes.ts",
         "src/i18n/routing.ts",
         "src/i18n/navigation.ts",
-        "tests/hero-video.test.ts",
+        "tests/home-brand-media.test.ts",
         "tests/about-350.test.ts"
       ],
       "outputPaths": [
