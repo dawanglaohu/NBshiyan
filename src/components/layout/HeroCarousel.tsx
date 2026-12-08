@@ -2,138 +2,93 @@
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { BRAND_MEDIA } from '@/lib/home/brandMedia';
-import Image from 'next/image';
 import './HeroCarousel.css';
 
-const ROTATION_MS = 7000;
+const CITY_DWELL_MS = 7000;
+const VIDEO_START_TIMEOUT_MS = 15000;
+type Phase = 'city' | 'starting' | 'playing' | 'ended' | 'unavailable';
 
-type Labels = {
-  previous: string; next: string; pause: string; resume: string;
-  city: string; production: string; watch: string; close: string;
-};
+function AnimatedMedia() {
+  const video = useRef<HTMLVideoElement>(null);
+  const [phase, setPhase] = useState<Phase>('city');
+  const [gif, setGif] = useState<'loading' | 'ready' | 'failed'>('loading');
 
-function ProductionSources() {
+  useEffect(() => {
+    if (gif === 'loading' || (phase !== 'city' && phase !== 'ended')) return;
+    const timer = window.setTimeout(() => setPhase('starting'), CITY_DWELL_MS);
+    return () => window.clearTimeout(timer);
+  }, [gif, phase]);
+
+  useEffect(() => {
+    if (phase !== 'starting' || !video.current) return;
+    let current = true;
+    const unavailable = () => { if (current) setPhase('unavailable'); };
+    const timer = window.setTimeout(unavailable, VIDEO_START_TIMEOUT_MS);
+    // play() also restarts an ended video at the beginning of the next cycle.
+    video.current.play().catch(unavailable);
+    return () => {
+      current = false;
+      window.clearTimeout(timer);
+    };
+  }, [phase]);
+
   return <>
-    <source media="(max-width: 767px)" src={BRAND_MEDIA.video.compact} type="video/mp4" />
-    <source src={BRAND_MEDIA.video.full} type="video/mp4" />
+    {gif !== 'failed' && (
+      // Render the approved animated GIF directly above its same-size poster.
+      // eslint-disable-next-line @next/next/no-img-element
+      <img className="hero-city-motion" src={BRAND_MEDIA.scene.gif} width={1384} height={720} alt=""
+        onLoad={() => setGif('ready')} onError={() => setGif('failed')} />
+    )}
+    {phase !== 'city' && phase !== 'unavailable' && (
+      <video ref={video} className="hero-film" data-visible={phase === 'playing'}
+        autoPlay muted playsInline disablePictureInPicture disableRemotePlayback
+        poster={BRAND_MEDIA.video.poster} onPlaying={() => setPhase('playing')} onEnded={() => setPhase('ended')}
+        onError={event => {
+          if (event.target === event.currentTarget || !(event.target as Element).nextElementSibling) setPhase('unavailable');
+        }}>
+        <source media="(max-width: 767px)" src={BRAND_MEDIA.video.compact} type="video/mp4" />
+        <source src={BRAND_MEDIA.video.full} type="video/mp4" />
+      </video>
+    )}
   </>;
 }
 
-function ProductionSlide({ active, animate }: { active: boolean; animate: boolean }) {
-  const video = useRef<HTMLVideoElement>(null);
-  const [visited, setVisited] = useState(false);
-  const [started, setStarted] = useState(false);
-  const [failed, setFailed] = useState(false);
-  const playing = active && animate;
-  useEffect(() => {
-    if (active) setVisited(true);
-  }, [active]);
-
-  useEffect(() => {
-    const player = video.current;
-    if (!player) return;
-    if (!playing) {
-      player.pause();
-      return;
-    }
-    let current = true;
-    player.play().catch(() => { if (current) setFailed(true); });
-    return () => { current = false; };
-  }, [playing]);
-
-  return (
-    <div className="hero-slide" data-active={active}>
-      {(active || visited) && <Image unoptimized fill src={BRAND_MEDIA.video.poster} alt="" />}
-      {!failed && (playing || started) && (
-        <video ref={video} autoPlay muted loop playsInline preload="none" poster={BRAND_MEDIA.video.poster}
-          onPlaying={() => setStarted(true)}
-          onError={event => {
-            const source = event.target as Element;
-            if (source === event.currentTarget || !source.nextElementSibling) setFailed(true);
-          }}>
-          <ProductionSources />
-        </video>
-      )}
-    </div>
-  );
-}
-
-export default function HeroCarousel({ labels, children }: { labels: Labels; children: ReactNode }) {
+export default function HeroCarousel({ children }: { children: ReactNode }) {
   const region = useRef<HTMLElement>(null);
-  const dialog = useRef<HTMLDialogElement>(null);
-  const [slide, setSlide] = useState(0);
-  const [paused, setPaused] = useState(true);
-  const [hovered, setHovered] = useState(false);
-  const [keyboardFocus, setKeyboardFocus] = useState(false);
-  const [inView, setInView] = useState(false);
-  const [pageVisible, setPageVisible] = useState(false);
-  const [watching, setWatching] = useState(false);
-  const [gifFailed, setGifFailed] = useState(false);
+  const [animate, setAnimate] = useState(false);
 
   useEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const connection = (navigator as Navigator & { connection?: { saveData: boolean } }).connection;
-    const updateMotion = () => setPaused(motion.matches || connection?.saveData === true);
-    const updateVisibility = () => setPageVisible(document.visibilityState === 'visible');
-    updateMotion();
-    updateVisibility();
-    motion.addEventListener('change', updateMotion);
-    document.addEventListener('visibilitychange', updateVisibility);
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
+    const connection = (navigator as Navigator & { connection?: EventTarget & { saveData: boolean } }).connection;
+    let inView = false;
+    const update = () => setAnimate(inView && !document.hidden && !motion.matches && !connection?.saveData);
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      update();
+    });
     observer.observe(region.current!);
+    motion.addEventListener('change', update);
+    connection?.addEventListener('change', update);
+    document.addEventListener('visibilitychange', update);
     return () => {
-      motion.removeEventListener('change', updateMotion);
-      document.removeEventListener('visibilitychange', updateVisibility);
       observer.disconnect();
+      motion.removeEventListener('change', update);
+      connection?.removeEventListener('change', update);
+      document.removeEventListener('visibilitychange', update);
     };
   }, []);
 
-  const animate = !paused && inView && pageVisible && !watching;
-  useEffect(() => {
-    if (!animate || hovered || keyboardFocus) return;
-    const timer = window.setTimeout(() => setSlide(current => 1 - current), ROTATION_MS);
-    return () => window.clearTimeout(timer);
-  }, [slide, animate, hovered, keyboardFocus]);
-
-  const step = () => setSlide(current => 1 - current);
   return (
-    <section ref={region} className="hero hero-carousel" aria-labelledby="home-headline"
-      onPointerEnter={event => setHovered(event.pointerType === 'mouse')}
-      onPointerLeave={() => setHovered(false)}
-      onFocusCapture={event => setKeyboardFocus(event.target.matches(':focus-visible'))}
-      onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setKeyboardFocus(false); }}>
+    <section ref={region} className="hero hero-carousel" aria-labelledby="home-headline">
       <div className="hero-backdrop" aria-hidden="true">
-        <div className="hero-slide" data-active={slide === 0}>
-          {/* The two pre-encoded WebP sizes share the GIF’s first frame. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={BRAND_MEDIA.scene.pauseStill}
-            srcSet={BRAND_MEDIA.scene.pauseStill + ' 1384w, ' + BRAND_MEDIA.scene.largeStill + ' 2000w'}
-            sizes="100vw" fetchPriority="high" width={1384} height={720} alt="" />
-          {slide === 0 && animate && !gifFailed && <Image unoptimized fill loading="eager" src={BRAND_MEDIA.scene.gif} alt="" onError={() => setGifFailed(true)} />}
-        </div>
-        <ProductionSlide active={slide === 1} animate={animate} />
+        {/* Both responsive WebP posters show the GIF's first frame. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={BRAND_MEDIA.scene.pauseStill}
+          srcSet={BRAND_MEDIA.scene.pauseStill + ' 1384w, ' + BRAND_MEDIA.scene.largeStill + ' 2000w'}
+          sizes="100vw" fetchPriority="high" width={1384} height={720} alt="" />
+        {animate && <AnimatedMedia />}
       </div>
       <div className="container hero-copy">{children}</div>
-      <div className="hero-pagination">
-        <button type="button" aria-label={labels.previous} onClick={step}><span className="hero-chevron previous" /></button>
-        {[labels.city, labels.production].map((label, index) => (
-          <button type="button" className="hero-dot" key={label} aria-label={label}
-            aria-current={slide === index ? 'true' : undefined} onClick={() => setSlide(index)} />
-        ))}
-        <button type="button" aria-label={labels.next} onClick={step}><span className="hero-chevron" /></button>
-        <button type="button" aria-label={paused ? labels.resume : labels.pause} className="hero-toggle"
-          onClick={() => setPaused(value => !value)}><span className={paused ? 'hero-play' : 'hero-pause'} /></button>
-      </div>
-      {slide === 1 && (
-        <button type="button" className="hero-watch" aria-haspopup="dialog" onClick={() => {
-          dialog.current?.showModal();
-          setWatching(true);
-        }}><span className="hero-play" />{labels.watch}</button>
-      )}
-      <dialog className="hero-dialog" ref={dialog} aria-label={labels.production} onClose={() => setWatching(false)}>
-        <button type="button" className="hero-close" onClick={() => dialog.current?.close()}>{labels.close}</button>
-        {watching && <video controls autoPlay playsInline poster={BRAND_MEDIA.video.poster}><ProductionSources /></video>}
-      </dialog>
     </section>
   );
 }

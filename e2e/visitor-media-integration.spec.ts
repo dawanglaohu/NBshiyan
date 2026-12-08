@@ -178,8 +178,8 @@ for (const { locale, width, height, touch, size } of cases) {
       await rejectOptional(page, locale);
       const hero = page.locator('.hero-carousel');
       const gif = hero.locator('img[src$=".gif"]');
-      const heroVideo = hero.locator('.hero-slide video');
-      const cityStillSrc = await imageSource(hero.locator('.hero-slide').first().locator('img').first());
+      const heroVideo = hero.locator('video');
+      const cityStillSrc = await imageSource(hero.locator('img').first());
       expect(cityStillSrc).toBe('/brand/packjoyu-industrial-city-v3-loop-poster-' + size + '.webp');
       const cityStill = await verifyMedia(cityStillSrc, /^image\/webp/);
       await expect(gif).toHaveCount(0);
@@ -187,21 +187,19 @@ for (const { locale, width, height, touch, size } of cases) {
       expect(network.requests.filter(src => /\.(mp4|gif)$/.test(src))).toEqual([]);
       await screenshot(page, info, '00-home-poster');
 
-      await hero.locator('.hero-toggle').click();
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
       const citySrc = await imageSource(gif);
       const cityResponse = await verifyMedia(citySrc, /^image\/gif/);
       await screenshot(page, info, '01-city-playing');
-      await hero.locator('.hero-dot').nth(1).click();
-      const poster = await imageSource(hero.locator('.hero-slide').last().locator('img'));
-      const heroPoster = await verifyMedia(poster, /^image\/jpeg/);
-      await expect.poll(async () => (await videoState(heroVideo)).currentTime).toBeGreaterThan(0);
+      await expect(heroVideo).toHaveAttribute('data-visible', 'true', { timeout: 15000 });
+      const heroPoster = await verifyMedia(await heroVideo.getAttribute('poster') as string, /^image\/jpeg/);
       const heroPlaying = await videoState(heroVideo);
-      expect(heroPlaying).toMatchObject({ muted: true, inline: true, loop: true, sameOrigin: true, paused: false });
+      expect(heroPlaying).toMatchObject({ muted: true, inline: true, loop: false, sameOrigin: true, paused: false });
       expect(heroPlaying.src).toBe(touch ? '/brand/video2-packjoyu-products-web-720p60-v3.mp4' : '/brand/video2-packjoyu-products-v3.mp4');
       const heroResponse = await verifyMedia(heroPlaying.src, /^video\/mp4/);
       expect(network.requests.indexOf(citySrc)).toBeLessThan(network.requests.indexOf(heroPlaying.src));
-      await hero.locator('.hero-toggle').click();
-      await expect.poll(async () => (await videoState(heroVideo)).paused).toBe(true);
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await expect(heroVideo).toHaveCount(0);
 
       const artwork = page.getByTestId('company-artwork');
       const artworkSrc = await imageSource(artwork);
@@ -209,7 +207,7 @@ for (const { locale, width, height, touch, size } of cases) {
       await expect(artwork).toHaveAttribute('alt', words[locale].alt);
       const company = await verifyMedia(artworkSrc, /^image\/webp/);
       await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-      await expect.poll(async () => (await videoState(heroVideo)).paused).toBe(true);
+      await expect(heroVideo).toHaveCount(0);
       await expect(gif).toHaveCount(0);
       const homepage = await geometry(page, ['header.site', '.hero-carousel', '.hero-copy', '[data-testid="company-artwork"]']);
       expect(homepage.overflowX).toBe(0);
@@ -299,7 +297,7 @@ for (const { locale, width, height, touch, size } of cases) {
   });
 }
 
-test('M7-T1 city pauses outside the viewport and preserves manual pause after returning', async ({ page, baseURL }, info) => {
+test('M7-T1 city pauses outside the viewport and respects reduced motion after returning', async ({ page, baseURL }, info) => {
   test.setTimeout(60_000);
   await page.setViewportSize({ width: 1440, height: 900 });
   const network = watchNetwork(page, new URL(baseURL!).origin);
@@ -312,13 +310,13 @@ test('M7-T1 city pauses outside the viewport and preserves manual pause after re
   await expect(gif).toHaveCount(0);
   await hero.scrollIntoViewIfNeeded();
   await expect(gif).toBeVisible();
-  await hero.getByRole('button', { name: 'Pause slideshow' }).click();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.locator('footer').scrollIntoViewIfNeeded();
   await hero.scrollIntoViewIfNeeded();
   await expect(gif).toHaveCount(0);
-  await expect(hero.getByRole('button', { name: 'Play slideshow' })).toBeVisible();
+  await expect(hero.getByRole('button')).toHaveCount(0);
   await info.attach('city-lifecycle', {
-    body: Buffer.from(JSON.stringify({ requests: network.requests, slide: await hero.locator('[aria-current]').getAttribute('aria-label') })),
+    body: Buffer.from(JSON.stringify({ requests: network.requests, reducedMotion: await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches) })),
     contentType: 'application/json',
   });
 });

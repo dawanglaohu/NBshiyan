@@ -30,10 +30,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const about = aboutVisible && isPublishedLocale(locale) ? await getAboutContent(locale) : null;
   return (
     <main>
-      <HeroCarousel labels={{
-        previous: t('previousSlide'), next: t('nextSlide'), pause: t('pauseCarousel'), resume: t('resumeCarousel'),
-        city: t('brandSceneTitle'), production: t('productionVideo'), watch: t('watchFullVideo'), close: t('closeVideo'),
-      }}>
+      <HeroCarousel>
         <div>
           <h1 id="home-headline">{t('headline')}</h1>
           <p>{t('sub')}</p>

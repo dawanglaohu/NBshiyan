@@ -40,8 +40,8 @@ test('wordmark, products and contact are clicked through; catalog HTML comes fro
 });
 
 const hero = (page: Page) => page.locator('.hero-carousel');
-const active = (page: Page) => hero(page).locator('button[aria-current="true"]');
-const film = (page: Page) => hero(page).locator('.hero-slide video');
+const film = (page: Page) => hero(page).locator('video');
+const city = (page: Page) => hero(page).locator('img[src$=".gif"]');
 
 async function openHome(page: Page) {
   await page.goto('/en');
@@ -49,142 +49,162 @@ async function openHome(page: Page) {
   await expect(hero(page).getByRole('heading', { level: 1 })).toHaveText('Packaging that sparks joy');
 }
 
-test('the city GIF loads first and the production file waits for its slide', async ({ page }) => {
-  const media: string[] = [];
-  page.on('request', request => media.push(new URL(request.url()).pathname));
+async function expectFilmPlaying(page: Page) {
+  await expect(film(page)).toHaveAttribute('data-visible', 'true', {timeout: 16000});
+  await expect.poll(() => film(page).evaluate((v: HTMLVideoElement) => !v.paused && v.currentTime > 0)).toBe(true);
+}
+
+test('the city GIF is the first media and has its original landscape dimensions', async ({ page }) => {
+  const videos: string[] = [];
+  page.on('request', r => { if (r.url().endsWith('.mp4')) videos.push(r.url()); });
+  await openHome(page);
+  await expect.poll(() => city(page).evaluate((img: HTMLImageElement) => [img.naturalWidth, img.naturalHeight])).toEqual([1384, 720]);
+  expect(videos).toEqual([]);
+  await expect(page.getByRole('heading', {name: 'City scene'})).toHaveCount(0);
+});
+
+test('the film ends naturally and a second cycle starts at the beginning', async ({ page }) => {
+  test.setTimeout(90000);
+  await openHome(page);
+  await expectFilmPlaying(page);
+  const video = film(page);
+  const duration = await video.evaluate((v: HTMLVideoElement) => v.duration);
+  expect(duration).toBeGreaterThan(10);
+  const lastFrame = await video.evaluate((v: HTMLVideoElement) => new Promise<number>(resolve => {
+    if (v.ended) resolve(v.currentTime);
+    else v.addEventListener('ended', () => resolve(v.currentTime), {once:true});
+  }));
+  expect(lastFrame).toBeCloseTo(duration, 1);
+  await expect(video).toHaveAttribute('data-visible', 'false');
+  await expect(video).toHaveCSS('opacity', '0');
+  await expect(city(page)).toBeVisible();
+  await expectFilmPlaying(page);
+  expect(await video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeLessThan(4);
+});
+
+test('the GIF stays on screen for seven seconds even with pointer and keyboard focus inside the hero', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await openHome(page);
   await hero(page).hover();
-  await expect(active(page)).toHaveAccessibleName('City scene');
-  const gif = hero(page).locator('img[src$=".gif"]');
-  await expect.poll(() => gif.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBe(1384);
-  expect(media.some(path => path.endsWith('.mp4'))).toBe(false);
-  await expect(page.getByRole('heading', { name: 'City scene' })).toHaveCount(0);
+  await hero(page).getByRole('link').first().focus();
+  const timing = page.evaluate(() => new Promise<number>(resolve => {
+    let started = 0;
+    const el = document.querySelector('.hero-backdrop')!;
+    el.addEventListener('load', e => {
+      if (!started && e.target instanceof HTMLImageElement && e.target.src.endsWith('.gif')) started = performance.now();
+    }, true);
+    const observer = new MutationObserver(() => {
+      if (el.querySelector('video')) { observer.disconnect(); resolve(performance.now() - started); }
+    });
+    observer.observe(el, {childList:true, subtree:true});
+  }));
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const elapsed = await timing;
+  expect(elapsed).toBeGreaterThanOrEqual(6800);
+  expect(elapsed).toBeLessThan(12000);
 });
 
-test('the carousel rotates in both directions automatically', async ({ page }) => {
-  await openHome(page);
-  await page.mouse.move(0, 0);
-  await expect(active(page)).toHaveAccessibleName('Production video', { timeout: 10000 });
-  await expect(active(page)).toHaveAccessibleName('City scene', { timeout: 10000 });
-});
-
-test('hover holds the current slide and leaving restarts rotation', async ({ page }) => {
-  await openHome(page);
-  await hero(page).hover();
-  await page.waitForTimeout(7300);
-  await expect(active(page)).toHaveAccessibleName('City scene');
-  await page.mouse.move(0, 0);
-  await expect(active(page)).toHaveAccessibleName('Production video', { timeout: 10000 });
-});
-
-test('arrows wrap and the dots directly select both slides', async ({ page }) => {
+test('both slides expose only the two business links', async ({page}) => {
   await openHome(page);
   const region = hero(page);
-  for (const [button, expected] of [
-    ['Previous slide', 'Production video'], ['Next slide', 'City scene'],
-    ['Production video', 'Production video'], ['City scene', 'City scene'],
-  ]) {
-    await region.getByRole('button', {name: button, exact: true}).click();
-    await expect(active(page)).toHaveAccessibleName(expected);
+  for (const checkFilm of [false, true]) {
+    if (checkFilm) await expectFilmPlaying(page);
+    await expect(region.locator('button,dialog,video[controls],input,[role="button"]')).toHaveCount(0);
+    await expect(region.getByRole('link')).toHaveCount(2);
   }
 });
 
-test('the background film decodes, advances silently inline and loops', async ({ page }) => {
+test('production footage plays muted inline at normal speed with native looping disabled', async ({page}) => {
   await openHome(page);
-  await hero(page).getByRole('button', { name: 'Production video' }).click();
-  await expect.poll(() => film(page).evaluate((v: HTMLVideoElement) =>
-    v.autoplay && v.loop && v.muted && v.playsInline && v.videoWidth > 0 && v.currentTime > 0)).toBe(true);
-  await hero(page).getByRole('button', { name: 'Next slide' }).click();
-  await expect.poll(() => film(page).evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+  await expectFilmPlaying(page);
+  expect(await film(page).evaluate((v: HTMLVideoElement) => ({
+    autoplay:v.autoplay, muted:v.muted, inline:v.playsInline, loop:v.loop, rate:v.playbackRate,
+  }))).toEqual({autoplay:true, muted:true, inline:true, loop:false, rate:1});
 });
 
-test('pause stops both the animation and rotation, and play restores them', async ({ page }) => {
-  await openHome(page);
-  await hero(page).getByRole('button', { name: 'Pause slideshow' }).click();
-  await page.mouse.move(0, 0);
-  await expect(hero(page).locator('img[src$=".gif"]')).toHaveCount(0);
-  await page.waitForTimeout(7300);
-  await expect(active(page)).toHaveAccessibleName('City scene');
-  await hero(page).getByRole('button', { name: 'Play slideshow' }).click();
-  await expect(hero(page).locator('img[src$=".gif"]')).toBeVisible();
+test('the city remains visible while the video is buffering', async ({page}) => {
+  let release!: () => void;
+  const held = new Promise<void>(resolve => { release = resolve; });
+  const request = page.waitForRequest(r => r.url().endsWith('.mp4'));
+  await page.route('**/*.mp4', async route => { await held; await route.continue(); });
+  try {
+    await openHome(page);
+    await request;
+    await expect(film(page)).toHaveCSS('opacity', '0');
+    await expect(city(page)).toBeVisible();
+  } finally {
+    release();
+  }
+  await expectFilmPlaying(page);
 });
 
-test('reduced motion and manual navigation keep both posters static', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
+test('reduced motion keeps the uncropped city poster without fetching moving media', async ({page}) => {
+  await page.emulateMedia({reducedMotion:'reduce'});
   const moving: string[] = [];
   page.on('request', r => { if (/\.(gif|mp4)$/.test(r.url())) moving.push(r.url()); });
   await openHome(page);
-  await hero(page).getByRole('button', { name: 'Next slide' }).click();
-  await expect(hero(page).locator('.hero-slide[data-active="true"] img')).toBeVisible();
+  await expect(hero(page).locator('.hero-backdrop img')).toHaveCSS('object-fit','contain');
+  await expect(city(page)).toHaveCount(0);
   await expect(film(page)).toHaveCount(0);
   expect(moving).toEqual([]);
 });
 
-test('missing GIF falls back to the city still and leaves navigation usable', async ({ page }) => {
-  await page.route('**/*.gif', route => route.fulfill({status: 404, body: ''}));
-  const failed = page.waitForResponse(r => r.url().endsWith('.gif') && r.status() === 404);
+test('missing GIF uses the city still and the production video still starts', async ({page}) => {
+  await page.route('**/*.gif', route => route.fulfill({status:404,body:''}));
+  const failed = page.waitForResponse(r => r.url().endsWith('.gif') && r.status()===404);
   await openHome(page);
   await failed;
-  await expect(hero(page).locator('img[src$=".gif"]')).toHaveCount(0);
-  await expect(hero(page).locator('.hero-slide[data-active="true"] img')).toBeVisible();
-  await hero(page).getByRole('button', { name: 'Next slide' }).click();
-  await expect(active(page)).toHaveAccessibleName('Production video');
+  await expect(city(page)).toHaveCount(0);
+  await expect(hero(page).locator('.hero-backdrop img').first()).toBeVisible();
+  await expectFilmPlaying(page);
 });
 
-test('failed video keeps its poster and both call-to-action links', async ({ page }) => {
-  await page.route('**/*.mp4', route => route.fulfill({status: 404, body: ''}));
+test('failed video leaves the GIF and both links available', async ({page}) => {
+  await page.route('**/*.mp4', route => route.fulfill({status:404,body:''}));
+  const failed = page.waitForResponse(r => r.url().endsWith('.mp4') && r.status()===404);
   await openHome(page);
-  const failed = page.waitForResponse(r => r.url().endsWith('.mp4') && r.status() === 404);
-  await hero(page).getByRole('button', { name: 'Next slide' }).click();
   await failed;
   await expect(film(page)).toHaveCount(0);
-  await expect(hero(page).locator('.hero-slide[data-active="true"] img')).toBeVisible();
+  await expect(city(page)).toBeVisible();
   await expect(hero(page).getByRole('link')).toHaveCount(2);
 });
 
-test('full video opens with native controls and Escape restores focus', async ({ page }) => {
+test('enabling reduced motion during the film restores the city poster', async ({page}) => {
   await openHome(page);
-  const region = hero(page);
-  await region.getByRole('button', { name: 'Next slide' }).click();
-  const watch = region.getByRole('button', { name: 'Watch full video' });
-  await watch.click();
-  const dialog = page.getByRole('dialog', {name: 'Production video'});
-  await expect(dialog).toBeVisible();
-  await expect.poll(() => dialog.locator('video').evaluate((v:HTMLVideoElement) => v.controls && v.currentTime > 0)).toBe(true);
-  await expect.poll(() => film(page).evaluateAll(nodes => nodes.every(v => (v as HTMLVideoElement).paused))).toBe(true);
-  await page.keyboard.press('Escape');
-  await expect(dialog).toBeHidden();
-  await expect(watch).toBeFocused();
+  await expectFilmPlaying(page);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await expect(film(page)).toHaveCount(0);
+  await expect(city(page)).toHaveCount(0);
+  await expect(hero(page).locator('.hero-backdrop img')).toBeVisible();
 });
 
-test('both overlay links navigate to the localized destinations', async ({ page }) => {
+test('both overlay links navigate to the localized destinations', async ({page}) => {
   for (const [label, target] of [['Get a quote', '/en/contact'], ['Explore products in 3D', '/en/products']]) {
     await openHome(page);
-    await hero(page).getByRole('link', {name: label, exact: true}).click();
-    await expect(page).toHaveURL(new RegExp(target + '$'));
+    await hero(page).getByRole('link', {name: label, exact:true}).click();
+    await expect(page).toHaveURL(new RegExp(target+'$'));
     await expect(page.locator('main h1')).toBeVisible();
   }
 });
 
 for (const viewport of [{width:1920,height:1080}, {width:1440,height:900}, {width:390,height:844}]) {
-  test(`full-bleed media and reachable controls at ${viewport.width}x${viewport.height}`, async ({page}) => {
+  test(`the full GIF and video share a stable hero at ${viewport.width}x${viewport.height}`, async ({page}) => {
     await page.setViewportSize(viewport);
     await openHome(page);
-    const region = hero(page);
-    const bounds = await region.boundingBox();
-    expect(bounds!.width).toBe(viewport.width);
-    expect(bounds!.x).toBe(0);
-    const header = await page.locator('header.site').boundingBox();
-    expect(bounds!.y).toBeCloseTo(header!.y + header!.height, 0);
-    await expect(region.locator('.hero-slide img').first()).toHaveCSS('object-fit', 'cover');
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    for (const control of await region.locator('a,button:visible').all()) {
-      await control.click({trial:true});
-    }
-    await region.getByRole('button',{name:'Next slide'}).click();
+    const region=hero(page);
+    const box=await region.boundingBox();
+    expect(box!.x).toBe(0);
+    expect(box!.width).toBe(viewport.width);
+    expect(Math.abs(box!.height - viewport.width * 720 / 1384)).toBeLessThan(1);
+    const header=await page.locator('header.site').boundingBox();
+    expect(box!.y).toBeCloseTo(header!.y + header!.height, 0);
+    await expect(city(page)).toHaveCSS('object-fit','contain');
+    expect(await city(page).boundingBox()).toEqual(box);
+    await expectFilmPlaying(page);
     await expect(film(page)).toHaveCSS('object-fit','cover');
-    const box = await film(page).boundingBox();
-    expect(box?.width).toBe(bounds!.width);
-    expect(box?.height).toBe(bounds!.height);
+    expect(await film(page).boundingBox()).toEqual(box);
+    expect(await region.boundingBox()).toEqual(box);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    for (const link of await region.getByRole('link').all()) await link.click({trial:true});
   });
 }
