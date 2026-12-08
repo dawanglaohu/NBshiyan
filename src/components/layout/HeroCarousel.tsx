@@ -39,9 +39,9 @@ function AnimatedMedia() {
       <img className="hero-city-motion" src={BRAND_MEDIA.scene.gif} width={1384} height={720} alt=""
         onLoad={() => setGif('ready')} onError={() => setGif('failed')} />
     )}
-    {phase !== 'city' && phase !== 'unavailable' && (
+    {gif !== 'loading' && phase !== 'unavailable' && (
       <video ref={video} className="hero-film" data-visible={phase === 'playing'}
-        autoPlay muted playsInline disablePictureInPicture disableRemotePlayback
+        autoPlay={phase === 'starting' || phase === 'playing'} preload="auto" muted playsInline disablePictureInPicture disableRemotePlayback
         poster={BRAND_MEDIA.video.poster} onPlaying={() => setPhase('playing')} onEnded={() => setPhase('ended')}
         onError={event => {
           if (event.target === event.currentTarget || !(event.target as Element).nextElementSibling) setPhase('unavailable');

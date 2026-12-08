@@ -55,11 +55,13 @@ async function expectFilmPlaying(page: Page) {
 }
 
 test('the city GIF is the first media and has its original landscape dimensions', async ({ page }) => {
-  const videos: string[] = [];
-  page.on('request', r => { if (r.url().endsWith('.mp4')) videos.push(r.url()); });
+  const moving: string[] = [];
+  page.on('request', r => { if (/\.(gif|mp4)$/.test(r.url())) moving.push(r.url()); });
   await openHome(page);
   await expect.poll(() => city(page).evaluate((img: HTMLImageElement) => [img.naturalWidth, img.naturalHeight])).toEqual([1384, 720]);
-  expect(videos).toEqual([]);
+  await expect(film(page)).toHaveAttribute('preload', 'auto');
+  expect(moving[0]).toMatch(/\.gif$/);
+  expect(await film(page).evaluate((v: HTMLVideoElement) => v.paused && v.currentTime === 0)).toBe(true);
   await expect(page.getByRole('heading', {name: 'City scene'})).toHaveCount(0);
 });
 
@@ -94,9 +96,12 @@ test('the GIF stays on screen for seven seconds even with pointer and keyboard f
       if (!started && e.target instanceof HTMLImageElement && e.target.src.endsWith('.gif')) started = performance.now();
     }, true);
     const observer = new MutationObserver(() => {
-      if (el.querySelector('video')) { observer.disconnect(); resolve(performance.now() - started); }
+      if (el.querySelector('video[autoplay]')) {
+        observer.disconnect();
+        resolve(performance.now() - started);
+      }
     });
-    observer.observe(el, {childList:true, subtree:true});
+    observer.observe(el, {attributes:true, attributeFilter:['autoplay'], subtree:true});
   }));
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   const elapsed = await timing;
@@ -130,6 +135,7 @@ test('the city remains visible while the video is buffering', async ({page}) => 
   try {
     await openHome(page);
     await request;
+    await expect(film(page)).toHaveAttribute('autoplay', '', {timeout:12000});
     await expect(film(page)).toHaveCSS('opacity', '0');
     await expect(city(page)).toBeVisible();
   } finally {
