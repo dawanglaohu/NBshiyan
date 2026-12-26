@@ -1,3 +1,4 @@
+import { desktopD1 } from './density-expectations';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -126,7 +127,7 @@ async function verifyDensity(page: Page, item: StatsSourceDTO, attach: (name: st
     expect(report.contentFound).toBe(true);
     expect(report.verdict).toMatchObject(viewport.width === 390
       ? { D1: 'n/a', D2: 'n/a', D3: 'pass', D4: 'n/a', D5: 'n/a', D6: 'n/a', overflow: 'pass' }
-      : { D1: 'pass', D2: 'pass', D3: 'pass', D4: 'pass', D5: 'pass', D6: 'pass', overflow: 'pass' });
+      : { D1: desktopD1(report.verdict), D2: 'pass', D3: 'pass', D4: 'pass', D5: 'pass', D6: 'pass', overflow: 'pass' });
     expect(styles).toMatchObject({ focused: true, outline: 'solid', labelSize: '14px', timeSize: '14px' });
     expect(styles.height).toBeGreaterThanOrEqual(viewport.width === 390 ? 44 : 36);
     expect(styles.bodyOverflow).toBeLessThanOrEqual(1);

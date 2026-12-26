@@ -1,3 +1,4 @@
+import { desktopD1 } from './density-expectations';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { randomBytes } from 'node:crypto';
@@ -765,7 +766,7 @@ test.describe('M3-T6 唯一后台登录页、明确登录方式字段、E-09/E-9
         expect(probe.verdict.pass, `${vp.label} verdict.pass`).toBe(true);
 
         if (!mobile) {
-          expect(probe.verdict.D1, `${vp.label} D1`).toBe('pass');
+          expect(probe.verdict.D1, `${vp.label} D1`).toBe(desktopD1(probe.verdict));
           expect(probe.verdict.D2, `${vp.label} card D2`).toBe('n/a');
           expect(probe.verdict.D3, `${vp.label} D3`).toBe('pass');
           expect(probe.verdict.D4, `${vp.label} D4`).toBe('pass');

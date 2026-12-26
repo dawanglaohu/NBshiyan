@@ -106,13 +106,16 @@ test('hover and CTA focus leave the seven-second city timer running', async ({ p
   expect(dwell).toBeLessThan(12000);
 });
 
-test('both slides expose only the two business links', async ({page}) => {
+test('both slides expose only the chat action and product link', async ({page}) => {
   await openHome(page);
   const region = hero(page);
   for (const checkFilm of [false, true]) {
     if (checkFilm) await expectFilmPlaying(page);
-    await expect(region.locator('button,dialog,video[controls],input,[role="button"]')).toHaveCount(0);
-    await expect(region.getByRole('link')).toHaveCount(2);
+    await expect(region.locator('dialog,video[controls],input')).toHaveCount(0);
+    await expect(region.locator('button,[role="button"]')).toHaveCount(1);
+    await expect(region.getByRole('button', { name: 'Chat with us', exact: true })).toBeVisible();
+    await expect(region.getByRole('link')).toHaveCount(1);
+    await expect(region.getByRole('link', { name: 'Explore products in 3D', exact: true })).toBeVisible();
   }
 });
 

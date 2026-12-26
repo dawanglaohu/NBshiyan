@@ -325,6 +325,8 @@ test.describe('M4-T5 visitor first-party chat composer & UX boundaries', () => {
     await page.getByTestId('contact-human-chat').click();
     await expect(page.getByRole('textbox', { name: 'Message', exact: true })).toHaveValue('Unsent ephemeral draft');
     await page.reload();
+    await expect(page.getByTestId('chat-panel')).toBeHidden();
+    await page.getByTestId('contact-human-chat').click();
     await expect(page.getByRole('textbox', { name: 'Message', exact: true })).toHaveValue('');
   });
 

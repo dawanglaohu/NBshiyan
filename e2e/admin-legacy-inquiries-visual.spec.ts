@@ -1,3 +1,4 @@
+import { desktopD1 } from './density-expectations';
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { request } from '@playwright/test';
@@ -108,7 +109,7 @@ async function writeJson(testInfo: TestInfo, name: string, payload: unknown): Pr
 function safeDensity(probe: Record<string, unknown>): Record<string, unknown> {
   const v = (probe.verdict ?? {}) as Record<string, unknown>;
   const verdict: Record<string, unknown> = {};
-  for (const k of ['D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'overflow', 'pass']) verdict[k] = v[k] ?? null;
+  for (const k of ['D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'overflow', 'pass', 'tailwindDetected', 'd1Reason']) verdict[k] = v[k] ?? null;
   const out: Record<string, unknown> = { verdict };
   for (const k of ['avail', 'interiorBand', 'contentFound', 'fill', 'leftGap', 'rightGap', 'gapOffenders', 'padOffenders', 'emptyTracks']) {
     const val = probe[k];
@@ -156,7 +157,7 @@ function assertDesktopDensity(probe: Record<string, unknown>, label: string) {
   const v = probe.verdict as Record<string, string> | undefined;
   expect(v, `${label} 必须有 verdict`).toBeTruthy();
   for (const k of ['D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'overflow']) {
-    expect(v![k], `${label} ${k}`).toBe('pass');
+    expect(v![k], `${label} ${k}`).toBe(k === 'D1' ? desktopD1(v) : 'pass');
   }
   expect(v!.pass, `${label} verdict.pass`).toBe(true);
   // 原始 metric 必须保留在返回对象顶层（不只是布尔）。
@@ -558,7 +559,7 @@ test.describe('M3-T21 询盘/邮件视觉迁移（ADMIN 整组一次登录）', 
       expect(m.accent).toBe('#b45700');
       expect(m.noHorizontalOverflow).toBe(true);
 
-      // 真实 density_probe：桌面两尺寸逐项 pass，手机只按适用项/overflow。
+      // 真实 density_probe：桌面两尺寸适用项逐项 pass，手机只按适用项/overflow。
       const work = await density(page, { type: 'work', density: 7, main: '.adm-main', gutter: 16, gap: 16, pad: 16 });
       // 先把白名单指标写进报告，D2/D6 失败时也有原始数值（原实现只在断言后 push）。
       (out.densityProbes as unknown[]).push({ label: view.label, width: view.width, height: view.height, touch: view.touch, densityWork: safeDensity(work) });

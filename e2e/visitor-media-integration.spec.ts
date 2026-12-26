@@ -309,7 +309,8 @@ test('M7-T1 city pauses outside the viewport and respects reduced motion after r
   await hero.scrollIntoViewIfNeeded();
   await expect(gif).toBeVisible();
   await expect(hero.locator('.hero-production')).toHaveCSS('transition-duration', '0s');
-  await expect(hero.getByRole('button')).toHaveCount(0);
+  await expect(hero.getByRole('button')).toHaveCount(1);
+  await expect(hero.getByRole('button', { name: 'Chat with us', exact: true })).toBeVisible();
   await info.attach('city-lifecycle', {
     body: Buffer.from(JSON.stringify({ requests: network.requests, reducedMotion: await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches) })),
     contentType: 'application/json',

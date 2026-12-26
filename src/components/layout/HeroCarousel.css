@@ -45,7 +45,7 @@
 .hero-copy .btn:not(.ghost):hover { background: #e9ede9; border-color: #e9ede9; }
 .hero-copy .btn.ghost { color: white; border-color: white; background: rgb(0 0 0 / 28%); }
 .hero-copy .btn.ghost:hover { background: rgb(0 0 0 / 55%); }
-.hero-copy a:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+.hero-copy .btn:focus-visible { outline: 2px solid white; outline-offset: 2px; }
 
 @media (min-width: 1489px) {
   .hero-copy > div { margin-left: clamp(32px, 6vw, 144px); }

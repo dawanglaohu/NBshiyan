@@ -20,8 +20,13 @@ for (const viewport of [
     await expect(page.locator('#iq-email')).toHaveCount(0);
     const next = page.locator('.iq-actions button[type="submit"]');
     await next.click();
+    await expect(page.locator('.iq-step')).toContainText('Step 2 of 3');
     await next.click();
-    await page.locator('#iq-email').focus();
+    await expect(page.locator('.iq-step')).toContainText('Step 3 of 3');
+    await expect(page.locator('.iq-step')).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(page.locator('#iq-name')).toBeFocused();
+    await page.keyboard.press('Tab');
     await expect(page).not.toHaveURL(/mailto:/);
     await expectEmailFieldClearOfHeader(page);
   });
