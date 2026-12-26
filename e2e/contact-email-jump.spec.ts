@@ -29,5 +29,9 @@ for (const viewport of [
     await page.keyboard.press('Tab');
     await expect(page).not.toHaveURL(/mailto:/);
     await expectEmailFieldClearOfHeader(page);
+
+    // Exercise field alignment even if the browser finished scrolling the step before Tab.
+    await page.locator('#iq-email').evaluate((el) => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
+    await expectEmailFieldClearOfHeader(page);
   });
 }

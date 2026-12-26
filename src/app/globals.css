@@ -119,6 +119,10 @@ section.block h2{font-size:var(--fs-h2);margin:0 0 24px}
    ≤767px 导航不吸顶（position:static），只留 16px */
 .wizard-done,.iq-step,.wizard .alert.err,.wizard .field,.wizard .field :is(input,select,textarea),.iq-consent,.iq-consent input{scroll-margin-top:calc(var(--header-h) + 16px)}
 @media (max-width:767px){.wizard-done,.iq-step,.wizard .alert.err,.wizard .field,.wizard .field :is(input,select,textarea),.iq-consent,.iq-consent input{scroll-margin-top:16px}}
+/* Tab 直接定位到控件时，同时留出上方一行标签和 .field 的 6px 间距。 */
+@media (min-width:768px){
+  .wizard .field > label + :is(input,select,textarea){scroll-margin-top:calc(var(--header-h) + 16px + 1lh + 6px)}
+}
 /* #308 P2-1/P2-2：步骤行、成功标题、错误框是脚本移焦点的落点（tabIndex=-1），不是可操作控件，不画焦点框 */
 .iq-step{color:var(--ink-2);margin-top:0}
 .iq-step:focus,.wizard-done h2:focus,.wizard .alert.err:focus{outline:none}
