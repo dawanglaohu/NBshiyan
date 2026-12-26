@@ -451,7 +451,13 @@ if args[:2] == ['auth', 'status']:
 prompt = sys.stdin.read()
 cwd = Path.cwd()
 m_docs = re.search(r'DOCS="([^"]+)"', prompt)
-docs_dir = Path(m_docs.group(1)) if m_docs else cwd
+# CLI discovery can run from the caller's checkout without a task prompt.
+if not m_docs:
+    sys.exit(0)
+docs_dir = Path(m_docs.group(1)).resolve()
+fixture_project = Path(%r).resolve()
+if fixture_project.parent not in cwd.parents or cwd == fixture_project or cwd not in docs_dir.parents:
+    sys.exit('refusing to write outside the isolated wrapup worktree')
 mode = mode_file.read_text(encoding='utf-8').strip()
 
 batches_dir = docs_dir / '_run/batches'
@@ -482,8 +488,21 @@ elif mode == 'clean_valid':
 
 print(json.dumps([{'type': 'result', 'subtype': 'success', 'result': 'BATCH_SUMMARY: done'}]), flush=True)
 sys.exit(0)
-""" % (str(mode_flag), b0_members),
+""" % (str(mode_flag), b0_members, str(self.project)),
             )
+
+            # Discovery must leave the caller's files intact before the isolated batch starts.
+            caller = tdir / 'caller'
+            (caller / 'src').mkdir(parents=True)
+            sentinel = caller / 'src/core.py'
+            sentinel.write_text('VALUE = 1\n', encoding='utf-8')
+            probe = [sys.executable, '-B', str(bin_dir / 'mock_claude_wrap_impl.py')]
+            subprocess.run(probe, cwd=caller, input=b'', capture_output=True, check=True)
+            wrong = subprocess.run(probe, cwd=caller, input=b'DOCS="docs"', capture_output=True)
+            self.assertNotEqual(wrong.returncode, 0)
+            self.assertEqual(sentinel.read_text(encoding='utf-8'), 'VALUE = 1\n')
+            self.assertFalse((caller / '_run').exists())
+            self.assertFalse((caller / 'docs').exists())
 
             env = self._base_env(
                 tdir,

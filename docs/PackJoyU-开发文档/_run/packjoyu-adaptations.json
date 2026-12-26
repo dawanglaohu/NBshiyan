@@ -4,9 +4,9 @@
     "migration": "迁移暂存副本使用原检出的实际 GitHub 复核状态核验已收口批次中的返工。",
     "paths": "仅允许 src/app 下列明的 Next.js 字面目录段。分析内按章节和标题复用读取结果。",
     "skills": "识别插件命名空间，阶段启动从匹配 3.11.3 的技能根获取安装器和参考资料。",
-    "tests": "安装布局下测试夹具按清单复制阅读器样式。核验完整发布资料时解析同版本技能来源。"
+    "tests": "安装布局下测试夹具按清单复制阅读器样式。核验完整发布资料时解析同版本技能来源。 模拟收口仅允许写入隔离工作树。"
   },
-  "projectFlowVersion": "7e11a082d33276beb9b29d1b77e6b49f0af0e1317f12cc470e78d5bdff5afcd5",
+  "projectFlowVersion": "eafadf295ae2022b9651d8a2a0619a007bf4863b92a2ebb03a88bbd705bdf7c8",
   "release": "3.11.3",
   "releaseFlowVersion": "f1ea8935763639d61a36f9e15aa723332a9afaf74141895737f36519c06ce138",
   "schemaVersion": 2,
