@@ -25,15 +25,12 @@ import review
 
 
 def release_sources():
-    """Find the complete matching skill package for checks of references outside the project runtime."""
-    if SCRIPTS.name == 'scripts':
-        return SCRIPTS.parent
-    for agent in ('.agents', '.codex', '.claude'):
-        root = Path.home() / agent / 'skills' / 'unattended-run'
-        skill = root / 'SKILL.md'
-        if skill.is_file() and ('version: "' + hc.VERSION + '"') in skill.read_text(encoding='utf-8-sig'):
-            return root
-    raise FileNotFoundError('unattended-run ' + hc.VERSION + ' release references are required')
+    """Read the matching package when a test needs references outside the runtime."""
+    from skill_registry import release_sources as resolve_release
+    root = resolve_release(SCRIPTS, hc.VERSION)
+    if not root:
+        raise FileNotFoundError('unattended-run ' + hc.VERSION + ' release references are required')
+    return root
 
 
 def legacy_fixture(base):

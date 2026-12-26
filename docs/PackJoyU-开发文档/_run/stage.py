@@ -432,9 +432,19 @@ def gate_s6(docs, items):
         tasks = task_ids(docs)
         problems.append('CONTRACT_CONTEXT_BLOCKED：' + str(exc))
     notes_dir = docs / '图谱' / '任务'
+    issue_notes = {}
+    if (docs / '04-执行' / '遗留issue-20261024.md').is_file():
+        from packjoyu_ledger import load_issue_ledger, validate_issue_note
+        issue_notes = {issue['id']: issue for issue in load_issue_ledger(docs)}
+        for issue_id in issue_notes:
+            if not (notes_dir / (issue_id + '.md')).is_file():
+                problems.append('ISSUE_NOTE_MISSING：' + issue_id)
     found = {}
     for path in sorted(notes_dir.glob('*.md')):
         body = path.read_text(encoding='utf-8-sig')
+        if path.stem in issue_notes:
+            problems.extend(validate_issue_note(issue_notes[path.stem], body))
+            continue
         match = re.search(r'^id:\s*[\"\']?((?:M\d+-T\d{1,3}|R\d{1,3}-T\d{1,8}))[\"\']?\s*$', body, re.M)
         if not match:
             problems.append('TASK_NOTE_ID_INVALID：' + path.as_posix())
@@ -508,7 +518,9 @@ def render_prompt(stage, docs, root=None):
     text = PROMPTS[stage].replace('<docs>', docs.as_posix())
     diagnostics = []
     if stage == 'S1':
-        skill = HERE.parent if (HERE.parent / 'SKILL.md').is_file() else None
+        from handoff_contract import VERSION
+        from skill_registry import release_sources
+        skill = release_sources(HERE, VERSION)
         if skill is None:
             diagnostics.append({'status': 'blocked', 'subjectId': stage, 'code': 'SKILL_SOURCE_MISSING',
                                 'missing': 'unattended-run/SKILL.md', 'source': HERE.parent.as_posix(),

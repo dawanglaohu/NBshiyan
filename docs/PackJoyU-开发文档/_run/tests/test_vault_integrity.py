@@ -29,7 +29,7 @@ class VaultIntegrityTests(unittest.TestCase):
         if BASE.name == '_run':
             manifest = json.loads((BASE / 'tool-version.json').read_text(encoding='utf-8'))
             for name in manifest['files']:
-                if '/' not in name and name.endswith(('.py', '.js', '.json')):
+                if '/' not in name and name.endswith(('.py', '.js', '.json', '.css')):
                     shutil.copyfile(BASE / name, self.doc / '_run' / name)
         (self.doc / '_run/code_map.json').write_text(json.dumps({'M1': ['- `src/old.py:1` — Initial']}), encoding='utf-8')
 
@@ -242,7 +242,7 @@ class IncrementalVaultTests(unittest.TestCase):
             (self.doc / '_run').mkdir()
             manifest = json.loads((BASE / 'tool-version.json').read_text(encoding='utf-8'))
             for name in manifest['files']:
-                if '/' not in name and name.endswith(('.py', '.js', '.json')):
+                if '/' not in name and name.endswith(('.py', '.js', '.json', '.css')):
                     shutil.copyfile(BASE / name, self.doc / '_run' / name)
 
     def task_table(self, task_id):

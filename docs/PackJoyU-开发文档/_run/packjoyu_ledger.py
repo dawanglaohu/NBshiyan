@@ -322,3 +322,18 @@ def unwrapped_batches(tasks, progress, records, include_open=False):
         if all(progress.get(i) == "done" for i in ids) and (record is None or (include_open and record.get("verdict") == "open")):
             out.append((k + 1, ids))
     return out
+
+
+def validate_issue_note(issue, body):
+    """Legacy issue notes own two protected blocks and derive their state from the ledger."""
+    header = re.match(r'^---\s*\n(.*?)\n---', body, re.S)
+    fields = dict(re.findall(r'^([a-z]+):\s*(.*?)\s*$', header[1], re.M)) if header else {}
+    expected = {'id': issue['id'], 'type': 'task', 'module': issue['module'],
+                'status': issue['ledgerStatus'], 'origin': 'issue-ledger-20261024'}
+    problems = ['ISSUE_NOTE_MISMATCH：' + issue['id'] + '/' + key
+                for key, value in expected.items() if fields.get(key) != value]
+    for name in ('code', 'notes'):
+        pattern = '<!-- ' + name + ':begin -->.*?<!-- ' + name + ':end -->'
+        if len(re.findall(pattern, body, re.S)) != 1:
+            problems.append('ISSUE_NOTE_BLOCK_INVALID：' + issue['id'] + '/' + name)
+    return problems

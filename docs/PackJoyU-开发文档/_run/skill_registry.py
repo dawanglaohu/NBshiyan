@@ -13,6 +13,20 @@ def load_catalog():
     return value['skills']
 
 
+def release_sources(scripts, version):
+    """Find a complete release for the installer and references absent from a project runtime."""
+    if scripts.name == 'scripts' and (scripts.parent / 'SKILL.md').is_file():
+        return scripts.parent
+    for agent in ('.agents', '.codex', '.claude'):
+        root = Path.home() / agent / 'skills' / 'unattended-run'
+        manifest = root / 'SKILL.md'
+        if not manifest.is_file() or ('version: "' + version + '"') not in manifest.read_text(encoding='utf-8-sig'):
+            continue
+        if all((root / item).is_file() for item in ('scripts/run.js', 'scripts/install_project.py', 'references/stages.md')):
+            return root
+    return None
+
+
 def discover_skills(handoff, names):
     roots = handoff.get('skillRoots')
     if roots is None:

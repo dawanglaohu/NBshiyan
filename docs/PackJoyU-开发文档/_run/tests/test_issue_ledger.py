@@ -39,6 +39,13 @@ class IssueLedgerTests(unittest.TestCase):
         self.assertEqual(packjoyu_ledger.unwrapped_batches(
             tasks, {'M1-T1': 'done', 'SEO-2': 'todo'}, {}), [(1, ['M1-T1'])])
 
+    def test_issue_note_identity_and_protected_blocks(self):
+        for issue in packjoyu_ledger.load_issue_ledger(ROOT):
+            body = (ROOT/'图谱/任务'/(issue['id'] + '.md')).read_text(encoding='utf-8-sig')
+            self.assertEqual(packjoyu_ledger.validate_issue_note(issue, body), [])
+            for field in ('id:', 'origin:', 'status:', 'module:', '<!-- code:end -->', '<!-- notes:end -->'):
+                self.assertTrue(packjoyu_ledger.validate_issue_note(issue, body.replace(field, '', 1)))
+
     def test_status_words_cover_ledger_states(self):
         self.assertEqual(packjoyu_ledger.note_status('---\nid: X\nstatus: hold\n---\n'), ('X', 'hold'))
         self.assertEqual(packjoyu_ledger.note_status('---\nid: X\nstatus: merging\n---\n'), ('X', 'merging'))
