@@ -1,0 +1,31 @@
+{
+  "adaptations": {
+    "history": "由独立登记表校验 39 份历史事项笔记并在阅读器单列，保留搜索和受保护块，独立于开发批次。",
+    "migration": "迁移暂存副本使用原检出的实际 GitHub 复核状态核验已收口批次中的返工。",
+    "paths": "仅允许 src/app 下列明的 Next.js 字面目录段。分析内按章节和标题复用读取结果。",
+    "skills": "识别插件命名空间，阶段启动从匹配 3.11.3 的技能根获取安装器和参考资料。",
+    "tests": "安装布局下测试夹具按清单复制阅读器样式。核验完整发布资料时解析同版本技能来源。"
+  },
+  "projectFlowVersion": "7e11a082d33276beb9b29d1b77e6b49f0af0e1317f12cc470e78d5bdff5afcd5",
+  "release": "3.11.3",
+  "releaseFlowVersion": "f1ea8935763639d61a36f9e15aa723332a9afaf74141895737f36519c06ce138",
+  "schemaVersion": 2,
+  "upstreamHashes": {
+    "build_docs.py": "c3aedaf3a68b4282de7bdf531e5df151550d1dddf9c072aa18f25c91ee0b0a63",
+    "build_vault.py": "203662256f67515ea91c0f536e3856c00201efc8b2c0f5d0f8de9d89ce6893d5",
+    "handoff_contract.py": "6b7342f9d29c3fd35fddbe0954bb6410d9433e2155505a69162fb5f7593f91b3",
+    "install_project.py": "cb7b80e915ea8a2397a67365edb7e40aa4062f7e53ef818abcf4b41406fa92f0",
+    "packjoyu_ledger.py": null,
+    "reader.css": "35c16dc353ddf5d88c78031c129b46424a5c22a9466eead183d615edf1aec639",
+    "reader.js": "656fe8f7d5df30f3819fde9437cbd7785322c677f889b2dfba20c8cfda800c82",
+    "skill_registry.py": "cddb5b788c0032b6c258841e8a6652be71613dbc825c12477e000f18ed66239d",
+    "stage.py": "e02fc97cf420b2b45d50a67cfe7498bc11b854e65ca04386504f6e37499814b6",
+    "tests/test_issue_ledger.py": null,
+    "tests/test_maintenance.py": "f6e7fbb61f22ec8cf621b07625b1917178ae2539fa204b8ebac7b768d22b47a2",
+    "tests/test_packjoyu_paths.py": null,
+    "tests/test_release_3_8.py": "fe2903c9cc2a8423126675622fe73141bd8bf7d4c5e11d0754208a0d5e60048d",
+    "tests/test_release_3_9.py": "26f9cc8325f00ac233c2f0b05ab79b1473cba73737dbd35da05beb27ed37331e",
+    "tests/test_vault_integrity.py": "b27dfe138b9166fb8d8ee2f14b5b101623b44e353f6b5b442cbf1e841d39f9ef",
+    "workflow_data.py": "f03f5aeed9bece65ec65c87d1e939312a2075db1d22a529cda5698a3ac60f175"
+  }
+}

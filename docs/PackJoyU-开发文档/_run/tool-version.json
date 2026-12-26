@@ -14,6 +14,7 @@
     "handoff_contract.py": "a88a96913ebf67c90b271136a4d60706ad0f3bd8da91250de636a9930a335078",
     "install_project.py": "14e6dfa98bca9b21507df0d288d50299d3ab0933f624b5a894f65b1a80265a43",
     "maintain_docs.py": "376a96be1e2afcf3f61077dbed3c5d37120d7fba01b69aea250b7ee5443121ec",
+    "packjoyu_ledger.py": "1302ae25aa3296e3a498ce5ec7d4249d8597f2ba047a65fe15e910f15a3c4775",
     "prompt_engine.js": "512ffb9ba2b58760da36f9358a71aa6ed10056c2c4f581305dc4e7d7531b5f3b",
     "read_context.py": "3ee4e61b495eb9cc78f77f4ef6c0bee3dfb34586c159cd7e346bb0a570fea781",
     "reader.css": "87c9d2a3534a354f06365dccf432c916811b6046f876fb8973946128652ac0e2",
@@ -28,9 +29,11 @@
     "stage.py": "1b0cf8f14f64af1ca54d2aa4b40c2f98606b6fb2be5697d759f1d41b1d8e413d",
     "stage_collab.py": "85458d7e3bfedccded464c0b1bd0f7ed1d92b5481a32e89ed0171494fa6f97ee",
     "style_probe.js": "31ed2efba2fefbf63ebfb2996336fbdf122988ffd71d36b5f7f12e0b42f108fc",
+    "tests/test_issue_ledger.py": "2583c6ad62692ac871d1cd0bf6735ef7e0f141d81e43fdffb0de4801c7d51bd2",
     "tests/test_judgment_protocol.py": "7ab75b731f554049e77f7bdf3d11f05618b2c10ca1030bd0bdc4d856c5e91ba5",
     "tests/test_maintenance.py": "18efd08fb3ac89bd8564f2ad5e5fc14f6184d3af8ef87e757040d930080231d7",
     "tests/test_official_stack.py": "48f93a2fbddd80f82a4002e235d4ca68dbd6486f5a5652f16eb48866a40b3c3d",
+    "tests/test_packjoyu_paths.py": "c765a761ed4f02d84bf1c2c9670aed3952e85e61c5ec1dc0196f708244c28baa",
     "tests/test_prompt_commands.py": "2cabd7f0120ef830343789c0dce946cf622a49c0bcff09150742cc8ecf087957",
     "tests/test_prompt_routing.py": "cbec265e2d6ed87ff0ff958f67359fe048b91bf0d4495c03e97c0d97c78794d6",
     "tests/test_release_1_2.py": "b232112c2c5a546b75b38a7d932f24db64d04611ace1ebbcd15495356a20d676",
@@ -86,33 +89,9 @@
     "tests/test_workflow_prompts.py": "5713142f224c09907a18d348901cd9df269fbfc5848fbfb32ee8f84a4d8c0923",
     "typesafe_ask.py": "c88101baf66f592e07e5750b328c012e86f1570e50890cc48c6248e28f31e946",
     "workflow_data.py": "15f5617bff797107e24dcb25a0b23f590de0deafa86643bb0ba7c89b093dc9be",
-    "workflow_state.py": "4a43bc136a7d7d2048ba8aa367283875bed8f1f9dc68a062c53cb49e9564b009",
-    "tests/test_packjoyu_paths.py": "c765a761ed4f02d84bf1c2c9670aed3952e85e61c5ec1dc0196f708244c28baa",
-    "tests/test_issue_ledger.py": "2583c6ad62692ac871d1cd0bf6735ef7e0f141d81e43fdffb0de4801c7d51bd2",
-    "packjoyu_ledger.py": "1302ae25aa3296e3a498ce5ec7d4249d8597f2ba047a65fe15e910f15a3c4775"
+    "workflow_state.py": "4a43bc136a7d7d2048ba8aa367283875bed8f1f9dc68a062c53cb49e9564b009"
   },
   "flowVersion": "7e11a082d33276beb9b29d1b77e6b49f0af0e1317f12cc470e78d5bdff5afcd5",
   "schemaVersion": 2,
-  "version": "3.11.3",
-  "projectPatches": {
-    "upstreamFlowVersion": "f1ea8935763639d61a36f9e15aa723332a9afaf74141895737f36519c06ce138",
-    "upstreamHashes": {
-      "build_docs.py": "c3aedaf3a68b4282de7bdf531e5df151550d1dddf9c072aa18f25c91ee0b0a63",
-      "build_vault.py": "203662256f67515ea91c0f536e3856c00201efc8b2c0f5d0f8de9d89ce6893d5",
-      "handoff_contract.py": "6b7342f9d29c3fd35fddbe0954bb6410d9433e2155505a69162fb5f7593f91b3",
-      "install_project.py": "cb7b80e915ea8a2397a67365edb7e40aa4062f7e53ef818abcf4b41406fa92f0",
-      "reader.css": "35c16dc353ddf5d88c78031c129b46424a5c22a9466eead183d615edf1aec639",
-      "reader.js": "656fe8f7d5df30f3819fde9437cbd7785322c677f889b2dfba20c8cfda800c82",
-      "skill_registry.py": "cddb5b788c0032b6c258841e8a6652be71613dbc825c12477e000f18ed66239d",
-      "stage.py": "e02fc97cf420b2b45d50a67cfe7498bc11b854e65ca04386504f6e37499814b6",
-      "tests/test_maintenance.py": "f6e7fbb61f22ec8cf621b07625b1917178ae2539fa204b8ebac7b768d22b47a2",
-      "tests/test_release_3_8.py": "fe2903c9cc2a8423126675622fe73141bd8bf7d4c5e11d0754208a0d5e60048d",
-      "tests/test_release_3_9.py": "26f9cc8325f00ac233c2f0b05ab79b1473cba73737dbd35da05beb27ed37331e",
-      "tests/test_vault_integrity.py": "b27dfe138b9166fb8d8ee2f14b5b101623b44e353f6b5b442cbf1e841d39f9ef",
-      "workflow_data.py": "f03f5aeed9bece65ec65c87d1e939312a2075db1d22a529cda5698a3ac60f175",
-      "tests/test_packjoyu_paths.py": null,
-      "tests/test_issue_ledger.py": null,
-      "packjoyu_ledger.py": null
-    }
-  }
+  "version": "3.11.3"
 }
