@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "bfab9de53d544cf0e5636794b9ac3f174766f3d6940113149fc59825e1232b04",
+  "evidence": [
+    "把真实GLB生命周期接入分析采集（M2-T7）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 0b6f781d3f7f，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 src/components/analytics/model-events-producer.ts:114。"
+  ],
+  "recordId": "41da9d1f8ab663a7ac21f6eb6601424fac0166b9b8e4c8c96922e888e2e8dacb",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M2-T7",
+  "verdict": "pass"
+}

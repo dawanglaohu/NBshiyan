@@ -1,0 +1,37 @@
+{
+  "batch": 13,
+  "date": "2026-11-28",
+  "id": "batch-13-20261128",
+  "note": "通知主值只计 SMTP 已接受；失败与结果未知从五态明细读取。手动刷新只读 stats。",
+  "pr": "https://github.com/dawanglaohu/NBshiyan/pull/580",
+  "repairSchema": 1,
+  "repairTasks": [],
+  "required_checks": [
+    "tests"
+  ],
+  "round": 1,
+  "schemaVersion": 2,
+  "skip_reason": "",
+  "skip_source": "",
+  "sourceFrontmatter": {
+    "batch": "13",
+    "date": "2026-11-28",
+    "note": "通知主值只计 SMTP 已接受；失败与结果未知从五态明细读取。手动刷新只读 stats。",
+    "pr": "https://github.com/dawanglaohu/NBshiyan/pull/580",
+    "repair_schema": "1",
+    "tasks": "M4-T9, M6-T2, M6-T3, M6-T4, M6-T5",
+    "tests": "pass",
+    "verdict": "fixed"
+  },
+  "sourceHash": "f0dfaeaf7a4095540640713fc05b25da6ee077a8eba4683aef3660cb32185231",
+  "sourcePath": "_run/batches/batch-13-20261128.md",
+  "tasks": [
+    "M4-T9",
+    "M6-T2",
+    "M6-T3",
+    "M6-T4",
+    "M6-T5"
+  ],
+  "tests": "pass",
+  "verdict": "fixed"
+}

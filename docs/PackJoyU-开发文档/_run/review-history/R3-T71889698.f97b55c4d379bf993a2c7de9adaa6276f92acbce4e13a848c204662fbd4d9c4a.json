@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "add71619e597eb2f667a312f08e00ab7e395fafc0a63cd4b6498978846fdba4f",
+  "evidence": [
+    "保留令牌签发审计并修正重置并发测试预期（R3-T71889698）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 8e838a87fdb4，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 scripts/admin-reset-initial-password-lib.mjs:153。"
+  ],
+  "recordId": "f97b55c4d379bf993a2c7de9adaa6276f92acbce4e13a848c204662fbd4d9c4a",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "R3-T71889698",
+  "verdict": "pass"
+}

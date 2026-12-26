@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "3456c79088d2892da732b1fd7dfd7ea2a7f342dff490755c238644d25b85990d",
+  "evidence": [
+    "迁移未归类邮件样式并保持关闭门禁（M3-T22）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 85ef679ac241，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 src/components/admin/mail/UnassignedInbox.tsx:12。"
+  ],
+  "recordId": "753d1f2385c1202a63919f8f536c65d7f3f9cac464d6672d0eb7e10aa276e8c9",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M3-T22",
+  "verdict": "pass"
+}

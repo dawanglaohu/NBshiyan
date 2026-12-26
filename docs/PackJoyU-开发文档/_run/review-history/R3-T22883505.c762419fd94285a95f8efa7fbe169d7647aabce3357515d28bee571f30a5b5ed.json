@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "0ec8c524b71c87be07eb447bb34b88beb742556a7a91355a159c17639ba418b0",
+  "evidence": [
+    "_run/batches/batch-3-20261022.md 核对返工 R3-T22883505 的原始 stable-key supported-standalone-smoke、批次集合与先后顺序，历史记录内容和状态保留。",
+    "_run/batch-records/batch-3-20261022.json 已按 3.11.3 补齐该围栏的能力、规则和阶段，R3-T22883505 未加入第 19 节的原任务集合。",
+    "_run/task-bindings/R3-T22883505.json 的仓库、分支和 PR #418 已核对合并记录。原契约复核 c8b5db3fb4dd 的证据保存在 review-history。"
+  ],
+  "recordId": "c762419fd94285a95f8efa7fbe169d7647aabce3357515d28bee571f30a5b5ed",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "R3-T22883505",
+  "verdict": "pass"
+}

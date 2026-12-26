@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "75e985da1f1cb284c710122c6d8642625696f8a5577cdf26d949e9426db0062d",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:63 M4-T11 保存真实人工回复并关闭咨询。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "图谱/任务/M4-T11.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+    "_run/task-bindings/M4-T11.json 的仓库、分支和 PR #570 已核对合并记录。原契约复核 b80994584fd5 的证据保存在 review-history。"
+  ],
+  "recordId": "24ea1fa11e0c0e798d5d589533f3bdc8ccd8a7713c8e8ace5942339e4c5d3736",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M4-T11",
+  "verdict": "pass"
+}

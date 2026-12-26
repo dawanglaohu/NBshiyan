@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "b4ace669b01c676ba2594bc5d1e710c3617a432d02b41d61b44ca99490a922f7",
+  "evidence": [
+    "迁移规格列表及品类编辑器视觉（M3-T24）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 be28f8008909，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 src/components/admin/specs/specs.css:43。"
+  ],
+  "recordId": "05ea79dda759f8b110e414d0d556fdb032945cc2848a680007b30572ede47955",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M3-T24",
+  "verdict": "pass"
+}

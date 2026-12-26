@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "c7289f3028d6ac61aa059c9613a8839f1522ab99f3df7d626cf9e6e70838592d",
+  "evidence": [
+    "制作JPG换标及视频海报发布副本（M1-T3）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对应实现或验收位置 docs/brand-media/static/selected_release_checks.py:1。",
+    "核对支持路径迁移。公开城市 GIF 依选定记录逐字节验 SHA，预览 GIF 仍只从归档校验；docs/brand-media/static/selected_release_checks.py:31、docs/acceptance/visitor-media/verify-sources.py:193。素材核验通过，releaseAllowed=true。"
+  ],
+  "recordId": "e5d826129b1f1e9976a21e22b959c4e66bced17568af832869a324a3616c91ac",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M1-T3",
+  "verdict": "pass"
+}

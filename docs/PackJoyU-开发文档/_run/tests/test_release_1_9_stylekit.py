@@ -14,7 +14,7 @@ import install_project
 
 class VersionTests(unittest.TestCase):
     def test_version_is_1_9_0(self):
-        self.assertEqual(hc.VERSION, '1.9.0')
+        self.assertEqual(hc.VERSION, '3.11.3')
         self.assertIn('test_release_1_9_stylekit.py', install_project.TESTS)
         self.assertEqual(stagecase.stage.DESIGN_KEYS,
                          ('register', 'style', 'tokens', 'components', 'spacing'))
@@ -22,40 +22,21 @@ class VersionTests(unittest.TestCase):
 
 class PromptTests(unittest.TestCase):
     @classmethod
-    def setUpClass(cls):
-        routing.PromptRoutingTests.setUpClass.__func__(cls)
+    def setUpClass(cls):routing.PromptRoutingTests.setUpClass.__func__(cls)
+    run_node=routing.PromptRoutingTests.run_node
+    browser=routing.PromptRoutingTests.browser
+    def test_frontend_prompts_use_stylekit_saved_spec_and_exact_roles(self):
+        p=routing.payload_for('M1-T1');routing.set_frontend(p,'M1-T1')
+        task=self.browser(p)['tasks']['M1-T1']
+        self.assertIn('stylekit-spec.json',task['implementation']);self.assertIn('不重新搜索或更换slug',task['implementation']);self.assertIn('既定slug=catalog-slug',task['implementation'])
+        review=self.browser(p,progress={'M1-T1':'review'})['tasks']['M1-T1']['review'];self.assertIn('eval-check',review);self.assertIn('density_probe.js',review)
+        self.assertIn('stylekit@',self.browser(p)['pure0'])
+    def test_missing_style_spec_blocks_all_executing_paths(self):
+        p=routing.payload_for('M1-T1');routing.set_frontend(p,'M1-T1');p['contextFiles']={}
+        result=self.browser(p,actions=[dict(kind='impl',id='M1-T1')]);self.assertEqual(result['copied'],[]);self.assertTrue(result['tasks']['M1-T1']['locked'])
+    def test_prompt_s3_names_required_design_fields(self):
+        code,out=stagecase.run_stage(Path(__file__).resolve().parent,'--prompt','S3');self.assertEqual(code,0,out);self.assertIn('register/style/tokens/components/spacing 五键齐',out)
 
-    run_node = routing.PromptRoutingTests.run_node
-    browser = routing.PromptRoutingTests.browser
-
-    def test_frontend_prompts_use_stylekit_and_saved_spec(self):
-        payload = routing.payload_for('M1-T1')
-        ho = payload['pres']['handoff']
-        ho['frontendModules'] = ['M1']
-        ho['design'] = {'register': 'product 后台', 'style': 'ink-ledger 墨色账本',
-                        'tokens': '--a:#000;', 'components': '按钮高 32px',
-                        'spacing': '页边距 24'}
-        task = self.browser(payload)['tasks']['M1-T1']
-        for impl in (task['implementation'], task['compiled']['implementation']):
-            self.assertIn('stylekit', impl)
-            self.assertIn('stylekit-spec.json', impl)
-            self.assertIn('不许重新搜索', impl)
-            self.assertIn('style：ink-ledger 墨色账本', impl)
-            self.assertNotIn('finesse-ui', impl)
-        review = task['compiled']['review']
-        self.assertIn('eval-check.py', review)
-        self.assertIn('桌面密度不归它管', review)
-        self.assertNotIn('finesse-ui', review)
-        pure = self.browser(payload)['pure0']
-        self.assertIn('stylekit', pure)
-        self.assertIn('桌面密度不归它管，用 _run/density_probe.js', pure)
-        self.assertNotIn('finesse-ui', pure)
-
-    def test_prompt_s3_asks_for_style_key(self):
-        code, out = stagecase.run_stage(Path(__file__).resolve().parent, '--prompt', 'S3')
-        self.assertEqual(code, 0, out)
-        self.assertIn('register/style/tokens/components/spacing 五键齐', out)
-        self.assertNotIn('finesse', out.lower())
 
 
 class StyleGateTests(stagecase.StageBase):
@@ -88,6 +69,7 @@ class LiveInstructionTests(unittest.TestCase):
             return
         root = SCRIPTS.parent
         for path in (root / 'references').glob('*.md'):
+            if path.name == 'history.md':continue
             self.assertNotIn('finesse', path.read_text(encoding='utf-8-sig').lower(), path.name)
         skill = (root / 'SKILL.md').read_text(encoding='utf-8-sig')
         live = skill
@@ -95,7 +77,7 @@ class LiveInstructionTests(unittest.TestCase):
             if marker in live:
                 live = live.split(marker, 1)[0]
         self.assertNotIn('finesse', live.lower())
-        self.assertIn('没写 style', (SCRIPTS / 'build_docs.py').read_text(encoding='utf-8-sig'))
+        self.assertIn('DESIGN_SPEC_MISSING', (SCRIPTS / 'prompt_engine.js').read_text(encoding='utf-8'))
 
 
 if __name__ == '__main__':

@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "b131f9eca51f1c03e2bb288f64a885c5652699966228d1468439dee13ee89e33",
+  "evidence": [
+    "在账号行复用验证对话框授权恢复（M3-T9）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 8f105f43b20c，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 src/components/admin/AdminShell.tsx:25。"
+  ],
+  "recordId": "5ea0f7687dc9e889639eaad82ae605e0af713b2f4781f8a7c956296fe52dca73",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M3-T9",
+  "verdict": "pass"
+}

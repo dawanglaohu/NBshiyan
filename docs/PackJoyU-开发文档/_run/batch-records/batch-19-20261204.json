@@ -1,0 +1,34 @@
+{
+  "batch": 19,
+  "date": "2026-12-04",
+  "id": "batch-19-20261204",
+  "note": "敏感写入按最终事务检查原设备和凭证版本。复验时保留同一 Chromium 配置，分别核对重开、授权签发和下一次登录。",
+  "pr": "https://github.com/dawanglaohu/NBshiyan/pull/608",
+  "repairSchema": 1,
+  "repairTasks": [],
+  "required_checks": [
+    "tests"
+  ],
+  "round": 1,
+  "schemaVersion": 2,
+  "skip_reason": "",
+  "skip_source": "",
+  "sourceFrontmatter": {
+    "batch": "19",
+    "date": "2026-12-04",
+    "note": "敏感写入按最终事务检查原设备和凭证版本。复验时保留同一 Chromium 配置，分别核对重开、授权签发和下一次登录。",
+    "pr": "https://github.com/dawanglaohu/NBshiyan/pull/608",
+    "repair_schema": "1",
+    "tasks": "M7-T2, M7-T6",
+    "tests": "pass",
+    "verdict": "fixed"
+  },
+  "sourceHash": "27497ba7a9b21ebb94ca2554e3ae17c1faf2cfe1d849cebbebb548a2ec2195cd",
+  "sourcePath": "_run/batches/batch-19-20261204.md",
+  "tasks": [
+    "M7-T2",
+    "M7-T6"
+  ],
+  "tests": "pass",
+  "verdict": "fixed"
+}

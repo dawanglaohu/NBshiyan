@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "dd8417c33ee60042c18236c59ea181f751bd4005200e2aef9c13cfa4a60c0996",
+  "evidence": [
+    "接入首页城市与生产视频轮播（M1-T4）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对应实现或验收位置 src/lib/navigation/routes.ts:2。",
+    "核对 19 节任务与 E-21–E-25。e2e/home-media.spec.ts:119 在媒体响应未返回时验证城市仍可见；e2e/home-media.spec.ts:151 验证减少动态和省流量时城市像素真实变化、720p 视频播放、过渡时长为零。检查离屏卸载、恢复、出错下一轮重试和无手动控件。"
+  ],
+  "recordId": "b4ec97e5eae9bd1c7d7384fcb963cb1a89fab57fade9f6ad6bf81385555e0541",
+  "reviewed": "2026-12-08T07:42:16.222088+00:00",
+  "scope": "task-contract",
+  "taskId": "M1-T4",
+  "verdict": "pass"
+}

@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "31786c537a2acfcf05df92b6d90eeb81d167620dd2d3813b2b369a1e4952cdaf",
+  "evidence": [
+    "接通新API配置、错误映射与脱敏计数（M3-T14）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 9519e5ccff35，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 prisma/schema.prisma:402。"
+  ],
+  "recordId": "d6415bf42b440d462fc832004f7e25321408d4798a404abaf9aec55b89dafd72",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M3-T14",
+  "verdict": "pass"
+}

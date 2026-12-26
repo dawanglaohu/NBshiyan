@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "4063295c5d2030d56115427cc84df02ef8df94913fc8fda2559fbd92c73a22a1",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:20 M2-T1 扩展产品卡视口与精简信息区。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "图谱/任务/M2-T1.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+    "_run/task-bindings/M2-T1.json 的仓库、分支和 PR #476 已核对合并记录。原契约复核 cc75bbc6ddf0 的证据保存在 review-history。"
+  ],
+  "recordId": "536fb952f69408627904ae109631015837a7ab877e528d6bf99eb80a70b41b0b",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M2-T1",
+  "verdict": "pass"
+}

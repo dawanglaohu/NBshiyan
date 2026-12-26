@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "c57b8579804f6cabf76a7fe6a4eec96ae744452aecd9bc6631442f69c340d5a4",
+  "evidence": [
+    "接通访客聊天打开与消息编辑器（M4-T5）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 bc450fa57fb6，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 src/app/[locale]/contact/page.tsx:26。"
+  ],
+  "recordId": "832407ffb11a578bbfaa47b3c333b3670002e27afe6e8f40a8470ea223e4d5e2",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M4-T5",
+  "verdict": "pass"
+}

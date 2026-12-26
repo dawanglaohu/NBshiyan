@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "0ede0ee7fdb9d92bb11259b2f705ac8198e4b5c4be3093739bb9a316accbfb8d",
+  "evidence": [
+    "终验询盘聊天闭环与容量降级（M7-T4）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 b679fd0f973a，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 e2e/visitor-consultation-integration.spec.ts:227。"
+  ],
+  "recordId": "d683b1b752216b1f57d328ce10e705ef290d85eb2c25ac5a99afad0da88a49ea",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M7-T4",
+  "verdict": "pass"
+}

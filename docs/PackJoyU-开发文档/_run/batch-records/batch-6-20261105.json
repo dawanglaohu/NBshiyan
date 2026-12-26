@@ -1,0 +1,36 @@
+{
+  "batch": 6,
+  "date": "2026-11-05",
+  "id": "batch-6-20261105",
+  "note": "第 6 批首次收口；实现验收依据固定 head 9a2841c601bbf2f2b7671d1dda8575590976297c 的 run 42140833164 attempt2（同 head 一次 failed-jobs-only 重跑后 success）：账号三态补证两 JSON 均通过、Playwright 175 passed / 0 failed / 9 skipped、Lighthouse 两 URL 各 3 次有效采集与断言、独立 RUM 日志核对通过。attempt1 的两个必过 CI 错误只记为「本次未复现」，不宣称根因修好或无害 flake。本记录自身文档提交仍须其 checks 与主审终检，不宣称 #529 已合并或第 7 批已解锁。M3-T7 的 .github/workflows/ci.yml 契约外视频上传步骤按 Chief 裁定复核后明确豁免（仅该视频上传，不扩大到密度或其它验收）。本机 Windows CRLF 噪声与 standalone symlink EPERM 如实标注，以 Linux CI 为准。",
+  "pr": "https://github.com/dawanglaohu/NBshiyan/pull/529",
+  "repairSchema": 1,
+  "repairTasks": [],
+  "required_checks": [
+    "tests"
+  ],
+  "round": 1,
+  "schemaVersion": 2,
+  "skip_reason": "",
+  "skip_source": "",
+  "sourceFrontmatter": {
+    "batch": "6",
+    "date": "2026-11-05",
+    "note": "第 6 批首次收口；实现验收依据固定 head 9a2841c601bbf2f2b7671d1dda8575590976297c 的 run 42140833164 attempt2（同 head 一次 failed-jobs-only 重跑后 success）：账号三态补证两 JSON 均通过、Playwright 175 passed / 0 failed / 9 skipped、Lighthouse 两 URL 各 3 次有效采集与断言、独立 RUM 日志核对通过。attempt1 的两个必过 CI 错误只记为「本次未复现」，不宣称根因修好或无害 flake。本记录自身文档提交仍须其 checks 与主审终检，不宣称 #529 已合并或第 7 批已解锁。M3-T7 的 .github/workflows/ci.yml 契约外视频上传步骤按 Chief 裁定复核后明确豁免（仅该视频上传，不扩大到密度或其它验收）。本机 Windows CRLF 噪声与 standalone symlink EPERM 如实标注，以 Linux CI 为准。",
+    "pr": "https://github.com/dawanglaohu/NBshiyan/pull/529",
+    "repair_schema": "1",
+    "tasks": "M2-T2, M3-T3, M3-T7, M5-T6",
+    "tests": "pass",
+    "verdict": "clean"
+  },
+  "sourceHash": "03b360d6e2a894f97c66cf868bff6c857c8b203a1e2a2721c1ddb497205f3d0f",
+  "sourcePath": "_run/batches/batch-6-20261105.md",
+  "tasks": [
+    "M2-T2",
+    "M3-T3",
+    "M3-T7",
+    "M5-T6"
+  ],
+  "tests": "pass",
+  "verdict": "clean"
+}

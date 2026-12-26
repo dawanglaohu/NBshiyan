@@ -1,0 +1,148 @@
+{
+  "batch": 3,
+  "date": "2026-10-24",
+  "id": "batch-3-20261024",
+  "note": "公司图稿仍缺逐件选定输入登记；数据库验收要在一次性 PostgreSQL 17 上重跑同一批文件。",
+  "pr": "https://github.com/dawanglaohu/NBshiyan/pull/434",
+  "repairSchema": 1,
+  "repairTasks": [
+    {
+      "accept": "1) 一次性 PostgreSQL 17 上，上述七个文件 0 fail 且 0 环境 skip。2) 同一 key 并发领取只有一项成功；满 90 秒后新代次可以领取；旧 owner 或旧 generation 的完成写被拒绝，不覆盖新结果。3) requestCount 对每次最终响应加一，errorCount 只在 5xx 增加；计数存储失败保留调用方状态与正文。4) 不降低断言，不把结果指向非一次性库，不把 PostgreSQL 12 的通过写成验收。",
+      "batch": 3,
+      "capabilities": [
+        "backend"
+      ],
+      "deps": [
+        "M3-T14",
+        "M5-T1"
+      ],
+      "edges": [],
+      "est": 0.5,
+      "id": "R3-T86511435",
+      "input": "17 节要求条件数据库测试使用 PostgreSQL 17。本机一次性实例是 PostgreSQL 12.22，127.0.0.1:54338，库 batch3、batch3_reset、batch3_device，trust。prisma db push 成功后，node --import tsx --test 跑 job-leases.db.test.ts、admin-http-metrics.test.ts、cleanup-lock.db.test.ts、last-admin.db.test.ts、admin-users-last-admin.test.ts、admin-reset-initial-password.db.test.ts、admin-device-guard.http.test.ts，结果 42 pass、0 fail、0 skip。afcd8fdc 的 Linux e2e 使用 PostgreSQL 17，但不跑 JobState 租约文件。没有产品断言在 12.22 上失败。",
+      "integrationTask": null,
+      "jev": "model=jev-1.14.0; adjudicate pick=B(medium 0.62); adopt=take(B); judgments.jsonl label=batch-3:wrapup state_sha256=7b3bd2dfdf248fd0",
+      "module": "M5",
+      "output": "上述七个测试在一次性 PostgreSQL 17 上的运行记录；若出现只在 17 上失败的产品缺陷，修对应仓储或计数原语并留下先失败后通过的回归",
+      "paths": [
+        "tests/job-leases.db.test.ts",
+        "tests/admin-http-metrics.test.ts",
+        "tests/cleanup-lock.db.test.ts",
+        "tests/last-admin.db.test.ts",
+        "tests/admin-users-last-admin.test.ts",
+        "tests/admin-reset-initial-password.db.test.ts",
+        "tests/admin-device-guard.http.test.ts",
+        "src/lib/server/jobs/lease-repo.ts",
+        "src/lib/server/jobs/types.ts",
+        "src/lib/server/http/metrics.ts"
+      ],
+      "record": "batch-3-20261024",
+      "ruleIds": [
+        "arch-shared-errors",
+        "arch-shared-env",
+        "arch-shared-types",
+        "arch-shared-naming",
+        "arch-backend-layout",
+        "arch-backend-layers",
+        "arch-backend-data",
+        "arch-backend-middleware",
+        "arch-backend-tx",
+        "arch-backend-utils",
+        "arch-backend-errors",
+        "arch-backend-config",
+        "arch-backend-di",
+        "arch-backend-jobs",
+        "project-conventions"
+      ],
+      "severity": "S2",
+      "sourceTasks": [
+        "M3-T14",
+        "M5-T1"
+      ],
+      "stableKey": "pg17-db-acceptance",
+      "stage": "integration",
+      "title": "在一次性 PostgreSQL 17 上重跑本批数据库验收",
+      "wiring": []
+    },
+    {
+      "accept": "1) 每件 artwork 都有非空的选定输入 path、sha256、use，且 path 指向仓库内已有 originalMedia 或 logo master，文件字节的 SHA-256 与登记值相等。2) docs/brand-content/source/dot-v3/PackJoyU-Company-Introduction-v3-EN.svg 的 SHA-256 仍为 d1ae945bcec1e5535838e1438f262252cf7b4d679c84402b57ebd8e54ffa687e，public/brand/company/company-introduction-v3-en.png 仍为 5d855fc087eb3fdca500718db6e1a64c00c80c8de2e04dc40e297683bdce611b。3) 不新增 YUHAO 认证、产能、规模、无依据厂房或证照事实。4) 回归测试在缺字段或哈希不等时失败。",
+      "batch": 3,
+      "capabilities": [
+        "backend"
+      ],
+      "deps": [
+        "M1-T9"
+      ],
+      "edges": [
+        "E-111",
+        "E-27"
+      ],
+      "est": 0.5,
+      "id": "R3-T56876634",
+      "input": "docs/brand-content/company-visuals.json 的 artworks[0]（约 83–108 行，id company-introduction-v3-en）有 source、web、alt、factBasis 和 logo 导入，没有逐件选定输入 path、SHA、用途。originalMedia（约 31–56 行）有 6 个工业 path/SHA，没有用途，也不在该图稿对象内。SVG 的 image 元素为 0。已登记 SHA 与文件字节相等。Web PNG 为 5000×5800。现用 PackJoyU master 已导入。图稿正文没有把 YUHAO 认证、产能或规模写成事实。页面消费不在本任务。",
+      "integrationTask": null,
+      "jev": "model=jev-1.14.0; adjudicate pick=B(high 1.00); adopt=take(B); judgments.jsonl label=batch-3:wrapup state_sha256=0e5abf90f20e82e6",
+      "module": "M1",
+      "output": "在该图稿对象写入选定输入 path、sha256、use，指向已有 originalMedia 或现用 logo master；新增回归测试核对字节。不改 SVG 与 web PNG 字节，不从参考 PDF 重画场景",
+      "paths": [
+        "docs/brand-content/company-visuals.json",
+        "tests/company-visuals-selected-input.test.ts"
+      ],
+      "record": "batch-3-20261024",
+      "ruleIds": [
+        "arch-shared-errors",
+        "arch-shared-env",
+        "arch-shared-types",
+        "arch-shared-naming",
+        "arch-backend-layout",
+        "arch-backend-layers",
+        "arch-backend-data",
+        "arch-backend-middleware",
+        "arch-backend-tx",
+        "arch-backend-utils",
+        "arch-backend-errors",
+        "arch-backend-config",
+        "arch-backend-di",
+        "arch-backend-jobs",
+        "project-conventions"
+      ],
+      "severity": "S3",
+      "sourceTasks": [
+        "M1-T9"
+      ],
+      "stableKey": "company-artwork-selected-input",
+      "stage": "integration",
+      "title": "给公司图稿逐件登记选定输入路径、SHA 与用途",
+      "wiring": []
+    }
+  ],
+  "required_checks": [
+    "tests"
+  ],
+  "round": 2,
+  "schemaVersion": 2,
+  "skip_reason": "",
+  "skip_source": "",
+  "sourceFrontmatter": {
+    "batch": "3",
+    "date": "2026-10-24",
+    "note": "公司图稿仍缺逐件选定输入登记；数据库验收要在一次性 PostgreSQL 17 上重跑同一批文件。",
+    "pr": "https://github.com/dawanglaohu/NBshiyan/pull/434",
+    "repair_schema": "1",
+    "tasks": "M1-T6, M1-T8, M1-T9, M2-T4, M3-T14, M5-T1",
+    "tests": "pass",
+    "verdict": "open"
+  },
+  "sourceHash": "c3e5b0d484704af02d29cb7b5953b18cc96629fb262e64dcf0f057211823adea",
+  "sourcePath": "_run/batches/batch-3-20261024.md",
+  "tasks": [
+    "M1-T6",
+    "M1-T8",
+    "M1-T9",
+    "M2-T4",
+    "M3-T14",
+    "M5-T1"
+  ],
+  "tests": "pass",
+  "verdict": "open"
+}

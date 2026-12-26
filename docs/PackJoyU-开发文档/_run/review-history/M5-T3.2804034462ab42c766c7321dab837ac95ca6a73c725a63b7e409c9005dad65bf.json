@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "7ddf9eedd2d60949d8c69279930f1cee03b3ba3be69a94e6b54646c11c8fd7c1",
+  "evidence": [
+    "以一致快照重算并原子替换日聚合（M5-T3）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 8f680ae9c1ac，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 src/lib/server/analytics/aggregate.ts:167。"
+  ],
+  "recordId": "2804034462ab42c766c7321dab837ac95ca6a73c725a63b7e409c9005dad65bf",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M5-T3",
+  "verdict": "pass"
+}

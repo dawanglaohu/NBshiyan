@@ -21,6 +21,7 @@ import handoff_contract as hc
 import install_project
 import maintain_docs as maintenance
 import stage
+import skill_registry
 from test_maintenance import fixture
 
 EDGES = 16
@@ -158,12 +159,30 @@ SEC12 = """# UX
 """
 
 
+SEC07 += '\n```entry-declarations\n{"schemaVersion":2,"routes":[]}\n```\n'
+SEC11 += (
+    '\n```layout-blueprint\n'
+    '{"archetype":"list-detail","primaryFocus":"样本列表与实时过滤主面板",'
+    '"zones":{"list":"1440: 左侧样本列表；390: 单列主列表","detail":"1440: 右侧字符串修剪预览；390: 下方详情抽屉"},'
+    '"metricOwnership":{"list":["sampleCount"],"detail":["trimmedLength"]},'
+    '"surfaceTiers":{"canvas":"#f8fafc","primary":"#ffffff","auxiliary":"#f1f5f9"}}\n'
+    '```\n'
+    '```entry-declarations\n{"schemaVersion":2,"pages":[]}\n```\n'
+)
+
 class StageBase(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix='skill-stage-')
         self.base = Path(self.temp.name) / 'proj'
         self.base.mkdir()
         self.doc = fixture(self.base)
+        skills = Path(self.temp.name) / 'fixture-skills'
+        for requirement in skill_registry.load_catalog():
+            write(skills / requirement['name'] / 'SKILL.md', '# Discovery fixture\n')
+        pres = hc.read_json(self.doc / '_run/presentation.json')
+        pres['handoff']['skillRoots'] = [str(skills)]
+        pres['handoff']['capabilities'] = ['backend', 'frontend']
+        hc.write_json(self.doc / '_run/presentation.json', pres)
         self.addCleanup(self.temp.cleanup)
 
     def state(self):
@@ -209,7 +228,7 @@ class StageBase(unittest.TestCase):
         section(self.doc, 11).write_text(SEC11, encoding='utf-8')
         section(self.doc, 12).write_text(SEC12, encoding='utf-8')
         pres = hc.read_json(self.doc / '_run/presentation.json')
-        pres['handoff']['design'] = {'register': 'product 后台', 'style': 'ink-ledger 墨色账本',
+        pres['handoff']['design'] = {'register': 'product', 'subtype': '后台', 'style': 'ink-ledger 墨色账本',
                                      'dials': 'SOUL 2 / SPECTACLE 1 / DENSITY 4',
                                      'tokens': ':root { --brand: #1F3A5F; }', 'components': '按钮高 32px',
                                      'spacing': 'DENSITY 4 → 页边距 24 · 块间距 20 · 卡片内边距 20；工作面吃满'}
@@ -235,7 +254,7 @@ class StageWalkTests(StageBase):
         self.assertEqual(code, 0, out)
         st = self.state()
         self.assertEqual(st['next'], 'S2')
-        self.assertEqual(st['schemaVersion'], 1)
+        self.assertEqual(st['schemaVersion'], 2)
         self.assertEqual(st['stages']['S1']['sourceVersion'], hc.source_version(self.doc))
         self.assertIn('/unattended-run S2 ' + self.doc.resolve().as_posix(), out)
         self.assertIn('--done S2', out)
@@ -283,10 +302,19 @@ class StageWalkTests(StageBase):
         code, out = run_stage(self.doc, '--done', 'S5')
         self.assertEqual(code, 0, out)
 
-        # S6：没 build 不过；build 后通过，next 变 done，报告说全部完成
+        # S6 requires current build and current semantic evidence, independently of historical stages.
         code, out = run_stage(self.doc, '--done', 'S6')
         self.assertEqual(code, 1)
         self.assertIn('build-manifest', out)
+        with contextlib.redirect_stdout(io.StringIO()):
+            maintenance.build(self.doc)
+        code, out = run_stage(self.doc, '--done', 'S6')
+        self.assertEqual(code, 1, out)
+        self.assertIn('CONTRACT_REVIEW_REQUIRED', out)
+        _, checked = maintenance.state(self.doc)
+        hc.write_json(self.doc / '_run/task-reviews.json', {
+            tid: {'contractHash': contract['hash'], 'verdict': 'pass', 'evidence': ['Fixture: sources and task acceptance reviewed.']}
+            for tid, contract in checked['contracts'].items()})
         with contextlib.redirect_stdout(io.StringIO()):
             maintenance.build(self.doc)
         code, out = run_stage(self.doc, '--done', 'S6')
@@ -301,7 +329,7 @@ class StageWalkTests(StageBase):
 
 
 class StageS3GateTests(StageBase):
-    """S3 只出取值不出页面：11 节不许写目视确认闸门，文档目录与项目根下不许有 _preview/。"""
+    """S3 只出取值不出页面：11 节不许写目视确认闸门，文档目录下不许有 _preview/。"""
 
     def reach_s3(self):
         self.prepare_s1()
@@ -323,23 +351,23 @@ class StageS3GateTests(StageBase):
         self.assertEqual(code, 0, out)
 
     def test_preview_dir_fails_s3(self):
+        """只查文档根。项目根里的同名目录可能是用户自己的：关卡不管它，也不让人删任何东西。"""
         self.reach_s3()
-        root_preview = self.base / '_preview'
-        write(root_preview / 'run-deck.html', '<html></html>')
-        code, out = run_stage(self.doc, '--done', 'S3')
-        self.assertEqual(code, 1)
-        self.assertIn('_preview', out)
-        self.assertNotIn('S3', self.state()['stages'])
-        shutil.rmtree(root_preview)
+        user_dir = self.base / '_preview'
+        write(user_dir / 'run-deck.html', '<html></html>')
         docs_preview = self.doc / '_preview'
         write(docs_preview / 'index.html', '<html></html>')
         code, out = run_stage(self.doc, '--done', 'S3')
         self.assertEqual(code, 1)
-        self.assertIn('_preview', out)
+        self.assertIn('PREVIEW_DIR_PRESENT', out)
+        self.assertEqual(out.count('_preview'), 1)
+        self.assertNotIn('删掉', out)
+        self.assertNotIn('S3', self.state()['stages'])
         shutil.rmtree(docs_preview)
         code, out = run_stage(self.doc, '--done', 'S3')
         self.assertEqual(code, 0, out)
         self.assertEqual(self.state()['next'], 'S4')
+        self.assertTrue((user_dir / 'run-deck.html').is_file())
 
     def test_prompt_s3_forbids_page_files(self):
         code, out = run_stage(self.doc, '--prompt', 'S3')
@@ -374,8 +402,8 @@ class StageCommandTests(StageBase):
         code, out = run_stage(self.doc, '--prompt', 'S3')
         self.assertEqual(code, 0)
         self.assertTrue(out.startswith('/unattended-run S3 ' + self.doc.resolve().as_posix()), out)
-        self.assertIn('references/stages.md 的 S3 段', out)
-        self.assertIn('"' + self.doc.resolve().as_posix() + '/_run/stage.py"', out)
+        self.assertIn('references/stages.md的S3段', out)
+        self.assertIn('node "' + self.doc.resolve().as_posix() + '/_run/run.js" stage.py', out)
         self.assertIn('--done S3', out)
         self.assertNotIn('<在此粘贴用户原话>', out)
 
@@ -384,8 +412,12 @@ class StageCommandTests(StageBase):
         code, out = run_stage(missing, '--prompt', 'S1')
         self.assertEqual(code, 0)
         self.assertIn('/unattended-run S1 ' + missing.resolve().as_posix(), out)
-        self.assertIn('<在此粘贴用户原话>', out)
+        self.assertIn('PROJECT_ROOT_REQUIRED', out)
+        self.assertNotIn('<在此粘贴用户原话>', out)
+        code, out = run_stage(missing, '--prompt', 'S1', '--root', self.base)
+        self.assertEqual(code, 0)
         self.assertIn('install_project.py', out)
+        self.assertIn(self.base.resolve().as_posix(), out)
         self.assertEqual(run_stage(missing, '--prompt', 'S2')[0], 2)
         self.assertEqual(run_stage(missing)[0], 2)
         self.assertEqual(run_stage(missing, '--done', 'S1')[0], 2)
@@ -408,7 +440,7 @@ class StageCommandTests(StageBase):
         self.assertFalse((self.doc / '_run/stage.json').exists())
 
     def test_check_stale_prints_where_generation_stopped(self):
-        hc.write_json(self.doc / '_run/stage.json', {'schemaVersion': 1, 'next': 'S3', 'stages': {
+        hc.write_json(self.doc / '_run/stage.json', {'schemaVersion': 2, 'next': 'S3', 'stages': {
             'S1': {'done': '2026-09-18T00:00:00+00:00', 'sourceVersion': 'x'},
             'S2': {'done': '2026-09-18T00:00:00+00:00', 'sourceVersion': 'x'}}})
         cwd = os.getcwd()
@@ -416,17 +448,14 @@ class StageCommandTests(StageBase):
         self.addCleanup(os.chdir, cwd)
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
-            check_stale.main()
+            check_stale.main([str(self.doc)])
         out = buf.getvalue()
-        # 与同一脚本里 [文档维护] 行的写法一致：路径相对当前目录（Stop hook 在项目根跑）
-        rel = (Path('docs') / self.doc.name).as_posix()
-        self.assertIn('[文档生成] ' + str(Path('docs') / self.doc.name) + '：停在 S3，下一步 python "'
-                      + rel + '/_run/stage.py" "' + rel + '"', out)
-        hc.write_json(self.doc / '_run/stage.json', {'schemaVersion': 1, 'next': 'done', 'stages': {}})
+        self.assertIn('[文档生成] ' + str(self.doc.resolve()) + '：当前 S3', out)
+        hc.write_json(self.doc / '_run/stage.json', {'schemaVersion': 2, 'next': 'done', 'stages': {}})
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
-            check_stale.main()
-        self.assertNotIn('停在', buf.getvalue())
+            check_stale.main([str(self.doc)])
+        self.assertNotIn('[文档生成]', buf.getvalue())
 
 
 if __name__ == '__main__':

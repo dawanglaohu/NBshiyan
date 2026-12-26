@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "d15992bf0f40cdd47354954ef851f9f57ce6ac569c7b8494b809ea64b8ac2dc0",
+  "evidence": [
+    "接通唯一登录页和明确方式字段（M3-T6）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 3120e5b10b7e，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 src/components/layout/SiteFooter.tsx:42。"
+  ],
+  "recordId": "89c3b48bf8a751a2bc1875e2c19de0ca105b5ea0aafc8de84cbb7ff4781f0357",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M3-T6",
+  "verdict": "pass"
+}

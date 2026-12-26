@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "204765d29a45a72866a2dc4229133d06efd0efaf6b457868d101c14c3675d047",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:15 M1-T5 集成己方公司内容与选定图稿。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "图谱/任务/M1-T5.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+    "_run/task-bindings/M1-T5.json 的仓库、分支和 PR #474 已核对合并记录。原契约复核 6146fa285f90 的证据保存在 review-history。"
+  ],
+  "recordId": "58f2795c8f1d97afc576ed2cb185eb18cd89caf76cf80a86960f849a00a327f9",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M1-T5",
+  "verdict": "pass"
+}

@@ -303,1035 +303,1034 @@
     "verdict": "pass"
   },
   "M1-T1": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "d1d5799a9563d130557bc9bd812b3849dcee4689eac519f20e1d6a769606af6d",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "9b7e00df7f9224b999520ea5d17e696a28d7462f8107e4984ed4534adf587aa4",
     "evidence": [
-      "接入8个核心品牌变量及既有路径真实冒烟（M1-T1）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 7052fdcef318，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/styles/tokens.css:27。"
+      "04-执行/19-模块任务拆分.md:11 M1-T1 接入8个核心品牌变量及既有路径真实冒烟。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M1-T1.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M1-T1.json 的仓库、分支和 PR #393 已核对合并记录。原契约复核 d1d5799a9563 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M1-T2": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "c4b47b4175b0d03aec2f15209678928366ff463630781a16f85b6eba6cab36e6",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "b27762ed849ca2b192de4b6f79860dda07a85b7698e451382fc7743c9db75f36",
     "evidence": [
-      "导出新增领域共享schema与DTO（M1-T2）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 6e783e0635b2，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/lib/contracts/common.ts:3。"
+      "04-执行/19-模块任务拆分.md:12 M1-T2 导出新增领域共享schema与DTO。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M1-T2.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M1-T2.json 的仓库、分支和 PR #396 已核对合并记录。原契约复核 c4b47b4175b0 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M1-T3": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "c7289f3028d6ac61aa059c9613a8839f1522ab99f3df7d626cf9e6e70838592d",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "57b522ddcbdefe0b66efc3842f43e4776915dc0872b8728bd5edf6a54228cab1",
     "evidence": [
-      "制作JPG换标及视频海报发布副本（M1-T3）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对应实现或验收位置 docs/brand-media/static/selected_release_checks.py:1。",
-      "核对支持路径迁移。公开城市 GIF 依选定记录逐字节验 SHA，预览 GIF 仍只从归档校验；docs/brand-media/static/selected_release_checks.py:31、docs/acceptance/visitor-media/verify-sources.py:193。素材核验通过，releaseAllowed=true。"
+      "04-执行/19-模块任务拆分.md:13 M1-T3 制作JPG换标及视频海报发布副本。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M1-T3.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M1-T3.json 的仓库、分支和 PR #397 已核对合并记录。原契约复核 c7289f3028d6 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M1-T4": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "dd8417c33ee60042c18236c59ea181f751bd4005200e2aef9c13cfa4a60c0996",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "014190df50825fffab83349a05c35529be538c36de8060a8fa79760f74b99077",
     "evidence": [
-      "接入首页城市与生产视频轮播（M1-T4）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对应实现或验收位置 src/lib/navigation/routes.ts:2。",
-      "核对 19 节任务与 E-21–E-25。e2e/home-media.spec.ts:119 在媒体响应未返回时验证城市仍可见；e2e/home-media.spec.ts:151 验证减少动态和省流量时城市像素真实变化、720p 视频播放、过渡时长为零。检查离屏卸载、恢复、出错下一轮重试和无手动控件。"
+      "04-执行/19-模块任务拆分.md:14 M1-T4 接入首页城市与生产视频轮播。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M1-T4.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M1-T4.json 的仓库、分支和 PR #406 已核对合并记录。原契约复核 dd8417c33ee6 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:16.222088+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M1-T5": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "6146fa285f903f0baf239aec9048c94acb734456bb9f458156bc45bc92c7901b",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "204765d29a45a72866a2dc4229133d06efd0efaf6b457868d101c14c3675d047",
     "evidence": [
-      "集成己方公司内容与选定图稿（M1-T5）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 c3b352c8d84c，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 scripts/export-company-plate.mjs:17。"
+      "04-执行/19-模块任务拆分.md:15 M1-T5 集成己方公司内容与选定图稿。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M1-T5.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M1-T5.json 的仓库、分支和 PR #474 已核对合并记录。原契约复核 6146fa285f90 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M1-T6": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "d3e858d1d475c2e8fa17b8ff84ac5fb669ca7a7ece58893d754b311440695d1c",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "2a83f2ea5344a09a83d0f58b336de5d47120f86698c2b1f763452a8f64455e30",
     "evidence": [
-      "核验已确认GIF及发布媒体集合（M1-T6）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 3fd4f6e208d1，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 docs/brand-media/animation/verify-media-integrity.py:1。",
-      "docs/acceptance/visitor-media/verify-sources.py:193 保留两个归档 GIF 的顺序、时序、品牌发布集合及同尺寸静帧核验，公开原尺寸 GIF 与已确认来源一致。"
+      "04-执行/19-模块任务拆分.md:16 M1-T6 核验已确认GIF及发布媒体集合。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M1-T6.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M1-T6.json 的仓库、分支和 PR #410 已核对合并记录。原契约复核 d3e858d1d475 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M1-T7": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "7d45487a639d773bb5416b9770318709fa6ad461078aae6962fbd2d5fa95145d",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "d92f506864fef2ee0b73f3715aa919140791d5ca273b9aef3804a8cf949aa905",
     "evidence": [
-      "补齐共享视觉变量与原生UI包装（M1-T7）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 3b0782100826，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/styles/tokens.css:24。"
+      "04-执行/19-模块任务拆分.md:17 M1-T7 补齐共享视觉变量与原生UI包装。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M1-T7.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M1-T7.json 的仓库、分支和 PR #395 已核对合并记录。原契约复核 7d45487a639d 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M1-T8": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "e960b521ddf2c2e85f2fe67f13019097574176d526a8dd2b38f79c9a09b345fb",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "00e6d2d708e3c1ccb7ef158b597b91f865b41c9c5917a07af56c69c814dad80f",
     "evidence": [
-      "接通统一fetch取消与错误适配（M1-T8）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 a5b20e178344，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/lib/client/api.ts:24。"
+      "04-执行/19-模块任务拆分.md:18 M1-T8 接通统一fetch取消与错误适配。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M1-T8.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M1-T8.json 的仓库、分支和 PR #399 已核对合并记录。原契约复核 e960b521ddf2 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M1-T9": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "f2ff53475cdbf6de5fa392ff8986c6dd809e668cebe3ddfff164df344bfdfa44",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "a356fb7eea77dc9966b8054fe3df117c152c6579d770ebcb7d7ab287a6b664c3",
     "evidence": [
-      "复用已确认素材交付公司图稿工程（M1-T9）：核对共享源差异 01、04、05、11、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 56afbd19260f，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 docs/brand-content/source/verify_company_visuals.py:36。"
+      "04-执行/19-模块任务拆分.md:19 M1-T9 复用已确认素材交付公司图稿工程。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M1-T9.md 对照补丁 inquiry-chat-20261226，引用的 01、11、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M1-T9.json 的仓库、分支和 PR #405 已核对合并记录。原契约复核 f2ff53475cdb 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M2-T1": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "cc75bbc6ddf09ec80e036794d412e52aca1623d6bdf5a2d163a85df2f8b37d4d",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "4063295c5d2030d56115427cc84df02ef8df94913fc8fda2559fbd92c73a22a1",
     "evidence": [
-      "扩展产品卡视口与精简信息区（M2-T1）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 855e6188f95f，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/lib/seo/mock.ts:25。"
+      "04-执行/19-模块任务拆分.md:20 M2-T1 扩展产品卡视口与精简信息区。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M2-T1.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M2-T1.json 的仓库、分支和 PR #476 已核对合并记录。原契约复核 cc75bbc6ddf0 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M2-T2": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "55f33f3faefafab9762b27bde586b8f46d6d14f386008f0781fab42b6939a63c",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "b58ce384a474900fd69b750d1dffea7bb48925c562c09a8cf9b2524f0ffad603",
     "evidence": [
-      "修正模型直接拖动与滚轮焦点（M2-T2）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 8d5988628f10，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/lib/three/model-pointer.ts:43。"
+      "04-执行/19-模块任务拆分.md:21 M2-T2 修正模型直接拖动与滚轮焦点。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M2-T2.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M2-T2.json 的仓库、分支和 PR #504 已核对合并记录。原契约复核 55f33f3faefa 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M2-T3": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "690e712f6ab0671b8494f4f4b255ef2fee766f6dc874a2dc6f5e781b0db35996",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "f019e873500a3b03ceb327d634e5bd364d0fb4caa8250aee85e46b79b9c74a86",
     "evidence": [
-      "接通模型键盘触屏与复位控件（M2-T3）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 fa277dc926fd，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/lib/three/model-accessibility.ts:24。"
+      "04-执行/19-模块任务拆分.md:22 M2-T3 接通模型键盘触屏与复位控件。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M2-T3.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M2-T3.json 的仓库、分支和 PR #510 已核对合并记录。原契约复核 690e712f6ab0 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M2-T4": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "ac26c2d3ab5e5281b5c21d674c221ea16418d6273e65a64a99a908da274da4cb",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "b0693f5deac3240a0076869c4df5d0d1eaaad1b7c52f9403d2c7cdc112763650",
     "evidence": [
-      "定义模型分析事件生命周期纯规则（M2-T4）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 8e2d6eec8bad，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/lib/analytics/model-events.ts:77。"
+      "04-执行/19-模块任务拆分.md:23 M2-T4 定义模型分析事件生命周期纯规则。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M2-T4.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M2-T4.json 的仓库、分支和 PR #400 已核对合并记录。原契约复核 ac26c2d3ab5e 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M2-T5": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "050e2a7d8aef680bca8e70c9852ec78a318ea4fb836791af990f9bfeb731b7e7",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "bc149ee83aea19d51a696164be1fef1e367cfdfd13729a3aaa9bc2559887ca23",
     "evidence": [
-      "连接产品上下文到既有询盘表单（M2-T5）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 68701aa0e8e5，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/components/quote/InquireProductLink.tsx:8。"
+      "04-执行/19-模块任务拆分.md:24 M2-T5 连接产品上下文到既有询盘表单。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "src/components/quote/InquireProductLink.tsx:11 产品卡传入已发布的 product，联系页先显示聊天并保留邮件报价预填和真实提交。 验收路径见 e2e/product-inquiry.spec.ts。",
+      "_run/task-bindings/M2-T5.json 的仓库、分支和 PR #552 已核对合并记录。原契约复核 050e2a7d8aef 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M2-T6": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "9051f3f2c5f691f8e3ed78f952147bae1d560142a0820e064eeee6f545e7a911",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "abac1917c503d2ae87492c888f4fbda9429ea9923961bde956abd5d4a87c93bd",
     "evidence": [
-      "接通真实模型失败与海报回退（M2-T6）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 7d3808b250e5，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/lib/three/model-fallback.ts:15。"
+      "04-执行/19-模块任务拆分.md:25 M2-T6 接通真实模型失败与海报回退。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M2-T6.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M2-T6.json 的仓库、分支和 PR #540 已核对合并记录。原契约复核 9051f3f2c5f6 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M2-T7": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "bfab9de53d544cf0e5636794b9ac3f174766f3d6940113149fc59825e1232b04",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "b12ee517ab17e0d3406873e7c1a5dfb45e5c5b5508d9ae11b1bf0c71f33fa8b5",
     "evidence": [
-      "把真实GLB生命周期接入分析采集（M2-T7）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 0b6f781d3f7f，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/components/analytics/model-events-producer.ts:114。"
+      "04-执行/19-模块任务拆分.md:26 M2-T7 把真实GLB生命周期接入分析采集。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M2-T7.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M2-T7.json 的仓库、分支和 PR #546 已核对合并记录。原契约复核 bfab9de53d54 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M2-T8": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "0e35c424d6efd5c2556ce736cc4188e41e04fe2700033403c81d60744e5c4d4e",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "501e72052a1ba1005b2e2ef92efaefa7098c21ebbd4f142cbe725b6f4340fb2f",
     "evidence": [
-      "贯通产品咨询与人工收件回复（M2-T8）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 e178b9b5cea9，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/app/[locale]/products/page.tsx:62。"
+      "04-执行/19-模块任务拆分.md:27 M2-T8 贯通产品咨询与人工收件回复。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "src/components/chat/ProductChatEntry.tsx:65 产品浮窗保留所选产品与当前草稿，人工回复和丢回执重试均指向原会话。 验收路径见 e2e/product-contact.spec.ts。",
+      "_run/task-bindings/M2-T8.json 的仓库、分支和 PR #594 已核对合并记录。原契约复核 0e35c424d6ef 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T1": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "bc9f998cd216010c1f1b482888928be79044238597afbbfbef7a1a0c04914ee1",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "cadb2b07bcbbb8e0dbb840a653390eba0723e7edcc97241437cb0212f3c3578f",
     "evidence": [
-      "将真实Auth.js会话绑定当前设备与权限（M3-T1）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 78ca99f44f91，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 prisma/schema.prisma:75。"
+      "04-执行/19-模块任务拆分.md:28 M3-T1 将真实Auth.js会话绑定当前设备与权限。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M3-T1.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M3-T1.json 的仓库、分支和 PR #408 已核对合并记录。原契约复核 bc9f998cd216 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T10": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "930f7b95b0ca743770ceaa0f51e238ca82cb1b87460471f072eb9ebafcf8a56a",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "9d2384b84d8e1e8d276d4d88f057cd858e785777092bb3544b0458ff0891e199",
     "evidence": [
-      "接通首次绑定表单与一次展示材料（M3-T10）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 adf2ff112520，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/components/layout/SiteFooter.tsx:42。"
+      "04-执行/19-模块任务拆分.md:37 M3-T10 接通首次绑定表单与一次展示材料。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M3-T10.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M3-T10.json 的仓库、分支和 PR #588 已核对合并记录。原契约复核 930f7b95b0ca 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T11": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "96f44509d87f494e17d92b18d3044fb2e6f48287568c8aeb5d3e2d8f20dff2bf",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "b012ba0e7b6ce237244beb8d6a7b387aec2a044940ff506543ce91c88ab2b38f",
     "evidence": [
-      "接通独立恢复及受限重绑向导（M3-T11）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 57b88c74403f，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/components/admin/auth/LoginForm.tsx:485。"
+      "04-执行/19-模块任务拆分.md:38 M3-T11 接通独立恢复及受限重绑向导。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M3-T11.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M3-T11.json 的仓库、分支和 PR #590 已核对合并记录。原契约复核 96f44509d87f 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T12": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "182ed235ea91e218149bff04f0f9d06896dae35ca8f7cb3e7185b2421fbc081a",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "5b7bd15c503f6ee9fa496a75cb2691630080809df739ba73cfebc892539dc0dd",
     "evidence": [
-      "接通个人安全页与共享新鲜验证对话框（M3-T12）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 8c57ea8d42a4，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/components/admin/AdminShell.tsx:148。"
+      "04-执行/19-模块任务拆分.md:39 M3-T12 接通个人安全页与共享新鲜验证对话框。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M3-T12.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M3-T12.json 的仓库、分支和 PR #595 已核对合并记录。原契约复核 182ed235ea91 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T13": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "e5638410bfe9ce769df287abcb50150da9eaec5103e930e0a1bab2f7e77508f9",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "92b528cf75cb9de99434a5611283c725d9413649e27dbb5e61ae62a610fce89d",
     "evidence": [
-      "接通退出全部设备确认与结果核实（M3-T13）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 2421c99c90bc，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/components/admin/account/DevicesContainer.tsx:110。"
+      "04-执行/19-模块任务拆分.md:40 M3-T13 接通退出全部设备确认与结果核实。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M3-T13.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M3-T13.json 的仓库、分支和 PR #601 已核对合并记录。原契约复核 e5638410bfe9 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T14": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "31786c537a2acfcf05df92b6d90eeb81d167620dd2d3813b2b369a1e4952cdaf",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "d694f3c89f43300b79093182b5e2479be57babdeee44eebc937a34b7b2505e35",
     "evidence": [
-      "接通新API配置、错误映射与脱敏计数（M3-T14）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 9519e5ccff35，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 prisma/schema.prisma:402。"
+      "04-执行/19-模块任务拆分.md:41 M3-T14 接通新API配置、错误映射与脱敏计数。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M3-T14.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M3-T14.json 的仓库、分支和 PR #403 已核对合并记录。原契约复核 31786c537a2a 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T15": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "f25ee796e0ede58faa7c3593171f419757ac7c4fe183af730a0f882798312ec4",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "e149a0fa8a28c08b35c8bdd400e8d89345f5b650ca1568851f30734b14337909",
     "evidence": [
-      "通过真实活动写回会话期限并验证四条Auth.js路径（M3-T15）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 102242231db3，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/app/api/admin/account/session/activity/route.ts:6。"
+      "04-执行/19-模块任务拆分.md:42 M3-T15 通过真实活动写回会话期限并验证四条Auth.js路径。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M3-T15.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M3-T15.json 的仓库、分支和 PR #482 已核对合并记录。原契约复核 f25ee796e0ed 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T16": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "30c0a0ec9e24a8fcaab7efb977090b3ef51c863cc8bc7433238eaac39b51f2ce",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "76f9769aadd601360c916096ed72dbc1c9d93b64e14ef75080e6312e90d7fe44",
     "evidence": [
-      "原子切换本人登录方式与密码（M3-T16）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 9b2edc6cc569，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/lib/server/admin/account-repo.ts:42。"
+      "04-执行/19-模块任务拆分.md:43 M3-T16 原子切换本人登录方式与密码。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M3-T16.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M3-T16.json 的仓库、分支和 PR #517 已核对合并记录。原契约复核 30c0a0ec9e24 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T17": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "69e3b53e43cf0b077798d1281300fb08a3c846c1ab7fdcdc3b21c3aab881f7e7",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "9bcefd5177d0557073dd1dba26de694368d8bb12bb0ef5a6e7167bd13f28921a",
     "evidence": [
-      "提供本人设备列表及目标撤销API（M3-T17）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 3ef34bc415f5，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/lib/server/admin/device-repo.ts:45。"
+      "04-执行/19-模块任务拆分.md:44 M3-T17 提供本人设备列表及目标撤销API。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M3-T17.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M3-T17.json 的仓库、分支和 PR #530 已核对合并记录。原契约复核 69e3b53e43cf 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T18": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "a4c09a8320ed281cddd793c817ab32e1535fdf5d1f6a34cd76e3c46b7ff0aa96",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "d3ffaeb962182158bb527361975e5ad10a22df75aff961e94518e1b57d44a409",
     "evidence": [
-      "提供受OS权限保护的本地恢复预授权CLI（M3-T18）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 381b50f7eb02，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 scripts/admin-authorize-recovery.mjs:23。"
+      "04-执行/19-模块任务拆分.md:45 M3-T18 提供受OS权限保护的本地恢复预授权CLI。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M3-T18.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M3-T18.json 的仓库、分支和 PR #521 已核对合并记录。原契约复核 a4c09a8320ed 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T19": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "2d55ec9a5a61d76b543179cffff977d263bec12b79a38498244bfd13af2db427",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "8b09294f552d12234646a4ae1fdc773700a3c384e75fdb966b5754d892887cda",
     "evidence": [
-      "原子核销恢复码或permit为受限会话（M3-T19）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 f4ee3fbcfcd6，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 prisma/schema.prisma:92。"
+      "04-执行/19-模块任务拆分.md:46 M3-T19 原子核销恢复码或permit为受限会话。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M3-T19.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M3-T19.json 的仓库、分支和 PR #513 已核对合并记录。原契约复核 2d55ec9a5a61 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T2": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "5ff90ac2a458970a59a7239ba44a4f3e28df9f15b7dac9a9d2c598cb3d751abb",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "156935e6bfeacd3062e54f99415c6c7ffe9b9492d06ea86ed65f878221dac3c9",
     "evidence": [
-      "校验登录方式并原子核销当前验证器时间步（M3-T2）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 e8c2062ed32c，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/auth.ts:21。"
+      "04-执行/19-模块任务拆分.md:29 M3-T2 校验登录方式并原子核销当前验证器时间步。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M3-T2.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M3-T2.json 的仓库、分支和 PR #478 已核对合并记录。原契约复核 5ff90ac2a458 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T20": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "7475f28f5ff64281058c680cb6df9ed241fb759bac90847093c5a85340139b7d",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "4454fd44d9fbb13e47d766f53f5b7d77415476af0d99e834ae13d93e3eca15df",
     "evidence": [
-      "将本人换验证器接入受限重绑（M3-T20）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 29d324c6ab44，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/app/api/admin/account/2fa/reset/route.ts:22。"
+      "04-执行/19-模块任务拆分.md:47 M3-T20 将本人换验证器接入受限重绑。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M3-T20.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M3-T20.json 的仓库、分支和 PR #558 已核对合并记录。原契约复核 7475f28f5ff6 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T21": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "a8ea8793862b63fa49d4f252826d88e5bce2d37638555e106faaf15a80caa5e7",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "730abd8012193cc21a6f5af78e2a78b7f43ed1ec453e9a90bf906f69f647b525",
     "evidence": [
-      "迁移原询盘列表、详情与往来邮件视觉（M3-T21）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 6005bdfa1fdd，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/components/admin/InquiryDetail.tsx:83。"
+      "04-执行/19-模块任务拆分.md:48 M3-T21 迁移原询盘列表、详情与往来邮件视觉。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "src/components/admin/InquiryList.tsx:46 历史询盘按原权限检索和回复邮件，清除筛选后仍在历史页。 验收路径见 e2e/admin-legacy-inquiries-visual.spec.ts。",
+      "_run/task-bindings/M3-T21.json 的仓库、分支和 PR #532 已核对合并记录。原契约复核 a8ea8793862b 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T22": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "3456c79088d2892da732b1fd7dfd7ea2a7f342dff490755c238644d25b85990d",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "522353a7dff4b3e29386a887683367b8ccb90363c9ab0c96f5c237d4b381da0c",
     "evidence": [
-      "迁移未归类邮件样式并保持关闭门禁（M3-T22）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 85ef679ac241，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/components/admin/mail/UnassignedInbox.tsx:12。"
+      "04-执行/19-模块任务拆分.md:49 M3-T22 迁移未归类邮件样式并保持关闭门禁。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M3-T22.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M3-T22.json 的仓库、分支和 PR #538 已核对合并记录。原契约复核 3456c79088d2 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T23": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "b6b06766a47adb0dd3c64a6baa80dbc16891ad4954e9b1bf3737c4644d5534d4",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "6393c51b5464eec595da407cf2a290636b12789ec9638699de52ca1e4283c290",
     "evidence": [
-      "迁移既有模型上传和预览工作流视觉（M3-T23）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 d94b8ac031db，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/components/admin/models/ModelUpload.tsx:34。"
+      "04-执行/19-模块任务拆分.md:50 M3-T23 迁移既有模型上传和预览工作流视觉。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M3-T23.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M3-T23.json 的仓库、分支和 PR #531 已核对合并记录。原契约复核 b6b06766a47a 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T24": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "b4ace669b01c676ba2594bc5d1e710c3617a432d02b41d61b44ca99490a922f7",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "5e6f2f35d16e710f2e02ad2b82ae3a2a2f868edca5714f27103b26216b05194e",
     "evidence": [
-      "迁移规格列表及品类编辑器视觉（M3-T24）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 be28f8008909，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/components/admin/specs/specs.css:43。"
+      "04-执行/19-模块任务拆分.md:51 M3-T24 迁移规格列表及品类编辑器视觉。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M3-T24.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M3-T24.json 的仓库、分支和 PR #533 已核对合并记录。原契约复核 b4ace669b01c 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T25": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "ef408a2bd1ee4adff77bd994be4e04d7b71fd7c54e888a0c3c0390aa4a721fc1",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "a1c78ffe21e02234c7e7816a6d07f26474c824daabf79c8a11f01a8f7d9c85cb",
     "evidence": [
-      "统一既有站点设置和账号表完整视觉（M3-T25）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 549a440cdc5f，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/components/admin/settings/SettingsSections.tsx:11。"
+      "04-执行/19-模块任务拆分.md:52 M3-T25 统一既有站点设置和账号表完整视觉。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M3-T25.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M3-T25.json 的仓库、分支和 PR #604 已核对合并记录。原契约复核 ef408a2bd1ee 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T3": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "084adfcaf9184471a0e0959199d3a11600abab0788ff4b8eaafae39db95ca992",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "c72cd62509aef6adf143827d5c0c183f105fe95c4a68374f2710cb30fdd8390e",
     "evidence": [
-      "签发一次性新鲜本人授权（M3-T3）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 036dac9ef677，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 prisma/schema.prisma:145。"
+      "04-执行/19-模块任务拆分.md:30 M3-T3 签发一次性新鲜本人授权。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M3-T3.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M3-T3.json 的仓库、分支和 PR #503 已核对合并记录。原契约复核 084adfcaf918 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T4": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "c958da10f159458473a365978526403738b4f5ff0425cf49dff355bbdd36f574",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "313d1d78fd7cf0f62da0ad78fa6723d3e3365dd7548c470b5c7fa8847cf7ae1e",
     "evidence": [
-      "签发管理员目标恢复permit（M3-T4）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 fcc2758139ce，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 prisma/schema.prisma:90。"
+      "04-执行/19-模块任务拆分.md:31 M3-T4 签发管理员目标恢复permit。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M3-T4.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M3-T4.json 的仓库、分支和 PR #512 已核对合并记录。原契约复核 c958da10f159 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T5": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "c577f679f268b4f884466b3e921064d1f54f0d7aad3f4f1066ce3c1473444f86",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "1222964f95f559d1a78498da6f48fc5ff1355ef2ecadbe347e2cb1b359b7009e",
     "evidence": [
-      "接通受限重入绑定与最终一次确认（M3-T5）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 5491580a60de，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/lib/server/admin/recovery-enrollment.ts:63。"
+      "04-执行/19-模块任务拆分.md:32 M3-T5 接通受限重入绑定与最终一次确认。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M3-T5.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M3-T5.json 的仓库、分支和 PR #547 已核对合并记录。原契约复核 c577f679f268 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T6": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "d15992bf0f40cdd47354954ef851f9f57ce6ac569c7b8494b809ea64b8ac2dc0",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "ea694b691b7c4a40e909062810ba35623ec4e96c44a16846e52d530df89acb82",
     "evidence": [
-      "接通唯一登录页和明确方式字段（M3-T6）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 3120e5b10b7e，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/components/layout/SiteFooter.tsx:42。"
+      "04-执行/19-模块任务拆分.md:33 M3-T6 接通唯一登录页和明确方式字段。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M3-T6.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M3-T6.json 的仓库、分支和 PR #582 已核对合并记录。原契约复核 d15992bf0f40 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T7": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "605797a53b9bf0ef77f33b4f1c3454a55abaa085663eadc2b9c5d76357bd5817",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "944f9d9f6d658a61627b068165adb75bf6346f868cb4c5c0e5bbb6b680b4e2e6",
     "evidence": [
-      "统一后台外壳并只上报真实活动（M3-T7）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 9402efd551b3，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/lib/client/account.ts:28。"
+      "04-执行/19-模块任务拆分.md:34 M3-T7 统一后台外壳并只上报真实活动。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M3-T7.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M3-T7.json 的仓库、分支和 PR #526 已核对合并记录。原契约复核 605797a53b9b 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T8": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "afdde49e6710a1df9b5bad1a8a5c77f1c711b2fa4aa618017af1bd7e3889483c",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "3030b8d5975c3a4bfca159e0efe60f0d755c9db040735dca9cdca6548b99e972",
     "evidence": [
-      "显示本人设备并退出指定设备（M3-T8）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 bb2027cf1e5d，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/app/admin/account/page.tsx:22。"
+      "04-执行/19-模块任务拆分.md:35 M3-T8 显示本人设备并退出指定设备。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M3-T8.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M3-T8.json 的仓库、分支和 PR #599 已核对合并记录。原契约复核 afdde49e6710 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M3-T9": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "b131f9eca51f1c03e2bb288f64a885c5652699966228d1468439dee13ee89e33",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "da407c2be81419aadd74403f4eaac06399898bf3aead1aa7e1b63072e07b806d",
     "evidence": [
-      "在账号行复用验证对话框授权恢复（M3-T9）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 8f105f43b20c，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/components/admin/AdminShell.tsx:25。"
+      "04-执行/19-模块任务拆分.md:36 M3-T9 在账号行复用验证对话框授权恢复。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M3-T9.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M3-T9.json 的仓库、分支和 PR #600 已核对合并记录。原契约复核 b131f9eca51f 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M4-T1": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "c2cf0241ed135ba7d573819bc0dee4c0745100ea685e7b5770bb729effa94b68",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "d38ac92341e2908c483b68d52d9f5d1db327aeec33c0067daffb8da3ebf97fbd",
     "evidence": [
-      "原子保存咨询首消息及唯一通知出箱（M4-T1）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 d907c4537a46，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 prisma/schema.prisma:662。"
+      "04-执行/19-模块任务拆分.md:53 M4-T1 原子保存咨询首消息及唯一通知出箱。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M4-T1.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M4-T1.json 的仓库、分支和 PR #544 已核对合并记录。原契约复核 c2cf0241ed13 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M4-T10": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "a271fc30a32bf611bde178572689c93e50044368daa9ead3e135b5b5c00a862b",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "20a9cd01568909e6aca1c643f386d33cbe9783d887c0838fd4f3c9bb690a20b6",
     "evidence": [
-      "幂等追加访客消息并更新咨询保留期限（M4-T10）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 c2d0bee63283，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/app/api/chat/conversations/[id]/messages/route.ts:22。"
+      "04-执行/19-模块任务拆分.md:62 M4-T10 幂等追加访客消息并更新咨询保留期限。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M4-T10.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M4-T10.json 的仓库、分支和 PR #566 已核对合并记录。原契约复核 a271fc30a32b 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M4-T11": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "b80994584fd521e6256d3547d292b49fb24c19451d2339cca428fe2ef8a2f8a8",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "75e985da1f1cb284c710122c6d8642625696f8a5577cdf26d949e9426db0062d",
     "evidence": [
-      "保存真实人工回复并关闭咨询（M4-T11）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 388fd8b5f9a3，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/app/api/admin/chat/conversations/[id]/messages/route.ts:8。"
+      "04-执行/19-模块任务拆分.md:63 M4-T11 保存真实人工回复并关闭咨询。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M4-T11.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M4-T11.json 的仓库、分支和 PR #570 已核对合并记录。原契约复核 b80994584fd5 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M4-T12": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "2c5cbb059f9c6489ef903a4d11c072d264bcf3c48e13c30c234398b284537b4a",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "e2de531d3f8b05a428526adf689c0af24cd8b8eb76e8acfd75aaf6674b12e871",
     "evidence": [
-      "注册既有邮件队列真实POST调度（M4-T12）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 095fc8a8801e，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/app/api/admin/cron/mail-queue/route.ts:15。"
+      "04-执行/19-模块任务拆分.md:64 M4-T12 注册既有邮件队列真实POST调度。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M4-T12.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M4-T12.json 的仓库、分支和 PR #551 已核对合并记录。原契约复核 2c5cbb059f9c 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M4-T13": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "048e8103706056418f296fc85cca80a83bd29cab69579fc83d9912057a6fbc06",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "9216637babf0196384ba41cd09acf1624ed30c2d735fdb236c7ce5727051ba2b",
     "evidence": [
-      "在隔离授权策略下原子匿名化过期咨询（M4-T13）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 21b98a13c313，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/lib/server/composition.ts:348。"
+      "04-执行/19-模块任务拆分.md:65 M4-T13 在隔离授权策略下原子匿名化过期咨询。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M4-T13.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M4-T13.json 的仓库、分支和 PR #583 已核对合并记录。原契约复核 048e81037060 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M4-T14": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "e6fd120c27da0f49a5f5febd7ae02804578b925f122f133453315a196db8386e",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "a15817deb69b4a483f7e635a4d020908bc06a4e88794639215c7aaac8ec79073",
     "evidence": [
-      "在真实双端会话接通人工回复与关闭（M4-T14）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 63b91b206e3e，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/app/admin/chat/[id]/page.tsx:15。"
+      "04-执行/19-模块任务拆分.md:66 M4-T14 在真实双端会话接通人工回复与关闭。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "src/components/admin/chat/OperatorReplyComposer.tsx:61 ADMIN 和 SALES 选中会话后在线回复，访客读取同一条消息。两人同时关闭时检查版本。 验收路径见 e2e/chat-human-roundtrip.spec.ts。",
+      "_run/task-bindings/M4-T14.json 的仓库、分支和 PR #592 已核对合并记录。原契约复核 e6fd120c27da 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:52:28.881514+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M4-T15": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "d30d7c69268b59b15e34e1110aed8257a6ea01fc391d64f77c306bf60d2eedcf",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "4dab3a532fbe8ab8cf69018273e592f060d0799b2b6318c1d92e8c8b6a2cf76f",
     "evidence": [
-      "移除Tawk接线并说明必要人工咨询（M4-T15）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 099cb3b3d2cd，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 security-headers.ts:7。"
+      "04-执行/19-模块任务拆分.md:67 M4-T15 移除Tawk接线并说明必要人工咨询。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "src/components/chat/ContactChatEntry.tsx:122 全站悬浮入口和联系页共用第一方聊天，拒绝分析仍可联系。 验收路径见 e2e/chat-consent-migration.spec.ts。",
+      "_run/task-bindings/M4-T15.json 的仓库、分支和 PR #460 已核对合并记录。原契约复核 d30d7c69268b 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M4-T2": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "409a625aa597a04462cc8a4042be54269138527c7718e9a57f2c3d77dd96a9f5",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "0956435d53932e7bfbf8caca2f03318e32561ad8a59087d08487a211138a2ee0",
     "evidence": [
-      "读取访客消息页并单调推进读位置（M4-T2）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 7dcd1c213dc0，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/app/api/chat/conversations/[id]/route.ts:35。"
+      "04-执行/19-模块任务拆分.md:54 M4-T2 读取访客消息页并单调推进读位置。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M4-T2.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M4-T2.json 的仓库、分支和 PR #557 已核对合并记录。原契约复核 409a625aa597 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M4-T3": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "86ed0ecbbca6a9743d29a1e9606e0c2fab9223727c8fc686d008d5b77cf15b5b",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "054ee22b30f54ef12350624651ec1569477f15a3046b4bb7f391c84f14d412ed",
     "evidence": [
-      "查询当前授权运营的收件箱及读状态（M4-T3）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 f3a068e7c338，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/app/api/admin/chat/conversations/route.ts:9。"
+      "04-执行/19-模块任务拆分.md:55 M4-T3 查询当前授权运营的收件箱及读状态。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M4-T3.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M4-T3.json 的仓库、分支和 PR #567 已核对合并记录。原契约复核 86ed0ecbbca6 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M4-T4": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "a25b7f0979e165a2883e775c948abad377b1a17d59efec8769fef601d568f655",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "f0171f8267b9d53dce3eadf6ff44518f3af570f62765217cfa84e86dad5eee6f",
     "evidence": [
-      "消费持久聊天通知并注册每分钟作业（M4-T4）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 aa0fc3c824dc，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/app/api/admin/cron/operations/route.ts:15。"
+      "04-执行/19-模块任务拆分.md:56 M4-T4 消费持久聊天通知并注册每分钟作业。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M4-T4.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M4-T4.json 的仓库、分支和 PR #561 已核对合并记录。原契约复核 a25b7f0979e1 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M4-T5": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "c57b8579804f6cabf76a7fe6a4eec96ae744452aecd9bc6631442f69c340d5a4",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "9c5edc524f0d5e076368e0b97ea3be6291633040028f2a8762bfcd4d7f0f73b4",
     "evidence": [
-      "接通访客聊天打开与消息编辑器（M4-T5）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 bc450fa57fb6，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/app/[locale]/contact/page.tsx:26。"
+      "04-执行/19-模块任务拆分.md:57 M4-T5 接通访客聊天打开与消息编辑器。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "src/app/[locale]/contact/page.tsx:31 联系页无需填写联系方式即可发送，聊天不可用时邮件报价表单自动展开。 验收路径见 e2e/contact-chat-switch.spec.ts。",
+      "_run/task-bindings/M4-T5.json 的仓库、分支和 PR #571 已核对合并记录。原契约复核 c57b8579804f 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M4-T6": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "5779f05eb9bb7353eb0a69f584b8bf935c80caff229a49d92864c9db5802d94f",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "789150b37ff147c9fe6562fc6c34a83b7afca59795b42642c831afd0ddc4fa6b",
     "evidence": [
-      "接通运营收件箱和只读会话页（M4-T6）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 8478c3e65e93，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/lib/server/admin/layout-gate.ts:22。"
+      "04-执行/19-模块任务拆分.md:58 M4-T6 接通运营收件箱和只读会话页。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "src/app/admin/inquiries/page.tsx:27 在线客服从原询盘地址进入。会话选择、未读与历史筛选各有明确入口。 验收路径见 e2e/chat-operator-inbox.spec.ts。",
+      "_run/task-bindings/M4-T6.json 的仓库、分支和 PR #584 已核对合并记录。原契约复核 5779f05eb9bb 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M4-T7": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "eec0caad2923cfa90683244c5d2d8cc2c9ec6822b3b9a2f002283bd4f659f58c",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "b7ad280117c97e0c833b54c66bda6a85e33922e232ac027516f9345f7c2b895d",
     "evidence": [
-      "注册聊天保留候选与默认拒绝真实清理（M4-T7）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 4e3d32281beb，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/lib/server/config.ts:178。"
+      "04-执行/19-模块任务拆分.md:59 M4-T7 注册聊天保留候选与默认拒绝真实清理。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M4-T7.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M4-T7.json 的仓库、分支和 PR #572 已核对合并记录。原契约复核 eec0caad2923 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M4-T8": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "90731db6f46f112e427c74af16ce4c741db7ba8ecdc207e16ec78035b1a7baa8",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "f270048666b6f58484454d8ec694955b3fce5b0652bb6d335c71f826a7f817d8",
     "evidence": [
-      "建立主动联系才签发的必要cookie（M4-T8）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 903fe1a63385，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 prisma/schema.prisma:460。"
+      "04-执行/19-模块任务拆分.md:60 M4-T8 建立主动联系才签发的必要cookie。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M4-T8.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M4-T8.json 的仓库、分支和 PR #466 已核对合并记录。原契约复核 90731db6f46f 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M4-T9": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "7bb479c7a26d0e0df8e3f89b0d3e01f6fd16b7248e8f296bdedd0d2364300ca2",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "78631ad496ab1e0fd23a8a10ff86ab8c066170fffe271c6016c9c389aca10975",
     "evidence": [
-      "集成聊天轮询、断网重试与失权停止（M4-T9）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 671712420350，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/lib/client/chat-poller.ts:75。"
+      "04-执行/19-模块任务拆分.md:61 M4-T9 集成聊天轮询、断网重试与失权停止。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M4-T9.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M4-T9.json 的仓库、分支和 PR #575 已核对合并记录。原契约复核 7bb479c7a26d 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M5-T1": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "3b2bee79376ff00f0c2888dd1341f46d5cdd37dba581c395536e2fd4a9886467",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "ad01ed2d036af3f6099e9254c4cce2e4e2c2c7c854d94e35568a4c82a04860f9",
     "evidence": [
-      "建立JobState租约与代次仓储原语（M5-T1）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 66c67c252590，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 prisma/schema.prisma:415。"
+      "04-执行/19-模块任务拆分.md:68 M5-T1 建立JobState租约与代次仓储原语。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M5-T1.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M5-T1.json 的仓库、分支和 PR #404 已核对合并记录。原契约复核 3b2bee79376f 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M5-T10": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "8c724d46c9bd4ce6af8110cba40cd04a2bacceb95694174755fed63f6816ef4a",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "c62e1987593fe5c12e40c43f9758148bb4a56df49699d49b7f90ec500e7bfe59",
     "evidence": [
-      "呈现ADMIN时区表单与保存反馈（M5-T10）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 83f4f560208e，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/components/admin/AdminShell.tsx:21。"
+      "04-执行/19-模块任务拆分.md:77 M5-T10 呈现ADMIN时区表单与保存反馈。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M5-T10.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M5-T10.json 的仓库、分支和 PR #556 已核对合并记录。原契约复核 8c724d46c9bd 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M5-T11": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "eeef1b88d4bf92d28991cc9abdf44a9f8a170a01fe84ed5eaeab11f0f52898ed",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "9386dde50a0b321f3d31a39093869dd1b7e4bc188a7e41bf5776a8ed5b812e02",
     "evidence": [
-      "注册默认dry-run的分析保留任务（M5-T11）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 10e705866122，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/lib/server/analytics/retention.ts:63。"
+      "04-执行/19-模块任务拆分.md:78 M5-T11 注册默认dry-run的分析保留任务。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M5-T11.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M5-T11.json 的仓库、分支和 PR #545 已核对合并记录。原契约复核 eeef1b88d4bf 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M5-T12": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "1ff97ff4b781a6269560d570c9f8f0041396915338e0d4c79245f1e0a6985d84",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "372244bc6a214599a4c64c15d948b1958d5a92e95a12b84e4cd83295f854a25f",
     "evidence": [
-      "补齐13个自然月无身份日聚合的3D耗时、配对终态与日级独立访客（M5-T12）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 2181616c91ea，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 prisma/schema.prisma:767。"
+      "04-执行/19-模块任务拆分.md:79 M5-T12 补齐13个自然月无身份日聚合的3D耗时、配对终态与日级独立访客。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M5-T12.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M5-T12.json 的仓库、分支和 PR #559 已核对合并记录。原契约复核 1ff97ff4b781 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M5-T2": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "48105ffd1f70bcd36df297bdd0a73deb421e3f353f24a30e898dfe007c097edc",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "a5f17cc49da9e7d222192bf81cfde8fc50c367f8034806c6309d08f2e52ac8f4",
     "evidence": [
-      "接通服务端分析同意签名cookie（M5-T2）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 f9a9cb0e7e0f，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/app/api/analytics/consent/route.ts:5。"
+      "04-执行/19-模块任务拆分.md:69 M5-T2 接通服务端分析同意签名cookie。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M5-T2.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M5-T2.json 的仓库、分支和 PR #464 已核对合并记录。原契约复核 48105ffd1f70 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M5-T3": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "7ddf9eedd2d60949d8c69279930f1cee03b3ba3be69a94e6b54646c11c8fd7c1",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "3a91c0849739c711e3b9e8f795cd838be854089d4b7a8166c86bc739f62dcce2",
     "evidence": [
-      "以一致快照重算并原子替换日聚合（M5-T3）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 8f680ae9c1ac，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/lib/server/analytics/aggregate.ts:167。"
+      "04-执行/19-模块任务拆分.md:70 M5-T3 以一致快照重算并原子替换日聚合。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M5-T3.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M5-T3.json 的仓库、分支和 PR #520 已核对合并记录。原契约复核 7ddf9eedd2d6 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M5-T4": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "19e2a8351dc2096654ab43b38f11d42483a6ff242301738678c4d96dcbddccd0",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "9f6a961459317f57eb430ac1bcbcb862f6c0f769e205dbecae24c1dccfe3ef32",
     "evidence": [
-      "接通时区设置HTTP与重算范围查询（M5-T4）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 831678f1b3d7，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/app/api/admin/settings/analytics/route.ts:9。"
+      "04-执行/19-模块任务拆分.md:71 M5-T4 接通时区设置HTTP与重算范围查询。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M5-T4.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M5-T4.json 的仓库、分支和 PR #549 已核对合并记录。原契约复核 19e2a8351dc2 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M5-T5": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "8ea82b74e841703dff1328c1d37a583b88d0964fa4d8bc79652e8cf643a8f590",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "36834dfbafcc7d8c8b9575a827f3d9510aa5936861f387e3297a3170e60e69c3",
     "evidence": [
-      "实现分析保留候选与覆盖边界计划器（M5-T5）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 dbd06494068e，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/lib/server/analytics/retention-plan.ts:6。"
+      "04-执行/19-模块任务拆分.md:72 M5-T5 实现分析保留候选与覆盖边界计划器。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M5-T5.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M5-T5.json 的仓库、分支和 PR #539 已核对合并记录。原契约复核 8ea82b74e841 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M5-T6": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "154a1456c6197ec7422b5a74b4e2750aa04217410c6091677383350134fa1db6",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "8144a37c7e9bb185a8d582201920afcd3a1ed045b6fe906f0cdac9bfb88ac7c7",
     "evidence": [
-      "持久化严格白名单分析事件（M5-T6）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 783e753ef3d9，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 prisma/schema.prisma:460。"
+      "04-执行/19-模块任务拆分.md:73 M5-T6 持久化严格白名单分析事件。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M5-T6.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M5-T6.json 的仓库、分支和 PR #467 已核对合并记录。原契约复核 154a1456c619 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M5-T7": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "f9220aee8d650681bb11d8d2e621ae543327190630ae9cf6e6b389f76111a412",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "e42b8317868f09adbb0717666b7ffdf221f4c3e424d149f709b664c141e4719a",
     "evidence": [
-      "接通同意UI、页面事件与隐私说明（M5-T7）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 a9db96afd1de，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/lib/client/analytics.ts:47。"
+      "04-执行/19-模块任务拆分.md:74 M5-T7 接通同意UI、页面事件与隐私说明。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M5-T7.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M5-T7.json 的仓库、分支和 PR #473 已核对合并记录。原契约复核 f9220aee8d65 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M5-T8": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "b0fad21c340fe65d9d2b36d321f2b9ec6ed4e74f031ee4509de878c741139281",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "5e49602c535841147444d73afe405cc84dc022ff4e5bb4e27b537bfc07be71db",
     "evidence": [
-      "注册聚合作业并接通真实5分钟cron（M5-T8）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 9ada54d52436，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/lib/server/jobs/registry.ts:13。"
+      "04-执行/19-模块任务拆分.md:75 M5-T8 注册聚合作业并接通真实5分钟cron。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M5-T8.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M5-T8.json 的仓库、分支和 PR #541 已核对合并记录。原契约复核 b0fad21c340f 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M5-T9": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "2683021a6da08d202b63fbde0a81bf187da8507aa73f061f1de7ac463cdaea31",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "fc2bbd020dd71f51f5a17b7b86cb30b419ea666506ca39e015b9079699b90a7d",
     "evidence": [
-      "建立版本化IANA时区与自然日仓储规则（M5-T9）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 207b8f84f7e5，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/lib/analytics/day-boundaries.ts:4。"
+      "04-执行/19-模块任务拆分.md:76 M5-T9 建立版本化IANA时区与自然日仓储规则。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M5-T9.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M5-T9.json 的仓库、分支和 PR #463 已核对合并记录。原契约复核 2683021a6da0 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M6-T1": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "aa1d902d5be60d0b53b54c2056d0acdf4822ce89e1782edea4373ddb7751adb9",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "aacfa238730fd57811bfd74eaa05ff06143879a75fc5480af45ae2b20c146b27",
     "evidence": [
-      "定义统计查询范围与核心来源DTO（M6-T1）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 7f0aed46cfb1，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/lib/server/ops/stats-query.ts:54。"
+      "04-执行/19-模块任务拆分.md:80 M6-T1 定义统计查询范围与核心来源DTO。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M6-T1.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M6-T1.json 的仓库、分支和 PR #565 已核对合并记录。原契约复核 aa1d902d5be6 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M6-T2": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "26957e20ebf7b1cedd9a10a081635b508b7d7cca1ea44722dc98bbdffe071679",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "9252ff5732f89fb8796551851461850937ea7426c444e8ac3e067660eeafba7f",
     "evidence": [
-      "接入询盘与聊天只读业务计数（M6-T2）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 2b1827f4b0fa，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/lib/server/ops/business-source.ts:31。"
+      "04-执行/19-模块任务拆分.md:81 M6-T2 接入询盘与聊天只读业务计数。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M6-T2.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M6-T2.json 的仓库、分支和 PR #576 已核对合并记录。原契约复核 26957e20ebf7 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M6-T3": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "b46372a1edd06b73f2c103b3ac8f554b4a3fab97830089eaf64ce28e80b4da8c",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "18f16f0606c8d34e44bca66eb204fdedf4cae6430898b6692977531e264b16f9",
     "evidence": [
-      "登记存储备份报告与运维采样（M6-T3）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 e17807f7e793，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 prisma/schema.prisma:812。"
+      "04-执行/19-模块任务拆分.md:82 M6-T3 登记存储备份报告与运维采样。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M6-T3.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M6-T3.json 的仓库、分支和 PR #577 已核对合并记录。原契约复核 b46372a1edd0 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M6-T4": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "75b511a71bd8a211068ebceb46bbd411ed0f2d9d2e9b1f7bdae6fda42d5b8be4",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "2c5eab131fa422b89740ff250e4752129a2205cbbd8f9adbab2e76f0163216d9",
     "evidence": [
-      "交付可导航的核心数据看板页面（M6-T4）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 3ca5f3564d78，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/lib/navigation/routes.ts:13。"
+      "04-执行/19-模块任务拆分.md:83 M6-T4 交付可导航的核心数据看板页面。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M6-T4.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M6-T4.json 的仓库、分支和 PR #579 已核对合并记录。原契约复核 75b511a71bd8 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M6-T5": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "cb70d33909cc228c69c3111c9d051cb399df657f97ab92393149d09a92545092",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "a30149c89181841ab26a6c0dc8d4cf97a754289a2f9b16dff4deb541de471c64",
     "evidence": [
-      "接入HTTP和邮件可靠性来源（M6-T5）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 8f28eb8d0b30，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/lib/contracts/ops.ts:121。"
+      "04-执行/19-模块任务拆分.md:84 M6-T5 接入HTTP和邮件可靠性来源。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M6-T5.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M6-T5.json 的仓库、分支和 PR #578 已核对合并记录。原契约复核 cb70d33909cc 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M6-T6": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "841c996c3322faefcaefb4748d9225c38b45930928adeede7afc968946e643e1",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "60790bce1183c027ada1847d7ff0fee5d0151d9f246ab6c9bd3a50242379114d",
     "evidence": [
-      "接通受角色限制的真实统计HTTP入口（M6-T6）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 6618fd5109cc，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/app/api/admin/stats/route.ts:9。"
+      "04-执行/19-模块任务拆分.md:85 M6-T6 接通受角色限制的真实统计HTTP入口。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M6-T6.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M6-T6.json 的仓库、分支和 PR #573 已核对合并记录。原契约复核 841c996c3322 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M6-T7": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "311856ed40dcc061dd09daa99c45b50f7b809049eb4b5eb0402dd1f924f4de6e",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "e891f3650f503e371f6e5515c1b08ef50297a97ad63a80648d607a418d1cc65f",
     "evidence": [
-      "完成看板逐源状态与故障呈现（M6-T7）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 1c8017712fb6，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/components/admin/stats/SourceCard.tsx:190。"
+      "04-执行/19-模块任务拆分.md:86 M6-T7 完成看板逐源状态与故障呈现。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M6-T7.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M6-T7.json 的仓库、分支和 PR #581 已核对合并记录。原契约复核 311856ed40dc 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M7-T1": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "70736369bdde873c766470f0a53e797eb7a371d997987dba01826b5b8ff3d6d9",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "49c73bf46021ab21f39f40c2b041da616012ad4e18896572d36dd68ad1c3d650",
     "evidence": [
-      "终验公开媒体与3D访客路径（M7-T1）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对应实现或验收位置 e2e/visitor-media-integration.spec.ts:49。",
-      "e2e/visitor-media-integration.spec.ts:166 在双语及三种视口对同源发布字节、GLB 操作、产品到询价链路做端到端核对；桌面原件、两份 GIF 361 帧顺序和循环及选定成片海报已经 verify-sources.py 重新验证。"
+      "04-执行/19-模块任务拆分.md:87 M7-T1 终验公开媒体与3D访客路径。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M7-T1.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M7-T1.json 的仓库、分支和 PR #596 已核对合并记录。原契约复核 70736369bdde 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M7-T10": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "f7c6ad0e371ff76e3a45b37d75cdd365fb93a53f3692a230a2c4ccc0295b2a6f",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "41950fb8c2d9ff9fb2ac9006d2d1a1001276b0155e34856df5b75b94ba9a2d30",
     "evidence": [
-      "zod 3→4 迁移并删除扫描豁免（M7-T10）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 d27bc4ee66f1，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/app/api/inquiries/route.ts:49。"
+      "04-执行/19-模块任务拆分.md:96 M7-T10 zod 3→4 迁移并删除扫描豁免。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M7-T10.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M7-T10.json 的仓库、分支和 PR #589 已核对合并记录。原契约复核 f7c6ad0e371f 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M7-T2": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "33de533f0794b38f76ca2838a5fac24fcb3b9d9a96a7e103c4bce80b00023aa1",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "299ede69b1924cfe5668493399079f014c1118e47bf352fd9aadf01e1a283a2e",
     "evidence": [
-      "终验真实会话跨路径持久与撤销（M7-T2）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 403a202c29b7，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 tests/admin-session-http-integration.test.ts:363。"
+      "04-执行/19-模块任务拆分.md:88 M7-T2 终验真实会话跨路径持久与撤销。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M7-T2.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M7-T2.json 的仓库、分支和 PR #605 已核对合并记录。原契约复核 33de533f0794 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M7-T3": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "20f0310d38a8b36c430e487fe7a1d4071d7cd456900a16445005b1d554ab35a4",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "b394c63ff64f6996623809bec0adb071183d329bc36a6cbac2a1feb707b04773",
     "evidence": [
-      "终验同意到分析看板及统计日界线（M7-T3）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 e4249fa46578，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 e2e/analytics-integration.spec.ts:116。"
+      "04-执行/19-模块任务拆分.md:89 M7-T3 终验同意到分析看板及统计日界线。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M7-T3.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M7-T3.json 的仓库、分支和 PR #587 已核对合并记录。原契约复核 20f0310d38a8 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M7-T4": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "0ede0ee7fdb9d92bb11259b2f705ac8198e4b5c4be3093739bb9a316accbfb8d",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "813f1a015cd20cffadac85e887d2b6179fd4c1449851de1215c1bb1623f9f148",
     "evidence": [
-      "终验询盘聊天闭环与容量降级（M7-T4）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 b679fd0f973a，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 e2e/visitor-consultation-integration.spec.ts:227。"
+      "04-执行/19-模块任务拆分.md:90 M7-T4 终验询盘聊天闭环与容量降级。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "e2e/visitor-consultation-integration.spec.ts:59 产品入口默认提供聊天，显式切换邮件或停用聊天时走原询盘写入。 验收路径见 e2e/visitor-consultation-integration.spec.ts。",
+      "_run/task-bindings/M7-T4.json 的仓库、分支和 PR #602 已核对合并记录。原契约复核 0ede0ee7fdb9 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M7-T5": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "9109b635b8ff8dda98dd631957f876129abd647a264a19a6b38fd202d372f511",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "71304235ef6c1cdfbf31636a4bb8cc54cbf703b8b5e90f1c453b27883bd36e7d",
     "evidence": [
-      "终验受限恢复与单管理员兜底（M7-T5）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 56e3c190d606，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 e2e/admin-recovery-integration.spec.ts:154。"
+      "04-执行/19-模块任务拆分.md:91 M7-T5 终验受限恢复与单管理员兜底。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M7-T5.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M7-T5.json 的仓库、分支和 PR #609 已核对合并记录。原契约复核 9109b635b8ff 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M7-T6": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "8a6f08fa7c71c20216ad926953bbdf74e4764ff36c7bbb3086fe9a45afa5559d",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "3e656869fe885ac66354095da4920de360ea7a8f65a1258af5bf671229298871",
     "evidence": [
-      "终验新鲜本人授权与忘密码隔离（M7-T6）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 537add8dbf8e，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 e2e/admin-fresh-auth-integration.spec.ts:100。"
+      "04-执行/19-模块任务拆分.md:92 M7-T6 终验新鲜本人授权与忘密码隔离。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M7-T6.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M7-T6.json 的仓库、分支和 PR #607 已核对合并记录。原契约复核 8a6f08fa7c71 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M7-T7": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "2f8479c33683f623526160b83743193754a465694f0a85cd21b458d83ad7adab",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "a4bf0676d8e7476f802d7d6db0191b9399495cbe77a157a1ff8b7f1fc406a45e",
     "evidence": [
-      "终验运维来源与通知重启消费（M7-T7）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 627638e3b8e3，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 e2e/operations-sources-integration.spec.ts:31。"
+      "04-执行/19-模块任务拆分.md:93 M7-T7 终验运维来源与通知重启消费。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M7-T7.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M7-T7.json 的仓库、分支和 PR #586 已核对合并记录。原契约复核 2f8479c33683 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M7-T8": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "68b18b0a66beb48a0c17095020f7c46b4dfd03536bcfb44c0eca6f418f36c509",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "b1095a31b0f6125b6f412ab4aa7cbe1de55413f782557c41d38f9673581861fb",
     "evidence": [
-      "核对恢复候选的当前来源与安全批准（M7-T8）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 0dc47fcd73fd，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 docs/acceptance/provenance/README.md:5。"
+      "04-执行/19-模块任务拆分.md:94 M7-T8 核对恢复候选的当前来源与安全批准。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M7-T8.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M7-T8.json 的仓库、分支和 PR #611 已核对合并记录。原契约复核 68b18b0a66be 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "M7-T9": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "237e0261f05641b60b19dfb4e9e2fe958cc5b8c2d48c5211366187da7daed642",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "a485cce4f4db0a8a7fb40046be444175a16f5458842acb95451aced57d74a839",
     "evidence": [
-      "验收既有分发脚本与隔离备份恢复链（M7-T9）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 40fcb9cc057c，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 docs/acceptance/delivery/README.md:5。"
+      "04-执行/19-模块任务拆分.md:95 M7-T9 验收既有分发脚本与隔离备份恢复链。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+      "图谱/任务/M7-T9.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+      "_run/task-bindings/M7-T9.json 的仓库、分支和 PR #613 已核对合并记录。原契约复核 237e0261f056 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
@@ -1360,276 +1359,278 @@
     "verdict": "pass"
   },
   "R23-T45864292": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "36a50b732b532c07ce3023504e57945deb8d4b2c786020ae2838734bbab6c4e6",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "518afcaaffdb8a79282f666d93192b1ddca180df1a9783922394b25387364bdc",
     "evidence": [
-      "跨请求拒绝已判重事件 ID 的载荷冲突（R23-T45864292）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 0f7671afe77a，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 prisma/schema.prisma:610。"
+      "_run/batches/batch-23-20261206.md 核对返工 R23-T45864292 的原始 stable-key analytics-receipt-id-ownership、批次集合与先后顺序，历史记录内容和状态保留。",
+      "_run/batch-records/batch-23-20261206.json 已按 3.11.3 补齐该围栏的能力、规则和阶段，R23-T45864292 未加入第 19 节的原任务集合。",
+      "_run/task-bindings/R23-T45864292.json 的仓库、分支和 PR #617 已核对合并记录。原契约复核 36a50b732b53 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R23-T81694951": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "f29e5fd5c1a19677cc71fbe973d33e3181e2914c78f2b31fcd642210795c9eb8",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "b03a6b422ddc662734ed46b337305a0e132d518a6a3e1b15963cb672d3b7109e",
     "evidence": [
-      "在 M5-T6 笔记中标出历史产品准入规则并链接当前实测依据（R23-T81694951）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 0302129dc829，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 docs/PackJoyU-开发文档/图谱/任务/M5-T6.md:67。"
+      "_run/batches/batch-23-20261206.md 核对返工 R23-T81694951 的原始 stable-key analytics-catalog-note-history、批次集合与先后顺序，历史记录内容和状态保留。",
+      "_run/batch-records/batch-23-20261206.json 已按 3.11.3 补齐该围栏的能力、规则和阶段，R23-T81694951 未加入第 19 节的原任务集合。",
+      "_run/task-bindings/R23-T81694951.json 的仓库、分支和 PR #618 已核对合并记录。原契约复核 f29e5fd5c1a1 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R3-T09233008": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "940f3167d2ece14d507b8f6e72945d1eeef37f4545c7127ba6d09544599d2c6d",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "a04a43cc3981b9465867b4262fe5ef33b3aac3ca4ff563ce086052d3402d9b30",
     "evidence": [
-      "在适用平台执行存储权限与符号链接安全验收（R3-T09233008）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 8c1b50239b49，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 tests/prod-env-check.test.ts:11。"
+      "_run/batches/batch-3-20261022.md 核对返工 R3-T09233008 的原始 stable-key baseline-posix-storage-harness、批次集合与先后顺序，历史记录内容和状态保留。",
+      "_run/batch-records/batch-3-20261022.json 已按 3.11.3 补齐该围栏的能力、规则和阶段，R3-T09233008 未加入第 19 节的原任务集合。",
+      "_run/task-bindings/R3-T09233008.json 的仓库、分支和 PR #414 已核对合并记录。原契约复核 940f3167d2ec 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R3-T09598683": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "72782ebfede26333585259ce723f3eedb8fc970e40a623c3d7ff2300b9159a01",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "b163b54c97788db735f314d4695f6d702c13cea7f86291840ba9d7b5ace6ed4e",
     "evidence": [
-      "让首页在扣除公开品牌边距后铺满宽度（R3-T09598683）：核对共享源差异 01、05、07、11、12、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 e3379e5626ec，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/styles/tokens.css:14。"
+      "_run/batches/batch-3-20261024-r4.md 核对返工 R3-T09598683 的原始 stable-key public-home-fill、批次集合与先后顺序，历史记录内容和状态保留。",
+      "_run/batch-records/batch-3-20261024-r4.json 已按 3.11.3 补齐该围栏的能力、规则和阶段，R3-T09598683 未加入第 19 节的原任务集合。",
+      "_run/task-bindings/R3-T09598683.json 的仓库、分支和 PR #440 已核对合并记录。原契约复核 72782ebfede2 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R3-T12074461": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "1311d57ab63a2525b975fdbe1f0d46eb6570ea414c48429948a0f2ab0dc03ad7",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "77b7e398971a299c8d4af650b21077659f39781917e03032b80ba97f1c3a46d7",
     "evidence": [
-      "把 11 节首页铺满写成从 1489px 起，并把 48px 与 24px 写成目标值（R3-T12074461）：核对共享源差异 01、05、07、11、12、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 a16de80a1bea，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 docs/PackJoyU-开发文档/02-设计/11-UI.md:197。"
+      "_run/batches/batch-3-20261024-r5.md 核对返工 R3-T12074461 的原始 stable-key section11-home-fill-1489、批次集合与先后顺序，历史记录内容和状态保留。",
+      "_run/batch-records/batch-3-20261024-r5.json 已按 3.11.3 补齐该围栏的能力、规则和阶段，R3-T12074461 未加入第 19 节的原任务集合。",
+      "_run/task-bindings/R3-T12074461.json 的仓库、分支和 PR #442 已核对合并记录。原契约复核 1311d57ab63a 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R3-T21757567": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "4c2acc8fd5cd78126f8db95417219ee9ff7db76b483c37862f265469b51b98e6",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "1fdeb895b7fb7040810a732390cb0e5102964b9b07a7df54c07a25032349caa4",
     "evidence": [
-      "让内容导入用例使用实际Python并执行全部保护断言（R3-T21757567）：核对共享源差异 01、05、07、11、12、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 ca662a96851b，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 tests/sanity-import.test.ts:13。"
+      "_run/batches/batch-3-20261022.md 核对返工 R3-T21757567 的原始 stable-key baseline-python-runtime、批次集合与先后顺序，历史记录内容和状态保留。",
+      "_run/batch-records/batch-3-20261022.json 已按 3.11.3 补齐该围栏的能力、规则和阶段，R3-T21757567 未加入第 19 节的原任务集合。",
+      "_run/task-bindings/R3-T21757567.json 的仓库、分支和 PR #413 已核对合并记录。原契约复核 4c2acc8fd5cd 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R3-T22883505": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "c8b5db3fb4dd55d604bf1c4e4e7de15be118e36d61aeae62f90d15ef4da390a2",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "0ec8c524b71c87be07eb447bb34b88beb742556a7a91355a159c17639ba418b0",
     "evidence": [
-      "补齐Linux独立产物与适用后台密度实证（R3-T22883505）：核对共享源差异 01、05、07、11、12、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 a1453a4eee17，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 .github/workflows/ci.yml:30。"
+      "_run/batches/batch-3-20261022.md 核对返工 R3-T22883505 的原始 stable-key supported-standalone-smoke、批次集合与先后顺序，历史记录内容和状态保留。",
+      "_run/batch-records/batch-3-20261022.json 已按 3.11.3 补齐该围栏的能力、规则和阶段，R3-T22883505 未加入第 19 节的原任务集合。",
+      "_run/task-bindings/R3-T22883505.json 的仓库、分支和 PR #418 已核对合并记录。原契约复核 c8b5db3fb4dd 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R3-T56876634": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "c1c62f1c1e351093706cfb0db30d3be2973e584a74152ce4a6792891106140d9",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "70b06f3ae95b6d289048c95fa7894ddb57646de4fa11c48711beed34dd930d6a",
     "evidence": [
-      "给公司图稿逐件登记选定输入路径、SHA 与用途（R3-T56876634）：核对共享源差异 01、05、07、11、12、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 f61860ca6f4d，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 tests/company-visuals-selected-input.test.ts:79。"
+      "_run/batches/batch-3-20261024.md 核对返工 R3-T56876634 的原始 stable-key company-artwork-selected-input、批次集合与先后顺序，历史记录内容和状态保留。",
+      "_run/batch-records/batch-3-20261024.json 已按 3.11.3 补齐该围栏的能力、规则和阶段，R3-T56876634 未加入第 19 节的原任务集合。",
+      "_run/task-bindings/R3-T56876634.json 的仓库、分支和 PR #436 已核对合并记录。原契约复核 c1c62f1c1e35 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R3-T71889698": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "add71619e597eb2f667a312f08e00ab7e395fafc0a63cd4b6498978846fdba4f",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "e422007f0f8958385cf0e0b4a597d840777965588a1c601cd5d24dfe6a3bbeff",
     "evidence": [
-      "保留令牌签发审计并修正重置并发测试预期（R3-T71889698）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 8e838a87fdb4，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 scripts/admin-reset-initial-password-lib.mjs:153。"
+      "_run/batches/batch-3-20261022.md 核对返工 R3-T71889698 的原始 stable-key reset-audit-expectations、批次集合与先后顺序，历史记录内容和状态保留。",
+      "_run/batch-records/batch-3-20261022.json 已按 3.11.3 补齐该围栏的能力、规则和阶段，R3-T71889698 未加入第 19 节的原任务集合。",
+      "_run/task-bindings/R3-T71889698.json 的仓库、分支和 PR #412 已核对合并记录。原契约复核 add71619e597 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R3-T75625096": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "5f64d0375fd0e5d99ece5d20785d1171080965ed9b998159739c6226a3e81a4f",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "5357d7f076a62a6d28a79a0cee6bbd696470ab4275b7512efd8f1ed85fbc1c5a",
     "evidence": [
-      "修正已登录后台适用工作面的密度失败（R3-T75625096）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 b37744109816，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/app/admin/admin.css:145。"
+      "_run/batches/batch-3-20261022.md 核对返工 R3-T75625096 的原始 stable-key admin-density-applicable-failures、批次集合与先后顺序，历史记录内容和状态保留。",
+      "_run/batch-records/batch-3-20261022.json 已按 3.11.3 补齐该围栏的能力、规则和阶段，R3-T75625096 未加入第 19 节的原任务集合。",
+      "_run/task-bindings/R3-T75625096.json 的仓库、分支和 PR #419 已核对合并记录。原契约复核 5f64d0375fd0 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R3-T86511435": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "be42076b72ff9aa8778f2ee69c6f16953a39fcf628059c0727b8ec43c4d269fa",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "912e0f7571b94444190da3e08ba754c664099c5d1b213f264b31521e2e4343f6",
     "evidence": [
-      "在一次性 PostgreSQL 17 上重跑本批数据库验收（R3-T86511435）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 dbf5110a5d1b，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 tests/job-leases.db.test.ts:10。"
+      "_run/batches/batch-3-20261024.md 核对返工 R3-T86511435 的原始 stable-key pg17-db-acceptance、批次集合与先后顺序，历史记录内容和状态保留。",
+      "_run/batch-records/batch-3-20261024.json 已按 3.11.3 补齐该围栏的能力、规则和阶段，R3-T86511435 未加入第 19 节的原任务集合。",
+      "_run/task-bindings/R3-T86511435.json 的仓库、分支和 PR #437 已核对合并记录。原契约复核 be42076b72ff 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R3-T87287564": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "4be85f7558e81ba1f1f271722e78c4842c22803050624d57233af644e7b1cb9f",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "3feca9e124d79cbd8642e2a50db7fcdfff2ea5c8896d0de44ba17ccaef502701",
     "evidence": [
-      "统一文件身份比较以通过Windows路径负例（R3-T87287564）：核对共享源差异 01、05、07、11、12、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 9d8bfac9e9cd，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 scripts/lint-ru-yo.mjs:13。"
+      "_run/batches/batch-3-20261022.md 核对返工 R3-T87287564 的原始 stable-key baseline-path-harness、批次集合与先后顺序，历史记录内容和状态保留。",
+      "_run/batch-records/batch-3-20261022.json 已按 3.11.3 补齐该围栏的能力、规则和阶段，R3-T87287564 未加入第 19 节的原任务集合。",
+      "_run/task-bindings/R3-T87287564.json 的仓库、分支和 PR #416 已核对合并记录。原契约复核 4be85f7558e8 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R3-T92231765": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "d2c508cd4f858da00805c3dea9f9a12514db22a3f3def7bdb55bf99e215f5c76",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "5e366a5048fcb915051f5708f91480885b590e4d573e3f5107879fe4fea89e25",
     "evidence": [
-      "使源码断言与Shell验证在实际检出换行下可靠执行（R3-T92231765）：核对共享源差异 01、05、07、11、12、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 030c8b6a4388，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 tests/admin-enroll-hardening-347-348.test.ts:265。"
+      "_run/batches/batch-3-20261022.md 核对返工 R3-T92231765 的原始 stable-key baseline-crlf-harness、批次集合与先后顺序，历史记录内容和状态保留。",
+      "_run/batch-records/batch-3-20261022.json 已按 3.11.3 补齐该围栏的能力、规则和阶段，R3-T92231765 未加入第 19 节的原任务集合。",
+      "_run/task-bindings/R3-T92231765.json 的仓库、分支和 PR #417 已核对合并记录。原契约复核 d2c508cd4f85 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R4-T16305211": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "91e3d1286b788894a81a8eba443f48d0e6879ba6258af321c9d1858970c53829",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "3a382c75db21a245940832cde8ec1b35547da0e87cf62d434054d97a390c40bd",
     "evidence": [
-      "对齐 E-20 的独立聊天开关与当前联系页（R4-T16305211）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 aaa1463fa718，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/app/globals.css:84。"
+      "_run/batches/batch-4-20261026.md 核对返工 R4-T16305211 的原始 stable-key e20-chat-switch、批次集合与先后顺序，历史记录内容和状态保留。",
+      "_run/batch-records/batch-4-20261026.json 已按 3.11.3 补齐该围栏的能力、规则和阶段，R4-T16305211 未加入第 19 节的原任务集合。",
+      "_run/task-bindings/R4-T16305211.json 的仓库、分支和 PR #499 已核对合并记录。原契约复核 91e3d1286b78 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R4-T64765902": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "8008d20297b4d2ccd4c2d1d222a3dbe804da190ddfe7e86ec9de4673568f026b",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "e4114abf37a3ca175b55bec61146bb2e1beff6b0ef08bc6e3bc42325073df0eb",
     "evidence": [
-      "去掉只被测试引用的 isAdminPath（R4-T64765902）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 148c9a36317c，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/lib/consent.ts:29。"
+      "_run/batches/batch-4-20261026.md 核对返工 R4-T64765902 的原始 stable-key unused-admin-path、批次集合与先后顺序，历史记录内容和状态保留。",
+      "_run/batch-records/batch-4-20261026.json 已按 3.11.3 补齐该围栏的能力、规则和阶段，R4-T64765902 未加入第 19 节的原任务集合。",
+      "_run/task-bindings/R4-T64765902.json 的仓库、分支和 PR #496 已核对合并记录。原契约复核 8008d20297b4 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R4-T76958784": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "cba4c65950b8a41522c4f0a99223d33852496cf5520d4e5bbd5b0903662de14e",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "3e5fe422f626b9d777e8e220d031a904ff524ae827a0c4ff87f6cff60e73cabb",
     "evidence": [
-      "在隐私页写明聊天 cookie 的 7 天、30 天与 90 天设计默认（R4-T76958784）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 7390c718321e，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 e2e/chat-consent-migration.spec.ts:88。"
+      "_run/batches/batch-4-20261026.md 核对返工 R4-T76958784 的原始 stable-key privacy-chat-retention-copy、批次集合与先后顺序，历史记录内容和状态保留。",
+      "_run/batch-records/batch-4-20261026.json 已按 3.11.3 补齐该围栏的能力、规则和阶段，R4-T76958784 未加入第 19 节的原任务集合。",
+      "_run/task-bindings/R4-T76958784.json 的仓库、分支和 PR #497 已核对合并记录。原契约复核 cba4c65950b8 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R4-T78812657": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "f5ec64a027e827c32292c244a93e241110229223b7c9405ced3cabe42578eccf",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "15a1a13eca08a079b414c2436a24cc34aae22f88a7f44166359dfa97a8871b82",
     "evidence": [
-      "对齐普通会话的 12 小时绝对截止与 E-01（R4-T78812657）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 5e6f00368cef，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/lib/server/config.ts:9。"
+      "_run/batches/batch-4-20261026.md 核对返工 R4-T78812657 的原始 stable-key ordinary-session-absolute、批次集合与先后顺序，历史记录内容和状态保留。",
+      "_run/batch-records/batch-4-20261026.json 已按 3.11.3 补齐该围栏的能力、规则和阶段，R4-T78812657 未加入第 19 节的原任务集合。",
+      "_run/task-bindings/R4-T78812657.json 的仓库、分支和 PR #509 已核对合并记录。原契约复核 f5ec64a027e8 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R5-T10248697": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "a0c8b02013ceacf39a9369134ffbf0f1f965f5f499ecf2a4474dba670dfdf9e5",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "ff78bef8173e6f7347ee9a6dbb61c9507b66799b645a4ecec8e454fa4f1da8b7",
     "evidence": [
-      "跳过本地午夜的自然日仍能算出左闭右开边界（R5-T10248697）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 a9cd2fb9a58f，任务行、输入输出、有效路径、边界行及注册点逐项一致。"
+      "_run/batches/batch-5-20261026.md 核对返工 R5-T10248697 的原始 stable-key dst-skipped-midnight、批次集合与先后顺序，历史记录内容和状态保留。",
+      "_run/batch-records/batch-5-20261026.json 已按 3.11.3 补齐该围栏的能力、规则和阶段，R5-T10248697 未加入第 19 节的原任务集合。",
+      "_run/task-bindings/R5-T10248697.json 的仓库、分支和 PR #501 已核对合并记录。原契约复核 a0c8b02013ce 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R5-T59021355": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "504c6a15ec2e1ebf86a38b2c384a4ef8386a6a8d01fb4b79073ec0484c5ad9b9",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "d00dee883c2b8a1af4cb7000da25c4ef20df004cce4c27db6a26faad4a0e3526",
     "evidence": [
-      "普通登录拒绝非空恢复码且不建设备会话（R5-T59021355）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 c8cf3af54041，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/lib/server/admin/login.ts:243。"
+      "_run/batches/batch-5-20261026.md 核对返工 R5-T59021355 的原始 stable-key credentials-recovery-not-session、批次集合与先后顺序，历史记录内容和状态保留。",
+      "_run/batch-records/batch-5-20261026.json 已按 3.11.3 补齐该围栏的能力、规则和阶段，R5-T59021355 未加入第 19 节的原任务集合。",
+      "_run/task-bindings/R5-T59021355.json 的仓库、分支和 PR #519 已核对合并记录。原契约复核 504c6a15ec2e 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R7-T14077261": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "6d7385cc56723d0f7dea85f8be431809e022340cc2c6bf1c3c1b05b0e468583d",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "fd3279add7c040e1433b03246b9c4df23cf2f17afdf9cf82b02307eb4b5e2816",
     "evidence": [
-      "补 M5-T3 E-82 超范围日的非空服务路径与原有数据保留用例（R7-T14077261）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 16e38c4ad5b2，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 tests/analytics-aggregate.db.test.ts:369。"
+      "_run/batches/batch-7-20261107.md 核对返工 R7-T14077261 的原始 stable-key m5-t3-e82-partial-service-path、批次集合与先后顺序，历史记录内容和状态保留。",
+      "_run/batch-records/batch-7-20261107.json 已按 3.11.3 补齐该围栏的能力、规则和阶段，R7-T14077261 未加入第 19 节的原任务集合。",
+      "_run/task-bindings/R7-T14077261.json 的仓库、分支和 PR #536 已核对合并记录。原契约复核 6d7385cc5672 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R7-T21418022": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "c59eb6a4ef6b0f5a16bb4ef34ca6bfcd00d0e9a6ded0af4ba4d39a42e9eccafb",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "ec7aa6ab7c771417763838805a6f14201b2b8e7aa906d4ad6b8a7a690851703c",
     "evidence": [
-      "修复 M5-T3 非 UTC 会话下的聚合时间语义（R7-T21418022）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 bd224cea14ce，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/lib/server/analytics/aggregate-repo.ts:123。"
+      "_run/batches/batch-7-20261107-z-product-repair.md 核对返工 R7-T21418022 的原始 stable-key m5-t3-non-utc-param-binding、批次集合与先后顺序，历史记录内容和状态保留。",
+      "_run/batch-records/batch-7-20261107-z-product-repair.json 已按 3.11.3 补齐该围栏的能力、规则和阶段，R7-T21418022 未加入第 19 节的原任务集合。",
+      "_run/task-bindings/R7-T21418022.json 的仓库、分支和 PR #536 已核对合并记录。原契约复核 c59eb6a4ef6b 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R7-T31416198": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "4314104fea979c8d1d0be014edf984f22c077d26ec6847b2e4d4380c4eaf6953",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "66ef2495c772e835e3f6543bdcea0f5d282faef1647a91650c9cd77443c49149",
     "evidence": [
-      "补 M5-T3 同一连接内非 UTC 会话的时间边界证据（R7-T31416198）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 981e4f8c69fe，任务行、输入输出、有效路径、边界行及注册点逐项一致。"
+      "_run/batches/batch-7-20261107.md 核对返工 R7-T31416198 的原始 stable-key m5-t3-non-utc-session、批次集合与先后顺序，历史记录内容和状态保留。",
+      "_run/batch-records/batch-7-20261107.json 已按 3.11.3 补齐该围栏的能力、规则和阶段，R7-T31416198 未加入第 19 节的原任务集合。",
+      "_run/task-bindings/R7-T31416198.json 的仓库、分支和 PR #536 已核对合并记录。原契约复核 4314104fea97 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },
   "R9-T71605271": {
-    "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
-    "contractHash": "2f70e4df829658c729bfbdeac69164aa5ffbbf9ba333ec48c5e2afb9c18d07a0",
+    "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+    "contractHash": "eff4cefba0697b042c30f45acb6a4060ec68f702e908f59cbb9ff85a0e3cd6a1",
     "evidence": [
-      "contact 布局按确认的 11-UI:217 约束闭合三尺寸验收（R9-T71605271）：核对共享源差异 01、05、07、11、12、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
-      "对照原已验收契约 ad54f1c69ca5，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
-      "对应实现或验收位置 src/app/[locale]/contact/page.tsx:19。"
+      "_run/batches/batch-9-20261111.md 核对返工 R9-T71605271 的原始 stable-key b9-contact-layout-11ui217、批次集合与先后顺序，历史记录内容和状态保留。",
+      "_run/batch-records/batch-9-20261111.json 已按 3.11.3 补齐该围栏的能力、规则和阶段，R9-T71605271 未加入第 19 节的原任务集合。",
+      "_run/task-bindings/R9-T71605271.json 的仓库、分支和 PR #554 已核对合并记录。原契约复核 2f70e4df8296 的证据保存在 review-history。"
     ],
-    "reviewed": "2026-12-08T07:42:34.801521+00:00",
+    "reviewed": "2026-12-26T09:54:33.890720+00:00",
     "scope": "task-contract",
     "verdict": "pass"
   },

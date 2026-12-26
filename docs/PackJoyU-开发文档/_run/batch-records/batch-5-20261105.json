@@ -1,0 +1,38 @@
+{
+  "batch": 5,
+  "date": "2026-11-05",
+  "id": "batch-5-20261105",
+  "note": "原 batch-5-20261026 的两个返工围栏已全部 done；本记录为重新收口，不改写旧记录。普通会话 12 小时绝对截止沿用第 4 批 ordinary-session-absolute。FE-347 属独立遗留 issue，不进本批记录。",
+  "pr": "https://github.com/dawanglaohu/NBshiyan/pull/525",
+  "repairSchema": 1,
+  "repairTasks": [],
+  "required_checks": [
+    "tests"
+  ],
+  "round": 2,
+  "schemaVersion": 2,
+  "skip_reason": "",
+  "skip_source": "",
+  "sourceFrontmatter": {
+    "batch": "5",
+    "date": "2026-11-05",
+    "note": "原 batch-5-20261026 的两个返工围栏已全部 done；本记录为重新收口，不改写旧记录。普通会话 12 小时绝对截止沿用第 4 批 ordinary-session-absolute。FE-347 属独立遗留 issue，不进本批记录。",
+    "pr": "https://github.com/dawanglaohu/NBshiyan/pull/525",
+    "repair_schema": "1",
+    "tasks": "M1-T5, M2-T1, M3-T15, M3-T2, M5-T2, M5-T9",
+    "tests": "pass",
+    "verdict": "clean"
+  },
+  "sourceHash": "a7fd7fe2b97832483071eaf070dcce03c73b637329b3aa3bd54eec6c0192762e",
+  "sourcePath": "_run/batches/batch-5-20261105.md",
+  "tasks": [
+    "M1-T5",
+    "M2-T1",
+    "M3-T15",
+    "M3-T2",
+    "M5-T2",
+    "M5-T9"
+  ],
+  "tests": "pass",
+  "verdict": "clean"
+}

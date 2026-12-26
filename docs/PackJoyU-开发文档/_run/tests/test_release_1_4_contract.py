@@ -25,7 +25,9 @@ class WiringTests(unittest.TestCase):
             pres['handoff']['wiring'] = registry
         hc.write_json(self.doc / '_run/presentation.json', pres)
         if definitions is not None:
-            hc.write_json(self.doc / '_run/task-contracts.json', {'schemaVersion': 1, 'tasks': definitions})
+            hc.write_json(self.doc / '_run/task-contracts.json', {'schemaVersion': 2, 'tasks': {
+                'M1-T' + str(index): dict({'capabilities': ['types'], 'stage': 'integration', 'ruleIds': []}, **definitions.get('M1-T' + str(index), {}))
+                for index in range(1, 4)}})
         return pres
 
     def section(self, number):
@@ -117,7 +119,7 @@ class WiringTests(unittest.TestCase):
         self.endpoint_fixture()
         checked = self.state()
         warns = self.issues('H13', checked)
-        self.assertEqual([i['msg'] for i in warns], ['M1-T1 消费端点 /api/v1/x 但提供方 M1-T3 不在前置'])
+        self.assertEqual([i['msg'] for i in warns], ['M1-T1消费端点GET /api/v1/x但提供方M1-T3不在前置'])
         ready = self.verify_all(checked)['M1-T1']
         self.assertTrue(ready['ready'])
         self.assertEqual(ready['blockers'], [])
@@ -131,7 +133,7 @@ class WiringTests(unittest.TestCase):
         data['tasks'][0]['deps'] = []
         self.assertEqual(self.issues('H13', hc.analyze(self.doc, data['tasks'], pres)), [])
 
-    def test_h13_accept_fallback_multiple_providers_and_exact_path(self):
+    def test_h13_explicit_providers_and_exact_method_path(self):
         data, _ = maintenance.state(self.doc)
         pres = hc.read_json(self.doc / '_run/presentation.json')
         tasks = data['tasks']
@@ -139,13 +141,16 @@ class WiringTests(unittest.TestCase):
         tasks[1]['accept'] += ' GET /api/v1/x 返回真实数据'
         tasks[2]['accept'] += ' GET /api/v1/x 返回真实数据'
         def analyze():
-            return hc.analyze(self.doc, tasks, pres, endpoints=[{'path': '/api/v1/x'}])
+            return hc.analyze(self.doc, tasks, pres, endpoints=[{'method': 'GET', 'path': '/api/v1/x'}])
+        self.assertEqual(self.issues('H13', analyze()), [])
+        tasks[2]['output'] = 'GET /api/v1/x'
         self.assertEqual(self.issues('H13', analyze())[0]['taskIds'], ['M1-T1'])
+        tasks[1]['deps'] = ['M1-T3']
         tasks[0]['deps'] = ['M1-T3']
         self.assertEqual(self.issues('H13', analyze()), [])
         tasks[0]['deps'] = []
         for path in ('/api/v1/xs', '/api/v1/x/child', '/prefix/api/v1/x', '/api/v1/x.json', '/api/v1/x-extra'):
-            tasks[0]['input'] = path
+            tasks[0]['input'] = 'GET ' + path
             self.assertEqual(self.issues('H13', analyze()), [])
 
     def test_h13_reaches_review_and_reader_payload(self):
@@ -160,11 +165,11 @@ class WiringTests(unittest.TestCase):
     def test_h13_chinese_adjacent_paths_keep_output_provider(self):
         data, _ = maintenance.state(self.doc)
         pres = hc.read_json(self.doc / '_run/presentation.json')
-        data['tasks'][2]['output'] = '实现/api/v1/x接口'
-        data['tasks'][0]['accept'] = '调用/api/v1/x返回真实数据'
-        result = hc.analyze(self.doc, data['tasks'], pres, endpoints=[{'path': '/api/v1/x'}])
+        data['tasks'][2]['output'] = '实现GET /api/v1/x接口'
+        data['tasks'][0]['accept'] = '调用GET /api/v1/x返回真实数据'
+        result = hc.analyze(self.doc, data['tasks'], pres, endpoints=[{'method': 'GET', 'path': '/api/v1/x'}])
         self.assertEqual([i['msg'] for i in self.issues('H13', result)],
-                         ['M1-T1 消费端点 /api/v1/x 但提供方 M1-T3 不在前置'])
+                         ['M1-T1消费端点GET /api/v1/x但提供方M1-T3不在前置'])
 
     def test_h14_unknown_global_or_task_key_and_missing_registration_block(self):
         for registry, definition, affected in (
@@ -221,9 +226,12 @@ class WiringTests(unittest.TestCase):
         return found
 
     def test_x16_missing_or_nameless_smoke_and_real_browser(self):
+        pres = hc.read_json(self.doc / '_run/presentation.json')
+        pres['handoff']['capabilities'] = ['frontend', 'backend']
+        hc.write_json(self.doc / '_run/presentation.json', pres)
         for body, warns in (('分层测试与接口单测。', True), ('端到端冒烟测试。', True),
                             ('浏览器检查首页。', True), ('E2E：真起服务并在浏览器断言样式。', False),
-                            ('冒烟：真实启动服务。', False)):
+                            ('冒烟：真实启动服务。', True)):
             self.section(17).write_text('# 测试策略\n\n' + body, encoding='utf-8')
             self.assert_rule('X16', warns, 'WARN' if warns else None)
 
@@ -232,15 +240,13 @@ class WiringTests(unittest.TestCase):
         for word in ('占位', '桩', '待接入', '后续任务接', '后续接入', 'TODO', 'todo'):
             text = original.replace('2) 非空输入原样返回', '2) ' + word, 1)
             self.section(19).write_text(text, encoding='utf-8')
-            hits = self.assert_rule('X17', True, 'BLOCK')
+            hits = self.assert_rule('X17', True, 'WARN')
             self.assertEqual(len(hits), 1)
             self.assertIn('M1-T1', hits[0]['msg'])
         self.section(19).write_text(original.replace('固定字符串', '固定字符串与桩输入', 1), encoding='utf-8')
         self.assert_rule('X17', False)
 
-    def test_x17_blocks_only_its_task_in_readiness_and_reader(self):
-        checked = self.state()
-        self.verify_all(checked)
+    def test_x17_candidate_preserves_scope_and_revise_blocks_only_task(self):
         self.replace(19, '2) 非空输入原样返回 | 1d |\n| M1-T2',
                      '2) 待接入 | 1d |\n| M1-T2')
         checked = self.state()
@@ -248,16 +254,19 @@ class WiringTests(unittest.TestCase):
         report = review.review(str(self.doc))
         hits = [i for i in report.items if i['code'] == 'X17']
         self.assertEqual(len(hits), 1)
-        self.assertEqual(hits[0].get('taskIds'), ['M1-T1'])
+        self.assertIn('M1-T1', hits[0]['msg'])
+        self.assertEqual(hits[0]['level'], 'WARN')
+        self.assertTrue(all(item['ready'] for item in hc.readiness(self.doc, checked, report.items).values()))
+        records = hc.read_json(self.doc / '_run/task-reviews.json')
+        records['M1-T1'].update(verdict='revise', evidence=['19节M1-T1的实际入口缺失，行为未交付'])
+        hc.write_json(self.doc / '_run/task-reviews.json', records)
         checks = hc.readiness(self.doc, checked, report.items)
-        self.assertFalse(checks['M1-T1']['ready'])
-        self.assertIn(hits[0]['msg'], checks['M1-T1']['blockers'])
+        self.assertFalse(checks['M1-T1']['implementationEligible'])
         self.assertTrue(checks['M1-T2']['ready'])
         self.assertTrue(checks['M1-T3']['ready'])
         with contextlib.redirect_stdout(io.StringIO()):
             maintenance.build(self.doc)
-        payload = json.loads((self.doc / 'docs-data.js').read_text(encoding='utf-8')
-                             .split('window.DOCS = ', 1)[1].strip().rstrip(';'))
+        payload = json.loads((self.doc / 'docs-data.js').read_text(encoding='utf-8').split('window.DOCS = ', 1)[1].strip().rstrip(';'))
         self.assertFalse(payload['handoff']['readiness']['M1-T1']['ready'])
         self.assertTrue(payload['handoff']['readiness']['M1-T2']['ready'])
         self.assertTrue(payload['handoff']['readiness']['M1-T3']['ready'])
@@ -303,7 +312,7 @@ class WiringTests(unittest.TestCase):
             self.assert_rule('X17', False)
         for value in ('TODO', 'todo: wire endpoint', '接口TODO接入', '`TODO` 接线'):
             path.write_text(original.replace(old, '2) ' + value, 1), encoding='utf-8')
-            self.assert_rule('X17', True, 'BLOCK')
+            self.assert_rule('X17', True, 'WARN')
 
     def test_x18_distribution_markers(self):
         self.assert_rule('X18', True, 'WARN')
@@ -311,13 +320,13 @@ class WiringTests(unittest.TestCase):
             self.section(18).write_text('# 部署与运维\n\n' + word + '：命令行工具。', encoding='utf-8')
             self.assert_rule('X18', False)
 
-    def test_json_schema_and_x17_exit_code(self):
+    def test_json_schema_and_keyword_only_exit_code(self):
         self.replace(19, '校验第1组字符串长度', '校验第1组字符串长度（输入）')
         self.replace(19, '2) 非空输入原样返回 | 1d |\n| M1-T2',
                      '2) 待接入 | 1d |\n| M1-T2')
         run = subprocess.run([sys.executable, '-B', str(SCRIPTS / 'review.py'), str(self.doc), '--json'],
                              capture_output=True, text=True, encoding='utf-8', timeout=30)
-        self.assertEqual(run.returncode, 1, run.stderr)
+        self.assertEqual(run.returncode, 0, run.stderr)
         payload = json.loads(run.stdout)
         self.assertEqual(set(payload), {'block', 'warn', 'info', 'items', 'sourceVersion'})
         self.assertTrue(any(i['code'] == 'X17' for i in payload['items']))
@@ -365,7 +374,13 @@ class WiringTests(unittest.TestCase):
         self.replace(19, '返回真实结果', '待接入真实结果')
         with contextlib.redirect_stdout(io.StringIO()):
             problems = stage.gate_s5(self.doc, review.review(str(self.doc)).items)
-        self.assertTrue(any('X17' in x and 'M1-T1' in x for x in problems))
+        self.assertFalse(any('X17' in x for x in problems))
+        pres = hc.read_json(self.doc / '_run/presentation.json')
+        pres['handoff']['taskPaths']['M1-T1'] = []
+        hc.write_json(self.doc / '_run/presentation.json', pres)
+        with contextlib.redirect_stdout(io.StringIO()):
+            problems = stage.gate_s5(self.doc, review.review(str(self.doc)).items)
+        self.assertTrue(any('H04' in x and 'M1-T1' in x for x in problems))
 
 
 if __name__ == '__main__':

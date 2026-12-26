@@ -6,6 +6,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import build_docs
+import packjoyu_ledger
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -35,23 +36,23 @@ class IssueLedgerTests(unittest.TestCase):
             {'id': 'M1-T1', 'deps': []},
             {'id': 'SEO-2', 'deps': [], 'issue': True},
         ]
-        self.assertEqual(build_docs.unwrapped_batches(
+        self.assertEqual(packjoyu_ledger.unwrapped_batches(
             tasks, {'M1-T1': 'done', 'SEO-2': 'todo'}, {}), [(1, ['M1-T1'])])
 
     def test_status_words_cover_ledger_states(self):
-        self.assertEqual(build_docs.note_status('---\nid: X\nstatus: hold\n---\n'), ('X', 'hold'))
-        self.assertEqual(build_docs.note_status('---\nid: X\nstatus: merging\n---\n'), ('X', 'merging'))
-        self.assertEqual(build_docs.note_status('---\nid: X\nstatus: ops\n---\n'), ('X', 'ops'))
-        self.assertEqual(build_docs.note_status('---\nid: X\nstatus: doing\n---\n'), ('X', 'doing'))
+        self.assertEqual(packjoyu_ledger.note_status('---\nid: X\nstatus: hold\n---\n'), ('X', 'hold'))
+        self.assertEqual(packjoyu_ledger.note_status('---\nid: X\nstatus: merging\n---\n'), ('X', 'merging'))
+        self.assertEqual(packjoyu_ledger.note_status('---\nid: X\nstatus: ops\n---\n'), ('X', 'ops'))
+        self.assertEqual(packjoyu_ledger.note_status('---\nid: X\nstatus: doing\n---\n'), ('X', 'doing'))
 
     def test_bad_fence_is_rejected(self):
         with self.assertRaises(ValueError):
-            build_docs.parse_issue_tasks('```issue\nid: SEO-9\n```\n', 'fixture')
+            packjoyu_ledger.parse_issue_tasks('```issue\nid: SEO-9\n```\n', 'fixture')
 
     def test_unclosed_issue_fence_names_file_and_line(self):
         text = 'intro\n```issue\nid: SEO-9\nstatus: todo\n'
         with self.assertRaises(ValueError) as caught:
-            build_docs.parse_issue_tasks(text, '遗留issue-20261024.md')
+            packjoyu_ledger.parse_issue_tasks(text, '遗留issue-20261024.md')
         message = str(caught.exception)
         self.assertIn('遗留issue-20261024.md:2', message)
         self.assertIn('未闭合', message)
@@ -59,14 +60,14 @@ class IssueLedgerTests(unittest.TestCase):
     def test_unclosed_fence_after_a_closed_one_is_rejected(self):
         text = '```issue\nid: SEO-9\n```\n```issue\nid: SEO-8\n'
         with self.assertRaises(ValueError) as caught:
-            build_docs.parse_issue_tasks(text, 'ledger.md')
+            packjoyu_ledger.parse_issue_tasks(text, 'ledger.md')
         self.assertIn('ledger.md:4', str(caught.exception))
         self.assertIn('未闭合', str(caught.exception))
 
     def test_second_issue_opener_before_close_is_rejected(self):
         text = '```issue\nid: SEO-9\n```issue\nid: SEO-8\n```\n'
         with self.assertRaises(ValueError) as caught:
-            build_docs.parse_issue_tasks(text, 'ledger.md')
+            packjoyu_ledger.parse_issue_tasks(text, 'ledger.md')
         message = str(caught.exception)
         self.assertIn('ledger.md:3', message)
         self.assertIn('从第 1 行开始', message)
@@ -79,7 +80,7 @@ class IssueLedgerTests(unittest.TestCase):
         before = build_docs.task_layers(original)
         records = build_docs.read_batch_records(str(ROOT))
         build_docs.inject_repair_tasks(data, records)
-        issues, contracts = build_docs.inject_issue_tasks(data, ROOT)
+        issues, contracts = packjoyu_ledger.inject_issue_tasks(data, ROOT)
         for field in ('id', 'ledgerStatus', 'pr', 'merged'):
             with self.subTest(overlay_field=field):
                 self.assertEqual([t[field] for t in data['tasks'] if t.get('issue')],
@@ -212,10 +213,13 @@ class IssueLedgerTests(unittest.TestCase):
         ui = (ROOT / '02-设计' / '11-UI.md').read_text(encoding='utf-8')
         self.assertIn('待理顺：实际实现是 1240', ui)
         self.assertIn('publicBrand；正文≤75ch左对齐', ui)
-        reader = (ROOT / '_run' / 'build_docs.py').read_text(encoding='utf-8')
+        reader = (ROOT / '_run' / 'reader.js').read_text(encoding='utf-8')
+        builder = (ROOT / '_run' / 'build_docs.py').read_text(encoding='utf-8')
+        self.assertIn('packjoyu_ledger', builder)
+        self.assertIn('issues', reader)
         self.assertIn('由 PR 上 bot 审查替代', reader)
-        self.assertIn('!t.issue', reader)
-        self.assertIn('persist_issue_landed', reader)
+        self.assertIn('D.issues', reader)
+        self.assertTrue(callable(packjoyu_ledger.persist_issue_landed))
 
     def test_landed_issue_status_survives_note_rebuild(self):
         landed = '''```issue
@@ -244,19 +248,19 @@ edges: none
             path = ledger / '遗留issue-20261024.md'
             path.write_text(landed + '\n' + other, encoding='utf-8', newline='\n')
             with self.assertRaises(ValueError) as caught:
-                build_docs.persist_issue_landed(str(root), ['SEO-8'])
+                packjoyu_ledger.persist_issue_landed(str(root), ['SEO-8'])
             self.assertIn('SEO-8', str(caught.exception))
             self.assertIn('status: hold', path.read_text(encoding='utf-8'))
-            self.assertEqual(build_docs.persist_issue_landed(str(root), ['SEO-9']), ['SEO-9'])
-            issues = {task['id']: task for task in build_docs.load_issue_ledger(str(root))}
+            self.assertEqual(packjoyu_ledger.persist_issue_landed(str(root), ['SEO-9']), ['SEO-9'])
+            issues = {task['id']: task for task in packjoyu_ledger.load_issue_ledger(str(root))}
             self.assertEqual(issues['SEO-9']['ledgerStatus'], 'done')
             self.assertEqual(issues['SEO-8']['ledgerStatus'], 'hold')
-            build_docs.ensure_issue_notes(str(root), [issues['SEO-9']])
+            packjoyu_ledger.ensure_issue_notes(str(root), [issues['SEO-9']])
             note = root / '图谱' / '任务' / 'SEO-9.md'
             self.assertIn('\nstatus: done\n', '\n' + note.read_text(encoding='utf-8'))
-            build_docs.ensure_issue_notes(str(root), build_docs.load_issue_ledger(str(root)))
+            packjoyu_ledger.ensure_issue_notes(str(root), packjoyu_ledger.load_issue_ledger(str(root)))
             self.assertIn('\nstatus: done\n', '\n' + note.read_text(encoding='utf-8'))
-            self.assertEqual(build_docs.persist_issue_landed(str(root), ['M1-T1']), [])
+            self.assertEqual(packjoyu_ledger.persist_issue_landed(str(root), ['M1-T1']), [])
 
     def test_gh_none_renders_as_no_separate_issue(self):
         text = '''```issue
@@ -279,9 +283,9 @@ edges: none
             ledger = root / '04-执行'
             ledger.mkdir()
             (ledger / '遗留issue-20261024.md').write_text(text, encoding='utf-8', newline='\n')
-            issues = build_docs.load_issue_ledger(str(root))
+            issues = packjoyu_ledger.load_issue_ledger(str(root))
             self.assertEqual(issues[0]['gh'], '无')
-            build_docs.ensure_issue_notes(str(root), issues)
+            packjoyu_ledger.ensure_issue_notes(str(root), issues)
             note = (root / '图谱' / '任务' / 'SEO-9.md').read_text(encoding='utf-8')
             self.assertIn('- GitHub：没有单独的 GitHub issue\n', note)
             self.assertNotIn('待开 issue', note)

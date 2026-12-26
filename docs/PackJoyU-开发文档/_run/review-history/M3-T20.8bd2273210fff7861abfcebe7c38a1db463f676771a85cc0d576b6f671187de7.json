@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "4454fd44d9fbb13e47d766f53f5b7d77415476af0d99e834ae13d93e3eca15df",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:47 M3-T20 将本人换验证器接入受限重绑。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "图谱/任务/M3-T20.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+    "_run/task-bindings/M3-T20.json 的仓库、分支和 PR #558 已核对合并记录。原契约复核 7475f28f5ff6 的证据保存在 review-history。"
+  ],
+  "recordId": "8bd2273210fff7861abfcebe7c38a1db463f676771a85cc0d576b6f671187de7",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M3-T20",
+  "verdict": "pass"
+}

@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "2683021a6da08d202b63fbde0a81bf187da8507aa73f061f1de7ac463cdaea31",
+  "evidence": [
+    "建立版本化IANA时区与自然日仓储规则（M5-T9）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 207b8f84f7e5，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 src/lib/analytics/day-boundaries.ts:4。"
+  ],
+  "recordId": "06bbb8571a8901662507f9734b51dd03401ec69931729fa6edf4d2c30ce350c9",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M5-T9",
+  "verdict": "pass"
+}

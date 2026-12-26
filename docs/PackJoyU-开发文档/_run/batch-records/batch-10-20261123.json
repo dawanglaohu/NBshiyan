@@ -1,0 +1,37 @@
+{
+  "batch": 10,
+  "date": "2026-11-23",
+  "id": "batch-10-20261123",
+  "note": "M5-T12 时区重建已打通至 AnalyticsDaily，M6-T1 读侧可统一以 (localDate, timezoneRevision, dimension) 消费并复用 classifyDayCompleteness；M3-T20 旧 password+totp 路径现已在锁内复核设备期限与账号锁定。",
+  "pr": "https://github.com/dawanglaohu/NBshiyan/pull/564",
+  "repairSchema": 1,
+  "repairTasks": [],
+  "required_checks": [
+    "tests"
+  ],
+  "round": 1,
+  "schemaVersion": 2,
+  "skip_reason": "",
+  "skip_source": "",
+  "sourceFrontmatter": {
+    "batch": "10",
+    "date": "2026-11-23",
+    "note": "M5-T12 时区重建已打通至 AnalyticsDaily，M6-T1 读侧可统一以 (localDate, timezoneRevision, dimension) 消费并复用 classifyDayCompleteness；M3-T20 旧 password+totp 路径现已在锁内复核设备期限与账号锁定。",
+    "pr": "https://github.com/dawanglaohu/NBshiyan/pull/564",
+    "repair_schema": "1",
+    "tasks": "M3-T20, M4-T2, M4-T4, M5-T10, M5-T12",
+    "tests": "pass",
+    "verdict": "fixed"
+  },
+  "sourceHash": "32f2debcd433f8374fc464835a25f45e5f81a75ca4b981249f2971f702240b65",
+  "sourcePath": "_run/batches/batch-10-20261123.md",
+  "tasks": [
+    "M3-T20",
+    "M4-T2",
+    "M4-T4",
+    "M5-T10",
+    "M5-T12"
+  ],
+  "tests": "pass",
+  "verdict": "fixed"
+}

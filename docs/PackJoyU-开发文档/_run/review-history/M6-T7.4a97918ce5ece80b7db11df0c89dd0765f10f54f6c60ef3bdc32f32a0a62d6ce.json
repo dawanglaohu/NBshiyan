@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "311856ed40dcc061dd09daa99c45b50f7b809049eb4b5eb0402dd1f924f4de6e",
+  "evidence": [
+    "完成看板逐源状态与故障呈现（M6-T7）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 1c8017712fb6，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 src/components/admin/stats/SourceCard.tsx:190。"
+  ],
+  "recordId": "4a97918ce5ece80b7db11df0c89dd0765f10f54f6c60ef3bdc32f32a0a62d6ce",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M6-T7",
+  "verdict": "pass"
+}

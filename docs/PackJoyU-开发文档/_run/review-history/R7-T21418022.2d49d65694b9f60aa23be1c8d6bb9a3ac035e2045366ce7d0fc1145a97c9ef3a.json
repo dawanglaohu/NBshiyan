@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "c59eb6a4ef6b0f5a16bb4ef34ca6bfcd00d0e9a6ded0af4ba4d39a42e9eccafb",
+  "evidence": [
+    "修复 M5-T3 非 UTC 会话下的聚合时间语义（R7-T21418022）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 bd224cea14ce，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 src/lib/server/analytics/aggregate-repo.ts:123。"
+  ],
+  "recordId": "2d49d65694b9f60aa23be1c8d6bb9a3ac035e2045366ce7d0fc1145a97c9ef3a",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "R7-T21418022",
+  "verdict": "pass"
+}

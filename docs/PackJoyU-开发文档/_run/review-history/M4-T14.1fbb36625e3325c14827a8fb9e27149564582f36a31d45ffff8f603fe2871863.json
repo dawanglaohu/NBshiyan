@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "a15817deb69b4a483f7e635a4d020908bc06a4e88794639215c7aaac8ec79073",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:66 M4-T14 在真实双端会话接通人工回复与关闭。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "src/components/admin/chat/OperatorReplyComposer.tsx:61 ADMIN 和 SALES 选中会话后在线回复，访客读取同一条消息。两人同时关闭时检查版本。 验收路径见 e2e/chat-human-roundtrip.spec.ts。",
+    "_run/task-bindings/M4-T14.json 的仓库、分支和 PR #592 已核对合并记录。原契约复核 e6fd120c27da 的证据保存在 review-history。"
+  ],
+  "recordId": "1fbb36625e3325c14827a8fb9e27149564582f36a31d45ffff8f603fe2871863",
+  "reviewed": "2026-12-26T09:52:28.881514+00:00",
+  "scope": "task-contract",
+  "taskId": "M4-T14",
+  "verdict": "pass"
+}

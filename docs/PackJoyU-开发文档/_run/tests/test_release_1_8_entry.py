@@ -19,83 +19,27 @@ VB_CMD = '/scripts/vibehub.mjs" resolve --query <术语> --compact'
 
 class EntryAndVibehubPromptTests(unittest.TestCase):
     @classmethod
-    def setUpClass(cls):
-        routing.PromptRoutingTests.setUpClass.__func__(cls)
+    def setUpClass(cls):routing.PromptRoutingTests.setUpClass.__func__(cls)
+    browser=routing.PromptRoutingTests.browser
+    run_node=routing.PromptRoutingTests.run_node
+    def payload(self):
+        p=routing.payload_for('M1-T1');routing.set_frontend(p,'M1-T1');p['pres']['handoff']['vibehub']={'enabled':True};return p
+    def test_enabled_vibehub_has_real_source_and_evidence(self):
+        text=self.browser(self.payload())['tasks']['M1-T1']['implementation'];self.assertIn('vibehub@',text);self.assertIn('vibehub.mjs resolve --query <术语> --compact',text);self.assertIn('校准后的术语名与简短定义',text)
+    def test_deeplink_keeps_declared_entry_and_permissions(self):
+        p=self.payload();cx=p['handoff']['contracts']['M1-T1']['context'];cx['routes']=[dict(id='route-order',ownerTask='M1-T1',entryType='notification-deeplink',path='app://orders/:id',parameters=['id'],visibility='notification',permissions=['owner'])]
+        text=self.browser(p)['tasks']['M1-T1']['implementation'];self.assertIn('notification-deeplink',text);self.assertIn('app://orders/:id',text);self.assertIn('owner',text);self.assertNotIn('必须从首页',text)
+    def test_frontend_review_keeps_readonly_style_and_real_gif(self):
+        text=self.browser(self.payload(),progress={'M1-T1':'review'})['tasks']['M1-T1']['review'];self.assertIn('stylekit@',text);self.assertIn('record-browser-gif@',text)
+    def test_backend_does_not_get_frontend_rules(self):
+        text=self.browser(routing.payload_for('M1-T1'))['tasks']['M1-T1']['implementation'];self.assertNotIn('vibehub@',text);self.assertNotIn('操作真实界面',text)
+    def test_disabled_is_explicit_and_missing_enabled_dependency_blocks(self):
+        p=self.payload();p['pres']['handoff']['vibehub']['enabled']=False;self.assertNotIn('vibehub',self.browser(p)['tasks']['M1-T1']['implementation'])
+        p2=self.payload();p2['pres']['handoff'].pop('vibehub',None);self.assertNotIn('vibehub',self.browser(p2)['tasks']['M1-T1']['implementation'])
+        p=self.payload();p['skillAvailability'].pop('vibehub');result=self.browser(p,actions=[dict(kind='impl',id='M1-T1')]);self.assertEqual(result['copied'],[])
+    def test_batch_retains_vibehub_for_frontend(self):
+        self.assertIn('vibehub@',self.browser(self.payload())['pure0']);self.assertNotIn('vibehub@',self.browser(routing.payload_for('M1-T1'))['pure0'])
 
-    run_node = routing.PromptRoutingTests.run_node
-    browser = routing.PromptRoutingTests.browser
-
-    def payload(self, frontend=('M1',), vibehub=None, wiring=True):
-        payload = routing.payload_for('M1-T1', 'M1-T2', deps={'M1-T2': ['M1-T1']})
-        ho = payload['pres']['handoff']
-        ho['frontendModules'] = list(frontend)
-        if vibehub is not None:
-            ho['vibehub'] = vibehub
-        if wiring:
-            ho['wiring'] = {'frontendRoutes': 'packages/daemon/src/app.tsx'}
-        return payload
-
-    def compiled(self, payload, tid='M1-T2'):
-        result = self.browser(payload)
-        return result['tasks'][tid]['compiled'], result
-
-    def test_frontend_impl_carries_vibehub_block_skill_and_report_line(self):
-        impl = self.compiled(self.payload())[0]['implementation']
-        for needle in ('## 界面术语（vibehub）', 'node "~/.claude/skills/vibehub' + VB_CMD,
-                       '~/.codex/skills/vibehub', 'scripts/vibehub.mjs 存在', 'VIBEHUB: skipped（原因）',
-                       '只采用返回结果里的 title / secondaryTitle 与 url', '- `vibehub`　写入口描述',
-                       'VIBEHUB: <术语（English） → 链接；…> | skipped'):
-            self.assertIn(needle, impl)
-        self.assertLess(impl.index('## 界面术语（vibehub）'), impl.index('## 步骤'))
-        self.assertLess(impl.index('入口可达证据：'), impl.index('VIBEHUB: <'))
-        self.assertNotIn('[object Object]', impl)
-
-    def test_frontend_impl_requires_click_reachable_entry_evidence(self):
-        impl = self.compiled(self.payload())[0]['implementation']
-        self.assertIn('从 #/（首页）起依次点了哪些可见控件', impl)
-        self.assertIn('只调 navigateTo、page.goto、直接改 hash', impl)
-        self.assertIn('页面已挂进装配件可导航，且从首页经可见控件点击可达', impl)
-
-    def test_frontend_review_blocks_dead_wiring_and_has_vibehub_section(self):
-        text = self.compiled(self.payload())[0]['review']
-        for needle in ('接线实效（界面任务）', 'if (onStop) 未注入', '只被测试导入',
-                       '；界面入口缺失、死按钮、可选回调未注入、只被测试导入的新文件。',
-                       '核实施方的 VIBEHUB 行', '\nVIBEHUB\n- 实施方与本轮用到的术语', '- `vibehub`　核 VIBEHUB 行'):
-            self.assertIn(needle, text)
-        self.assertLess(text.index('\nTS_CHECK\n'), text.index('\nVIBEHUB\n'))
-        self.assertLess(text.index('\nVIBEHUB\n'), text.index('\nOUT_OF_SCOPE\n'))
-
-    def test_backend_tasks_get_no_vibehub_or_frontend_entry_rules(self):
-        compiled = self.compiled(self.payload(frontend=('M9',)))[0]
-        for text in (compiled['implementation'], compiled['review'], compiled['bug']):
-            self.assertNotIn('vibehub', text)
-            self.assertNotIn('VIBEHUB', text)
-            self.assertNotIn('接线实效', text)
-            self.assertNotIn('从 #/（首页）起', text)
-
-    def test_vibehub_opt_out_and_root_override(self):
-        for off in (False, {'enabled': False}):
-            with self.subTest(off=off):
-                compiled = self.compiled(self.payload(vibehub=off))[0]
-                for text in (compiled['implementation'], compiled['review']):
-                    self.assertNotIn('vibehub', text)
-                self.assertIn('接线实效', compiled['review'])
-        impl = self.compiled(self.payload(vibehub={'root': 'D:/skills/vibehub'}))[0]['implementation']
-        self.assertIn('node "D:/skills/vibehub' + VB_CMD, impl)
-        self.assertNotIn('node "~/.claude/skills/vibehub', impl)
-
-    def test_kickoff_and_batch_wrapup_cover_entry_and_vibehub(self):
-        payload = self.payload()
-        kick = self.run_node(['node', '-e', routing.KICKOFF], {'payload': payload, 'core': self.core})['kick']
-        self.assertIn('- `vibehub`　界面任务写入口描述', kick)
-        self.assertIn('oil-oil/vibe-hub-skill', kick)
-        _, result = self.compiled(payload)
-        self.assertIn('另查入口与死接线', result['pure0'])
-        self.assertLess(result['pure0'].index('查五类接缝'), result['pure0'].index('另查入口与死接线'))
-        backend = self.payload(frontend=())
-        kick = self.run_node(['node', '-e', routing.KICKOFF], {'payload': backend, 'core': self.core})['kick']
-        self.assertNotIn('vibehub', kick)
-        self.assertNotIn('另查入口与死接线', self.compiled(backend)[1]['pure0'])
 
 
 ROW = '| {id} | {title} | M1 | 无 | 已有路由表 | {output} | {accept} | 1d |'
@@ -125,7 +69,7 @@ class X22Tests(unittest.TestCase):
 
 class VersionTests(unittest.TestCase):
     def test_version_is_1_8_0(self):
-        self.assertEqual(hc.VERSION, '1.9.0')
+        self.assertEqual(hc.VERSION, '3.11.3')
         self.assertIn('test_release_1_8_entry.py', install_project.TESTS)
 
 

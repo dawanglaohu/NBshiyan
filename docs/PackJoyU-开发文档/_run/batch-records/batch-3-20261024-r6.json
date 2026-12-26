@@ -1,0 +1,38 @@
+{
+  "batch": 3,
+  "date": "2026-10-24",
+  "id": "batch-3-20261024-r6",
+  "note": "首页从 1489px 起铺满，1440×900 保持居中的 1240px 上限。产品列表和品类页的铺满仍是 11 节里的未决事项。",
+  "pr": "none",
+  "repairSchema": 1,
+  "repairTasks": [],
+  "required_checks": [
+    "tests"
+  ],
+  "round": 5,
+  "schemaVersion": 2,
+  "skip_reason": "",
+  "skip_source": "",
+  "sourceFrontmatter": {
+    "batch": "3",
+    "date": "2026-10-24",
+    "note": "首页从 1489px 起铺满，1440×900 保持居中的 1240px 上限。产品列表和品类页的铺满仍是 11 节里的未决事项。",
+    "pr": "none",
+    "repair_schema": "1",
+    "tasks": "M1-T6, M1-T8, M1-T9, M2-T4, M3-T14, M5-T1",
+    "tests": "pass",
+    "verdict": "clean"
+  },
+  "sourceHash": "3822fecaf16b08420c1cc97d739bfa1c2f4b8eb11afb1447386f123ed5b66ef8",
+  "sourcePath": "_run/batches/batch-3-20261024-r6.md",
+  "tasks": [
+    "M1-T6",
+    "M1-T8",
+    "M1-T9",
+    "M2-T4",
+    "M3-T14",
+    "M5-T1"
+  ],
+  "tests": "pass",
+  "verdict": "clean"
+}

@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "f5ec64a027e827c32292c244a93e241110229223b7c9405ced3cabe42578eccf",
+  "evidence": [
+    "对齐普通会话的 12 小时绝对截止与 E-01（R4-T78812657）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 5e6f00368cef，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 src/lib/server/config.ts:9。"
+  ],
+  "recordId": "60030bf4442d831599b68274e57fd8515191f1b3625b3218f88a63de2b8e5585",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "R4-T78812657",
+  "verdict": "pass"
+}

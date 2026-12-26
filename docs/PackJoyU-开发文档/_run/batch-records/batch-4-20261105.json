@@ -1,0 +1,36 @@
+{
+  "batch": 4,
+  "date": "2026-11-05",
+  "id": "batch-4-20261105",
+  "note": "原 batch-4-20261026 的 4 个返工围栏已全部 done；本记录为重新收口，不改旧记录。普通会话 12h 绝对截止、隐私页 7/30/90 天设计默认、E-20 无独立聊天开关、isAdminPath 删除均随各自 R* 落地。FE-347 属独立遗留 issue，不进本批记录。",
+  "pr": "none",
+  "repairSchema": 1,
+  "repairTasks": [],
+  "required_checks": [
+    "tests"
+  ],
+  "round": 2,
+  "schemaVersion": 2,
+  "skip_reason": "",
+  "skip_source": "",
+  "sourceFrontmatter": {
+    "batch": "4",
+    "date": "2026-11-05",
+    "note": "原 batch-4-20261026 的 4 个返工围栏已全部 done；本记录为重新收口，不改旧记录。普通会话 12h 绝对截止、隐私页 7/30/90 天设计默认、E-20 无独立聊天开关、isAdminPath 删除均随各自 R* 落地。FE-347 属独立遗留 issue，不进本批记录。",
+    "pr": "none",
+    "repair_schema": "1",
+    "tasks": "M1-T4, M3-T1, M4-T15, M4-T8",
+    "tests": "pass",
+    "verdict": "clean"
+  },
+  "sourceHash": "c720ee3bed5a92ab82a9909c76497bcb62e1ebaefb0013f937dc52178cbc829d",
+  "sourcePath": "_run/batches/batch-4-20261105.md",
+  "tasks": [
+    "M1-T4",
+    "M3-T1",
+    "M4-T15",
+    "M4-T8"
+  ],
+  "tests": "pass",
+  "verdict": "clean"
+}

@@ -1,0 +1,12 @@
+{
+  "baseBranch": "main",
+  "branch": "task/R3-T71889698",
+  "contractHash": "e422007f0f8958385cf0e0b4a597d840777965588a1c601cd5d24dfe6a3bbeff",
+  "pr": 412,
+  "prState": "created",
+  "repository": "dawanglaohu/NBshiyan",
+  "schemaVersion": 2,
+  "setupState": "ready",
+  "taskId": "R3-T71889698",
+  "worktree": "../NBshiyan-r3-t71889698"
+}

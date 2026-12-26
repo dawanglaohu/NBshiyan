@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "182ed235ea91e218149bff04f0f9d06896dae35ca8f7cb3e7185b2421fbc081a",
+  "evidence": [
+    "接通个人安全页与共享新鲜验证对话框（M3-T12）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 8c57ea8d42a4，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 src/components/admin/AdminShell.tsx:148。"
+  ],
+  "recordId": "863eadb6836630a5efccd3aa8435d59ab6512e7f266afb65d9d1a5191df2bf39",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M3-T12",
+  "verdict": "pass"
+}

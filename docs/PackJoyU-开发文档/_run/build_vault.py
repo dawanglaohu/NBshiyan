@@ -60,18 +60,25 @@
     2  用法/读取错误
 """
 
+import argparse
+import hashlib
+import importlib.util
 import json
+from pathlib import Path
 import os
 import re
+import subprocess
 import sys
 
 FENCE = chr(96) * 3
 GROUP_ORDER = ["00-概览", "01-约束", "02-设计", "03-质量", "04-执行", "05-附录"]
 
 DIR_MOD, DIR_TASK, DIR_EDGE = "图谱/模块", "图谱/任务", "图谱/边界"
+DIR_SECTION = "图谱/小节"
+DIR_STYLE, DIR_COMP = "图谱/样式", "图谱/组件"
 
 # 受保护区块：重跑时区块内的内容原样搬过来
-BLOCK_RE = re.compile(r"<!--\s*([a-z]+):begin\s*-->\n?(.*?)<!--\s*\1:end\s*-->", re.S)
+BLOCK_RE = re.compile(r"<!--\s*([a-z][a-z0-9_-]*):begin\s*-->(.*?)<!--\s*\1:end\s*-->", re.S)
 
 PH_CODE = "_（实施后回填。一行一处，格式：`路径:行号` — 说明）_"
 PH_CODE_TASK = "_（**落地前必须回填**。一行一处，格式：`路径:行号` — 说明）_"
@@ -80,12 +87,13 @@ PH_NOTES_MOD = "_（本模块的设计取舍、踩过的坑。没有就留空。
 PH_NOTES_MOD_BF = "_（这个模块为什么长成现在这样、哪里不能碰、踩过什么坑。存量项目里这段最值钱。）_"
 PH_NOTES_TASK = "_（**落地前必须回填**：怎么实现的、为什么这么选、踩了什么坑）_"
 PH_NOTES_EDGE = "_（这条边界实测怎么验的、验过没有）_"
+PH_VERIFICATION = "_（交审前回填：实际命令、结果、版本与证据位置）_"
 
 
 # ---------- 基础工具 ----------
 
 def read(p):
-    with open(p, encoding="utf-8") as f:
+    with open(p, encoding="utf-8", newline="") as f:
         return f.read()
 
 
@@ -108,21 +116,13 @@ def write(p, text):
 
 
 def tables(text):
-    """抽出所有表格（已去掉分隔行）"""
-    out, cur = [], []
-    for ln in text.split("\n"):
-        s = ln.strip()
-        if s.startswith("|"):
-            cs = [c.strip() for c in s.strip("|").split("|")]
-            if all(re.fullmatch(r":?-{2,}:?", c) for c in cs if c):
-                continue
-            cur.append(cs)
-        elif cur:
-            out.append(cur)
-            cur = []
-    if cur:
-        out.append(cur)
-    return out
+    """抽出所有表格（已去掉分隔行）。解析规则与 unattended-run 共用，转义的竖线不分列。"""
+    here = Path(__file__).resolve().parent
+    runtime = here if here.name == '_run' else here.parents[1] / 'unattended-run' / 'scripts'
+    if str(runtime) not in sys.path:
+        sys.path.insert(0, str(runtime))
+    from handoff_contract import parse_tables
+    return parse_tables(text)
 
 
 def rows_by_id(text, pat):
@@ -198,6 +198,8 @@ def collect(root):
             if not m:
                 continue
             n = int(m.group(1))
+            if n in by_num:
+                raise ValueError('SECTION_DUPLICATE: %02d at %s and %s' % (n, titles[n], os.path.join(gd, f)))
             by_num[n] = read(os.path.join(gd, f))
             titles[n] = f[:-3]          # 不含扩展名的文件名，即 wikilink 目标
             docs.append((n, f[:-3]))
@@ -211,15 +213,15 @@ def extract(by_num):
     t6, t13, t19 = by_num.get(6, ""), by_num.get(13, ""), by_num.get(19, "")
 
     modules = [{"id": cell(r, 0), "role": cell(r, 1),
-                "deps": re.findall(r"\bM\d{1,2}\b", cell(r, 2))}
-               for r in rows_by_id(t6, r"M\d{1,2}")]
+                "deps": re.findall(r"\bM\d+\b", cell(r, 2))}
+               for r in rows_by_id(t6, r"M\d+")]
 
     tasks = [{"id": cell(r, 0), "title": cell(r, 1), "module": cell(r, 2),
-              "deps": re.findall(r"M\d{1,2}-T\d{1,3}", cell(r, 3)),
+              "deps": re.findall(r"M\d+-T\d{1,3}", cell(r, 3)),
               "input": cell(r, 4), "output": cell(r, 5),
               "accept": cell(r, 6), "est": est_days(cell(r, 7)),
               "edges": sorted(set(re.findall(r"E-\d{1,3}", cell(r, 6))))}
-             for r in rows_by_id(t19, r"M\d{1,2}-T\d{1,3}")]
+             for r in rows_by_id(t19, r"M\d+-T\d{1,3}")]
 
     edges = [{"id": cell(r, 0), "scene": cell(r, 1), "trigger": cell(r, 2),
               "expect": cell(r, 3), "module": cell(r, 4)}
@@ -262,19 +264,39 @@ def layers(items, deps_of):
 
 # ---------- 受保护区块 ----------
 
+def protected_blocks(text, source):
+    matches = list(BLOCK_RE.finditer(text))
+    names = [m.group(1) for m in matches]
+    begins = re.findall(r"<!--\s*([a-z][a-z0-9_-]*):begin\s*-->", text)
+    ends = re.findall(r"<!--\s*([a-z][a-z0-9_-]*):end\s*-->", text)
+    if len(names) != len(set(names)) or sorted(names) != sorted(begins) or sorted(names) != sorted(ends):
+        raise ValueError('PROTECTED_BLOCK_INVALID: ' + str(source))
+    return {m.group(1): m.group(2) for m in matches}
+
+
 def harvest(path):
-    """从已有笔记里收割受保护区块的内容"""
-    if not os.path.exists(path):
-        return {}
-    return {m.group(1): m.group(2) for m in BLOCK_RE.finditer(read(path))}
+    return protected_blocks(read(path), path) if os.path.exists(path) else {}
 
 
 def keep(kept, name, placeholder):
-    """还原受保护区块。没回填过就放占位说明"""
-    body = kept.get(name, "")
-    if not body.strip() or body.strip() == placeholder.strip():
-        body = placeholder
-    return "<!-- %s:begin -->\n%s\n<!-- %s:end -->" % (name, body.strip("\n"), name)
+    body = kept[name] if name in kept else "\n" + placeholder + "\n"
+    return "<!-- %s:begin -->%s<!-- %s:end -->" % (name, body, name)
+
+
+def preserve_fields(body, old, kept):
+    present = set(protected_blocks(body, 'generated note'))
+    for name, content in kept.items():
+        if name not in present:
+            body += "\n" + keep({name: content}, name, '') + "\n"
+    old_fm = re.match(r'^---\r?\n(.*?)\r?\n---', old, re.S)
+    new_fm = re.match(r'^---\n(.*?)\n---', body, re.S)
+    if old_fm and new_fm:
+        new_keys = set(re.findall(r'^([A-Za-z_][\w-]*):', new_fm.group(1), re.M))
+        fields = re.findall(r'^[A-Za-z_][\w-]*:[^\n]*(?:\r?\n(?![A-Za-z_][\w-]*:).*)*', old_fm.group(1), re.M)
+        extras = [field for field in fields if field.split(':', 1)[0] not in new_keys and field.split(':', 1)[0] not in ('source_version', 'runtime_source_version', 'runtime_status', 'status', 'runtime_source')]
+        if extras:
+            body = body[:new_fm.end()-4] + '\n' + '\n'.join(extras) + body[new_fm.end()-4:]
+    return body
 
 
 def filled(kept, name, placeholder):
@@ -307,7 +329,7 @@ def module_note(m, tasks, edges, modules, titles, kept, mode="greenfield", seed=
     days = round(sum(t["est"] for t in mine), 1)
     rdeps = [x["id"] for x in modules if m["id"] in x["deps"]]
     my_edges = sorted({e for t in mine for e in t["edges"]} |
-                      {e["id"] for e in edges if e["module"] == m["id"]},
+                      {e["id"] for e in edges if m["id"] in re.findall(r"\bM\d+\b", e["module"])},
                       key=lambda x: int(x.split("-")[1]))
     by_id = {e["id"]: e for e in edges}
     bf = mode == "brownfield"
@@ -376,33 +398,29 @@ def module_note(m, tasks, edges, modules, titles, kept, mode="greenfield", seed=
     return "\n".join(L)
 
 
-def task_note(t, tasks, edges, modules, repo, main_branch, kept, pr=None, merged=None):
+def task_note(t, tasks, edges, modules, repo, main_branch, kept, links=None, style_links=None):
     by_edge = {e["id"]: e for e in edges}
     by_mod = {m["id"]: m for m in modules}
     unlocks = [x["id"] for x in tasks if t["id"] in x["deps"]]
     mod = by_mod.get(t["module"])
-    pairs = [("type", "task"), ("id", t["id"]), ("module", t["module"]),
+
+    repair_fields = []
+    if t.get('repair'):
+        repair_fields = [('source_batch', t['sourceBatch']), ('stable_key', t['stableKey']),
+                         ('record', t['record']), ('severity', t['severity']),
+                         ('jev', json.dumps(t['jev'], ensure_ascii=False))]
+    L = [fm([("type", "task"), ("id", t["id"]), ("module", t["module"]),
              ("depends_on", ylist(t["deps"])), ("unlocks", ylist(unlocks)),
              ("edges", ylist(t["edges"])), ("est_days", num(t["est"])),
-             ("branch", "task/" + t["id"])]
-    # 与遗留 issue 相同的登记字段。只在笔记头部已经写了合法 pr 与 40 位 merged 时保留。
-    if pr and merged:
-        pairs.extend((("pr", pr), ("merged", merged)))
-    pairs.append(("status", "todo"))
-
-    L = [fm(pairs),
+             ("branch", "task/" + t["id"])] + repair_fields),
          "",
          "# %s　%s" % (t["id"], t["title"]),
          "",
          "- 所属模块：[[%s]]%s" % (t["module"], "　" + mod["role"] if mod else ""),
          "- 前置依赖：" + ("、".join("[[%s]]" % d for d in t["deps"]) or "无，可直接开工"),
-         "- 完成后解锁：" + ("、".join("[[%s]]" % d for d in unlocks) or "无，它不卡别人")]
-    if pr and merged:
-        L.append("- PR：#%s" % pr)
-        L.append("- 合并提交：`%s`" % merged)
-        L.append("- 登记状态：已落地")
-    L += ["",
-          "## 输入 / 产出",
+         "- 完成后解锁：" + ("、".join("[[%s]]" % d for d in unlocks) or "无，它不卡别人"),
+         "",
+         "## 输入 / 产出",
          "",
          "- **输入**：" + (t["input"] or "无"),
          "- **产出**：" + (t["output"] or "见验收标准"),
@@ -411,6 +429,13 @@ def task_note(t, tasks, edges, modules, repo, main_branch, kept, pr=None, merged
          "",
          "> 逐条都要满足，这是验收时的唯一依据。",
          ""]
+    if t.get('repair'):
+        insert = ["- 修复来源：第 %s 批；记录 `%s`；stable-key `%s`" % (t['sourceBatch'], t['record'], t['stableKey']),
+                  "- 来源任务：" + "、".join('[[%s]]' % item for item in t['sourceTasks']),
+                  "- 严重级：" + t['severity'], "- Jev 裁决：" + t['jev'],
+                  "- 有效路径：" + "、".join('`%s`' % path for path in t['paths']), ""]
+        offset = L.index('## 输入 / 产出')
+        L[offset:offset] = insert
     for line in accept_lines(t["accept"]):
         L.append(re.sub(r"(E-\d{1,3})", r"[[\1]]", line))
 
@@ -427,8 +452,13 @@ def task_note(t, tasks, edges, modules, repo, main_branch, kept, pr=None, merged
     else:
         L.append("_验收标准没挂边界编号。仍要按常识处理空输入、失败路径和重复提交。_")
 
+    if links:
+        L += ["", "## 引用的小节与邻域", ""] + links
+    if style_links:
+        L += ["", "## 样式与组件", ""] + style_links
     L += ["", "## 代码位置", "", keep(kept, "code", PH_CODE_TASK),
           "", "## 实施沉淀", "", keep(kept, "notes", PH_NOTES_TASK),
+          "", "## 验证记录", "", keep(kept, "verification", PH_VERIFICATION),
           "",
           "---",
           "",
@@ -448,7 +478,7 @@ def edge_note(e, tasks, kept, mode="greenfield"):
          "|---|---|",
          "| 触发条件 | %s |" % (e["trigger"] or "—"),
          "| 期望行为 | %s |" % (e["expect"] or "—"),
-         "| 归属模块 | %s |" % ("[[%s]]" % e["module"] if re.fullmatch(r"M\d{1,2}", e["module"] or "") else (e["module"] or "—")),
+         "| 归属模块 | %s |" % "、".join("[[%s]]" % owner for owner in re.findall(r"\bM\d+\b", e["module"])),
          "",
          "## 被这些任务兜底",
          ""]
@@ -474,7 +504,7 @@ def sec(titles, n):
     return "[[%s]]" % t if t else "_（第 %02d 节还没写）_" % n
 
 
-def moc_note(project, modules, tasks, edges, titles, groups, mode="greenfield", seeds=None):
+def moc_note(project, modules, tasks, edges, titles, groups, mode="greenfield", seeds=None, sections=None, has_tokens=False, comp_names=None):
     days = round(sum(t["est"] for t in tasks), 1)
     covered = len({e for t in tasks for e in t["edges"]} & {e["id"] for e in edges})
     rate = round(100 * covered / len(edges)) if edges else 0
@@ -526,7 +556,7 @@ def moc_note(project, modules, tasks, edges, titles, groups, mode="greenfield", 
          ""]
 
     # 存量项目：一眼看到哪个模块对应哪块代码
-    if bf and seeds:
+    if seeds:
         L += ["## 代码位置速查", "", "| 模块 | 代码在哪 |", "|---|---|"]
         for m in sorted(modules, key=lambda x: x["id"]):
             first = ""
@@ -553,23 +583,30 @@ def moc_note(project, modules, tasks, edges, titles, groups, mode="greenfield", 
               "_目前没有待办。要动这个项目时，往 %s 加一行，重跑 `build_vault.py` "
               "就会生成任务卡，接上和全新项目一样的派活与回填流程。_" % sec(titles, 19), ""]
 
-    lv = layers(tasks, lambda i: next((t["deps"] for t in tasks if t["id"] == i), []))
+    originals = [task for task in tasks if not task.get('repair')]
+    repairs = [task for task in tasks if task.get('repair')]
+    lv = layers(originals, lambda i: next((t["deps"] for t in originals if t["id"] == i), []))
     buckets = {}
-    for t in tasks:
+    for t in originals:
         buckets.setdefault(lv[t["id"]], []).append(t)
 
     if tasks:
         L += ["", "## %s（按开工批次）" % ("待办任务" if bf else "任务"), "",
-              "同一批内互不依赖，可以并行派活；跨批必须等前面落地。", ""]
+              "依赖层用于查看任务关系；实际开工按自身前置、有效路径冲突及最新收口记录核验。", ""]
     for k in sorted(buckets):
         g2 = sorted(buckets[k], key=lambda x: x["id"])
         L.append("### 第 %d 批　%d 个 · %s 人天%s"
                  % (k + 1, len(g2), num(round(sum(t["est"] for t in g2), 1)),
-                    "　（无前置依赖，可立即开工）" if k == 0 else ""))
+                    "　（无前置依赖，执行前核验准入）" if k == 0 else ""))
         for t in g2:
             L.append("- [[%s]]　%s" % (t["id"], t["title"]))
         L.append("")
 
+    if repairs:
+        L += ["## 批次修复任务", "", "修复任务计入模块与边界关系，保留原批次成员身份。", ""]
+        for repair in sorted(repairs, key=lambda item: item['id']):
+            L.append('- [[%s]]　%s　· 来源第 %s 批 / %s' % (repair['id'], repair['title'], repair['sourceBatch'], repair['stableKey']))
+        L.append('')
     dag = task_dag(tasks, modules)
     if dag:
         L += ["### 依赖全景", "",
@@ -593,6 +630,16 @@ def moc_note(project, modules, tasks, edges, titles, groups, mode="greenfield", 
     else:
         L.append("_13 节没抽到边界表。_")
 
+    if sections:
+        L += ["", "## 引用的小节", ""]
+        for ref, name in sorted(sections.items(), key=lambda item: item[1]):
+            L.append("- [[%s]]　`%s` # %s" % (name, ref[0], ref[1]))
+    if has_tokens or comp_names:
+        L += ["", "## 样式与组件台账", ""]
+        if has_tokens:
+            L.append("- Token 与约束：[[design-tokens]]")
+        for cname in comp_names or ():
+            L.append("- 组件：[[%s]]" % cname)
     L += ["", "## 章节目录", ""]
     for gname, docs in groups:
         L.append("**%s**" % gname.split("-", 1)[-1])
@@ -615,13 +662,14 @@ VAULT_BEGIN, VAULT_END = "<!-- vault:begin -->", "<!-- vault:end -->"
 def agents_block(project, doc_rel, modules, tasks, edges, mode="greenfield"):
     bf = mode == "brownfield"
     L = [VAULT_BEGIN,
-         "## 先读这个：项目知识库",
+         "## 项目知识库（需要时查）",
          "",
          "本项目的设计、任务拆分、边界处理、实现记录，全部沉淀在这里：",
          "",
          "    %s/" % doc_rel,
          "",
-         "**动手写任何代码之前，先读 `%s/_MOC.md`**。它是总索引，告诉你查什么去哪找。"
+         "任务提示词已经带齐本任务的验收、边界、路径和邻域（模块、前置、解锁谁、供需双方、同改文件的任务），开工不需要先读总索引。"
+         "需要跨模块查笔记、边界或代码位置时，再读 `%s/_MOC.md`：它是总索引，告诉你查什么去哪找。"
          % doc_rel,
          ""] + ([
          "这是一个**已经在跑的项目**，文档是补出来的。文档和代码打架时以代码为准，"
@@ -673,15 +721,16 @@ def agents_block(project, doc_rel, modules, tasks, edges, mode="greenfield"):
          "- 模块划分要和真实目录对得上。**目录动了，06 节的表也要跟着动**，"
          "否则笔记里每一条代码位置都会错位。"] if bf else [
          "- 一个任务一层栈分支 `task/<任务ID>`，做完提交并 `gh stack push`，**不自己合并**。",
-         "  PR 已被 bot 审过、required checks 全绿、状态 CLEAN 开不了 auto-merge 时，由全栈（安全审查者）锁定审过的 head SHA 用 merge commit 合并（如 `gh pr merge <号> --merge --match-head-commit <sha>`）。改了 `.github/workflows/` 的 PR 不开 auto-merge。栈里只有一个开放 PR（GitHub 不为单个 PR 建栈对象）就按这一条合并；两个以上才走 `gh stack merge`。任务的前置都已落地时，单 PR 是常态，不用为了凑栈去等下一个任务。",
+         "  落地由审查方做：栈里只有一个开放 PR（GitHub 不为单个 PR 建栈对象）就按普通 PR `gh pr merge --merge`；"
+         "两个以上才走 `gh stack merge`。任务的前置都已落地时，单 PR 是常态，不用为了凑栈去等下一个任务。",
          "- 并行开工时每个任务用自己的 git worktree（仓库旁边的同级目录，实施提示词第 0 步给命令），不在别人的检出里切分支；planning 类工作文件放仓库外。",
-         "- 派下来的任务前置都已合进主干，所以本任务是新栈最底层：`gh stack init`。`gh stack add` 报 All branches in this stack have been merged 就是该 init，不用问。",
+         "- 建分支前核对任务、仓库、实际工作树、分支、PR与官方栈绑定；新任务、恢复原任务、接入开放链三个动作互斥，按核验结果执行。",
          "- 只做当前任务范围内的事，不提前做后面的。",
          "- 验收标准和边界编号是硬指标，不是参考。每条都要能指到具体代码。",
          "- 实施方不擅改任务定义；审查方可依据原始需求和已定契约定点修正文档、任务配置及有效范围。不得降低验收标准迁就错误代码。",
-         "- 审查发现局部文档问题，在原任务分支打补丁，运行 `maintain_docs.py begin/sync/verify` 同步并复验，随后继续原 PR 提交、推送和落地；不重跑需求、架构和整套文档生成流程。",
+         "- 源契约变化在原任务分支登记修订ID、变化字段和契约版本，运行 `maintain_docs.py begin/sync/verify` 同步并复验，沿用原PR。",
          "- 实施、审查、并行排程共用有效路径（taskPaths + task-contracts.json 的 supportPaths）；漏列的必要支持文件由审查方补齐并核对冲突，不私自无限扩大范围。",
-         "- **落地前必须回填** `图谱/任务/<任务ID>.md` 的「代码位置」和「实施沉淀」两段。",
+         "- 实施方更新任务笔记的code、notes、verification区块，连同代码提交后交审；保留已有历史记录。",
          "  代码位置格式：`` `路径:行号` — 说明 ``，一行一处。",
          "  没回填不得落地——知识库烂掉，都是从没人回填开始的。"]) + [
          "",
@@ -704,255 +753,622 @@ def upsert_block(path, block, header):
 
 # ---------- 校验 ----------
 
-def lint(modules, tasks, edges, root, mode="greenfield"):
-    """只报客观可判定的问题"""
-    out = []
-    bf = mode == "brownfield"
-    mids = {m["id"] for m in modules}
-    tids = {t["id"] for t in tasks}
-    eids = {e["id"] for e in edges}
-
+def source_issues(modules, tasks, edges, mode):
+    issues = []
+    ids = {'module': {m['id'] for m in modules}, 'task': {t['id'] for t in tasks}, 'edge': {e['id'] for e in edges}}
+    def issue(subject, missing, source):
+        issues.append({'code': 'REFERENCE_ERROR', 'subjectId': subject, 'missing': missing, 'source': source})
     if not modules:
-        out.append("06 节没抽到模块表（应为 | M1 | 职责 | 依赖 |），知识库会是空的")
-    if not tasks and not bf:
-        out.append("19 节没抽到任务表（应为 8 列，首列 M1-T1 形式）")
-
+        issue('modules', 'nonempty module table', '06')
+    if not tasks and mode == 'greenfield':
+        issue('tasks', 'nonempty task table', '19')
+    for kind, rows in (('module', modules), ('task', tasks), ('edge', edges)):
+        seen = set()
+        for row in rows:
+            if row['id'] in seen:
+                issue(row['id'], 'unique ' + kind + ' ID', kind + ' table')
+            seen.add(row['id'])
     for m in modules:
-        if bf and re.match(r"^\s*TODO", m["role"] or ""):
-            out.append("模块 %s 的职责还是 TODO——读代码把它填了，"
-                       "否则笔记标题和总索引里全是 TODO" % m["id"])
-        for d in m["deps"]:
-            if d not in mids:
-                out.append("模块 %s 依赖了不存在的模块 %s" % (m["id"], d))
+        if not m['role'].strip() or re.match(r'^\s*TODO', m['role']):
+            issue(m['id'], 'completed module responsibility', '06#' + m['id'])
+        for dep in m['deps']:
+            if dep not in ids['module']:
+                issue(m['id'], dep, '06#' + m['id'] + '.dependencies')
     for t in tasks:
-        if t["module"] not in mids:
-            out.append("任务 %s 的模块 %s 在 06 节没有定义" % (t["id"], t["module"]))
-        for d in t["deps"]:
-            if d not in tids:
-                out.append("任务 %s 依赖了不存在的任务 %s" % (t["id"], d))
-        for e in t["edges"]:
-            if e not in eids:
-                out.append("任务 %s 的验收标准引用了不存在的边界 %s" % (t["id"], e))
+        if t['module'] not in ids['module']:
+            issue(t['id'], t['module'], '19#' + t['id'] + '.module')
+        for dep in t['deps']:
+            if dep not in ids['task']:
+                issue(t['id'], dep, '19#' + t['id'] + '.dependencies')
+        for edge in t['edges']:
+            if edge not in ids['edge']:
+                issue(t['id'], edge, '19#' + t['id'] + '.acceptance')
     for e in edges:
-        if not any(e["id"] in t["edges"] for t in tasks) and not bf:
-            out.append("边界 %s 没有被任何任务兜底，知识库里会是孤儿节点" % e["id"])
-
-    # 存量模式下，「代码位置」空着才是真问题——那是这类项目的主干
-    if bf:
-        blank = []
-        for m in modules:
-            p = os.path.join(root, DIR_MOD, m["id"] + ".md")
-            if os.path.exists(p) and not filled(harvest(p), "code", PH_CODE_MOD_BF):
-                blank.append(m["id"])
-        if blank:
-            out.append("这些模块笔记的「代码位置」还是空的：%s"
-                       "——存量项目里这一段是主干，空着等于没建知识库" % "、".join(blank))
-        if not edges:
-            out.append("边界表一条都没有。存量项目里边界不是不存在，是还没人去代码里捞"
-                       "——错误分支、重试、超时、并发保护都在那")
-
-    # 回填情况——不是错，是进度
-    done, total = 0, 0
-    for t in tasks:
-        p = os.path.join(root, DIR_TASK, t["id"] + ".md")
-        if os.path.exists(p):
-            total += 1
-            k = harvest(p)
-            if filled(k, "code", PH_CODE_TASK) and filled(k, "notes", PH_NOTES_TASK):
-                done += 1
-    return out, done, total
+        owners = re.findall(r'\bM\d+\b', e['module'])
+        if not owners:
+            issue(e['id'], 'declared module owner', '13#' + e['id'] + '.module')
+        for owner in owners:
+            if owner not in ids['module']:
+                issue(e['id'], owner, '13#' + e['id'] + '.module')
+        if mode == 'greenfield' and not any(e['id'] in t['edges'] for t in tasks):
+            issue(e['id'], 'task acceptance owner', '13#' + e['id'])
+    for label, rows in (('module', modules), ('task', tasks)):
+        by_id = {row['id']: row for row in rows}
+        visited, active = set(), set()
+        def visit(key):
+            if key in active:
+                issue(key, 'acyclic dependencies', label + ' table')
+                return
+            if key in visited or key not in by_id:
+                return
+            active.add(key)
+            for dep in by_id[key]['deps']:
+                visit(dep)
+            active.remove(key)
+            visited.add(key)
+        for key in by_id:
+            visit(key)
+    return issues
 
 
-# ---------- 主流程 ----------
+def source_version(body):
+    body = body.replace('\r\n', '\n').replace('\r', '\n')
+    text = re.sub(r'^source_version: [^\n]*\n', '', body, flags=re.M)
+    text = re.sub(r'<!-- vault-source:[0-9a-f]+ -->\n', '', text)
+    text = BLOCK_RE.sub(lambda m: '<!-- ' + m.group(1) + ':protected -->', text)
+    return hashlib.sha256(text.encode('utf-8')).hexdigest()
 
-def main():
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    flags = [a for a in sys.argv[1:] if a.startswith("--")]
-    check_only = "--check" in flags
 
-    root = None
-    if "--root" in sys.argv:
-        i = sys.argv.index("--root")
-        if i + 1 < len(sys.argv):
-            root = sys.argv[i + 1]
-            if root in args:
-                args.remove(root)
+def stamp(body):
+    version = source_version(body)
+    if body.startswith('---\n'):
+        return body.replace('---\n', '---\nsource_version: ' + version + '\n', 1)
+    return '<!-- vault-source:' + version + ' -->\n' + body
 
-    selected = None
-    if "--tasks" in sys.argv:
-        i = sys.argv.index("--tasks")
-        if i + 1 >= len(sys.argv):
-            print("--tasks 后跟逗号分隔的任务 ID")
-            return 2
-        value = sys.argv[i + 1]
-        selected = set(value.split(","))
-        if value in args:
-            args.remove(value)
 
-    forced_mode = None
-    if "--mode" in sys.argv:
-        i = sys.argv.index("--mode")
-        if i + 1 < len(sys.argv):
-            forced_mode = sys.argv[i + 1]
-            if forced_mode in args:
-                args.remove(forced_mode)
-            if forced_mode not in ("greenfield", "brownfield"):
-                print("--mode 只认 greenfield 或 brownfield")
-                return 2
+def generated_prose(body):
+    """Note text without protected blocks, fenced code and inline code.
 
-    if len(args) != 1:
-        print(__doc__)
-        return 2
-    doc = args[0]
-    if not os.path.isdir(doc):
-        print("需要传一个文档目录：" + doc)
-        return 2
+    Hand-written backfill and code samples legitimately contain double brackets
+    (shell tests, nested arrays, TOML tables); only generated links are checked.
+    """
+    body = BLOCK_RE.sub('', body.replace('\r\n', '\n'))
+    body = re.sub(r'^(`{3,}|~{3,})[^\n]*\n.*?^\1[^\n]*$', '', body, flags=re.S | re.M)
+    return re.sub(r'`[^`\n]*`', '', body)
 
-    doc_abs = os.path.abspath(doc)
-    if root is None:
-        parent = os.path.dirname(doc_abs)
-        root = os.path.dirname(parent) if os.path.basename(parent).lower() == "docs" else parent
-    doc_rel = os.path.relpath(doc_abs, os.path.abspath(root)).replace("\\", "/")
 
-    by_num, titles, groups = collect(doc_abs)
-    if not by_num:
-        print("目录下没找到 NN-名称.md 形式的文档文件")
-        return 2
-    modules, tasks, edges = extract(by_num)
-    project = os.path.basename(doc_abs).replace("-开发文档", "")
+def orphan_notes(doc, modules, tasks, edges, sections=None, styles=None, comps=None):
+    """Notes whose ID is no longer in the source tables, e.g. after a task was renamed, removed or split."""
+    task_ids = {t['id'] for t in tasks}
+    if (doc / '04-执行' / '遗留issue-20261024.md').is_file():
+        from packjoyu_ledger import load_issue_ledger
+        task_ids.update(task['id'] for task in load_issue_ledger(doc))
+    live = ((DIR_MOD, {m['id'] for m in modules}), (DIR_TASK, task_ids), (DIR_EDGE, {e['id'] for e in edges}))
+    if sections is not None:
+        live += ((DIR_SECTION, set(sections)),)
+    if styles is not None:
+        live += ((DIR_STYLE, set(styles)),)
+    if comps is not None:
+        live += ((DIR_COMP, set(comps)),)
+    return sorted(path for folder, ids in live for path in (doc / folder).glob('*.md') if path.stem not in ids)
 
-    # 抽到任务就是新建项目，抽不到就是存量仓库在补文档
-    mode = forced_mode or ("greenfield" if tasks else "brownfield")
-    bf = mode == "brownfield"
-    mode_cn = "存量仓库补文档" if bf else "新建项目"
 
-    # scan_repo.py 留下的模块→代码位置，只在没人回填过时当初始内容用
-    seeds = {}
-    cm = os.path.join(doc_abs, "_run", "code_map.json")
-    if os.path.exists(cm):
-        try:
-            raw = json.loads(read(cm)) or {}
-            seeds = {k: ("\n".join(v) if isinstance(v, list) else str(v))
-                     for k, v in raw.items()}
-        except ValueError:
-            print("  _run/code_map.json 不是合法 JSON，忽略")
+def archive_orphans(doc, data, orphans):
+    """Move orphan notes, bytes unchanged, to 图谱/归档/<kind>/ so their protected blocks stay readable."""
+    payload = {}
+    for path in orphans:
+        target = doc / '图谱/归档' / path.parent.name / path.name
+        content = path.read_bytes()
+        if target.exists() and target.read_bytes() != content:
+            raise ValueError('ARCHIVE_TARGET_OCCUPIED: ' + str(target))
+        payload[target] = content
+    if payload:
+        transaction = 'vault-archive-' + data.digest({str(path): data.digest(content) for path, content in payload.items()})[:24]
+        data.atomic_publish(doc, transaction, payload, allowed_roots=[doc], projection=True)
+        for path in orphans:
+            path.unlink()
+    return [path.relative_to(doc).as_posix() for path in orphans]
 
-    repo, main_branch = os.path.basename(os.path.abspath(root)), "main"
-    pp = os.path.join(doc_abs, "_run", "presentation.json")
-    if os.path.exists(pp):
-        try:
-            ho = (json.loads(read(pp)) or {}).get("handoff") or {}
-            repo = ho.get("repo") or repo
-            main_branch = ho.get("mainBranch") or main_branch
-        except ValueError:
-            pass
 
-    problems, done, total = lint(modules, tasks, edges, doc_abs, mode)
-
-    if check_only:
-        print("校验 %s　[%s]" % (doc_rel, mode_cn))
-        print("  模块 %d / 任务 %d / 边界 %d" % (len(modules), len(tasks), len(edges)))
-        if total:
-            print("  实施沉淀已回填 %d/%d 个任务" % (done, total))
-        if problems:
-            print("\n发现 %d 个问题：" % len(problems))
-            for p in problems:
-                print("  - " + p)
-            return 1
-        print("  没发现问题")
-        return 0
-
-    if selected is not None:
-        unknown = selected - {t["id"] for t in tasks}
-        if unknown:
-            print("--tasks 包含未知任务：" + ", ".join(sorted(unknown)))
-            return 2
-
-    # ── 写笔记；正文未变不写磁盘，局部同步保留无关任务笔记 ──
-    written, protected_kept = 0, 0
-    for m in modules:
-        p = os.path.join(doc_abs, DIR_MOD, m["id"] + ".md")
-        k = harvest(p)
-        body = module_note(m, tasks, edges, modules, titles, k, mode, seeds.get(m["id"]))
-        protected_kept += sum(1 for n, ph in
-                              (("code", PH_CODE_MOD_BF if bf else PH_CODE),
-                               ("notes", PH_NOTES_MOD_BF if bf else PH_NOTES_MOD))
-                              if filled(k, n, ph))
-        write(p, body)
-        written += 1
-
-    for t in tasks:
-        p = os.path.join(doc_abs, DIR_TASK, t["id"] + ".md")
-        if selected is not None and t["id"] not in selected and os.path.exists(p):
+def artifact_issues(plan, doc, modules, tasks, mode, read_content, include_backfill=True, selected=None):
+    issues = []
+    for path, expected in plan.items():
+        if path.suffix != '.md' or path.parent == doc.parent:
             continue
-        k = harvest(p)
-        old_text = read(p) if os.path.exists(p) else ""
-        pr = merged = None
-        status_m = re.search(r"^status:\s*(\S+)", old_text, re.M) if old_text else None
-        fm_m = re.match(r"^---\s*\n(.*?)\n---", old_text, re.S) if old_text else None
-        # 19 节任务不能进遗留 issue 围栏。已落地笔记用同一对 pr / merged 字段。
-        if status_m and status_m.group(1) == "done" and fm_m:
-            pr_m = re.search(r"^pr:\s*(\d{1,6})\s*$", fm_m.group(1), re.M)
-            sha_m = re.search(r"^merged:\s*([0-9a-f]{40})\s*$", fm_m.group(1), re.M)
-            if pr_m and sha_m:
-                pr, merged = pr_m.group(1), sha_m.group(1)
-        body = task_note(t, tasks, edges, modules, repo, main_branch, k, pr, merged)
-        # status 是人手维护的，重跑不覆盖
-        if status_m:
-            body = re.sub(r"^status:\s*\S+", "status: " + status_m.group(1), body, count=1, flags=re.M)
-        protected_kept += sum(1 for n, ph in (("code", PH_CODE_TASK), ("notes", PH_NOTES_TASK))
-                              if filled(k, n, ph))
-        write(p, body)
-        written += 1
+        actual = read_content(path)
+        if actual is None:
+            issues.append({'code': 'NOT_GENERATED', 'subjectId': path.stem, 'missing': str(path), 'source': str(doc)})
+            continue
+        if path.name in ('AGENTS.md', 'CLAUDE.md'):
+            continue
+        expected_version = source_version(expected)
+        version = re.search(r'^source_version: ([0-9a-f]+)$|<!-- vault-source:([0-9a-f]+) -->', actual.replace('\r\n', '\n'), re.M)
+        if not version or (version.group(1) or version.group(2)) != expected_version or source_version(actual) != expected_version:
+            issues.append({'code': 'VERSION_MISMATCH', 'subjectId': path.stem, 'missing': expected_version, 'source': str(path)})
+        required = set(protected_blocks(expected, path))
+        existing = protected_blocks(actual, path)
+        for name in required - set(existing):
+            issues.append({'code': 'BLOCK_MISSING', 'subjectId': path.stem, 'missing': name, 'source': str(path)})
+        known = {p.stem for p in plan if p.suffix == '.md'}
+        known.update(p.stem for p in doc.glob('*/*.md') if not p.parent.name.startswith('_'))
+        for ref in re.findall(r'\[\[([^]|#]+)', generated_prose(actual)):
+            if ref not in known:
+                issues.append({'code': 'REFERENCE_ERROR', 'subjectId': path.stem, 'missing': ref, 'source': str(path)})
+    if include_backfill:
+        required = [(doc / DIR_TASK / (t['id'] + '.md'), {'code': PH_CODE_TASK, 'notes': PH_NOTES_TASK, 'verification': PH_VERIFICATION}) for t in tasks if selected is None or t['id'] in selected]
+        if mode == 'brownfield':
+            required += [(doc / DIR_MOD / (m['id'] + '.md'), {'code': PH_CODE_MOD_BF}) for m in modules]
+        placeholders = {PH_CODE, PH_CODE_TASK, PH_CODE_MOD_BF, PH_NOTES_MOD, PH_NOTES_MOD_BF, PH_NOTES_TASK, PH_NOTES_EDGE, PH_VERIFICATION}
+        for path, fields in required:
+            text = read_content(path)
+            if text is None:
+                continue
+            blocks = protected_blocks(text, path)
+            for name in fields:
+                if not blocks.get(name, '').strip() or blocks[name].strip() in placeholders:
+                    issues.append({'code': 'NOT_BACKFILLED', 'subjectId': path.stem, 'missing': name, 'source': str(path)})
+    return issues
 
+
+SECTION_UNSAFE = set('/:*?"<>|#^[]' + chr(92))
+
+
+def load_contracts(doc, folder):
+    """Per task, what its contract adds to the task table: the section blocks it cites, what it provides and requires, and
+    its paths. A vault built without unattended-run's task contracts has none of this and is generated as before."""
+    if not (doc / '_run/task-contracts.json').is_file() or not (folder / 'maintain_docs.py').is_file():
+        return {}
+    try:
+        import importlib
+        if str(folder) not in sys.path:
+            sys.path.insert(0, str(folder))
+        contracts = importlib.import_module('maintain_docs').state(doc)[1]['contracts']
+    except (ImportError, OSError, ValueError, KeyError, TypeError):
+        return {}
+    found = {}
+    for task, contract in contracts.items():
+        context = contract.get('context') or {}
+        definition = context.get('definition') or {}
+        needs = [{'task': need} if isinstance(need, str) else dict(need) for need in definition.get('requires') or [] if isinstance(need, (str, dict))]
+        found[task] = {'refs': [(ref['path'], ref['block']) for ref in context.get('sectionRefs') or []],
+                       'provides': list(definition.get('provides') or []), 'requires': needs, 'paths': list(context.get('effectivePaths') or [])}
+    return found
+
+
+def section_names(contracts):
+    """{(path, heading): note name} for every section block a task cites: S<section number>-<heading>, safe as a file name."""
+    names, taken = {}, set()
+    for ref in sorted({ref for item in contracts.values() for ref in item['refs']}):
+        number = re.match(r'[0-9]+', Path(ref[0]).name)
+        heading = re.sub('-+', '-', ''.join('-' if ch in SECTION_UNSAFE or ch.isspace() else ch for ch in ref[1])).strip('-')[:60]
+        name = 'S%s-%s' % (number.group(0) if number else '00', heading or 'section')
+        if name in taken:
+            name += '-' + hashlib.sha256('#'.join(ref).encode('utf-8')).hexdigest()[:4]
+        taken.add(name)
+        names[ref] = name
+    return names
+
+
+def section_note(name, path, block, cited_by):
+    return "\n".join([fm([("type", "section"), ("id", name), ("path", path), ("block", json.dumps(block, ensure_ascii=False)),
+                          ("cited_by", ylist(cited_by))]),
+                      "", "# %s" % block, "",
+                      "- 来源：`%s` 的小节「%s」" % (path, block),
+                      "- 引用它的任务：" + ("、".join("[[%s]]" % task for task in cited_by) or "无"),
+                      "",
+                      "正文不复制到这里。`read_context.py <文档根> --task <任务ID>` 按任务契约读出它引用的全部小节。", ""])
+
+
+def shared_path(mine, theirs):
+    """The first path of one task that lies under a path of the other, or the other way round: the rule the console uses."""
+    def under(path, whole):
+        return path == whole or path.startswith(whole if whole.endswith('/') else whole + '/')
+    for path in mine:
+        for other in theirs:
+            if under(path, other) or under(other, path):
+                return path
+    return None
+
+
+def task_links(task, tasks, contracts, names):
+    """Lines of a task note that come from its contract: the sub-sections it cites, who consumes what it provides, who
+    provides what it requires, and which tasks change the same files. Empty when the project has no task contracts."""
+    own = contracts.get(task['id'])
+    if not own:
+        return []
+    lines = ['- 引用小节：[[%s]]　`%s` # %s' % (names[ref], ref[0], ref[1]) for ref in own['refs'] if ref in names]
+    for capability in own['provides']:
+        users = [other['id'] for other in tasks if other['id'] != task['id'] and any(
+            need.get('capability') == capability and need.get('task') in (None, task['id'])
+            for need in (contracts.get(other['id']) or {}).get('requires', []))]
+        if users:
+            lines.append('- 供给 %s → %s' % (capability, '、'.join('[[%s]]' % user for user in users)))
+    known = {other['id'] for other in tasks}
+    for need in own['requires']:
+        if need.get('capability') and need.get('task') in known:
+            lines.append('- 需求 %s ← [[%s]]' % (need['capability'], need['task']))
+    rivals = []
+    for other in tasks:
+        if other['id'] != task['id'] and not other.get('repair'):
+            shared = shared_path(own['paths'], (contracts.get(other['id']) or {}).get('paths', []))
+            if shared:
+                rivals.append('[[%s]]（`%s`）' % (other['id'], shared))
+    if rivals:
+        lines.append('- 同改文件：' + '、'.join(rivals))
+    return lines
+
+
+def load_style_ledger(doc):
+    """Load _run/style-ledger.json when present; returns empty dict if absent."""
+    p = doc / '_run/style-ledger.json'
+    if not p.is_file():
+        return {}
+    data = json.loads(read(str(p)))
+    if not isinstance(data, dict):
+        raise ValueError('STYLE_LEDGER_INVALID: ' + str(p))
+    return data
+
+
+def safe_component_stem(name):
+    cleaned = re.sub('-+', '-', ''.join('-' if ch in SECTION_UNSAFE or ch.isspace() else ch for ch in str(name or ''))).strip('-')[:60]
+    return cleaned or 'component'
+
+
+def component_entries(ledger):
+    entries, seen = [], set()
+    for comp in (ledger.get('components') or []):
+        if not isinstance(comp, dict) or not comp.get('name'):
+            continue
+        stem = safe_component_stem(comp['name'])
+        if stem in seen:
+            stem += '-' + hashlib.sha256(str(comp.get('path') or comp['name']).encode('utf-8')).hexdigest()[:4]
+        seen.add(stem)
+        entries.append((comp, stem))
+    return entries
+
+
+def style_ledger_has_tokens(ledger):
+    return bool(ledger.get('tokens') or ledger.get('forbidden') or ledger.get('waivers') or ledger.get('foundationTask'))
+
+
+def style_tokens_note(ledger, known_tasks):
+    base = ledger.get('foundationTask')
+    base_link = ('[[%s]]' % base) if base in known_tasks else ('`%s`' % base if base else '未指定')
+    tokens = ledger.get('tokens') or []
+    forbidden = ledger.get('forbidden') or []
+    waivers = ledger.get('waivers') or []
+    L = [fm([('type', 'style-ledger'), ('id', 'design-tokens'), ('foundation_task', base or '')]),
+         '', '# 设计 Token 与样式台账', '',
+         '- 设计基座任务：%s' % base_link,
+         '']
+    if tokens:
+        L += ['## Token 定义', '', '| 名称 | 取值 | 类别 | 代码位置 |', '|---|---|---|---|']
+        for tok in tokens:
+            L.append('| `%s` | `%s` | %s | `%s` |' % (
+                tok.get('name', ''), tok.get('value', ''), tok.get('category', ''), tok.get('source', '')))
+        L.append('')
+    if forbidden:
+        L += ['## 禁用写法', ''] + ['- ' + str(item) for item in forbidden] + ['']
+    if waivers:
+        L += ['## 已登记样式豁免', '', '| 规则 | 取值 | 页面 | 理由 |', '|---|---|---|---|']
+        for w in waivers:
+            L.append('| `%s` | `%s` | `%s` | %s |' % (w.get('rule', ''), w.get('value', ''), w.get('page', '*'), w.get('reason', '')))
+        L.append('')
+    return '\n'.join(L)
+
+
+def component_note(stem, comp, known_tasks):
+    owner = comp.get('owner') or ''
+    owner_ref = ('[[%s]]' % owner) if owner in known_tasks else ('`%s`' % owner if owner else '未指定')
+    used_by = [u for u in (comp.get('usedBy') or []) if u]
+    used_refs = [('[[%s]]' % u) if u in known_tasks else ('`%s`' % u) for u in used_by]
+    states = [str(s) for s in (comp.get('states') or []) if s]
+    L = [fm([('type', 'component'), ('id', stem), ('name', comp.get('name', stem)),
+             ('path', comp.get('path', '')), ('owner', owner), ('used_by', ylist(used_by))]),
+         '', '# 组件：%s' % comp.get('name', stem), '',
+         '- 代码位置：`%s`' % (comp.get('path') or '待登记'),
+         '- 产出任务：%s' % owner_ref,
+         '- 覆盖状态：%s' % ('、'.join(states) if states else '默认'),
+         '- 复用任务：%s' % ('、'.join(used_refs) if used_refs else '暂无'),
+         '']
+    return '\n'.join(L)
+
+
+def task_style_links(task_id, ledger, comp_stems, has_tokens):
+    if not ledger:
+        return []
+    lines = []
+    if has_tokens and ledger.get('foundationTask') == task_id:
+        lines.append('- 负责样式基座：[[design-tokens]]')
+    elif has_tokens:
+        lines.append('- 样式基准：[[design-tokens]]')
+    for comp, stem in comp_stems:
+        if comp.get('owner') == task_id:
+            lines.append('- 产出组件：[[%s]]（`%s`）' % (stem, comp.get('path', '')))
+        if task_id in (comp.get('usedBy') or []):
+            lines.append('- 复用组件：[[%s]]（`%s`）' % (stem, comp.get('path', '')))
+    return lines if (ledger.get('foundationTask') == task_id or any(
+        comp.get('owner') == task_id or task_id in (comp.get('usedBy') or []) for comp, _ in comp_stems)) else []
+
+
+def load_code_graph(doc):
+    p = doc / '_run/code_graph.json'
+    if not p.is_file():
+        return {}
+    data = json.loads(read(str(p)))
+    return data if isinstance(data, dict) else {}
+
+
+def code_links_for_paths(paths, code_graph):
+    if not paths or not (code_graph or {}).get('files'):
+        return []
+    import scan_repo
+    nb = scan_repo.code_neighbourhood(code_graph, paths)
+    lines = []
+    if nb['imports']:
+        lines.append('- 代码邻域（导入）：' + '、'.join('`%s`' % p for p in nb['imports']))
+    if nb['importedBy']:
+        lines.append('- 代码邻域（被导入）：' + '、'.join('`%s`' % p for p in nb['importedBy']))
+    return lines
+
+
+def workflow_tools(doc):
+    """Installed projects use their pinned runtime; source skills use the sibling source."""
+    here = Path(__file__).resolve().parent
+    folder = doc / '_run' if here.name == '_run' else here.parents[1] / 'unattended-run' / 'scripts'
+    path = folder / 'workflow_data.py'
+    if not path.is_file():
+        raise ValueError('WORKFLOW_RUNTIME_MISSING: ' + str(path))
+    sys.path.insert(0, str(folder))
+    spec = importlib.util.spec_from_file_location('workflow_data', path)
+    data = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(data)
+    sys.modules['workflow_data'] = data
+    return data, folder
+
+
+def include_repair_tasks(doc, folder, modules, tasks, edges):
+    records_dir = doc / '_run/batch-records'
+    if not records_dir.is_dir() or not any(records_dir.glob('*.json')):
+        return tasks
+    helper = folder / 'build_docs.py'
+    if not helper.is_file():
+        raise ValueError('REPAIR_RUNTIME_MISSING: ' + str(helper))
+    spec = importlib.util.spec_from_file_location('vault_repair_reader', helper)
+    reader = importlib.util.module_from_spec(spec)
+    try:
+        spec.loader.exec_module(reader)
+    except (ImportError, OSError) as exc:
+        raise ValueError('REPAIR_RUNTIME_INVALID: ' + str(exc)) from exc
+    records = reader.read_batch_records(doc)
+    data = {'modules': modules, 'tasks': list(tasks), 'edges': edges}
+    repairs, _ = reader.inject_repair_tasks(data, records)
+    details = {repair['id']: repair for repair in repairs}
+    for task in data['tasks']:
+        if task.get('repair'):
+            task['paths'] = list(details[task['id']]['paths'])
+    return data['tasks']
+
+
+def load_runtime(doc, folder, tasks):
+    path = folder / 'workflow_state.py'
+    if not path.is_file():
+        raise ValueError('WORKFLOW_RUNTIME_MISSING: ' + str(path))
+    spec = importlib.util.spec_from_file_location('vault_workflow_state', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.read_runtime(doc, [t['id'] for t in tasks])
+
+
+def prepare_plan(doc, root, modules, tasks, edges, titles, groups, mode, runtime, config, contracts=None, style_ledger=None, code_graph=None):
+    cm = doc / '_run/code_map.json'
+    seeds = json.loads(read(cm)) if cm.exists() else {}
+    if not isinstance(seeds, dict) or any(not isinstance(v, (str, list)) for v in seeds.values()):
+        raise ValueError('CODE_MAP_INVALID: ' + str(cm))
+    seeds = {key: '\n'.join(value) if isinstance(value, list) else value for key, value in seeds.items()}
+    presentation = doc / '_run/presentation.json'
+    handoff = (json.loads(read(presentation)).get('handoff') or {}) if presentation.exists() else {}
+    repo, branch = handoff.get('repo') or root.name, handoff.get('mainBranch') or 'main'
+    plan, codes = {}, {}
+    def add_note(path, body, old, kept):
+        plan[path] = stamp(preserve_fields(body, old, kept))
+    for m in modules:
+        path = doc / DIR_MOD / (m['id'] + '.md')
+        old = read(path) if path.exists() else ''
+        kept = protected_blocks(old, path)
+        placeholder = PH_CODE_MOD_BF if mode == 'brownfield' else PH_CODE
+        seed = seeds.get(m['id'])
+        # Seeds initialize only an absent or unchanged placeholder block.
+        if seed and kept.get('code', '').strip() in ('', PH_CODE, PH_CODE_MOD_BF):
+            kept['code'] = '\n' + seed + '\n'
+        body = module_note(m, tasks, edges, modules, titles, kept, mode, seed)
+        add_note(path, body, old, kept)
+        codes[m['id']] = protected_blocks(plan[path], path).get('code', '')
+    contracts = contracts or {}
+    names = section_names(contracts)
+    for ref, name in sorted(names.items(), key=lambda item: item[1]):
+        cited = [t['id'] for t in tasks if ref in (contracts.get(t['id']) or {}).get('refs', [])]
+        plan[doc / DIR_SECTION / (name + '.md')] = stamp(section_note(name, ref[0], ref[1], cited))
+    style_ledger = style_ledger or {}
+    known_tasks = {t['id'] for t in tasks}
+    has_tokens = style_ledger_has_tokens(style_ledger)
+    if has_tokens:
+        plan[doc / DIR_STYLE / 'design-tokens.md'] = stamp(style_tokens_note(style_ledger, known_tasks))
+    comp_stems = component_entries(style_ledger)
+    for comp, stem in comp_stems:
+        plan[doc / DIR_COMP / (stem + '.md')] = stamp(component_note(stem, comp, known_tasks))
+    for t in tasks:
+        path = doc / DIR_TASK / (t['id'] + '.md')
+        old = read(path) if path.exists() else ''
+        kept = protected_blocks(old, path)
+        links = task_links(t, tasks, contracts, names)
+        t_paths = (contracts.get(t['id']) or {}).get('paths') or t.get('paths') or []
+        links = links + code_links_for_paths(t_paths, code_graph)
+        s_links = task_style_links(t['id'], style_ledger, comp_stems, has_tokens)
+        body = task_note(t, tasks, edges, modules, repo, branch, kept, links, s_links)
+        # A note is committed, and what a checkout sees of GitHub is not: the state of a task is read from the runtime snapshot,
+        # the console and `status`. A note that carried it would be rewritten by every build in every checkout.
+        add_note(path, body, old, kept)
     for e in edges:
-        p = os.path.join(doc_abs, DIR_EDGE, e["id"] + ".md")
-        k = harvest(p)
-        body = edge_note(e, tasks, k, mode)
-        protected_kept += 1 if filled(k, "notes", PH_NOTES_EDGE) else 0
-        write(p, body)
-        written += 1
-
-    write(os.path.join(doc_abs, "_MOC.md"),
-          moc_note(project, modules, tasks, edges, titles, groups, mode, seeds))
-
-    # ── .obsidian：把 _run/ 排除出图谱，已存在就不动 ──
-    ob = os.path.join(doc_abs, ".obsidian", "app.json")
-    if not os.path.exists(ob):
-        write(ob, json.dumps({"userIgnoreFilters": ["_run/"],
-                              "attachmentFolderPath": "./"},
-                             ensure_ascii=False, indent=2) + "\n")
-
-    # ── 项目根的模型引导文件 ──
-    block = agents_block(project, doc_rel, modules, tasks, edges, mode)
-    notes = []
-    for fn, head in (("AGENTS.md", "# %s" % project),
-                     ("CLAUDE.md", "# %s" % project)):
-        p = os.path.join(root, fn)
-        text, how = upsert_block(p, block, head)
-        write(p, text)
-        notes.append("%s（%s）" % (fn, how))
-
-    print("知识库已构建：%s　[%s]" % (doc_rel, mode_cn))
-    print("  笔记 %d 篇：模块 %d / 任务 %d / 边界 %d"
-          % (written, len(modules), len(tasks), len(edges)))
-    print("  总索引 _MOC.md")
-    print("  项目根：" + "、".join(notes))
-    if seeds:
-        print("  从 _run/code_map.json 取了 %d 个模块的代码位置作为初始内容" % len(seeds))
-    if protected_kept:
-        print("  保留了 %d 处已回填的内容（代码位置 / 实施沉淀 / 验证记录）" % protected_kept)
-    if total:
-        print("  实施沉淀完成度 %d/%d 个任务" % (done, total))
-    if problems:
-        print("\n  这些问题会让图谱出现断链或孤儿节点：")
-        for p in problems:
-            print("    - " + p)
-    print("\n  用 Obsidian 打开 %s 这个目录即可（Open folder as vault）" % doc_rel)
-    if bf:
-        print("  存量模式：模块笔记的「代码位置」和「备注」是主干，空着等于没建")
-    return 0
+        path = doc / DIR_EDGE / (e['id'] + '.md')
+        old = read(path) if path.exists() else ''
+        kept = protected_blocks(old, path)
+        add_note(path, edge_note(e, tasks, kept, mode), old, kept)
+    project = doc.name.replace('-开发文档', '')
+    plan[doc / '_MOC.md'] = stamp(moc_note(project, modules, tasks, edges, titles, groups, mode, codes, names, has_tokens, [s for _, s in comp_stems]))
+    ob = doc / '.obsidian/app.json'
+    if not ob.exists():
+        plan[ob] = json.dumps({'userIgnoreFilters': ['_run/'], 'attachmentFolderPath': './'}, ensure_ascii=False, indent=2) + '\n'
+    block = agents_block(project, os.path.relpath(doc, root).replace('\\', '/'), modules, tasks, edges, mode)
+    for name in ('AGENTS.md', 'CLAUDE.md'):
+        if in_tracked_task_worktree(root, name):
+            continue
+        plan[root / name] = upsert_block(str(root / name), block, '# ' + project)[0]
+    if config is not None:
+        plan[doc / '_run/project-config.json'] = json.dumps(config, ensure_ascii=False, indent=2) + '\n'
+    return plan
 
 
-if __name__ == "__main__":
+def in_tracked_task_worktree(root, name):
+    """True for a tracked `name` in a linked git worktree on a `task/*` branch.
+
+    A task worktree carries the base branch's AGENTS.md and CLAUDE.md. Rewriting their generated block there (the task count
+    changed on the base branch since the worktree was cut) dirties the tree and drags the head of an already-reviewed task.
+    The main checkout and the wrap-up worktrees are not task worktrees and keep regenerating them.
+    """
+    def git(*args):
+        try:
+            return subprocess.run(['git', '-C', str(root), *args], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=30)
+        except (OSError, subprocess.SubprocessError):
+            return None
+    git_dir, common_dir = git('rev-parse', '--git-dir'), git('rev-parse', '--git-common-dir')
+    if not git_dir or not common_dir or git_dir.returncode or common_dir.returncode:
+        return False
+    if (Path(root) / git_dir.stdout.strip()).resolve() == (Path(root) / common_dir.stdout.strip()).resolve():
+        return False
+    branch = git('symbolic-ref', '--short', '-q', 'HEAD')
+    if not branch or branch.returncode or not branch.stdout.strip().startswith('task/'):
+        return False
+    tracked = git('ls-files', '--error-unmatch', '--', name)
+    return bool(tracked) and tracked.returncode == 0
+
+
+def emit_issues(issues):
+    for issue in issues:
+        print(json.dumps(dict(status='blocked', retry='correct source or backfill; rerun build_vault.py', **issue), ensure_ascii=False))
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('docs')
+    parser.add_argument('--root')
+    parser.add_argument('--check', action='store_true')
+    parser.add_argument('--artifacts-only', action='store_true', help='check generated structure without requiring future implementation backfill')
+    parser.add_argument('--check-source', action='store_true', help='validate source relationships before first generation')
+    parser.add_argument('--mode', choices=('greenfield', 'brownfield'))
+    parser.add_argument('--tasks', help='validate selected IDs; only changed projections are written')
+    parser.add_argument('--archive-orphans', action='store_true',
+                        help='move notes whose ID left the source tables to 图谱/归档/ and stop')
+    args = parser.parse_args(argv)
+    doc = Path(args.docs).resolve()
+    try:
+        if not doc.is_dir():
+            raise ValueError('DOCS_ROOT_MISSING: ' + str(doc))
+        data, folder = workflow_tools(doc)
+        config_path = doc / '_run/project-config.json'
+        config = None
+        if config_path.exists():
+            roots = data.resolve_roots(doc)
+            root = Path(roots['projectRoot'])
+            if args.root and Path(args.root).resolve() != root:
+                raise ValueError('PROJECT_ROOT_MISMATCH: --root and project-config.json')
+        elif args.root:
+            root = Path(args.root).resolve()
+            if not root.is_dir():
+                raise ValueError('PROJECT_ROOT_MISSING: ' + str(root))
+            config = data.project_config(root, doc)
+        else:
+            raise ValueError('PROJECT_CONFIG_MISSING: use --root for initialization')
+        by_num, titles, groups = collect(str(doc))
+        modules, tasks, edges = extract(by_num)
+        tasks = include_repair_tasks(doc, folder, modules, tasks, edges)
+        vault_config = doc / '_run/vault-config.json'
+        saved_mode = json.loads(read(str(vault_config))).get('mode') if vault_config.is_file() else None
+        if saved_mode not in (None, 'greenfield', 'brownfield'):
+            raise ValueError('VAULT_CONFIG_INVALID: ' + str(vault_config))
+        # The first run decides the mode and records it; a task table added later does not turn
+        # an existing-repository vault into a greenfield one. --mode switches it explicitly.
+        mode = args.mode or saved_mode or ('greenfield' if tasks else 'brownfield')
+        issues = source_issues(modules, tasks, edges, mode)
+        if args.tasks:
+            unknown = set(args.tasks.split(',')) - {t['id'] for t in tasks}
+            if unknown:
+                issues.append({'code': 'REFERENCE_ERROR', 'subjectId': '--tasks', 'missing': sorted(unknown), 'source': 'CLI'})
+        if issues:
+            emit_issues(issues)
+            return 1
+        contracts = load_contracts(doc, folder)
+        style_ledger = load_style_ledger(doc)
+        code_graph = load_code_graph(doc)
+        sections = set(section_names(contracts).values()) if contracts else None
+        has_tokens = style_ledger_has_tokens(style_ledger)
+        live_styles = {'design-tokens'} if has_tokens else (set() if style_ledger else None)
+        live_comps = {stem for _, stem in component_entries(style_ledger)} if style_ledger else None
+        if args.archive_orphans:
+            archived = archive_orphans(doc, data, orphan_notes(doc, modules, tasks, edges, sections, live_styles, live_comps))
+            print(json.dumps({'status': 'pass', 'scope': 'archive-orphans', 'archived': archived}, ensure_ascii=False))
+            return 0
+        if args.check_source:
+            print(json.dumps({'status': 'pass', 'scope': 'source', 'modules': len(modules), 'tasks': len(tasks), 'edges': len(edges)}))
+            return 0
+        runtime = load_runtime(doc, folder, tasks) if config_path.exists() else {'status': 'blocked', 'tasks': {}, 'sourceVersion': None}
+        plan = prepare_plan(doc, root, modules, tasks, edges, titles, groups, mode, runtime, config, contracts, style_ledger, code_graph)
+        plan[vault_config] = json.dumps({'schemaVersion': 2, 'mode': mode}, ensure_ascii=False, indent=2) + '\n'
+        orphans = orphan_notes(doc, modules, tasks, edges, sections, live_styles, live_comps)
+        def disk(path):
+            return read(path) if path.is_file() else None
+        if args.check:
+            issues = artifact_issues(plan, doc, modules, tasks, mode, disk, include_backfill=not args.artifacts_only,
+                                     selected=set(args.tasks.split(',')) if args.tasks else None)
+            if config is not None:
+                issues.append({'code': 'NOT_GENERATED', 'subjectId': 'project-config', 'missing': str(config_path), 'source': '--root'})
+            emit_issues(issues)
+            if not issues:
+                print(json.dumps({'status': 'pass', 'scope': 'artifacts', 'orphans': [path.stem for path in orphans]}, ensure_ascii=False))
+            return 1 if issues else 0
+        publication = dict(plan)
+        if args.tasks:
+            selected = set(args.tasks.split(','))
+            for task in tasks:
+                path = doc / DIR_TASK / (task['id'] + '.md')
+                if task['id'] not in selected:
+                    publication[path] = disk(path)
+        issues = artifact_issues(plan, doc, modules, tasks, mode, lambda path: publication.get(path), include_backfill=False)
+        if issues:
+            emit_issues(issues)
+            return 1
+        payload = {path: body.encode('utf-8') for path, body in publication.items()}
+        observed = {str(path): data.digest(path.read_bytes()) if path.is_file() else None for path in payload}
+        target = {str(path): data.digest(body) for path, body in payload.items()}
+        transaction = 'vault-' + data.digest({'before': observed, 'after': target})[:24]
+        if observed != target:
+            data.atomic_publish(doc, transaction, payload, allowed_roots=[doc, root], projection=True)
+        issues = artifact_issues(plan, doc, modules, tasks, mode, disk, include_backfill=False)
+        if issues:
+            emit_issues(issues)
+            return 1
+        print(json.dumps({'status': 'pass', 'scope': 'generated-artifacts', 'transactionId': transaction,
+                          'modules': len(modules), 'tasks': len(tasks), 'edges': len(edges), 'runtimeStatus': runtime['status'],
+                          'mode': mode, 'orphans': [path.stem for path in orphans]}, ensure_ascii=False))
+        return 0
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        diagnostic = getattr(exc, 'diagnostic', None)
+        if diagnostic:
+            print(json.dumps(diagnostic, ensure_ascii=False))
+        else:
+            emit_issues([{'code': 'VAULT_INPUT_INVALID', 'subjectId': doc.name, 'missing': str(exc), 'source': str(doc)}])
+        return 2
+
+
+if __name__ == '__main__':
     sys.exit(main())

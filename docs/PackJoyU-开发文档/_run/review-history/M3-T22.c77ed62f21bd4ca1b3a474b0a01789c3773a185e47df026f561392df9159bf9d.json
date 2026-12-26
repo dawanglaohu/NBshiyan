@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "522353a7dff4b3e29386a887683367b8ccb90363c9ab0c96f5c237d4b381da0c",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:49 M3-T22 迁移未归类邮件样式并保持关闭门禁。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "图谱/任务/M3-T22.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+    "_run/task-bindings/M3-T22.json 的仓库、分支和 PR #538 已核对合并记录。原契约复核 3456c79088d2 的证据保存在 review-history。"
+  ],
+  "recordId": "c77ed62f21bd4ca1b3a474b0a01789c3773a185e47df026f561392df9159bf9d",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M3-T22",
+  "verdict": "pass"
+}

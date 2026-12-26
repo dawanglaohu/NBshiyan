@@ -1,131 +1,1209 @@
 {
-  "project": "PackJoyU 网站改版与运营能力升级",
+  "blocks": [
+    {
+      "type": "metrics"
+    },
+    {
+      "note": "M1唯一拥有视觉值；M3提供身份，M5提供作业基础；M4/M6追加各自作业，M7只做终验。",
+      "type": "modulemap"
+    },
+    {
+      "note": "原语与集成任务分开；依赖按实际能力提供方，第一项含真实运行链。",
+      "type": "taskdag"
+    },
+    {
+      "note": "105条边界均有完整集成任务；原语不虚报跨层覆盖。",
+      "type": "edgematrix"
+    },
+    {
+      "note": "20项决定保留低置信、审题缺陷及高代价标记。",
+      "type": "evolution"
+    },
+    {
+      "type": "milestones"
+    },
+    {
+      "note": "容量未实测、媒体通道与估时仍有不确定性；实际删除需另行授权。",
+      "type": "risks"
+    },
+    {
+      "note": "全部任务尚未落地；M1-T1先将本地规格带入首个实施PR。",
+      "type": "handoff"
+    },
+    {
+      "type": "endpoints"
+    },
+    {
+      "type": "terms"
+    }
+  ],
+  "frontendModules": [
+    "M1",
+    "M2",
+    "M6"
+  ],
   "handoff": {
-    "repo": "NBshiyan",
-    "docsPath": "docs/PackJoyU-开发文档",
-    "mainBranch": "main",
     "architecture": {
-      "shared": {
-        "errors": "src/lib/contracts/errors.ts是新增账号设置/恢复、聊天、统计、看板AppErrorCode与FieldError的唯一来源，第10节同名表逐项镜像；src/lib/server/http/errors.ts唯一映射HTTP，前端src/lib/client/api-errors.ts映射多语言文案；新增错误体为{error,requestId,fieldErrors?}、成功直接用有名DTO，现有Auth.js、{error}、邮件状态体、/api/rum空体及其他旧端点不改信封；禁止把未知码显示原始异常或用新码覆盖Auth.js协议。",
-        "env": "新增变量及本轮触及的安全参数接入src/lib/server/config.ts与prod-env-check.ts集中Zod验证，服务端变量沿AUTH_/ADMIN_/CHAT_/ANALYTICS_/CRON_命名，公开变量仅NEXT_PUBLIC_且不得含密钥或内网地址；业务代码禁止直接读取新增process.env，未触及旧适配器不借机全库重构；秘密只在服务器受权限保护的环境文件或CI secret，示例只写变量名/假值，禁止提交真实值。",
-        "types": "新增请求/响应Zod schema置src/lib/contracts/{account,recovery,chat,analytics,ops}.ts，z.infer手工导出DTO并从src/lib/contracts/index.ts统一出口，server解析和client只读同源schema；第10节字段表与DTO同名，Auth.js扩展仅src/types/next-auth.d.ts，Prisma实体不直接传客户端；既有admin/types与邮件契约保持原入口，禁止在组件/route复制新增接口类型或用any绕过契约。",
-        "naming": "文件kebab-case.ts、React组件PascalCase.tsx、函数/JSON字段camelCase、类型PascalCase、常量UPPER_SNAKE_CASE、Prisma模型PascalCase，既有枚举不改名；新HTTP路径小写kebab-case，时间ISO8601 UTC、日标签YYYY-MM-DD且携timezone/revision；沿eslint.config.mjs、tsconfig.json及实际可执行lint/type/build约束，禁止新加格式化库、批量改旧文件或用本机时区算今日。"
-      },
       "backend": {
-        "layout": "src/app/api/**/route.ts保留路由、src/auth.ts保留Auth.js组合；src/lib/server/admin/{device-session,action-grant,recovery}.ts属M3，chat/属M4，analytics/属M5，ops/属M6，jobs/放固定作业；src/lib/contracts/放新契约，prisma/schema.prisma仍是数据源；禁止另建应用或迁移无关旧模块。",
-        "layers": "新路径route→service→repo单向；route收发HTTP和调用守卫，service管业务/事务，repo接显式Prisma依赖执行查询；M6只读M4/M5查询，禁止repo反调service、service返回NextResponse、客户端导入server、统计或聊天反调看板；未改旧路径不强制重分层。",
+        "config": "server/config.ts首次Node运行组合时集中读env、Zod验证并冻结，沿instrumentation.ts与startup/env-check.ts生产检查；测试显式传配置；环境改动需重启，站点时区从版本化SiteSetting按同一revision读取；禁止业务散读新增env、构建内联秘密或静默热改安全策略。",
         "data": "复用db.ts唯一PrismaClient；新查询集中模块repo，锁/聚合用Prisma.sql参数化，禁止service拼SQL及拼接queryRawUnsafe；每实例connection_limit=5、pool_timeout=10s，总连接不超过数据库可用额度；schema只经现有deploy.sh备份/diff/plan-check/db push/零drift，禁止accept-data-loss、删改旧列或把prisma/sql参考计划当已执行迁移。",
+        "di": "不加DI库；server/composition.ts组装createService({repo,config,clock,tokenCrypto,mailer})供route使用；仅Prisma、冻结配置与无请求状态服务可为进程级对象；禁止全局当前用户/恢复凭据/消息/计数和以Map代替跨实例事实；依赖测试显式注入。",
+        "errors": "新AppError仅含受控code/fieldErrors，service抛领域错误，repo只转已识别唯一冲突；仅server/http/errors.ts映射新HTTP，未知错误脱敏记录；Auth.js CredentialsSignin、旧{error}/邮件状态/rum空体保持协议；禁止全库换信封或外泄Prisma/SMTP原始异常。",
+        "jobs": "jobs/registry.ts固定注册聊天通知、5min分析聚合、分析/聊天保留、运维采样及既有mail-queue包装，deploy/cron.nbshiyan真实调度；复用service/repo，持久租约+代次、batch≤500、截止55s；ChatNotification与消息同事务，SMTP事务外且稳定Message-ID/至少一次有界重试；禁止setInterval、after承担持久交付、看板GET跑作业或只写接口不接调度。",
+        "layers": "新路径route→service→repo单向；route收发HTTP和调用守卫，service管业务/事务，repo接显式Prisma依赖执行查询；M6只读M4/M5查询，禁止repo反调service、service返回NextResponse、客户端导入server、统计或聊天反调看板；未改旧路径不强制重分层。",
+        "layout": "src/app/api/**/route.ts保留路由、src/auth.ts保留Auth.js组合；src/lib/server/admin/{device-session,action-grant,recovery}.ts属M3，chat/属M4，analytics/属M5，ops/属M6，jobs/放固定作业；src/lib/contracts/放新契约，prisma/schema.prisma仍是数据源；禁止另建应用或迁移无关旧模块。",
         "middleware": "后台新入口按requestId/脱敏计时→requireAdmin(当前User/sv/sid/角色)→写操作精确同源→await限流→限体/Zod strict→service→HTTP错误映射；公开聊天先同源/限流再cookie范围校验，恢复先限流再凭据，cron仅Bearer；既有邮件gate仍最先；禁止仅靠layout鉴权、漏await、日志含验证码/token/正文/email。",
         "tx": "仅service或顶层use-case开事务，嵌套调用复用tx，禁止事务内SMTP/HTTP/文件IO与嵌套事务；一次性凭据核销+动作、恢复核销+sv/设备撤销+受限session、消息+seq+出箱均原子；敏感写最终重查账号/设备/授权；固定User→Device→Grant锁序，聚合整组原子替换并核作业代次，禁止先报成功再补关键写。",
-        "utils": "contracts及lib/chat/rules.ts、lib/analytics/rules.ts只放无IO的schema/枚举/纯转换；授权、同意准入、时钟、cookie、加密、存储与通知留server；禁止将带请求/状态的业务判断塞入utils或从纯模块读env。",
-        "errors": "新AppError仅含受控code/fieldErrors，service抛领域错误，repo只转已识别唯一冲突；仅server/http/errors.ts映射新HTTP，未知错误脱敏记录；Auth.js CredentialsSignin、旧{error}/邮件状态/rum空体保持协议；禁止全库换信封或外泄Prisma/SMTP原始异常。",
-        "config": "server/config.ts首次Node运行组合时集中读env、Zod验证并冻结，沿instrumentation.ts与startup/env-check.ts生产检查；测试显式传配置；环境改动需重启，站点时区从版本化SiteSetting按同一revision读取；禁止业务散读新增env、构建内联秘密或静默热改安全策略。",
-        "di": "不加DI库；server/composition.ts组装createService({repo,config,clock,tokenCrypto,mailer})供route使用；仅Prisma、冻结配置与无请求状态服务可为进程级对象；禁止全局当前用户/恢复凭据/消息/计数和以Map代替跨实例事实；依赖测试显式注入。",
-        "jobs": "jobs/registry.ts固定注册聊天通知、5min分析聚合、分析/聊天保留、运维采样及既有mail-queue包装，deploy/cron.nbshiyan真实调度；复用service/repo，持久租约+代次、batch≤500、截止55s；ChatNotification与消息同事务，SMTP事务外且稳定Message-ID/至少一次有界重试；禁止setInterval、after承担持久交付、看板GET跑作业或只写接口不接调度。"
+        "utils": "contracts及lib/chat/rules.ts、lib/analytics/rules.ts只放无IO的schema/枚举/纯转换；授权、同意准入、时钟、cookie、加密、存储与通知留server；禁止将带请求/状态的业务判断塞入utils或从纯模块读env。"
       },
       "frontend": {
+        "api": "新请求由src/lib/client/api.ts及account/chat/analytics/ops客户端模块消费10节DTO，15s AbortController、same-origin/no-store，兼容旧{error}；Auth.js仍用原CSRF/signIn/signOut协议；只对10节允许的消息写复用UUID退避重试，禁止自动重试一次性授权/恢复/CAS写或新增便捷endpoint。",
+        "build": "沿pnpm10冻结锁文件、Next15 build与standalone；产物.next/standalone、.next/static及经核验public资源，按App Router拆路由，Three仅客户端按需加载，聊天/图表在入口后加载；禁止并打第二套SPA、首屏下载全部媒体或在本规格阶段生成页面预览。",
+        "env": "客户端仅可读已有且明确公开的NEXT_PUBLIC_值；新增安全参数只由server/config.ts验证，客户端用相对/api和脱敏DTO；禁止内联AUTH_/ADMIN_/CHAT_/ANALYTICS_/CRON_秘密、内网地址或把secret复制进next.config.env/public/source map。",
+        "errors": "严格复用shared.errors，api-errors.ts按code和调用场景映射本地化反馈：action_grant_invalid重新本人验证，公开恢复的bad_credentials/recovery_expired就地提示，仅后台unauthorized清该账号内存并安全回登录；403停止越权请求；禁止显示原始异常、失败填0或把恢复凭据当后台登录。",
         "layout": "沿src/app路由、src/components按品牌/产品/账号/聊天/看板分域、src/lib/client放请求及hooks、src/lib/contracts放同源DTO、src/styles/tokens.css放M1唯一视觉token；既有目录渐进修改，禁止另建应用、全库搬家或在public发布原始附件。",
-        "tier": "page/layout负责服务端数据和守卫，container/hook负责请求、状态及取消，展示组件只接DTO与事件，ui只包装原生控件；禁止展示组件直接fetch、client导入server/Prisma、页面跳过服务端权限或业务组件绕过ui重复造通用控件。",
-        "ui": "沿React19、现有CSS和原生HTML，通用包装置src/components/ui，领域组件留原域；复用现有焦点/对话框能力，只有已有控件不覆盖的语义才增原生包装；禁止新增组件库、状态库或在领域组件另选slug/色值，第11节统一写现有token文件。",
         "route": "Next15 App Router不变，src/lib/navigation/routes.ts集中23个本轮路由的路径/入口，src/i18n/routing.ts仍只发布en/ru；后台layout+page+API各自校验，登录/受限恢复在admin布局外；禁止把品类slug当完整PDP、开放新语言或绕过既有品类上线开关。",
         "state": "仅React state/reducer/ref/context与native fetch；全局只放非秘密同意状态、既有询盘清单及必要UI状态，服务结果按页面查询键保留内存快照并显式失效；禁止TanStack/Zustand、持久化正文/邮箱/凭据、轮询续闲置、旧响应倒退seq或跨账号复用缓存。",
-        "api": "新请求由src/lib/client/api.ts及account/chat/analytics/ops客户端模块消费10节DTO，15s AbortController、same-origin/no-store，兼容旧{error}；Auth.js仍用原CSRF/signIn/signOut协议；只对10节允许的消息写复用UUID退避重试，禁止自动重试一次性授权/恢复/CAS写或新增便捷endpoint。",
-        "utils": "无IO纯函数留src/lib/client纯转换模块及既有lib/a11y、three、quote、chat/rules、analytics/rules；seq合并/日期标签/字段显示可纯化；禁止utils读取env、发请求、持有当前账号/草稿、决定权限或把浏览器本地午夜当站点统计边界。",
-        "errors": "严格复用shared.errors，api-errors.ts按code和调用场景映射本地化反馈：action_grant_invalid重新本人验证，公开恢复的bad_credentials/recovery_expired就地提示，仅后台unauthorized清该账号内存并安全回登录；403停止越权请求；禁止显示原始异常、失败填0或把恢复凭据当后台登录。",
-        "env": "客户端仅可读已有且明确公开的NEXT_PUBLIC_值；新增安全参数只由server/config.ts验证，客户端用相对/api和脱敏DTO；禁止内联AUTH_/ADMIN_/CHAT_/ANALYTICS_/CRON_秘密、内网地址或把secret复制进next.config.env/public/source map。",
-        "build": "沿pnpm10冻结锁文件、Next15 build与standalone；产物.next/standalone、.next/static及经核验public资源，按App Router拆路由，Three仅客户端按需加载，聊天/图表在入口后加载；禁止并打第二套SPA、首屏下载全部媒体或在本规格阶段生成页面预览。"
+        "tier": "page/layout负责服务端数据和守卫，container/hook负责请求、状态及取消，展示组件只接DTO与事件，ui只包装原生控件；禁止展示组件直接fetch、client导入server/Prisma、页面跳过服务端权限或业务组件绕过ui重复造通用控件。",
+        "ui": "沿React19、现有CSS和原生HTML，通用包装置src/components/ui，领域组件留原域；复用现有焦点/对话框能力，只有已有控件不覆盖的语义才增原生包装；禁止新增组件库、状态库或在领域组件另选slug/色值，第11节统一写现有token文件。",
+        "utils": "无IO纯函数留src/lib/client纯转换模块及既有lib/a11y、three、quote、chat/rules、analytics/rules；seq合并/日期标签/字段显示可纯化；禁止utils读取env、发请求、持有当前账号/草稿、决定权限或把浏览器本地午夜当站点统计边界。"
+      },
+      "shared": {
+        "env": "新增变量及本轮触及的安全参数接入src/lib/server/config.ts与prod-env-check.ts集中Zod验证，服务端变量沿AUTH_/ADMIN_/CHAT_/ANALYTICS_/CRON_命名，公开变量仅NEXT_PUBLIC_且不得含密钥或内网地址；业务代码禁止直接读取新增process.env，未触及旧适配器不借机全库重构；秘密只在服务器受权限保护的环境文件或CI secret，示例只写变量名/假值，禁止提交真实值。",
+        "errors": "src/lib/contracts/errors.ts是新增账号设置/恢复、聊天、统计、看板AppErrorCode与FieldError的唯一来源，第10节同名表逐项镜像；src/lib/server/http/errors.ts唯一映射HTTP，前端src/lib/client/api-errors.ts映射多语言文案；新增错误体为{error,requestId,fieldErrors?}、成功直接用有名DTO，现有Auth.js、{error}、邮件状态体、/api/rum空体及其他旧端点不改信封；禁止把未知码显示原始异常或用新码覆盖Auth.js协议。",
+        "naming": "文件kebab-case.ts、React组件PascalCase.tsx、函数/JSON字段camelCase、类型PascalCase、常量UPPER_SNAKE_CASE、Prisma模型PascalCase，既有枚举不改名；新HTTP路径小写kebab-case，时间ISO8601 UTC、日标签YYYY-MM-DD且携timezone/revision；沿eslint.config.mjs、tsconfig.json及实际可执行lint/type/build约束，禁止新加格式化库、批量改旧文件或用本机时区算今日。",
+        "types": "新增请求/响应Zod schema置src/lib/contracts/{account,recovery,chat,analytics,ops}.ts，z.infer手工导出DTO并从src/lib/contracts/index.ts统一出口，server解析和client只读同源schema；第10节字段表与DTO同名，Auth.js扩展仅src/types/next-auth.d.ts，Prisma实体不直接传客户端；既有admin/types与邮件契约保持原入口，禁止在组件/route复制新增接口类型或用any绕过契约。"
       }
     },
-    "wiring": {
-      "backendRoutes": [
-        "src/auth.ts",
-        "src/app/api/auth/",
-        "src/app/api/auth-admin/",
-        "src/app/api/admin/account/",
-        "src/app/api/admin/users/",
-        "src/app/api/chat/",
-        "src/app/api/admin/chat/",
-        "src/app/api/analytics/",
-        "src/app/api/admin/settings/analytics/route.ts",
-        "src/app/api/admin/stats/route.ts",
-        "src/app/api/admin/cron/operations/route.ts",
-        "src/app/api/admin/cron/mail-queue/route.ts",
-        "src/app/api/internal/ops-report/route.ts"
-      ],
-      "container": [
-        "src/lib/server/composition.ts",
-        "src/lib/server/db.ts",
-        "src/auth.ts"
-      ],
-      "sharedTypes": [
-        "src/lib/contracts/index.ts",
-        "src/types/next-auth.d.ts"
-      ],
-      "eventKinds": [
-        "src/lib/contracts/analytics.ts",
-        "src/lib/contracts/chat.ts"
-      ],
-      "migrations": [
-        "prisma/schema.prisma",
-        "deploy/deploy.sh"
-      ],
-      "jobs": [
-        "src/lib/server/jobs/registry.ts",
-        "deploy/cron.nbshiyan"
-      ],
-      "buildPipeline": [
-        "package.json",
-        "next.config.ts",
-        "eslint.config.mjs",
-        "tsconfig.json",
-        "prod-env-check.ts",
-        "src/instrumentation.ts",
-        "src/styles/tokens.css",
-        "src/styles/motion-tokens.css"
-      ],
-      "frontendRoutes": [
-        "src/lib/navigation/routes.ts",
-        "src/i18n/routing.ts",
-        "src/i18n/navigation.ts",
-        "src/components/layout/SiteHeader.tsx",
-        "src/components/layout/SiteFooter.tsx",
-        "src/components/admin/AdminShell.tsx",
-        "src/app/",
-        "src/app/admin-login/",
-        "src/app/admin-enroll/",
-        "src/app/admin-recovery/",
-        "src/app/admin/account/",
-        "src/app/admin/chat/",
-        "src/app/admin/stats/",
-        "src/app/admin/settings/",
-        "src/app/admin/users/"
-      ]
+    "branchPrefix": "task/",
+    "calibration": {
+      "enabled": false
     },
-    "stack": "TypeScript / Next.js 15 / React 19 / Auth.js / Prisma PostgreSQL / next-intl / React Three Fiber；现有CSS与原生控件，不接线上AI判断层",
+    "capabilities": [
+      "backend",
+      "cli",
+      "desktop",
+      "docs",
+      "frontend",
+      "types"
+    ],
     "conventions": "本项目使用Next App Router，无hash路由；通用交接提示中的#/（首页）在本项目执行/en或/ru可见导航，不引入hash router。新增API信封和DTO遵06/10；既有Auth.js协议保持。源数据/素材未验证不冒充已完成。 混合模块M3/M4/M5的具体UI任务显式引用07/11/12、stylekit与record-browser-gif；后台逐页测D1–D6，沿唯一minimalist-flat及11值不重搜。 M1-T1从origin/main创建工作树后，若该远端基线尚无规格，先从已合并的本地main导入docs/PackJoyU-开发文档、AGENTS.md、CLAUDE.md，作为首PR基线；已含规格时沿用该版本。其他任务等首PR落地后从origin/main创建。文档仅合并本地main，不假定origin已含；不依赖临时规格分支。后台探针用真实登录cookie，禁止注入认证存储，CLI不能真实登录时在已登录页面调用探针导出测量。 原语completionStage只做本卡规则/DB层证据，完整可见入口/真实GIF/密度归其integrationTask；通用GUI模板按当前完成阶段解释，最终集成不免验。 “逐页”指本卡实际产出的页面或区域；增量任务仅验新增控件、布局和与现有页面的接缝，未迁移的旧内层不得称视觉通过。M3-T7验壳导航、外框、活动和退出；M3-T9验恢复授权区域；M5-T10验analytics分区。既有业务完整页由M3-T21至T25逐页验收，最终M7-T9汇总，完整GUI、D1–D6与overflow标准不减。",
     "design": {
-      "register": "brand",
-      "style": "`minimalist-flat` — 以黑白平面、清楚边界和单一强调色承托生产视频、包装与3D，前后台共享方向，页面按用途分配密度。",
-      "palette": "`background #ffffff`用于页面、表单和模型工具条；`foreground #000000`用于正文与数值；`border #000000`用于2px边界；`inverse #000000 / on-inverse #ffffff`用于主按钮及反色区；`accent #b45700 / on-accent #ffffff`用于当前入口、聚焦边界、错误/警示文字与明确操作反馈。强调色取自目录允许列表，不叠加第二色板。状态含义同时用文字、图形或边框样式表达，不靠颜色区分。正文不使用半透明黑；必要的次要层级用字号、字重和位置表达。",
-      "type": "display/body/utility沿用项目现有Manrope的`--font-sans`（既有latin/cyrillic配置），后台未持有该变量时回退`Arial, Helvetica, sans-serif`；数值/时间使用`ui-monospace, SFMono-Regular, Consolas, monospace`，不新增下载字体。英文/俄文正文16px/24px、400；后台表格14px/20px、400，标签14px/20px、600，辅助文案14px/20px、400；按钮14px/20px、600。前台hero为桌面64px/68px、窄屏36px/40px、700；前台h1为48px/52px→32px/36px，h2为36px/40px→28px/32px，h3为24px/28px→20px/24px；后台h1固定28px/32px、700，h2固定20px/24px、700。标题tracking=-0.02em，正文tracking=0；俄语不强制大写、不截断必要标签，字体缺字时落系统栈。",
-      "layout": "前台以“清楚标题 + 有边界的真实媒体/产品区 + 直接联系入口”组织，标题不压在动态画面上；后台以固定导航、紧凑标题/筛选和铺满可用宽度的工作区组织。全站4px基础刻度、2px实线、0圆角、0阴影；只有媒体自身有透视与3D，UI不借位移、缩放或渐变制造层次。",
-      "signature": "保留现用PackJoyU字标的形状和比例，以2px黑线框住大幅产品/媒体视口，交互通过黑白反转与#b45700边界提示完成；让包装轮廓和操作空间成为识别点，不重画字标、不做几何hover缩放。",
       "avoid": "目录dontList原样：\n\n- `Do not use any shadows shadow-*`\n- `Do not use gradients bg-gradient-*`\n- `Do not use colors with opacity below 0.5`\n- `Do not mix different border-radius values`\n- `Do not use gray text (unless intentional)`\n- `Do not use pattern backgrounds`\n\n项目执行：不使用阴影、渐变、玻璃模糊、花纹背景、低透明度禁用态、混合圆角或无意灰字；不使用hover位移/缩放、长于75ms的UI装饰过渡、全卡链接覆盖模型、重复底部介绍、首屏并发下载全部媒体。字标不变形、不描成另一套图形，参考站素材和PDF企业事实不直接移植。",
-      "tokens": ":root{--pj-bg:#ffffff;--pj-fg:#000000;--pj-border:#000000;--pj-inverse:#000000;--pj-on-inverse:#ffffff;--pj-accent:#b45700;--pj-on-accent:#ffffff;--pj-radius:0px;--pj-border-width:2px;--pj-shadow:none;--pj-opacity:1;--pj-space-unit:4px;--pj-admin-gutter:16px;--pj-admin-block-gap:16px;--pj-admin-card-pad:16px;--pj-admin-row-height:40px;--pj-admin-control-height:36px;--pj-touch-target:44px;--pj-feedback-duration:75ms;--pj-inversion-duration:0ms;}",
       "components": "Button/Input桌面高36px、触屏44px；Button横padding12px，2px黑边、0圆角；focus为2px强调色+2px offset，黑底白outline。disabled用原生属性、虚线黑边、opacity1和原因。loading保留文字与尺寸；Table行40px；Dialog≤520px、焦点闭环/Escape/返回触发点。静态卡无整卡hover，模型/多动作卡只反馈实际控件。所有状态及统计0/无数据/未接入/失败/旧值/部分覆盖按11组件表；无颜色单独传义、无自动消失结果替代。",
+      "layout": "前台以“清楚标题 + 有边界的真实媒体/产品区 + 直接联系入口”组织，标题不压在动态画面上；后台以固定导航、紧凑标题/筛选和铺满可用宽度的工作区组织。全站4px基础刻度、2px实线、0圆角、0阴影；只有媒体自身有透视与3D，UI不借位移、缩放或渐变制造层次。",
+      "palette": "`background #ffffff`用于页面、表单和模型工具条；`foreground #000000`用于正文与数值；`border #000000`用于2px边界；`inverse #000000 / on-inverse #ffffff`用于主按钮及反色区；`accent #b45700 / on-accent #ffffff`用于当前入口、聚焦边界、错误/警示文字与明确操作反馈。强调色取自目录允许列表，不叠加第二色板。状态含义同时用文字、图形或边框样式表达，不靠颜色区分。正文不使用半透明黑；必要的次要层级用字号、字重和位置表达。",
+      "register": "brand",
+      "signature": "保留现用PackJoyU字标的形状和比例，以2px黑线框住大幅产品/媒体视口，交互通过黑白反转与#b45700边界提示完成；让包装轮廓和操作空间成为识别点，不重画字标、不做几何hover缩放。",
       "spacing": {
-        "publicBrand": "桌面≥1024 gutter24/gap48/pad24，窄屏16/32/16；产品grid auto-fit minmax(min(100%,560px),1fr)，gap16，PC模型高clamp(360px,28vw,440px)，窄屏4:3且≥240px。",
+        "acceptance": "所有后台UI任务显式测D1–D6及overflow：1920×1080、1440×900、390×844；work fill≥.85，form fill≥.55且左边距≤gutter+24；gap≤24/pad≤20，无空网格轨道/横向大空白>15%/body横溢出。详11；主register=brand不能豁免后台。",
         "adminProduct": "DENSITY7项目适配：所有屏幕gutter16/gap16/pad16；row40/control36，触屏44。work无max-width铺满；form左对齐minmax(0,800px)+320px旁栏，宽度不足折叠；card≤520px，rail224px。局部空/错/加载左上pad16，无撑高。",
-        "acceptance": "所有后台UI任务显式测D1–D6及overflow：1920×1080、1440×900、390×844；work fill≥.85，form fill≥.55且左边距≤gutter+24；gap≤24/pad≤20，无空网格轨道/横向大空白>15%/body横溢出。详11；主register=brand不能豁免后台。"
-      }
+        "publicBrand": "桌面≥1024 gutter24/gap48/pad24，窄屏16/32/16；产品grid auto-fit minmax(min(100%,560px),1fr)，gap16，PC模型高clamp(360px,28vw,440px)，窄屏4:3且≥240px。"
+      },
+      "style": "`minimalist-flat` — 以黑白平面、清楚边界和单一强调色承托生产视频、包装与3D，前后台共享方向，页面按用途分配密度。",
+      "tokens": ":root{--pj-bg:#ffffff;--pj-fg:#000000;--pj-border:#000000;--pj-inverse:#000000;--pj-on-inverse:#ffffff;--pj-accent:#b45700;--pj-on-accent:#ffffff;--pj-radius:0px;--pj-border-width:2px;--pj-shadow:none;--pj-opacity:1;--pj-space-unit:4px;--pj-admin-gutter:16px;--pj-admin-block-gap:16px;--pj-admin-card-pad:16px;--pj-admin-row-height:40px;--pj-admin-control-height:36px;--pj-touch-target:44px;--pj-feedback-duration:75ms;--pj-inversion-duration:0ms;}",
+      "type": "display/body/utility沿用项目现有Manrope的`--font-sans`（既有latin/cyrillic配置），后台未持有该变量时回退`Arial, Helvetica, sans-serif`；数值/时间使用`ui-monospace, SFMono-Regular, Consolas, monospace`，不新增下载字体。英文/俄文正文16px/24px、400；后台表格14px/20px、400，标签14px/20px、600，辅助文案14px/20px、400；按钮14px/20px、600。前台hero为桌面64px/68px、窄屏36px/40px、700；前台h1为48px/52px→32px/36px，h2为36px/40px→28px/32px，h3为24px/28px→20px/24px；后台h1固定28px/32px、700，h2固定20px/24px、700。标题tracking=-0.02em，正文tracking=0；俄语不强制大写、不截断必要标签，字体缺字时落系统栈。"
     },
+    "docsPath": "docs/PackJoyU-开发文档",
+    "frontendBase": "M1-T1",
     "frontendModules": [
       "M1",
       "M2",
       "M6"
     ],
-    "branchPrefix": "task/",
+    "mainBranch": "main",
+    "pages": [
+      {
+        "entryType": "menu",
+        "id": "page-home",
+        "ownerTask": "M1-T4",
+        "parameters": [
+          "locale"
+        ],
+        "path": "/[locale]",
+        "permissions": [],
+        "visibility": "前台公开"
+      },
+      {
+        "entryType": "menu",
+        "id": "page-about",
+        "ownerTask": "M1-T5",
+        "parameters": [
+          "locale"
+        ],
+        "path": "/[locale]/about",
+        "permissions": [],
+        "visibility": "资料发布且内容完整时展示"
+      },
+      {
+        "entryType": "menu",
+        "id": "page-products",
+        "ownerTask": "M2-T8",
+        "parameters": [
+          "locale"
+        ],
+        "path": "/[locale]/products",
+        "permissions": [],
+        "visibility": "前台公开"
+      },
+      {
+        "entryType": "deepLink",
+        "id": "page-category",
+        "ownerTask": "M2-T5",
+        "parameters": [
+          "locale",
+          "slug"
+        ],
+        "path": "/[locale]/products/[slug]",
+        "permissions": [],
+        "visibility": "仅已发布的品类"
+      },
+      {
+        "entryType": "menu",
+        "id": "page-contact",
+        "ownerTask": "M4-T5",
+        "parameters": [
+          "locale",
+          "product?",
+          "from?",
+          "email?"
+        ],
+        "path": "/[locale]/contact",
+        "permissions": [],
+        "visibility": "前台公开"
+      },
+      {
+        "entryType": "menu",
+        "id": "page-privacy",
+        "ownerTask": "M5-T7",
+        "parameters": [
+          "locale"
+        ],
+        "path": "/[locale]/privacy",
+        "permissions": [],
+        "visibility": "前台公开"
+      },
+      {
+        "entryType": "menu",
+        "id": "page-login",
+        "ownerTask": "M3-T6",
+        "parameters": [
+          "callbackUrl?"
+        ],
+        "path": "/admin-login",
+        "permissions": [],
+        "visibility": "前台公开"
+      },
+      {
+        "entryType": "deepLink",
+        "id": "page-enroll",
+        "ownerTask": "M3-T10",
+        "parameters": [
+          "#t"
+        ],
+        "path": "/admin-enroll",
+        "permissions": [
+          "enrollment-token"
+        ],
+        "visibility": "带有效绑定令牌"
+      },
+      {
+        "entryType": "deepLink",
+        "id": "page-recovery",
+        "ownerTask": "M3-T11",
+        "parameters": [
+          "#t?"
+        ],
+        "path": "/admin-recovery",
+        "permissions": [
+          "recovery"
+        ],
+        "visibility": "仅限恢复流程，进入后台仍需登录"
+      },
+      {
+        "entryType": "menu",
+        "id": "page-account",
+        "ownerTask": "M3-T12",
+        "parameters": [],
+        "path": "/admin/account",
+        "permissions": [
+          "ADMIN",
+          "SALES",
+          "EDITOR"
+        ],
+        "visibility": "已登录且服务端校验角色通过"
+      },
+      {
+        "entryType": "menu",
+        "id": "page-devices",
+        "ownerTask": "M3-T8",
+        "parameters": [],
+        "path": "/admin/account/devices",
+        "permissions": [
+          "ADMIN",
+          "SALES",
+          "EDITOR"
+        ],
+        "visibility": "已登录且服务端校验角色通过"
+      },
+      {
+        "entryType": "deepLink",
+        "id": "page-chat",
+        "ownerTask": "M4-T6",
+        "parameters": [],
+        "path": "/admin/chat",
+        "permissions": [
+          "ADMIN",
+          "SALES"
+        ],
+        "visibility": "已登录且服务端校验角色通过"
+      },
+      {
+        "entryType": "deepLink",
+        "id": "page-chat-thread",
+        "ownerTask": "M4-T14",
+        "parameters": [
+          "id"
+        ],
+        "path": "/admin/chat/[id]",
+        "permissions": [
+          "ADMIN",
+          "SALES"
+        ],
+        "visibility": "已登录且服务端校验角色通过"
+      },
+      {
+        "entryType": "menu",
+        "id": "page-stats",
+        "ownerTask": "M6-T7",
+        "parameters": [],
+        "path": "/admin/stats",
+        "permissions": [
+          "ADMIN",
+          "SALES",
+          "EDITOR"
+        ],
+        "visibility": "按角色裁剪来源和统计分区"
+      },
+      {
+        "entryType": "menu",
+        "id": "page-settings",
+        "ownerTask": "M3-T25",
+        "parameters": [
+          "section?"
+        ],
+        "path": "/admin/settings",
+        "permissions": [
+          "ADMIN"
+        ],
+        "visibility": "已登录且服务端校验角色通过"
+      },
+      {
+        "entryType": "menu",
+        "id": "page-users",
+        "ownerTask": "M3-T25",
+        "parameters": [],
+        "path": "/admin/users",
+        "permissions": [
+          "ADMIN"
+        ],
+        "visibility": "已登录且服务端校验角色通过"
+      },
+      {
+        "entryType": "menu",
+        "id": "page-inquiries",
+        "ownerTask": "M4-T14",
+        "parameters": [
+          "conversation?",
+          "view?",
+          "q?",
+          "status?",
+          "from?",
+          "to?",
+          "product?",
+          "assignee?",
+          "page?",
+          "anon?"
+        ],
+        "path": "/admin/inquiries",
+        "permissions": [
+          "ADMIN",
+          "SALES"
+        ],
+        "visibility": "已登录且服务端校验角色通过"
+      },
+      {
+        "entryType": "deepLink",
+        "id": "page-inquiry-detail",
+        "ownerTask": "M3-T21",
+        "parameters": [
+          "id"
+        ],
+        "path": "/admin/inquiries/[id]",
+        "permissions": [
+          "ADMIN",
+          "SALES"
+        ],
+        "visibility": "ADMIN 或获询盘范围授权的 SALES"
+      },
+      {
+        "entryType": "deepLink",
+        "id": "page-models",
+        "ownerTask": "M3-T23",
+        "parameters": [],
+        "path": "/admin/models",
+        "permissions": [
+          "ADMIN",
+          "EDITOR"
+        ],
+        "visibility": "已登录且服务端校验角色通过"
+      },
+      {
+        "entryType": "menu",
+        "id": "page-models-new",
+        "ownerTask": "M3-T23",
+        "parameters": [],
+        "path": "/admin/models/new",
+        "permissions": [
+          "ADMIN",
+          "EDITOR"
+        ],
+        "visibility": "已登录且服务端校验角色通过"
+      },
+      {
+        "entryType": "menu",
+        "id": "page-specs",
+        "ownerTask": "M3-T24",
+        "parameters": [],
+        "path": "/admin/specs",
+        "permissions": [
+          "ADMIN",
+          "EDITOR"
+        ],
+        "visibility": "已登录且服务端校验角色通过"
+      },
+      {
+        "entryType": "deepLink",
+        "id": "page-specs-category",
+        "ownerTask": "M3-T24",
+        "parameters": [
+          "category"
+        ],
+        "path": "/admin/specs/[category]",
+        "permissions": [
+          "ADMIN",
+          "EDITOR"
+        ],
+        "visibility": "已登录且服务端校验角色通过"
+      },
+      {
+        "entryType": "menu",
+        "id": "page-unassigned",
+        "ownerTask": "M3-T22",
+        "parameters": [],
+        "path": "/admin/mail/unassigned",
+        "permissions": [
+          "ADMIN"
+        ],
+        "visibility": "UNASSIGNED_MAIL_LIVE 开启且通过邮件权限检查。当前关闭。"
+      }
+    ],
     "promptBudget": 20000,
+    "repo": "NBshiyan",
+    "routes": [
+      {
+        "entryType": "menu",
+        "id": "route-home",
+        "ownerTask": "M1-T4",
+        "parameters": [
+          "locale"
+        ],
+        "path": "/[locale]",
+        "permissions": [],
+        "visibility": "前台公开"
+      },
+      {
+        "entryType": "menu",
+        "id": "route-about",
+        "ownerTask": "M1-T5",
+        "parameters": [
+          "locale"
+        ],
+        "path": "/[locale]/about",
+        "permissions": [],
+        "visibility": "资料发布且内容完整时展示"
+      },
+      {
+        "entryType": "menu",
+        "id": "route-products",
+        "ownerTask": "M2-T8",
+        "parameters": [
+          "locale"
+        ],
+        "path": "/[locale]/products",
+        "permissions": [],
+        "visibility": "前台公开"
+      },
+      {
+        "entryType": "deepLink",
+        "id": "route-category",
+        "ownerTask": "M2-T5",
+        "parameters": [
+          "locale",
+          "slug"
+        ],
+        "path": "/[locale]/products/[slug]",
+        "permissions": [],
+        "visibility": "仅已发布的品类"
+      },
+      {
+        "entryType": "menu",
+        "id": "route-contact",
+        "ownerTask": "M4-T5",
+        "parameters": [
+          "locale",
+          "product?",
+          "from?",
+          "email?"
+        ],
+        "path": "/[locale]/contact",
+        "permissions": [],
+        "visibility": "前台公开"
+      },
+      {
+        "entryType": "menu",
+        "id": "route-privacy",
+        "ownerTask": "M5-T7",
+        "parameters": [
+          "locale"
+        ],
+        "path": "/[locale]/privacy",
+        "permissions": [],
+        "visibility": "前台公开"
+      },
+      {
+        "entryType": "menu",
+        "id": "route-login",
+        "ownerTask": "M3-T6",
+        "parameters": [
+          "callbackUrl?"
+        ],
+        "path": "/admin-login",
+        "permissions": [],
+        "visibility": "前台公开"
+      },
+      {
+        "entryType": "deepLink",
+        "id": "route-enroll",
+        "ownerTask": "M3-T10",
+        "parameters": [
+          "#t"
+        ],
+        "path": "/admin-enroll",
+        "permissions": [
+          "enrollment-token"
+        ],
+        "visibility": "带有效绑定令牌"
+      },
+      {
+        "entryType": "deepLink",
+        "id": "route-recovery",
+        "ownerTask": "M3-T11",
+        "parameters": [
+          "#t?"
+        ],
+        "path": "/admin-recovery",
+        "permissions": [
+          "recovery"
+        ],
+        "visibility": "仅限恢复流程，进入后台仍需登录"
+      },
+      {
+        "entryType": "menu",
+        "id": "route-account",
+        "ownerTask": "M3-T12",
+        "parameters": [],
+        "path": "/admin/account",
+        "permissions": [
+          "ADMIN",
+          "SALES",
+          "EDITOR"
+        ],
+        "visibility": "已登录且服务端校验角色通过"
+      },
+      {
+        "entryType": "menu",
+        "id": "route-devices",
+        "ownerTask": "M3-T8",
+        "parameters": [],
+        "path": "/admin/account/devices",
+        "permissions": [
+          "ADMIN",
+          "SALES",
+          "EDITOR"
+        ],
+        "visibility": "已登录且服务端校验角色通过"
+      },
+      {
+        "entryType": "deepLink",
+        "id": "route-chat",
+        "ownerTask": "M4-T6",
+        "parameters": [],
+        "path": "/admin/chat",
+        "permissions": [
+          "ADMIN",
+          "SALES"
+        ],
+        "visibility": "已登录且服务端校验角色通过"
+      },
+      {
+        "entryType": "deepLink",
+        "id": "route-chat-thread",
+        "ownerTask": "M4-T14",
+        "parameters": [
+          "id"
+        ],
+        "path": "/admin/chat/[id]",
+        "permissions": [
+          "ADMIN",
+          "SALES"
+        ],
+        "visibility": "已登录且服务端校验角色通过"
+      },
+      {
+        "entryType": "menu",
+        "id": "route-stats",
+        "ownerTask": "M6-T7",
+        "parameters": [],
+        "path": "/admin/stats",
+        "permissions": [
+          "ADMIN",
+          "SALES",
+          "EDITOR"
+        ],
+        "visibility": "按角色裁剪来源和统计分区"
+      },
+      {
+        "entryType": "menu",
+        "id": "route-settings",
+        "ownerTask": "M3-T25",
+        "parameters": [
+          "section?"
+        ],
+        "path": "/admin/settings",
+        "permissions": [
+          "ADMIN"
+        ],
+        "visibility": "已登录且服务端校验角色通过"
+      },
+      {
+        "entryType": "menu",
+        "id": "route-users",
+        "ownerTask": "M3-T25",
+        "parameters": [],
+        "path": "/admin/users",
+        "permissions": [
+          "ADMIN"
+        ],
+        "visibility": "已登录且服务端校验角色通过"
+      },
+      {
+        "entryType": "menu",
+        "id": "route-inquiries",
+        "ownerTask": "M4-T14",
+        "parameters": [
+          "conversation?",
+          "view?",
+          "q?",
+          "status?",
+          "from?",
+          "to?",
+          "product?",
+          "assignee?",
+          "page?",
+          "anon?"
+        ],
+        "path": "/admin/inquiries",
+        "permissions": [
+          "ADMIN",
+          "SALES"
+        ],
+        "visibility": "已登录且服务端校验角色通过"
+      },
+      {
+        "entryType": "deepLink",
+        "id": "route-inquiry-detail",
+        "ownerTask": "M3-T21",
+        "parameters": [
+          "id"
+        ],
+        "path": "/admin/inquiries/[id]",
+        "permissions": [
+          "ADMIN",
+          "SALES"
+        ],
+        "visibility": "ADMIN 或获询盘范围授权的 SALES"
+      },
+      {
+        "entryType": "deepLink",
+        "id": "route-models",
+        "ownerTask": "M3-T23",
+        "parameters": [],
+        "path": "/admin/models",
+        "permissions": [
+          "ADMIN",
+          "EDITOR"
+        ],
+        "visibility": "已登录且服务端校验角色通过"
+      },
+      {
+        "entryType": "menu",
+        "id": "route-models-new",
+        "ownerTask": "M3-T23",
+        "parameters": [],
+        "path": "/admin/models/new",
+        "permissions": [
+          "ADMIN",
+          "EDITOR"
+        ],
+        "visibility": "已登录且服务端校验角色通过"
+      },
+      {
+        "entryType": "menu",
+        "id": "route-specs",
+        "ownerTask": "M3-T24",
+        "parameters": [],
+        "path": "/admin/specs",
+        "permissions": [
+          "ADMIN",
+          "EDITOR"
+        ],
+        "visibility": "已登录且服务端校验角色通过"
+      },
+      {
+        "entryType": "deepLink",
+        "id": "route-specs-category",
+        "ownerTask": "M3-T24",
+        "parameters": [
+          "category"
+        ],
+        "path": "/admin/specs/[category]",
+        "permissions": [
+          "ADMIN",
+          "EDITOR"
+        ],
+        "visibility": "已登录且服务端校验角色通过"
+      },
+      {
+        "entryType": "menu",
+        "id": "route-unassigned",
+        "ownerTask": "M3-T22",
+        "parameters": [],
+        "path": "/admin/mail/unassigned",
+        "permissions": [
+          "ADMIN"
+        ],
+        "visibility": "UNASSIGNED_MAIL_LIVE 开启且通过邮件权限检查。当前关闭。"
+      }
+    ],
+    "ruleRegistry": [
+      {
+        "action": "follow-architecture",
+        "capabilities": [],
+        "id": "arch-shared-errors",
+        "roles": [
+          "impl",
+          "resume",
+          "review",
+          "bug",
+          "batch"
+        ],
+        "source": {
+          "block": "handoff.architecture.shared.errors",
+          "path": "_run/presentation.json",
+          "version": "dab8ee9712656862328b92dd441489748f66d8a4067420530ca06965592533d2"
+        },
+        "text": "src/lib/contracts/errors.ts是新增账号设置/恢复、聊天、统计、看板AppErrorCode与FieldError的唯一来源，第10节同名表逐项镜像；src/lib/server/http/errors.ts唯一映射HTTP，前端src/lib/client/api-errors.ts映射多语言文案；新增错误体为{error,requestId,fieldErrors?}、成功直接用有名DTO，现有Auth.js、{error}、邮件状态体、/api/rum空体及其他旧端点不改信封；禁止把未知码显示原始异常或用新码覆盖Auth.js协议。"
+      },
+      {
+        "action": "follow-architecture",
+        "capabilities": [],
+        "id": "arch-shared-env",
+        "roles": [
+          "impl",
+          "resume",
+          "review",
+          "bug",
+          "batch"
+        ],
+        "source": {
+          "block": "handoff.architecture.shared.env",
+          "path": "_run/presentation.json",
+          "version": "4c0397e544f8f7e6261d1e1b12d317255375aa121c7c3ff080acf2a0fcb084b5"
+        },
+        "text": "新增变量及本轮触及的安全参数接入src/lib/server/config.ts与prod-env-check.ts集中Zod验证，服务端变量沿AUTH_/ADMIN_/CHAT_/ANALYTICS_/CRON_命名，公开变量仅NEXT_PUBLIC_且不得含密钥或内网地址；业务代码禁止直接读取新增process.env，未触及旧适配器不借机全库重构；秘密只在服务器受权限保护的环境文件或CI secret，示例只写变量名/假值，禁止提交真实值。"
+      },
+      {
+        "action": "follow-architecture",
+        "capabilities": [],
+        "id": "arch-shared-types",
+        "roles": [
+          "impl",
+          "resume",
+          "review",
+          "bug",
+          "batch"
+        ],
+        "source": {
+          "block": "handoff.architecture.shared.types",
+          "path": "_run/presentation.json",
+          "version": "c2ab28c340fe5a467f482143c93d7b6c414cd7152c576a4634224464286232cb"
+        },
+        "text": "新增请求/响应Zod schema置src/lib/contracts/{account,recovery,chat,analytics,ops}.ts，z.infer手工导出DTO并从src/lib/contracts/index.ts统一出口，server解析和client只读同源schema；第10节字段表与DTO同名，Auth.js扩展仅src/types/next-auth.d.ts，Prisma实体不直接传客户端；既有admin/types与邮件契约保持原入口，禁止在组件/route复制新增接口类型或用any绕过契约。"
+      },
+      {
+        "action": "follow-architecture",
+        "capabilities": [],
+        "id": "arch-shared-naming",
+        "roles": [
+          "impl",
+          "resume",
+          "review",
+          "bug",
+          "batch"
+        ],
+        "source": {
+          "block": "handoff.architecture.shared.naming",
+          "path": "_run/presentation.json",
+          "version": "6908674cac43b9cc9f66d18dc5f431df4363317b6772eeec7b65cadd7428191a"
+        },
+        "text": "文件kebab-case.ts、React组件PascalCase.tsx、函数/JSON字段camelCase、类型PascalCase、常量UPPER_SNAKE_CASE、Prisma模型PascalCase，既有枚举不改名；新HTTP路径小写kebab-case，时间ISO8601 UTC、日标签YYYY-MM-DD且携timezone/revision；沿eslint.config.mjs、tsconfig.json及实际可执行lint/type/build约束，禁止新加格式化库、批量改旧文件或用本机时区算今日。"
+      },
+      {
+        "action": "follow-architecture",
+        "capabilities": [
+          "backend"
+        ],
+        "id": "arch-backend-layout",
+        "roles": [
+          "impl",
+          "resume",
+          "review",
+          "bug",
+          "batch"
+        ],
+        "source": {
+          "block": "handoff.architecture.backend.layout",
+          "path": "_run/presentation.json",
+          "version": "c1bdf60c91286c9640038c05413c3abc5bb1723a6509653191effd57ebad1a0a"
+        },
+        "text": "src/app/api/**/route.ts保留路由、src/auth.ts保留Auth.js组合；src/lib/server/admin/{device-session,action-grant,recovery}.ts属M3，chat/属M4，analytics/属M5，ops/属M6，jobs/放固定作业；src/lib/contracts/放新契约，prisma/schema.prisma仍是数据源；禁止另建应用或迁移无关旧模块。"
+      },
+      {
+        "action": "follow-architecture",
+        "capabilities": [
+          "backend"
+        ],
+        "id": "arch-backend-layers",
+        "roles": [
+          "impl",
+          "resume",
+          "review",
+          "bug",
+          "batch"
+        ],
+        "source": {
+          "block": "handoff.architecture.backend.layers",
+          "path": "_run/presentation.json",
+          "version": "2a65ea7c9cd42e60e191ae1d2d88f431ec04b779da810b27e384f7c717cdd43f"
+        },
+        "text": "新路径route→service→repo单向；route收发HTTP和调用守卫，service管业务/事务，repo接显式Prisma依赖执行查询；M6只读M4/M5查询，禁止repo反调service、service返回NextResponse、客户端导入server、统计或聊天反调看板；未改旧路径不强制重分层。"
+      },
+      {
+        "action": "follow-architecture",
+        "capabilities": [
+          "backend"
+        ],
+        "id": "arch-backend-data",
+        "roles": [
+          "impl",
+          "resume",
+          "review",
+          "bug",
+          "batch"
+        ],
+        "source": {
+          "block": "handoff.architecture.backend.data",
+          "path": "_run/presentation.json",
+          "version": "bfa4c53bea1705de9813f39243b8407de726daf9ad21705e2df3731ccfdf78a9"
+        },
+        "text": "复用db.ts唯一PrismaClient；新查询集中模块repo，锁/聚合用Prisma.sql参数化，禁止service拼SQL及拼接queryRawUnsafe；每实例connection_limit=5、pool_timeout=10s，总连接不超过数据库可用额度；schema只经现有deploy.sh备份/diff/plan-check/db push/零drift，禁止accept-data-loss、删改旧列或把prisma/sql参考计划当已执行迁移。"
+      },
+      {
+        "action": "follow-architecture",
+        "capabilities": [
+          "backend"
+        ],
+        "id": "arch-backend-middleware",
+        "roles": [
+          "impl",
+          "resume",
+          "review",
+          "bug",
+          "batch"
+        ],
+        "source": {
+          "block": "handoff.architecture.backend.middleware",
+          "path": "_run/presentation.json",
+          "version": "471b91b3d0c3d01d0ed60a0abf8b709c73b351a31c48725c905a8e134e66fe32"
+        },
+        "text": "后台新入口按requestId/脱敏计时→requireAdmin(当前User/sv/sid/角色)→写操作精确同源→await限流→限体/Zod strict→service→HTTP错误映射；公开聊天先同源/限流再cookie范围校验，恢复先限流再凭据，cron仅Bearer；既有邮件gate仍最先；禁止仅靠layout鉴权、漏await、日志含验证码/token/正文/email。"
+      },
+      {
+        "action": "follow-architecture",
+        "capabilities": [
+          "backend"
+        ],
+        "id": "arch-backend-tx",
+        "roles": [
+          "impl",
+          "resume",
+          "review",
+          "bug",
+          "batch"
+        ],
+        "source": {
+          "block": "handoff.architecture.backend.tx",
+          "path": "_run/presentation.json",
+          "version": "e252411b1209e89964e1fce1ea8305bffd7aceca2f03f2bad0adf86c05c9f264"
+        },
+        "text": "仅service或顶层use-case开事务，嵌套调用复用tx，禁止事务内SMTP/HTTP/文件IO与嵌套事务；一次性凭据核销+动作、恢复核销+sv/设备撤销+受限session、消息+seq+出箱均原子；敏感写最终重查账号/设备/授权；固定User→Device→Grant锁序，聚合整组原子替换并核作业代次，禁止先报成功再补关键写。"
+      },
+      {
+        "action": "follow-architecture",
+        "capabilities": [
+          "backend"
+        ],
+        "id": "arch-backend-utils",
+        "roles": [
+          "impl",
+          "resume",
+          "review",
+          "bug",
+          "batch"
+        ],
+        "source": {
+          "block": "handoff.architecture.backend.utils",
+          "path": "_run/presentation.json",
+          "version": "693421f878f89b6726227c5b91957a1178e1ce81bf768da815820a53f08bfb4a"
+        },
+        "text": "contracts及lib/chat/rules.ts、lib/analytics/rules.ts只放无IO的schema/枚举/纯转换；授权、同意准入、时钟、cookie、加密、存储与通知留server；禁止将带请求/状态的业务判断塞入utils或从纯模块读env。"
+      },
+      {
+        "action": "follow-architecture",
+        "capabilities": [
+          "backend"
+        ],
+        "id": "arch-backend-errors",
+        "roles": [
+          "impl",
+          "resume",
+          "review",
+          "bug",
+          "batch"
+        ],
+        "source": {
+          "block": "handoff.architecture.backend.errors",
+          "path": "_run/presentation.json",
+          "version": "52cacab0801b2bedd2bc937420c660e9c778f80ed03bbd6cd2d0d5b4ae499442"
+        },
+        "text": "新AppError仅含受控code/fieldErrors，service抛领域错误，repo只转已识别唯一冲突；仅server/http/errors.ts映射新HTTP，未知错误脱敏记录；Auth.js CredentialsSignin、旧{error}/邮件状态/rum空体保持协议；禁止全库换信封或外泄Prisma/SMTP原始异常。"
+      },
+      {
+        "action": "follow-architecture",
+        "capabilities": [
+          "backend"
+        ],
+        "id": "arch-backend-config",
+        "roles": [
+          "impl",
+          "resume",
+          "review",
+          "bug",
+          "batch"
+        ],
+        "source": {
+          "block": "handoff.architecture.backend.config",
+          "path": "_run/presentation.json",
+          "version": "1d7a513e33e91261a943a584a124f96ecf22f975df00f0eb76d1501cba83f7ff"
+        },
+        "text": "server/config.ts首次Node运行组合时集中读env、Zod验证并冻结，沿instrumentation.ts与startup/env-check.ts生产检查；测试显式传配置；环境改动需重启，站点时区从版本化SiteSetting按同一revision读取；禁止业务散读新增env、构建内联秘密或静默热改安全策略。"
+      },
+      {
+        "action": "follow-architecture",
+        "capabilities": [
+          "backend"
+        ],
+        "id": "arch-backend-di",
+        "roles": [
+          "impl",
+          "resume",
+          "review",
+          "bug",
+          "batch"
+        ],
+        "source": {
+          "block": "handoff.architecture.backend.di",
+          "path": "_run/presentation.json",
+          "version": "0687317a53ffb39f50d6c1b5e1122a4e9a6eb5af20a3c6892bed9a59817d0529"
+        },
+        "text": "不加DI库；server/composition.ts组装createService({repo,config,clock,tokenCrypto,mailer})供route使用；仅Prisma、冻结配置与无请求状态服务可为进程级对象；禁止全局当前用户/恢复凭据/消息/计数和以Map代替跨实例事实；依赖测试显式注入。"
+      },
+      {
+        "action": "follow-architecture",
+        "capabilities": [
+          "backend"
+        ],
+        "id": "arch-backend-jobs",
+        "roles": [
+          "impl",
+          "resume",
+          "review",
+          "bug",
+          "batch"
+        ],
+        "source": {
+          "block": "handoff.architecture.backend.jobs",
+          "path": "_run/presentation.json",
+          "version": "e4538a587ca15c4fb87f8536b7d74f3b5c9e26f7fcbcc7e574bcdc2a418d702a"
+        },
+        "text": "jobs/registry.ts固定注册聊天通知、5min分析聚合、分析/聊天保留、运维采样及既有mail-queue包装，deploy/cron.nbshiyan真实调度；复用service/repo，持久租约+代次、batch≤500、截止55s；ChatNotification与消息同事务，SMTP事务外且稳定Message-ID/至少一次有界重试；禁止setInterval、after承担持久交付、看板GET跑作业或只写接口不接调度。"
+      },
+      {
+        "action": "follow-architecture",
+        "capabilities": [
+          "frontend"
+        ],
+        "id": "arch-frontend-layout",
+        "roles": [
+          "impl",
+          "resume",
+          "review",
+          "bug",
+          "batch"
+        ],
+        "source": {
+          "block": "handoff.architecture.frontend.layout",
+          "path": "_run/presentation.json",
+          "version": "8723b4455cec927eb8b11da4e74abedcdf9cd9180ed3adab8374a45267d92401"
+        },
+        "text": "沿src/app路由、src/components按品牌/产品/账号/聊天/看板分域、src/lib/client放请求及hooks、src/lib/contracts放同源DTO、src/styles/tokens.css放M1唯一视觉token；既有目录渐进修改，禁止另建应用、全库搬家或在public发布原始附件。"
+      },
+      {
+        "action": "follow-architecture",
+        "capabilities": [
+          "frontend"
+        ],
+        "id": "arch-frontend-tier",
+        "roles": [
+          "impl",
+          "resume",
+          "review",
+          "bug",
+          "batch"
+        ],
+        "source": {
+          "block": "handoff.architecture.frontend.tier",
+          "path": "_run/presentation.json",
+          "version": "8c110acf9c436a40cf9d9a23664c910f137a126412b71406dacb328b7b3a7a5d"
+        },
+        "text": "page/layout负责服务端数据和守卫，container/hook负责请求、状态及取消，展示组件只接DTO与事件，ui只包装原生控件；禁止展示组件直接fetch、client导入server/Prisma、页面跳过服务端权限或业务组件绕过ui重复造通用控件。"
+      },
+      {
+        "action": "follow-architecture",
+        "capabilities": [
+          "frontend"
+        ],
+        "id": "arch-frontend-ui",
+        "roles": [
+          "impl",
+          "resume",
+          "review",
+          "bug",
+          "batch"
+        ],
+        "source": {
+          "block": "handoff.architecture.frontend.ui",
+          "path": "_run/presentation.json",
+          "version": "cd2e5a9a485ca8c338f39fa880ce87793cdecd65e66c73fe316b79c35b368f01"
+        },
+        "text": "沿React19、现有CSS和原生HTML，通用包装置src/components/ui，领域组件留原域；复用现有焦点/对话框能力，只有已有控件不覆盖的语义才增原生包装；禁止新增组件库、状态库或在领域组件另选slug/色值，第11节统一写现有token文件。"
+      },
+      {
+        "action": "follow-architecture",
+        "capabilities": [
+          "frontend"
+        ],
+        "id": "arch-frontend-route",
+        "roles": [
+          "impl",
+          "resume",
+          "review",
+          "bug",
+          "batch"
+        ],
+        "source": {
+          "block": "handoff.architecture.frontend.route",
+          "path": "_run/presentation.json",
+          "version": "1e700ad34989f4bcec6af3f58e50e7462f84e95e81186d0b1eeb2ea84476348a"
+        },
+        "text": "Next15 App Router不变，src/lib/navigation/routes.ts集中23个本轮路由的路径/入口，src/i18n/routing.ts仍只发布en/ru；后台layout+page+API各自校验，登录/受限恢复在admin布局外；禁止把品类slug当完整PDP、开放新语言或绕过既有品类上线开关。"
+      },
+      {
+        "action": "follow-architecture",
+        "capabilities": [
+          "frontend"
+        ],
+        "id": "arch-frontend-state",
+        "roles": [
+          "impl",
+          "resume",
+          "review",
+          "bug",
+          "batch"
+        ],
+        "source": {
+          "block": "handoff.architecture.frontend.state",
+          "path": "_run/presentation.json",
+          "version": "def5919b14130ccb8bb0c865f3a16025d45c45b3a92ba399cd650c730bd6ea30"
+        },
+        "text": "仅React state/reducer/ref/context与native fetch；全局只放非秘密同意状态、既有询盘清单及必要UI状态，服务结果按页面查询键保留内存快照并显式失效；禁止TanStack/Zustand、持久化正文/邮箱/凭据、轮询续闲置、旧响应倒退seq或跨账号复用缓存。"
+      },
+      {
+        "action": "follow-architecture",
+        "capabilities": [
+          "frontend"
+        ],
+        "id": "arch-frontend-api",
+        "roles": [
+          "impl",
+          "resume",
+          "review",
+          "bug",
+          "batch"
+        ],
+        "source": {
+          "block": "handoff.architecture.frontend.api",
+          "path": "_run/presentation.json",
+          "version": "c8b056bfdafea504f1ea108903c989d7516a720d52a53db330996e596cd3fba0"
+        },
+        "text": "新请求由src/lib/client/api.ts及account/chat/analytics/ops客户端模块消费10节DTO，15s AbortController、same-origin/no-store，兼容旧{error}；Auth.js仍用原CSRF/signIn/signOut协议；只对10节允许的消息写复用UUID退避重试，禁止自动重试一次性授权/恢复/CAS写或新增便捷endpoint。"
+      },
+      {
+        "action": "follow-architecture",
+        "capabilities": [
+          "frontend"
+        ],
+        "id": "arch-frontend-utils",
+        "roles": [
+          "impl",
+          "resume",
+          "review",
+          "bug",
+          "batch"
+        ],
+        "source": {
+          "block": "handoff.architecture.frontend.utils",
+          "path": "_run/presentation.json",
+          "version": "3cb8933c3938d17052a87295cb90a7b40f139e85b7cd3d1476fcd0a800445b24"
+        },
+        "text": "无IO纯函数留src/lib/client纯转换模块及既有lib/a11y、three、quote、chat/rules、analytics/rules；seq合并/日期标签/字段显示可纯化；禁止utils读取env、发请求、持有当前账号/草稿、决定权限或把浏览器本地午夜当站点统计边界。"
+      },
+      {
+        "action": "follow-architecture",
+        "capabilities": [
+          "frontend"
+        ],
+        "id": "arch-frontend-errors",
+        "roles": [
+          "impl",
+          "resume",
+          "review",
+          "bug",
+          "batch"
+        ],
+        "source": {
+          "block": "handoff.architecture.frontend.errors",
+          "path": "_run/presentation.json",
+          "version": "46a7a582d9d8503349d953012d4cf34b03e8d22bc4a4416342d9e1f7aae896a6"
+        },
+        "text": "严格复用shared.errors，api-errors.ts按code和调用场景映射本地化反馈：action_grant_invalid重新本人验证，公开恢复的bad_credentials/recovery_expired就地提示，仅后台unauthorized清该账号内存并安全回登录；403停止越权请求；禁止显示原始异常、失败填0或把恢复凭据当后台登录。"
+      },
+      {
+        "action": "follow-architecture",
+        "capabilities": [
+          "frontend"
+        ],
+        "id": "arch-frontend-env",
+        "roles": [
+          "impl",
+          "resume",
+          "review",
+          "bug",
+          "batch"
+        ],
+        "source": {
+          "block": "handoff.architecture.frontend.env",
+          "path": "_run/presentation.json",
+          "version": "8424cfdc9020bbcc44a8ba2a222afef85f852a07a6a198315ae11da722e687a6"
+        },
+        "text": "客户端仅可读已有且明确公开的NEXT_PUBLIC_值；新增安全参数只由server/config.ts验证，客户端用相对/api和脱敏DTO；禁止内联AUTH_/ADMIN_/CHAT_/ANALYTICS_/CRON_秘密、内网地址或把secret复制进next.config.env/public/source map。"
+      },
+      {
+        "action": "follow-architecture",
+        "capabilities": [
+          "frontend"
+        ],
+        "id": "arch-frontend-build",
+        "roles": [
+          "impl",
+          "resume",
+          "review",
+          "bug",
+          "batch"
+        ],
+        "source": {
+          "block": "handoff.architecture.frontend.build",
+          "path": "_run/presentation.json",
+          "version": "c2a6cd5567f0a3e13f54e85568266f4a2cffa91f33d6d55ca486c202e7094a38"
+        },
+        "text": "沿pnpm10冻结锁文件、Next15 build与standalone；产物.next/standalone、.next/static及经核验public资源，按App Router拆路由，Three仅客户端按需加载，聊天/图表在入口后加载；禁止并打第二套SPA、首屏下载全部媒体或在本规格阶段生成页面预览。"
+      },
+      {
+        "action": "follow-conventions",
+        "capabilities": [],
+        "id": "project-conventions",
+        "roles": [
+          "impl",
+          "resume",
+          "review",
+          "bug",
+          "batch"
+        ],
+        "source": {
+          "block": "handoff.conventions",
+          "path": "_run/presentation.json",
+          "version": "09101e606095ef53bf54d0bc1d51b7a01fb6577544e22e7a78b7ba9ae3d486a3"
+        },
+        "text": "本项目使用Next App Router，无hash路由；通用交接提示中的#/（首页）在本项目执行/en或/ru可见导航，不引入hash router。新增API信封和DTO遵06/10；既有Auth.js协议保持。源数据/素材未验证不冒充已完成。 混合模块M3/M4/M5的具体UI任务显式引用07/11/12、stylekit与record-browser-gif；后台逐页测D1–D6，沿唯一minimalist-flat及11值不重搜。 M1-T1从origin/main创建工作树后，若该远端基线尚无规格，先从已合并的本地main导入docs/PackJoyU-开发文档、AGENTS.md、CLAUDE.md，作为首PR基线；已含规格时沿用该版本。其他任务等首PR落地后从origin/main创建。文档仅合并本地main，不假定origin已含；不依赖临时规格分支。后台探针用真实登录cookie，禁止注入认证存储，CLI不能真实登录时在已登录页面调用探针导出测量。 原语completionStage只做本卡规则/DB层证据，完整可见入口/真实GIF/密度归其integrationTask；通用GUI模板按当前完成阶段解释，最终集成不免验。 “逐页”指本卡实际产出的页面或区域；增量任务仅验新增控件、布局和与现有页面的接缝，未迁移的旧内层不得称视觉通过。M3-T7验壳导航、外框、活动和退出；M3-T9验恢复授权区域；M5-T10验analytics分区。既有业务完整页由M3-T21至T25逐页验收，最终M7-T9汇总，完整GUI、D1–D6与overflow标准不减。"
+      }
+    ],
+    "skillRoots": [
+      "~/.agents/skills",
+      "~/.codex/skills",
+      "~/.codex/plugins/cache/openai-bundled/computer-use/26.1218.51550/skills"
+    ],
+    "stack": "TypeScript / Next.js 15 / React 19 / Auth.js / Prisma PostgreSQL / next-intl / React Three Fiber；现有CSS与原生控件，不接线上AI判断层",
     "taskPaths": {
       "M1-T1": [
         "src/styles/tokens.css",
@@ -173,6 +1251,11 @@
         "src/lib/client/api.ts",
         "src/lib/client/api-errors.ts",
         "tests/client-api-foundation.http.test.ts"
+      ],
+      "M1-T9": [
+        "public/brand/company/",
+        "docs/brand-content/source/",
+        "docs/brand-content/company-visuals.json"
       ],
       "M2-T1": [
         "src/components/three/ProductGallery.tsx",
@@ -224,47 +1307,6 @@
         "src/lib/server/admin/layout-gate.ts",
         "src/lib/server/admin/page-access.ts"
       ],
-      "M3-T2": [
-        "src/auth.ts",
-        "src/lib/server/admin/login.ts",
-        "src/lib/server/admin/enroll-token.ts",
-        "src/lib/server/admin/enroll-guard.ts",
-        "src/app/api/auth-admin/enroll/route.ts",
-        "src/app/api/auth-admin/enroll/confirm/route.ts"
-      ],
-      "M3-T3": [
-        "src/lib/server/admin/action-grant.ts",
-        "src/app/api/admin/account/reauth/route.ts"
-      ],
-      "M3-T4": [
-        "src/lib/server/admin/recovery-authorizations.ts",
-        "src/app/api/admin/account/recovery-authorizations/route.ts",
-        "src/app/api/admin/users/"
-      ],
-      "M3-T5": [
-        "src/lib/server/admin/recovery-enrollment.ts",
-        "src/app/api/auth-admin/recovery/enroll/route.ts",
-        "src/app/api/auth-admin/recovery/confirm/route.ts"
-      ],
-      "M3-T6": [
-        "src/app/admin-login/",
-        "src/components/admin/auth/LoginForm.tsx"
-      ],
-      "M3-T7": [
-        "src/components/admin/AdminShell.tsx",
-        "src/components/admin/auth/AdminSessionActivity.tsx",
-        "src/app/admin/admin.css",
-        "src/app/admin/layout.tsx"
-      ],
-      "M3-T8": [
-        "src/app/admin/account/devices/",
-        "src/components/admin/account/DevicesContainer.tsx",
-        "src/components/admin/account/DeviceRow.tsx"
-      ],
-      "M3-T9": [
-        "src/components/admin/users/UsersAdmin.tsx",
-        "src/components/admin/users/RecoveryPermitResult.tsx"
-      ],
       "M3-T10": [
         "src/app/admin-enroll/",
         "src/components/admin/enroll/EnrollWizard.tsx"
@@ -310,15 +1352,119 @@
         "src/lib/server/admin/recovery-start.ts",
         "src/app/api/auth-admin/recovery/start/route.ts"
       ],
+      "M3-T2": [
+        "src/auth.ts",
+        "src/lib/server/admin/login.ts",
+        "src/lib/server/admin/enroll-token.ts",
+        "src/lib/server/admin/enroll-guard.ts",
+        "src/app/api/auth-admin/enroll/route.ts",
+        "src/app/api/auth-admin/enroll/confirm/route.ts"
+      ],
       "M3-T20": [
         "src/app/api/admin/account/2fa/reset/route.ts",
         "src/lib/server/admin/self-rebind.ts"
+      ],
+      "M3-T21": [
+        "src/components/admin/InquiryList.tsx",
+        "src/components/admin/InquiryDetail.tsx",
+        "src/components/admin/InquiryHistory.tsx",
+        "src/components/admin/InquiryNotFound.tsx",
+        "src/components/admin/StatusBadge.tsx",
+        "src/components/admin/DateRange.tsx",
+        "src/components/admin/anonymized.tsx",
+        "src/components/admin/mail/MailThread.tsx",
+        "src/components/admin/mail/MailParts.tsx",
+        "src/app/admin/admin.css",
+        "src/app/admin/mail.css"
+      ],
+      "M3-T22": [
+        "src/components/admin/mail/UnassignedInbox.tsx",
+        "src/components/admin/mail/UnassignedNav.tsx",
+        "src/app/admin/mail.css"
+      ],
+      "M3-T23": [
+        "src/components/admin/models/ModelUpload.tsx",
+        "src/components/admin/models/ModelPreview.tsx",
+        "src/components/admin/models/models.css"
+      ],
+      "M3-T24": [
+        "src/components/admin/specs/SpecEditor.tsx",
+        "src/components/admin/specs/specs.css",
+        "src/app/admin/specs/page.tsx"
+      ],
+      "M3-T25": [
+        "src/components/admin/settings/settings.css",
+        "src/components/admin/settings/about-images.css",
+        "src/components/admin/settings/AboutSettings.tsx",
+        "src/components/admin/settings/OrgSettings.tsx",
+        "src/components/admin/settings/AboutImages.tsx",
+        "src/components/admin/settings/ImageTextField.tsx",
+        "src/components/admin/settings/ConfirmDialog.tsx",
+        "src/components/admin/settings/SettingsSections.tsx",
+        "src/components/admin/users/UsersAdmin.tsx"
+      ],
+      "M3-T3": [
+        "src/lib/server/admin/action-grant.ts",
+        "src/app/api/admin/account/reauth/route.ts"
+      ],
+      "M3-T4": [
+        "src/lib/server/admin/recovery-authorizations.ts",
+        "src/app/api/admin/account/recovery-authorizations/route.ts",
+        "src/app/api/admin/users/"
+      ],
+      "M3-T5": [
+        "src/lib/server/admin/recovery-enrollment.ts",
+        "src/app/api/auth-admin/recovery/enroll/route.ts",
+        "src/app/api/auth-admin/recovery/confirm/route.ts"
+      ],
+      "M3-T6": [
+        "src/app/admin-login/",
+        "src/components/admin/auth/LoginForm.tsx"
+      ],
+      "M3-T7": [
+        "src/components/admin/AdminShell.tsx",
+        "src/components/admin/auth/AdminSessionActivity.tsx",
+        "src/app/admin/admin.css",
+        "src/app/admin/layout.tsx"
+      ],
+      "M3-T8": [
+        "src/app/admin/account/devices/",
+        "src/components/admin/account/DevicesContainer.tsx",
+        "src/components/admin/account/DeviceRow.tsx"
+      ],
+      "M3-T9": [
+        "src/components/admin/users/UsersAdmin.tsx",
+        "src/components/admin/users/RecoveryPermitResult.tsx"
       ],
       "M4-T1": [
         "src/lib/server/chat/conversation-service.ts",
         "src/lib/server/chat/repo.ts",
         "src/lib/chat/rules.ts",
         "src/app/api/chat/conversations/route.ts"
+      ],
+      "M4-T10": [
+        "src/lib/server/chat/message-service.ts"
+      ],
+      "M4-T11": [
+        "src/lib/server/chat/operator-write.ts"
+      ],
+      "M4-T12": [
+        "src/app/api/admin/cron/mail-queue/route.ts"
+      ],
+      "M4-T13": [
+        "src/lib/server/chat/retention-service.ts",
+        "src/lib/server/chat/retention-repo.ts"
+      ],
+      "M4-T14": [
+        "src/components/admin/chat/OperatorReplyComposer.tsx",
+        "src/components/admin/chat/CloseConversation.tsx"
+      ],
+      "M4-T15": [
+        "src/components/chat/useTawk.ts",
+        "src/components/quote/FloatingActions.tsx",
+        "src/components/consent/CookieConsent.tsx",
+        "src/lib/consent.ts",
+        "src/lib/client/consent.ts"
       ],
       "M4-T2": [
         "src/lib/server/chat/read-cursor.ts",
@@ -361,35 +1507,35 @@
         "src/lib/client/chat-poller.ts",
         "src/lib/client/chat-retry.ts"
       ],
-      "M4-T10": [
-        "src/lib/server/chat/message-service.ts"
-      ],
-      "M4-T11": [
-        "src/lib/server/chat/operator-write.ts"
-      ],
-      "M4-T12": [
-        "src/app/api/admin/cron/mail-queue/route.ts"
-      ],
-      "M4-T13": [
-        "src/lib/server/chat/retention-service.ts",
-        "src/lib/server/chat/retention-repo.ts"
-      ],
-      "M4-T14": [
-        "src/components/admin/chat/OperatorReplyComposer.tsx",
-        "src/components/admin/chat/CloseConversation.tsx"
-      ],
-      "M4-T15": [
-        "src/components/chat/useTawk.ts",
-        "src/components/quote/FloatingActions.tsx",
-        "src/components/consent/CookieConsent.tsx",
-        "src/lib/consent.ts",
-        "src/lib/client/consent.ts"
-      ],
       "M5-T1": [
         "src/lib/server/jobs/lease-repo.ts",
         "src/lib/server/jobs/types.ts",
         "prisma/schema.prisma",
         "tests/job-leases.db.test.ts"
+      ],
+      "M5-T10": [
+        "src/components/admin/stats/AnalyticsSettingsContainer.tsx",
+        "src/app/admin/settings/",
+        "e2e/analytics-settings.spec.ts",
+        "src/lib/client/ops.ts"
+      ],
+      "M5-T11": [
+        "src/lib/server/analytics/retention.ts",
+        "src/lib/server/jobs/registry.ts",
+        "src/lib/server/composition.ts",
+        "deploy/cron.nbshiyan",
+        "tests/analytics-retention.db.test.ts"
+      ],
+      "M5-T12": [
+        "src/lib/analytics/daily-aggregate.ts",
+        "src/lib/server/analytics/aggregate.ts",
+        "src/lib/server/analytics/aggregate-repo.ts",
+        "src/lib/server/analytics/aggregate-day-state.ts",
+        "src/lib/server/analytics/ingest.ts",
+        "src/lib/server/analytics/retention-plan.ts",
+        "tests/analytics-daily.test.ts",
+        "tests/analytics-daily.db.test.ts",
+        "tests/analytics-day-state.db.test.ts"
       ],
       "M5-T2": [
         "src/lib/server/analytics/consent.ts",
@@ -446,30 +1592,6 @@
         "tests/analytics-settings.db.test.ts",
         "tests/analytics-day-boundaries.test.ts"
       ],
-      "M5-T10": [
-        "src/components/admin/stats/AnalyticsSettingsContainer.tsx",
-        "src/app/admin/settings/",
-        "e2e/analytics-settings.spec.ts",
-        "src/lib/client/ops.ts"
-      ],
-      "M5-T11": [
-        "src/lib/server/analytics/retention.ts",
-        "src/lib/server/jobs/registry.ts",
-        "src/lib/server/composition.ts",
-        "deploy/cron.nbshiyan",
-        "tests/analytics-retention.db.test.ts"
-      ],
-      "M5-T12": [
-        "src/lib/analytics/daily-aggregate.ts",
-        "src/lib/server/analytics/aggregate.ts",
-        "src/lib/server/analytics/aggregate-repo.ts",
-        "src/lib/server/analytics/aggregate-day-state.ts",
-        "src/lib/server/analytics/ingest.ts",
-        "src/lib/server/analytics/retention-plan.ts",
-        "tests/analytics-daily.test.ts",
-        "tests/analytics-daily.db.test.ts",
-        "tests/analytics-day-state.db.test.ts"
-      ],
       "M6-T1": [
         "src/lib/server/ops/stats-query.ts",
         "src/lib/server/ops/source-dto.ts",
@@ -521,6 +1643,19 @@
         "e2e/visitor-media-integration.spec.ts",
         "docs/acceptance/visitor-media/"
       ],
+      "M7-T10": [
+        "package.json",
+        "pnpm-lock.yaml",
+        "scripts/audit-high-prod.ts",
+        "scripts/audit-exceptions.json",
+        ".github/workflows/ci.yml",
+        "src/lib/contracts/",
+        "src/lib/client/api.ts",
+        "src/auth.ts",
+        "src/lib/server/",
+        "src/app/api/",
+        "tests/"
+      ],
       "M7-T2": [
         "e2e/admin-session-integration.spec.ts",
         "tests/admin-session-http-integration.test.ts",
@@ -556,590 +1691,1254 @@
       "M7-T9": [
         "docs/acceptance/delivery/",
         "e2e/delivery-smoke.spec.ts"
-      ],
-      "M7-T10": [
-        "package.json",
-        "pnpm-lock.yaml",
-        "scripts/audit-high-prod.ts",
-        "scripts/audit-exceptions.json",
-        ".github/workflows/ci.yml",
-        "src/lib/contracts/",
-        "src/lib/client/api.ts",
-        "src/auth.ts",
-        "src/lib/server/",
-        "src/app/api/",
-        "tests/"
-      ],
-      "M1-T9": [
-        "public/brand/company/",
-        "docs/brand-content/source/",
-        "docs/brand-content/company-visuals.json"
-      ],
-      "M3-T21": [
-        "src/components/admin/InquiryList.tsx",
-        "src/components/admin/InquiryDetail.tsx",
-        "src/components/admin/InquiryHistory.tsx",
-        "src/components/admin/InquiryNotFound.tsx",
-        "src/components/admin/StatusBadge.tsx",
-        "src/components/admin/DateRange.tsx",
-        "src/components/admin/anonymized.tsx",
-        "src/components/admin/mail/MailThread.tsx",
-        "src/components/admin/mail/MailParts.tsx",
-        "src/app/admin/admin.css",
-        "src/app/admin/mail.css"
-      ],
-      "M3-T22": [
-        "src/components/admin/mail/UnassignedInbox.tsx",
-        "src/components/admin/mail/UnassignedNav.tsx",
-        "src/app/admin/mail.css"
-      ],
-      "M3-T23": [
-        "src/components/admin/models/ModelUpload.tsx",
-        "src/components/admin/models/ModelPreview.tsx",
-        "src/components/admin/models/models.css"
-      ],
-      "M3-T24": [
-        "src/components/admin/specs/SpecEditor.tsx",
-        "src/components/admin/specs/specs.css",
-        "src/app/admin/specs/page.tsx"
-      ],
-      "M3-T25": [
-        "src/components/admin/settings/settings.css",
-        "src/components/admin/settings/about-images.css",
-        "src/components/admin/settings/AboutSettings.tsx",
-        "src/components/admin/settings/OrgSettings.tsx",
-        "src/components/admin/settings/AboutImages.tsx",
-        "src/components/admin/settings/ImageTextField.tsx",
-        "src/components/admin/settings/ConfirmDialog.tsx",
-        "src/components/admin/settings/SettingsSections.tsx",
-        "src/components/admin/users/UsersAdmin.tsx"
       ]
     },
     "taskSkills": {
       "M1-T1": [
         {
+          "actions": "仅取皮肤token覆盖四态（S3存并净化spec），布局服从density.md与layoutBlueprint；审查跑eval-check",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "规格版本、类名核验、状态与焦点证据",
+          "forbidden": "禁用spec营销容器限宽/大间距；不重新搜索或更换slug；不生成预览页",
+          "input": "已选slug、stylekit-spec.json、页面及状态",
           "name": "stylekit",
+          "roles": [
+            "impl",
+            "review"
+          ],
           "when": "实施/审查本卡UI及集成时",
           "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
         },
         {
+          "actions": "录制真实服务与真实模型流程；按DOM状态等待",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "GIF路径、服务地址、实际入口和视口",
+          "forbidden": "不使用mock/fixture录像冒充；不口述替代",
+          "input": "真实服务、声明入口及目标视口",
           "name": "record-browser-gif",
+          "roles": [
+            "impl",
+            "review"
+          ],
           "when": "验收真实页面交互时",
           "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
         }
       ],
       "M1-T4": [
         {
+          "actions": "仅取皮肤token覆盖四态（S3存并净化spec），布局服从density.md与layoutBlueprint；审查跑eval-check",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "规格版本、类名核验、状态与焦点证据",
+          "forbidden": "禁用spec营销容器限宽/大间距；不重新搜索或更换slug；不生成预览页",
+          "input": "已选slug、stylekit-spec.json、页面及状态",
           "name": "stylekit",
+          "roles": [
+            "impl",
+            "review"
+          ],
           "when": "实施/审查本卡UI及集成时",
           "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
         },
         {
+          "actions": "录制真实服务与真实模型流程；按DOM状态等待",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "GIF路径、服务地址、实际入口和视口",
+          "forbidden": "不使用mock/fixture录像冒充；不口述替代",
+          "input": "真实服务、声明入口及目标视口",
           "name": "record-browser-gif",
+          "roles": [
+            "impl",
+            "review"
+          ],
           "when": "验收真实页面交互时",
           "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
         }
       ],
       "M1-T5": [
         {
+          "actions": "仅取皮肤token覆盖四态（S3存并净化spec），布局服从density.md与layoutBlueprint；审查跑eval-check",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "规格版本、类名核验、状态与焦点证据",
+          "forbidden": "禁用spec营销容器限宽/大间距；不重新搜索或更换slug；不生成预览页",
+          "input": "已选slug、stylekit-spec.json、页面及状态",
           "name": "stylekit",
+          "roles": [
+            "impl",
+            "review"
+          ],
           "when": "实施/审查本卡UI及集成时",
           "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
         },
         {
+          "actions": "录制真实服务与真实模型流程；按DOM状态等待",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "GIF路径、服务地址、实际入口和视口",
+          "forbidden": "不使用mock/fixture录像冒充；不口述替代",
+          "input": "真实服务、声明入口及目标视口",
           "name": "record-browser-gif",
+          "roles": [
+            "impl",
+            "review"
+          ],
           "when": "验收真实页面交互时",
           "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
         }
       ],
+      "M1-T9": [
+        {
+          "actions": "在获授权软件中核对工程分层、对象选择与导出结果，核验网页对应素材。",
+          "dependencyCheck": "核验 computer-use 技能、所需桌面软件和输入文件可用。",
+          "evidence": "记录工程路径、对象核对、软件版本和实际导出结果，标记无法打开的对象。",
+          "forbidden": "不得购买服务、重建 GLB、篡改来源或以扁平导出代替可编辑工程。",
+          "input": "第 11 节已批准的工业图稿与可编辑工程、可用软件清单",
+          "name": "computer-use:computer-use",
+          "roles": [
+            "impl",
+            "review"
+          ],
+          "when": "核验或补齐可编辑工程的软件操作时",
+          "why": "复用已确认工业素材，用现有授权软件真实打开/选择/编辑/导出工程并留证；未用Dot不重做场景，缺工程不得冒完成，不新购服务或重建GLB。"
+        }
+      ],
       "M2-T1": [
         {
+          "actions": "仅取皮肤token覆盖四态（S3存并净化spec），布局服从density.md与layoutBlueprint；审查跑eval-check",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "规格版本、类名核验、状态与焦点证据",
+          "forbidden": "禁用spec营销容器限宽/大间距；不重新搜索或更换slug；不生成预览页",
+          "input": "已选slug、stylekit-spec.json、页面及状态",
           "name": "stylekit",
+          "roles": [
+            "impl",
+            "review"
+          ],
           "when": "实施/审查本卡UI及集成时",
           "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
         },
         {
+          "actions": "录制真实服务与真实模型流程；按DOM状态等待",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "GIF路径、服务地址、实际入口和视口",
+          "forbidden": "不使用mock/fixture录像冒充；不口述替代",
+          "input": "真实服务、声明入口及目标视口",
           "name": "record-browser-gif",
+          "roles": [
+            "impl",
+            "review"
+          ],
           "when": "验收真实页面交互时",
           "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
         }
       ],
       "M2-T2": [
         {
+          "actions": "仅取皮肤token覆盖四态（S3存并净化spec），布局服从density.md与layoutBlueprint；审查跑eval-check",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "规格版本、类名核验、状态与焦点证据",
+          "forbidden": "禁用spec营销容器限宽/大间距；不重新搜索或更换slug；不生成预览页",
+          "input": "已选slug、stylekit-spec.json、页面及状态",
           "name": "stylekit",
+          "roles": [
+            "impl",
+            "review"
+          ],
           "when": "实施/审查本卡UI及集成时",
           "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
         },
         {
+          "actions": "录制真实服务与真实模型流程；按DOM状态等待",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "GIF路径、服务地址、实际入口和视口",
+          "forbidden": "不使用mock/fixture录像冒充；不口述替代",
+          "input": "真实服务、声明入口及目标视口",
           "name": "record-browser-gif",
+          "roles": [
+            "impl",
+            "review"
+          ],
           "when": "验收真实页面交互时",
           "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
         }
       ],
       "M2-T3": [
         {
+          "actions": "仅取皮肤token覆盖四态（S3存并净化spec），布局服从density.md与layoutBlueprint；审查跑eval-check",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "规格版本、类名核验、状态与焦点证据",
+          "forbidden": "禁用spec营销容器限宽/大间距；不重新搜索或更换slug；不生成预览页",
+          "input": "已选slug、stylekit-spec.json、页面及状态",
           "name": "stylekit",
+          "roles": [
+            "impl",
+            "review"
+          ],
           "when": "实施/审查本卡UI及集成时",
           "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
         },
         {
+          "actions": "录制真实服务与真实模型流程；按DOM状态等待",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "GIF路径、服务地址、实际入口和视口",
+          "forbidden": "不使用mock/fixture录像冒充；不口述替代",
+          "input": "真实服务、声明入口及目标视口",
           "name": "record-browser-gif",
+          "roles": [
+            "impl",
+            "review"
+          ],
           "when": "验收真实页面交互时",
           "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
         }
       ],
       "M2-T5": [
         {
+          "actions": "仅取皮肤token覆盖四态（S3存并净化spec），布局服从density.md与layoutBlueprint；审查跑eval-check",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "规格版本、类名核验、状态与焦点证据",
+          "forbidden": "禁用spec营销容器限宽/大间距；不重新搜索或更换slug；不生成预览页",
+          "input": "已选slug、stylekit-spec.json、页面及状态",
           "name": "stylekit",
+          "roles": [
+            "impl",
+            "review"
+          ],
           "when": "实施/审查本卡UI及集成时",
           "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
         },
         {
+          "actions": "录制真实服务与真实模型流程；按DOM状态等待",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "GIF路径、服务地址、实际入口和视口",
+          "forbidden": "不使用mock/fixture录像冒充；不口述替代",
+          "input": "真实服务、声明入口及目标视口",
           "name": "record-browser-gif",
+          "roles": [
+            "impl",
+            "review"
+          ],
           "when": "验收真实页面交互时",
           "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
         }
       ],
       "M2-T6": [
         {
+          "actions": "仅取皮肤token覆盖四态（S3存并净化spec），布局服从density.md与layoutBlueprint；审查跑eval-check",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "规格版本、类名核验、状态与焦点证据",
+          "forbidden": "禁用spec营销容器限宽/大间距；不重新搜索或更换slug；不生成预览页",
+          "input": "已选slug、stylekit-spec.json、页面及状态",
           "name": "stylekit",
+          "roles": [
+            "impl",
+            "review"
+          ],
           "when": "实施/审查本卡UI及集成时",
           "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
         },
         {
+          "actions": "录制真实服务与真实模型流程；按DOM状态等待",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "GIF路径、服务地址、实际入口和视口",
+          "forbidden": "不使用mock/fixture录像冒充；不口述替代",
+          "input": "真实服务、声明入口及目标视口",
           "name": "record-browser-gif",
+          "roles": [
+            "impl",
+            "review"
+          ],
           "when": "验收真实页面交互时",
           "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
         }
       ],
       "M2-T7": [
         {
+          "actions": "仅取皮肤token覆盖四态（S3存并净化spec），布局服从density.md与layoutBlueprint；审查跑eval-check",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "规格版本、类名核验、状态与焦点证据",
+          "forbidden": "禁用spec营销容器限宽/大间距；不重新搜索或更换slug；不生成预览页",
+          "input": "已选slug、stylekit-spec.json、页面及状态",
           "name": "stylekit",
+          "roles": [
+            "impl",
+            "review"
+          ],
           "when": "实施/审查本卡UI及集成时",
           "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
         },
         {
+          "actions": "录制真实服务与真实模型流程；按DOM状态等待",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "GIF路径、服务地址、实际入口和视口",
+          "forbidden": "不使用mock/fixture录像冒充；不口述替代",
+          "input": "真实服务、声明入口及目标视口",
           "name": "record-browser-gif",
+          "roles": [
+            "impl",
+            "review"
+          ],
           "when": "验收真实页面交互时",
           "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
         }
       ],
       "M2-T8": [
         {
+          "actions": "仅取皮肤token覆盖四态（S3存并净化spec），布局服从density.md与layoutBlueprint；审查跑eval-check",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "规格版本、类名核验、状态与焦点证据",
+          "forbidden": "禁用spec营销容器限宽/大间距；不重新搜索或更换slug；不生成预览页",
+          "input": "已选slug、stylekit-spec.json、页面及状态",
           "name": "stylekit",
+          "roles": [
+            "impl",
+            "review"
+          ],
           "when": "实施/审查本卡UI及集成时",
           "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
         },
         {
+          "actions": "录制真实服务与真实模型流程；按DOM状态等待",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "GIF路径、服务地址、实际入口和视口",
+          "forbidden": "不使用mock/fixture录像冒充；不口述替代",
+          "input": "真实服务、声明入口及目标视口",
           "name": "record-browser-gif",
-          "when": "验收真实页面交互时",
-          "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
-        }
-      ],
-      "M3-T6": [
-        {
-          "name": "stylekit",
-          "when": "实施/审查本卡UI及集成时",
-          "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
-        },
-        {
-          "name": "record-browser-gif",
-          "when": "验收真实页面交互时",
-          "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
-        }
-      ],
-      "M3-T7": [
-        {
-          "name": "stylekit",
-          "when": "实施/审查本卡UI及集成时",
-          "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。 本卡验收范围为壳导航、外框、活动和退出；如旧内层未迁移据实列出，完整页视觉和密度由M3-T21至T25及M7-T9完成，不在壳任务冒称全后台通过。"
-        },
-        {
-          "name": "record-browser-gif",
-          "when": "验收真实页面交互时",
-          "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。 本卡验收范围为壳导航、外框、活动和退出；如旧内层未迁移据实列出，完整页视觉和密度由M3-T21至T25及M7-T9完成，不在壳任务冒称全后台通过。"
-        }
-      ],
-      "M3-T8": [
-        {
-          "name": "stylekit",
-          "when": "实施/审查本卡UI及集成时",
-          "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
-        },
-        {
-          "name": "record-browser-gif",
-          "when": "验收真实页面交互时",
-          "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
-        }
-      ],
-      "M3-T9": [
-        {
-          "name": "stylekit",
-          "when": "实施/审查本卡UI及集成时",
-          "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
-        },
-        {
-          "name": "record-browser-gif",
+          "roles": [
+            "impl",
+            "review"
+          ],
           "when": "验收真实页面交互时",
           "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
         }
       ],
       "M3-T10": [
         {
+          "actions": "仅取皮肤token覆盖四态（S3存并净化spec），布局服从density.md与layoutBlueprint；审查跑eval-check",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "规格版本、类名核验、状态与焦点证据",
+          "forbidden": "禁用spec营销容器限宽/大间距；不重新搜索或更换slug；不生成预览页",
+          "input": "已选slug、stylekit-spec.json、页面及状态",
           "name": "stylekit",
+          "roles": [
+            "impl",
+            "review"
+          ],
           "when": "实施/审查本卡UI及集成时",
           "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
         },
         {
+          "actions": "录制真实服务与真实模型流程；按DOM状态等待",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "GIF路径、服务地址、实际入口和视口",
+          "forbidden": "不使用mock/fixture录像冒充；不口述替代",
+          "input": "真实服务、声明入口及目标视口",
           "name": "record-browser-gif",
+          "roles": [
+            "impl",
+            "review"
+          ],
           "when": "验收真实页面交互时",
           "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
         }
       ],
       "M3-T11": [
         {
+          "actions": "仅取皮肤token覆盖四态（S3存并净化spec），布局服从density.md与layoutBlueprint；审查跑eval-check",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "规格版本、类名核验、状态与焦点证据",
+          "forbidden": "禁用spec营销容器限宽/大间距；不重新搜索或更换slug；不生成预览页",
+          "input": "已选slug、stylekit-spec.json、页面及状态",
           "name": "stylekit",
+          "roles": [
+            "impl",
+            "review"
+          ],
           "when": "实施/审查本卡UI及集成时",
           "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
         },
         {
+          "actions": "录制真实服务与真实模型流程；按DOM状态等待",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "GIF路径、服务地址、实际入口和视口",
+          "forbidden": "不使用mock/fixture录像冒充；不口述替代",
+          "input": "真实服务、声明入口及目标视口",
           "name": "record-browser-gif",
+          "roles": [
+            "impl",
+            "review"
+          ],
           "when": "验收真实页面交互时",
           "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
         }
       ],
       "M3-T12": [
         {
+          "actions": "仅取皮肤token覆盖四态（S3存并净化spec），布局服从density.md与layoutBlueprint；审查跑eval-check",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "规格版本、类名核验、状态与焦点证据",
+          "forbidden": "禁用spec营销容器限宽/大间距；不重新搜索或更换slug；不生成预览页",
+          "input": "已选slug、stylekit-spec.json、页面及状态",
           "name": "stylekit",
+          "roles": [
+            "impl",
+            "review"
+          ],
           "when": "实施/审查本卡UI及集成时",
           "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
         },
         {
+          "actions": "录制真实服务与真实模型流程；按DOM状态等待",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "GIF路径、服务地址、实际入口和视口",
+          "forbidden": "不使用mock/fixture录像冒充；不口述替代",
+          "input": "真实服务、声明入口及目标视口",
           "name": "record-browser-gif",
+          "roles": [
+            "impl",
+            "review"
+          ],
           "when": "验收真实页面交互时",
           "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
         }
       ],
       "M3-T13": [
         {
+          "actions": "仅取皮肤token覆盖四态（S3存并净化spec），布局服从density.md与layoutBlueprint；审查跑eval-check",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "规格版本、类名核验、状态与焦点证据",
+          "forbidden": "禁用spec营销容器限宽/大间距；不重新搜索或更换slug；不生成预览页",
+          "input": "已选slug、stylekit-spec.json、页面及状态",
           "name": "stylekit",
+          "roles": [
+            "impl",
+            "review"
+          ],
           "when": "实施/审查本卡UI及集成时",
           "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
         },
         {
+          "actions": "录制真实服务与真实模型流程；按DOM状态等待",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "GIF路径、服务地址、实际入口和视口",
+          "forbidden": "不使用mock/fixture录像冒充；不口述替代",
+          "input": "真实服务、声明入口及目标视口",
           "name": "record-browser-gif",
-          "when": "验收真实页面交互时",
-          "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
-        }
-      ],
-      "M4-T5": [
-        {
-          "name": "stylekit",
-          "when": "实施/审查本卡UI及集成时",
-          "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
-        },
-        {
-          "name": "record-browser-gif",
-          "when": "验收真实页面交互时",
-          "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
-        }
-      ],
-      "M4-T6": [
-        {
-          "name": "stylekit",
-          "when": "实施/审查本卡UI及集成时",
-          "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
-        },
-        {
-          "name": "record-browser-gif",
-          "when": "验收真实页面交互时",
-          "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
-        }
-      ],
-      "M4-T9": [
-        {
-          "name": "stylekit",
-          "when": "实施/审查本卡UI及集成时",
-          "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
-        },
-        {
-          "name": "record-browser-gif",
-          "when": "验收真实页面交互时",
-          "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
-        }
-      ],
-      "M4-T14": [
-        {
-          "name": "stylekit",
-          "when": "实施/审查本卡UI及集成时",
-          "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
-        },
-        {
-          "name": "record-browser-gif",
-          "when": "验收真实页面交互时",
-          "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
-        }
-      ],
-      "M4-T15": [
-        {
-          "name": "stylekit",
-          "when": "实施/审查本卡UI及集成时",
-          "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
-        },
-        {
-          "name": "record-browser-gif",
-          "when": "验收真实页面交互时",
-          "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
-        }
-      ],
-      "M5-T7": [
-        {
-          "name": "stylekit",
-          "when": "实施/审查本卡UI及集成时",
-          "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
-        },
-        {
-          "name": "record-browser-gif",
-          "when": "验收真实页面交互时",
-          "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
-        }
-      ],
-      "M5-T10": [
-        {
-          "name": "stylekit",
-          "when": "实施/审查本卡UI及集成时",
-          "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
-        },
-        {
-          "name": "record-browser-gif",
-          "when": "验收真实页面交互时",
-          "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
-        }
-      ],
-      "M6-T4": [
-        {
-          "name": "stylekit",
-          "when": "实施/审查本卡UI及集成时",
-          "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
-        },
-        {
-          "name": "record-browser-gif",
-          "when": "验收真实页面交互时",
-          "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
-        }
-      ],
-      "M6-T7": [
-        {
-          "name": "stylekit",
-          "when": "实施/审查本卡UI及集成时",
-          "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
-        },
-        {
-          "name": "record-browser-gif",
-          "when": "验收真实页面交互时",
-          "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
-        }
-      ],
-      "M7-T1": [
-        {
-          "name": "stylekit",
-          "when": "实施/审查本卡UI及集成时",
-          "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
-        },
-        {
-          "name": "record-browser-gif",
-          "when": "验收真实页面交互时",
-          "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
-        }
-      ],
-      "M7-T2": [
-        {
-          "name": "stylekit",
-          "when": "实施/审查本卡UI及集成时",
-          "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
-        },
-        {
-          "name": "record-browser-gif",
-          "when": "验收真实页面交互时",
-          "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
-        }
-      ],
-      "M7-T3": [
-        {
-          "name": "stylekit",
-          "when": "实施/审查本卡UI及集成时",
-          "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
-        },
-        {
-          "name": "record-browser-gif",
-          "when": "验收真实页面交互时",
-          "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
-        }
-      ],
-      "M7-T4": [
-        {
-          "name": "stylekit",
-          "when": "实施/审查本卡UI及集成时",
-          "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
-        },
-        {
-          "name": "record-browser-gif",
-          "when": "验收真实页面交互时",
-          "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
-        }
-      ],
-      "M7-T5": [
-        {
-          "name": "stylekit",
-          "when": "实施/审查本卡UI及集成时",
-          "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
-        },
-        {
-          "name": "record-browser-gif",
-          "when": "验收真实页面交互时",
-          "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
-        }
-      ],
-      "M7-T6": [
-        {
-          "name": "stylekit",
-          "when": "实施/审查本卡UI及集成时",
-          "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
-        },
-        {
-          "name": "record-browser-gif",
+          "roles": [
+            "impl",
+            "review"
+          ],
           "when": "验收真实页面交互时",
           "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
         }
       ],
       "M3-T21": [
         {
+          "actions": "仅取皮肤token覆盖四态（S3存并净化spec），布局服从density.md与layoutBlueprint；审查跑eval-check",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "规格版本、类名核验、状态与焦点证据",
+          "forbidden": "禁用spec营销容器限宽/大间距；不重新搜索或更换slug；不生成预览页",
+          "input": "已选slug、stylekit-spec.json、页面及状态",
           "name": "stylekit",
+          "roles": [
+            "impl",
+            "review"
+          ],
           "when": "实施与审查视觉迁移时",
           "why": "必读07/11/12，只消费锁定minimalist-flat；后台product密度D1–D6/overflow，不重搜slug。"
         },
         {
+          "actions": "录制真实服务与真实模型流程；按DOM状态等待",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "GIF路径、服务地址、实际入口和视口",
+          "forbidden": "不使用mock/fixture录像冒充；不口述替代",
+          "input": "真实服务、声明入口及目标视口",
           "name": "record-browser-gif",
+          "roles": [
+            "impl",
+            "review"
+          ],
           "when": "真实可见入口验收时",
           "why": "真实服务/登录/原HTTP、三尺寸computed style和密度；关闭gate不伪造可见或通过。"
         }
       ],
       "M3-T22": [
         {
+          "actions": "仅取皮肤token覆盖四态（S3存并净化spec），布局服从density.md与layoutBlueprint；审查跑eval-check",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "规格版本、类名核验、状态与焦点证据",
+          "forbidden": "禁用spec营销容器限宽/大间距；不重新搜索或更换slug；不生成预览页",
+          "input": "已选slug、stylekit-spec.json、页面及状态",
           "name": "stylekit",
+          "roles": [
+            "impl",
+            "review"
+          ],
           "when": "实施与审查视觉迁移时",
           "why": "必读07/11/12，只消费锁定minimalist-flat；后台product密度D1–D6/overflow，不重搜slug。"
         },
         {
+          "actions": "录制真实服务与真实模型流程；按DOM状态等待",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "GIF路径、服务地址、实际入口和视口",
+          "forbidden": "不使用mock/fixture录像冒充；不口述替代",
+          "input": "真实服务、声明入口及目标视口",
           "name": "record-browser-gif",
+          "roles": [
+            "impl",
+            "review"
+          ],
           "when": "真实可见入口验收时",
           "why": "真实服务/登录/原HTTP、三尺寸computed style和密度；关闭gate不伪造可见或通过。"
         }
       ],
       "M3-T23": [
         {
+          "actions": "仅取皮肤token覆盖四态（S3存并净化spec），布局服从density.md与layoutBlueprint；审查跑eval-check",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "规格版本、类名核验、状态与焦点证据",
+          "forbidden": "禁用spec营销容器限宽/大间距；不重新搜索或更换slug；不生成预览页",
+          "input": "已选slug、stylekit-spec.json、页面及状态",
           "name": "stylekit",
+          "roles": [
+            "impl",
+            "review"
+          ],
           "when": "实施与审查视觉迁移时",
           "why": "必读07/11/12，只消费锁定minimalist-flat；后台product密度D1–D6/overflow，不重搜slug。"
         },
         {
+          "actions": "录制真实服务与真实模型流程；按DOM状态等待",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "GIF路径、服务地址、实际入口和视口",
+          "forbidden": "不使用mock/fixture录像冒充；不口述替代",
+          "input": "真实服务、声明入口及目标视口",
           "name": "record-browser-gif",
+          "roles": [
+            "impl",
+            "review"
+          ],
           "when": "真实可见入口验收时",
           "why": "真实服务/登录/原HTTP、三尺寸computed style和密度；关闭gate不伪造可见或通过。"
         }
       ],
       "M3-T24": [
         {
+          "actions": "仅取皮肤token覆盖四态（S3存并净化spec），布局服从density.md与layoutBlueprint；审查跑eval-check",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "规格版本、类名核验、状态与焦点证据",
+          "forbidden": "禁用spec营销容器限宽/大间距；不重新搜索或更换slug；不生成预览页",
+          "input": "已选slug、stylekit-spec.json、页面及状态",
           "name": "stylekit",
+          "roles": [
+            "impl",
+            "review"
+          ],
           "when": "实施与审查视觉迁移时",
           "why": "必读07/11/12，只消费锁定minimalist-flat；后台product密度D1–D6/overflow，不重搜slug。"
         },
         {
+          "actions": "录制真实服务与真实模型流程；按DOM状态等待",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "GIF路径、服务地址、实际入口和视口",
+          "forbidden": "不使用mock/fixture录像冒充；不口述替代",
+          "input": "真实服务、声明入口及目标视口",
           "name": "record-browser-gif",
+          "roles": [
+            "impl",
+            "review"
+          ],
           "when": "真实可见入口验收时",
           "why": "真实服务/登录/原HTTP、三尺寸computed style和密度；关闭gate不伪造可见或通过。"
         }
       ],
       "M3-T25": [
         {
+          "actions": "仅取皮肤token覆盖四态（S3存并净化spec），布局服从density.md与layoutBlueprint；审查跑eval-check",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "规格版本、类名核验、状态与焦点证据",
+          "forbidden": "禁用spec营销容器限宽/大间距；不重新搜索或更换slug；不生成预览页",
+          "input": "已选slug、stylekit-spec.json、页面及状态",
           "name": "stylekit",
+          "roles": [
+            "impl",
+            "review"
+          ],
           "when": "实施与审查视觉迁移时",
           "why": "必读07/11/12，只消费锁定minimalist-flat；后台product密度D1–D6/overflow，不重搜slug。"
         },
         {
+          "actions": "录制真实服务与真实模型流程；按DOM状态等待",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "GIF路径、服务地址、实际入口和视口",
+          "forbidden": "不使用mock/fixture录像冒充；不口述替代",
+          "input": "真实服务、声明入口及目标视口",
           "name": "record-browser-gif",
+          "roles": [
+            "impl",
+            "review"
+          ],
           "when": "真实可见入口验收时",
           "why": "真实服务/登录/原HTTP、三尺寸computed style和密度；关闭gate不伪造可见或通过。"
         }
       ],
-      "M1-T9": [
+      "M3-T6": [
         {
-          "name": "computer-use:computer-use",
-          "when": "核验或补齐可编辑工程的软件操作时",
-          "why": "复用已确认工业素材，用现有授权软件真实打开/选择/编辑/导出工程并留证；未用Dot不重做场景，缺工程不得冒完成，不新购服务或重建GLB。"
+          "actions": "仅取皮肤token覆盖四态（S3存并净化spec），布局服从density.md与layoutBlueprint；审查跑eval-check",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "规格版本、类名核验、状态与焦点证据",
+          "forbidden": "禁用spec营销容器限宽/大间距；不重新搜索或更换slug；不生成预览页",
+          "input": "已选slug、stylekit-spec.json、页面及状态",
+          "name": "stylekit",
+          "roles": [
+            "impl",
+            "review"
+          ],
+          "when": "实施/审查本卡UI及集成时",
+          "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
+        },
+        {
+          "actions": "录制真实服务与真实模型流程；按DOM状态等待",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "GIF路径、服务地址、实际入口和视口",
+          "forbidden": "不使用mock/fixture录像冒充；不口述替代",
+          "input": "真实服务、声明入口及目标视口",
+          "name": "record-browser-gif",
+          "roles": [
+            "impl",
+            "review"
+          ],
+          "when": "验收真实页面交互时",
+          "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
+        }
+      ],
+      "M3-T7": [
+        {
+          "actions": "仅取皮肤token覆盖四态（S3存并净化spec），布局服从density.md与layoutBlueprint；审查跑eval-check",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "规格版本、类名核验、状态与焦点证据",
+          "forbidden": "禁用spec营销容器限宽/大间距；不重新搜索或更换slug；不生成预览页",
+          "input": "已选slug、stylekit-spec.json、页面及状态",
+          "name": "stylekit",
+          "roles": [
+            "impl",
+            "review"
+          ],
+          "when": "实施/审查本卡UI及集成时",
+          "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。 本卡验收范围为壳导航、外框、活动和退出；如旧内层未迁移据实列出，完整页视觉和密度由M3-T21至T25及M7-T9完成，不在壳任务冒称全后台通过。"
+        },
+        {
+          "actions": "录制真实服务与真实模型流程；按DOM状态等待",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "GIF路径、服务地址、实际入口和视口",
+          "forbidden": "不使用mock/fixture录像冒充；不口述替代",
+          "input": "真实服务、声明入口及目标视口",
+          "name": "record-browser-gif",
+          "roles": [
+            "impl",
+            "review"
+          ],
+          "when": "验收真实页面交互时",
+          "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。 本卡验收范围为壳导航、外框、活动和退出；如旧内层未迁移据实列出，完整页视觉和密度由M3-T21至T25及M7-T9完成，不在壳任务冒称全后台通过。"
+        }
+      ],
+      "M3-T8": [
+        {
+          "actions": "仅取皮肤token覆盖四态（S3存并净化spec），布局服从density.md与layoutBlueprint；审查跑eval-check",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "规格版本、类名核验、状态与焦点证据",
+          "forbidden": "禁用spec营销容器限宽/大间距；不重新搜索或更换slug；不生成预览页",
+          "input": "已选slug、stylekit-spec.json、页面及状态",
+          "name": "stylekit",
+          "roles": [
+            "impl",
+            "review"
+          ],
+          "when": "实施/审查本卡UI及集成时",
+          "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
+        },
+        {
+          "actions": "录制真实服务与真实模型流程；按DOM状态等待",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "GIF路径、服务地址、实际入口和视口",
+          "forbidden": "不使用mock/fixture录像冒充；不口述替代",
+          "input": "真实服务、声明入口及目标视口",
+          "name": "record-browser-gif",
+          "roles": [
+            "impl",
+            "review"
+          ],
+          "when": "验收真实页面交互时",
+          "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
+        }
+      ],
+      "M3-T9": [
+        {
+          "actions": "仅取皮肤token覆盖四态（S3存并净化spec），布局服从density.md与layoutBlueprint；审查跑eval-check",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "规格版本、类名核验、状态与焦点证据",
+          "forbidden": "禁用spec营销容器限宽/大间距；不重新搜索或更换slug；不生成预览页",
+          "input": "已选slug、stylekit-spec.json、页面及状态",
+          "name": "stylekit",
+          "roles": [
+            "impl",
+            "review"
+          ],
+          "when": "实施/审查本卡UI及集成时",
+          "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
+        },
+        {
+          "actions": "录制真实服务与真实模型流程；按DOM状态等待",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "GIF路径、服务地址、实际入口和视口",
+          "forbidden": "不使用mock/fixture录像冒充；不口述替代",
+          "input": "真实服务、声明入口及目标视口",
+          "name": "record-browser-gif",
+          "roles": [
+            "impl",
+            "review"
+          ],
+          "when": "验收真实页面交互时",
+          "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
+        }
+      ],
+      "M4-T14": [
+        {
+          "actions": "仅取皮肤token覆盖四态（S3存并净化spec），布局服从density.md与layoutBlueprint；审查跑eval-check",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "规格版本、类名核验、状态与焦点证据",
+          "forbidden": "禁用spec营销容器限宽/大间距；不重新搜索或更换slug；不生成预览页",
+          "input": "已选slug、stylekit-spec.json、页面及状态",
+          "name": "stylekit",
+          "roles": [
+            "impl",
+            "review"
+          ],
+          "when": "实施/审查本卡UI及集成时",
+          "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
+        },
+        {
+          "actions": "录制真实服务与真实模型流程；按DOM状态等待",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "GIF路径、服务地址、实际入口和视口",
+          "forbidden": "不使用mock/fixture录像冒充；不口述替代",
+          "input": "真实服务、声明入口及目标视口",
+          "name": "record-browser-gif",
+          "roles": [
+            "impl",
+            "review"
+          ],
+          "when": "验收真实页面交互时",
+          "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
+        }
+      ],
+      "M4-T15": [
+        {
+          "actions": "仅取皮肤token覆盖四态（S3存并净化spec），布局服从density.md与layoutBlueprint；审查跑eval-check",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "规格版本、类名核验、状态与焦点证据",
+          "forbidden": "禁用spec营销容器限宽/大间距；不重新搜索或更换slug；不生成预览页",
+          "input": "已选slug、stylekit-spec.json、页面及状态",
+          "name": "stylekit",
+          "roles": [
+            "impl",
+            "review"
+          ],
+          "when": "实施/审查本卡UI及集成时",
+          "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
+        },
+        {
+          "actions": "录制真实服务与真实模型流程；按DOM状态等待",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "GIF路径、服务地址、实际入口和视口",
+          "forbidden": "不使用mock/fixture录像冒充；不口述替代",
+          "input": "真实服务、声明入口及目标视口",
+          "name": "record-browser-gif",
+          "roles": [
+            "impl",
+            "review"
+          ],
+          "when": "验收真实页面交互时",
+          "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
+        }
+      ],
+      "M4-T5": [
+        {
+          "actions": "仅取皮肤token覆盖四态（S3存并净化spec），布局服从density.md与layoutBlueprint；审查跑eval-check",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "规格版本、类名核验、状态与焦点证据",
+          "forbidden": "禁用spec营销容器限宽/大间距；不重新搜索或更换slug；不生成预览页",
+          "input": "已选slug、stylekit-spec.json、页面及状态",
+          "name": "stylekit",
+          "roles": [
+            "impl",
+            "review"
+          ],
+          "when": "实施/审查本卡UI及集成时",
+          "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
+        },
+        {
+          "actions": "录制真实服务与真实模型流程；按DOM状态等待",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "GIF路径、服务地址、实际入口和视口",
+          "forbidden": "不使用mock/fixture录像冒充；不口述替代",
+          "input": "真实服务、声明入口及目标视口",
+          "name": "record-browser-gif",
+          "roles": [
+            "impl",
+            "review"
+          ],
+          "when": "验收真实页面交互时",
+          "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
+        }
+      ],
+      "M4-T6": [
+        {
+          "actions": "仅取皮肤token覆盖四态（S3存并净化spec），布局服从density.md与layoutBlueprint；审查跑eval-check",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "规格版本、类名核验、状态与焦点证据",
+          "forbidden": "禁用spec营销容器限宽/大间距；不重新搜索或更换slug；不生成预览页",
+          "input": "已选slug、stylekit-spec.json、页面及状态",
+          "name": "stylekit",
+          "roles": [
+            "impl",
+            "review"
+          ],
+          "when": "实施/审查本卡UI及集成时",
+          "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
+        },
+        {
+          "actions": "录制真实服务与真实模型流程；按DOM状态等待",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "GIF路径、服务地址、实际入口和视口",
+          "forbidden": "不使用mock/fixture录像冒充；不口述替代",
+          "input": "真实服务、声明入口及目标视口",
+          "name": "record-browser-gif",
+          "roles": [
+            "impl",
+            "review"
+          ],
+          "when": "验收真实页面交互时",
+          "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
+        }
+      ],
+      "M4-T9": [
+        {
+          "actions": "仅取皮肤token覆盖四态（S3存并净化spec），布局服从density.md与layoutBlueprint；审查跑eval-check",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "规格版本、类名核验、状态与焦点证据",
+          "forbidden": "禁用spec营销容器限宽/大间距；不重新搜索或更换slug；不生成预览页",
+          "input": "已选slug、stylekit-spec.json、页面及状态",
+          "name": "stylekit",
+          "roles": [
+            "impl",
+            "review"
+          ],
+          "when": "实施/审查本卡UI及集成时",
+          "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
+        },
+        {
+          "actions": "录制真实服务与真实模型流程；按DOM状态等待",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "GIF路径、服务地址、实际入口和视口",
+          "forbidden": "不使用mock/fixture录像冒充；不口述替代",
+          "input": "真实服务、声明入口及目标视口",
+          "name": "record-browser-gif",
+          "roles": [
+            "impl",
+            "review"
+          ],
+          "when": "验收真实页面交互时",
+          "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
+        }
+      ],
+      "M5-T10": [
+        {
+          "actions": "仅取皮肤token覆盖四态（S3存并净化spec），布局服从density.md与layoutBlueprint；审查跑eval-check",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "规格版本、类名核验、状态与焦点证据",
+          "forbidden": "禁用spec营销容器限宽/大间距；不重新搜索或更换slug；不生成预览页",
+          "input": "已选slug、stylekit-spec.json、页面及状态",
+          "name": "stylekit",
+          "roles": [
+            "impl",
+            "review"
+          ],
+          "when": "实施/审查本卡UI及集成时",
+          "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
+        },
+        {
+          "actions": "录制真实服务与真实模型流程；按DOM状态等待",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "GIF路径、服务地址、实际入口和视口",
+          "forbidden": "不使用mock/fixture录像冒充；不口述替代",
+          "input": "真实服务、声明入口及目标视口",
+          "name": "record-browser-gif",
+          "roles": [
+            "impl",
+            "review"
+          ],
+          "when": "验收真实页面交互时",
+          "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
+        }
+      ],
+      "M5-T7": [
+        {
+          "actions": "仅取皮肤token覆盖四态（S3存并净化spec），布局服从density.md与layoutBlueprint；审查跑eval-check",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "规格版本、类名核验、状态与焦点证据",
+          "forbidden": "禁用spec营销容器限宽/大间距；不重新搜索或更换slug；不生成预览页",
+          "input": "已选slug、stylekit-spec.json、页面及状态",
+          "name": "stylekit",
+          "roles": [
+            "impl",
+            "review"
+          ],
+          "when": "实施/审查本卡UI及集成时",
+          "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
+        },
+        {
+          "actions": "录制真实服务与真实模型流程；按DOM状态等待",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "GIF路径、服务地址、实际入口和视口",
+          "forbidden": "不使用mock/fixture录像冒充；不口述替代",
+          "input": "真实服务、声明入口及目标视口",
+          "name": "record-browser-gif",
+          "roles": [
+            "impl",
+            "review"
+          ],
+          "when": "验收真实页面交互时",
+          "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
+        }
+      ],
+      "M6-T4": [
+        {
+          "actions": "仅取皮肤token覆盖四态（S3存并净化spec），布局服从density.md与layoutBlueprint；审查跑eval-check",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "规格版本、类名核验、状态与焦点证据",
+          "forbidden": "禁用spec营销容器限宽/大间距；不重新搜索或更换slug；不生成预览页",
+          "input": "已选slug、stylekit-spec.json、页面及状态",
+          "name": "stylekit",
+          "roles": [
+            "impl",
+            "review"
+          ],
+          "when": "实施/审查本卡UI及集成时",
+          "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
+        },
+        {
+          "actions": "录制真实服务与真实模型流程；按DOM状态等待",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "GIF路径、服务地址、实际入口和视口",
+          "forbidden": "不使用mock/fixture录像冒充；不口述替代",
+          "input": "真实服务、声明入口及目标视口",
+          "name": "record-browser-gif",
+          "roles": [
+            "impl",
+            "review"
+          ],
+          "when": "验收真实页面交互时",
+          "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
+        }
+      ],
+      "M6-T7": [
+        {
+          "actions": "仅取皮肤token覆盖四态（S3存并净化spec），布局服从density.md与layoutBlueprint；审查跑eval-check",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "规格版本、类名核验、状态与焦点证据",
+          "forbidden": "禁用spec营销容器限宽/大间距；不重新搜索或更换slug；不生成预览页",
+          "input": "已选slug、stylekit-spec.json、页面及状态",
+          "name": "stylekit",
+          "roles": [
+            "impl",
+            "review"
+          ],
+          "when": "实施/审查本卡UI及集成时",
+          "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
+        },
+        {
+          "actions": "录制真实服务与真实模型流程；按DOM状态等待",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "GIF路径、服务地址、实际入口和视口",
+          "forbidden": "不使用mock/fixture录像冒充；不口述替代",
+          "input": "真实服务、声明入口及目标视口",
+          "name": "record-browser-gif",
+          "roles": [
+            "impl",
+            "review"
+          ],
+          "when": "验收真实页面交互时",
+          "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
+        }
+      ],
+      "M7-T1": [
+        {
+          "actions": "仅取皮肤token覆盖四态（S3存并净化spec），布局服从density.md与layoutBlueprint；审查跑eval-check",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "规格版本、类名核验、状态与焦点证据",
+          "forbidden": "禁用spec营销容器限宽/大间距；不重新搜索或更换slug；不生成预览页",
+          "input": "已选slug、stylekit-spec.json、页面及状态",
+          "name": "stylekit",
+          "roles": [
+            "impl",
+            "review"
+          ],
+          "when": "实施/审查本卡UI及集成时",
+          "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
+        },
+        {
+          "actions": "录制真实服务与真实模型流程；按DOM状态等待",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "GIF路径、服务地址、实际入口和视口",
+          "forbidden": "不使用mock/fixture录像冒充；不口述替代",
+          "input": "真实服务、声明入口及目标视口",
+          "name": "record-browser-gif",
+          "roles": [
+            "impl",
+            "review"
+          ],
+          "when": "验收真实页面交互时",
+          "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
+        }
+      ],
+      "M7-T2": [
+        {
+          "actions": "仅取皮肤token覆盖四态（S3存并净化spec），布局服从density.md与layoutBlueprint；审查跑eval-check",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "规格版本、类名核验、状态与焦点证据",
+          "forbidden": "禁用spec营销容器限宽/大间距；不重新搜索或更换slug；不生成预览页",
+          "input": "已选slug、stylekit-spec.json、页面及状态",
+          "name": "stylekit",
+          "roles": [
+            "impl",
+            "review"
+          ],
+          "when": "实施/审查本卡UI及集成时",
+          "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
+        },
+        {
+          "actions": "录制真实服务与真实模型流程；按DOM状态等待",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "GIF路径、服务地址、实际入口和视口",
+          "forbidden": "不使用mock/fixture录像冒充；不口述替代",
+          "input": "真实服务、声明入口及目标视口",
+          "name": "record-browser-gif",
+          "roles": [
+            "impl",
+            "review"
+          ],
+          "when": "验收真实页面交互时",
+          "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
+        }
+      ],
+      "M7-T3": [
+        {
+          "actions": "仅取皮肤token覆盖四态（S3存并净化spec），布局服从density.md与layoutBlueprint；审查跑eval-check",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "规格版本、类名核验、状态与焦点证据",
+          "forbidden": "禁用spec营销容器限宽/大间距；不重新搜索或更换slug；不生成预览页",
+          "input": "已选slug、stylekit-spec.json、页面及状态",
+          "name": "stylekit",
+          "roles": [
+            "impl",
+            "review"
+          ],
+          "when": "实施/审查本卡UI及集成时",
+          "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
+        },
+        {
+          "actions": "录制真实服务与真实模型流程；按DOM状态等待",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "GIF路径、服务地址、实际入口和视口",
+          "forbidden": "不使用mock/fixture录像冒充；不口述替代",
+          "input": "真实服务、声明入口及目标视口",
+          "name": "record-browser-gif",
+          "roles": [
+            "impl",
+            "review"
+          ],
+          "when": "验收真实页面交互时",
+          "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
+        }
+      ],
+      "M7-T4": [
+        {
+          "actions": "仅取皮肤token覆盖四态（S3存并净化spec），布局服从density.md与layoutBlueprint；审查跑eval-check",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "规格版本、类名核验、状态与焦点证据",
+          "forbidden": "禁用spec营销容器限宽/大间距；不重新搜索或更换slug；不生成预览页",
+          "input": "已选slug、stylekit-spec.json、页面及状态",
+          "name": "stylekit",
+          "roles": [
+            "impl",
+            "review"
+          ],
+          "when": "实施/审查本卡UI及集成时",
+          "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
+        },
+        {
+          "actions": "录制真实服务与真实模型流程；按DOM状态等待",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "GIF路径、服务地址、实际入口和视口",
+          "forbidden": "不使用mock/fixture录像冒充；不口述替代",
+          "input": "真实服务、声明入口及目标视口",
+          "name": "record-browser-gif",
+          "roles": [
+            "impl",
+            "review"
+          ],
+          "when": "验收真实页面交互时",
+          "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
+        }
+      ],
+      "M7-T5": [
+        {
+          "actions": "仅取皮肤token覆盖四态（S3存并净化spec），布局服从density.md与layoutBlueprint；审查跑eval-check",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "规格版本、类名核验、状态与焦点证据",
+          "forbidden": "禁用spec营销容器限宽/大间距；不重新搜索或更换slug；不生成预览页",
+          "input": "已选slug、stylekit-spec.json、页面及状态",
+          "name": "stylekit",
+          "roles": [
+            "impl",
+            "review"
+          ],
+          "when": "实施/审查本卡UI及集成时",
+          "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
+        },
+        {
+          "actions": "录制真实服务与真实模型流程；按DOM状态等待",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "GIF路径、服务地址、实际入口和视口",
+          "forbidden": "不使用mock/fixture录像冒充；不口述替代",
+          "input": "真实服务、声明入口及目标视口",
+          "name": "record-browser-gif",
+          "roles": [
+            "impl",
+            "review"
+          ],
+          "when": "验收真实页面交互时",
+          "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
+        }
+      ],
+      "M7-T6": [
+        {
+          "actions": "仅取皮肤token覆盖四态（S3存并净化spec），布局服从density.md与layoutBlueprint；审查跑eval-check",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "规格版本、类名核验、状态与焦点证据",
+          "forbidden": "禁用spec营销容器限宽/大间距；不重新搜索或更换slug；不生成预览页",
+          "input": "已选slug、stylekit-spec.json、页面及状态",
+          "name": "stylekit",
+          "roles": [
+            "impl",
+            "review"
+          ],
+          "when": "实施/审查本卡UI及集成时",
+          "why": "消费唯一minimalist-flat与11，不重搜slug；必读07/11/12。前台brand、后台product；后台gutter/gap/pad16、row40、control36/触屏44，work铺满/form左对齐/card≤520，三尺寸D1–D6/overflow。原语只验本层，完整界面证据归integrationTask。"
+        },
+        {
+          "actions": "录制真实服务与真实模型流程；按DOM状态等待",
+          "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+          "evidence": "GIF路径、服务地址、实际入口和视口",
+          "forbidden": "不使用mock/fixture录像冒充；不口述替代",
+          "input": "真实服务、声明入口及目标视口",
+          "name": "record-browser-gif",
+          "roles": [
+            "impl",
+            "review"
+          ],
+          "when": "验收真实页面交互时",
+          "why": "真实服务、真实登录/数据，记录可见入口与点击请求、computed style和密度JSON；未完成集成不称页面完成。"
         }
       ]
-    }
+    },
+    "vibehub": {
+      "enabled": false
+    },
+    "wiring": {
+      "backendRoutes": [
+        "src/auth.ts",
+        "src/app/api/auth/",
+        "src/app/api/auth-admin/",
+        "src/app/api/admin/account/",
+        "src/app/api/admin/users/",
+        "src/app/api/chat/",
+        "src/app/api/admin/chat/",
+        "src/app/api/analytics/",
+        "src/app/api/admin/settings/analytics/route.ts",
+        "src/app/api/admin/stats/route.ts",
+        "src/app/api/admin/cron/operations/route.ts",
+        "src/app/api/admin/cron/mail-queue/route.ts",
+        "src/app/api/internal/ops-report/route.ts"
+      ],
+      "buildPipeline": [
+        "package.json",
+        "next.config.ts",
+        "eslint.config.mjs",
+        "tsconfig.json",
+        "prod-env-check.ts",
+        "src/instrumentation.ts",
+        "src/styles/tokens.css",
+        "src/styles/motion-tokens.css"
+      ],
+      "container": [
+        "src/lib/server/composition.ts",
+        "src/lib/server/db.ts",
+        "src/auth.ts"
+      ],
+      "eventKinds": [
+        "src/lib/contracts/analytics.ts",
+        "src/lib/contracts/chat.ts"
+      ],
+      "frontendRoutes": [
+        "src/lib/navigation/routes.ts",
+        "src/i18n/routing.ts",
+        "src/i18n/navigation.ts",
+        "src/components/layout/SiteHeader.tsx",
+        "src/components/layout/SiteFooter.tsx",
+        "src/components/admin/AdminShell.tsx",
+        "src/app/",
+        "src/app/admin-login/",
+        "src/app/admin-enroll/",
+        "src/app/admin-recovery/",
+        "src/app/admin/account/",
+        "src/app/admin/chat/",
+        "src/app/admin/stats/",
+        "src/app/admin/settings/",
+        "src/app/admin/users/"
+      ],
+      "jobs": [
+        "src/lib/server/jobs/registry.ts",
+        "deploy/cron.nbshiyan"
+      ],
+      "migrations": [
+        "prisma/schema.prisma",
+        "deploy/deploy.sh"
+      ],
+      "sharedTypes": [
+        "src/lib/contracts/index.ts",
+        "src/types/next-auth.d.ts"
+      ]
+    },
+    "wrapupGate": true
   },
-  "frontendModules": [
-    "M1",
-    "M2",
-    "M6"
-  ],
-  "lead": "以大幅媒体和可直接操作的3D呈现PackJoyU产品；后台围绕可靠登录、人工咨询与真实统计组织。先交付可运行骨架，再按能力依赖接通会话、咨询、事件与看板；每批落地后先收口。",
   "highlights": {
-    "tasks": [
-      "M1-T1",
-      "M3-T1",
-      "M5-T8",
-      "M6-T7"
+    "edges": [
+      "E-03",
+      "E-61",
+      "E-105"
     ],
     "modules": [
       "M3",
       "M5"
     ],
-    "edges": [
-      "E-03",
-      "E-61",
-      "E-105"
+    "tasks": [
+      "M1-T1",
+      "M3-T1",
+      "M5-T8",
+      "M6-T7"
     ]
   },
-  "blocks": [
-    {
-      "type": "metrics"
-    },
-    {
-      "type": "modulemap",
-      "note": "M1唯一拥有视觉值；M3提供身份，M5提供作业基础；M4/M6追加各自作业，M7只做终验。"
-    },
-    {
-      "type": "taskdag",
-      "note": "原语与集成任务分开；依赖按实际能力提供方，第一项含真实运行链。"
-    },
-    {
-      "type": "edgematrix",
-      "note": "105条边界均有完整集成任务；原语不虚报跨层覆盖。"
-    },
-    {
-      "type": "evolution",
-      "note": "20项决定保留低置信、审题缺陷及高代价标记。"
-    },
-    {
-      "type": "milestones"
-    },
-    {
-      "type": "risks",
-      "note": "容量未实测、媒体通道与估时仍有不确定性；实际删除需另行授权。"
-    },
-    {
-      "type": "handoff",
-      "note": "全部任务尚未落地；M1-T1先将本地规格带入首个实施PR。"
-    },
-    {
-      "type": "endpoints"
-    },
-    {
-      "type": "terms"
-    }
-  ]
+  "lead": "以大幅媒体和可直接操作的3D呈现PackJoyU产品；后台围绕可靠登录、人工咨询与真实统计组织。先交付可运行骨架，再按能力依赖接通会话、咨询、事件与看板；每批落地后先收口。",
+  "project": "PackJoyU 网站改版与运营能力升级",
+  "schemaVersion": 2
 }

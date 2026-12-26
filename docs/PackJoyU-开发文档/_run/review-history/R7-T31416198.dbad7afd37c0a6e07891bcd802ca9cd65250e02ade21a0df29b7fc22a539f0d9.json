@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "66ef2495c772e835e3f6543bdcea0f5d282faef1647a91650c9cd77443c49149",
+  "evidence": [
+    "_run/batches/batch-7-20261107.md 核对返工 R7-T31416198 的原始 stable-key m5-t3-non-utc-session、批次集合与先后顺序，历史记录内容和状态保留。",
+    "_run/batch-records/batch-7-20261107.json 已按 3.11.3 补齐该围栏的能力、规则和阶段，R7-T31416198 未加入第 19 节的原任务集合。",
+    "_run/task-bindings/R7-T31416198.json 的仓库、分支和 PR #536 已核对合并记录。原契约复核 4314104fea97 的证据保存在 review-history。"
+  ],
+  "recordId": "dbad7afd37c0a6e07891bcd802ca9cd65250e02ade21a0df29b7fc22a539f0d9",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "R7-T31416198",
+  "verdict": "pass"
+}

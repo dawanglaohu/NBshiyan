@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "8ea82b74e841703dff1328c1d37a583b88d0964fa4d8bc79652e8cf643a8f590",
+  "evidence": [
+    "实现分析保留候选与覆盖边界计划器（M5-T5）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 dbd06494068e，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 src/lib/server/analytics/retention-plan.ts:6。"
+  ],
+  "recordId": "77d99203d83269dc8f23eb4f3860659a43290e26973e0608b4dfd9eb644d745e",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M5-T5",
+  "verdict": "pass"
+}

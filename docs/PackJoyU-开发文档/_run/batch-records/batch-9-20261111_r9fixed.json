@@ -1,0 +1,38 @@
+{
+  "batch": 9,
+  "date": "2026-11-11",
+  "id": "batch-9-20261111_r9fixed",
+  "note": "",
+  "pr": "https://github.com/dawanglaohu/NBshiyan/pull/554",
+  "repairSchema": 1,
+  "repairTasks": [],
+  "required_checks": [
+    "tests"
+  ],
+  "round": 2,
+  "schemaVersion": 2,
+  "skip_reason": "",
+  "skip_source": "",
+  "sourceFrontmatter": {
+    "batch": "9",
+    "date": "2026-11-11",
+    "pr": "https://github.com/dawanglaohu/NBshiyan/pull/554",
+    "repair_schema": "1",
+    "tasks": "M2-T5, M2-T7, M3-T5, M4-T1, M4-T12, M5-T11, M5-T4",
+    "tests": "pass",
+    "verdict": "fixed"
+  },
+  "sourceHash": "21ec6b8a4ae28c4502102640e931d78c292fbe8f9186095422cde2b3c1ad643d",
+  "sourcePath": "_run/batches/batch-9-20261111_r9fixed.md",
+  "tasks": [
+    "M2-T5",
+    "M2-T7",
+    "M3-T5",
+    "M4-T1",
+    "M4-T12",
+    "M5-T11",
+    "M5-T4"
+  ],
+  "tests": "pass",
+  "verdict": "fixed"
+}

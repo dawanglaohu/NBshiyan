@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "912e0f7571b94444190da3e08ba754c664099c5d1b213f264b31521e2e4343f6",
+  "evidence": [
+    "_run/batches/batch-3-20261024.md 核对返工 R3-T86511435 的原始 stable-key pg17-db-acceptance、批次集合与先后顺序，历史记录内容和状态保留。",
+    "_run/batch-records/batch-3-20261024.json 已按 3.11.3 补齐该围栏的能力、规则和阶段，R3-T86511435 未加入第 19 节的原任务集合。",
+    "_run/task-bindings/R3-T86511435.json 的仓库、分支和 PR #437 已核对合并记录。原契约复核 be42076b72ff 的证据保存在 review-history。"
+  ],
+  "recordId": "11ebea1752dc80322b17f41954dda0124fb41826baaf30d29273a3e3594ed49d",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "R3-T86511435",
+  "verdict": "pass"
+}

@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "5ff90ac2a458970a59a7239ba44a4f3e28df9f15b7dac9a9d2c598cb3d751abb",
+  "evidence": [
+    "校验登录方式并原子核销当前验证器时间步（M3-T2）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 e8c2062ed32c，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 src/auth.ts:21。"
+  ],
+  "recordId": "c1efb6555dc9f3b3db4f4e890aa8ee4712d8ae841607e20c4e3ccecf69e5fbea",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M3-T2",
+  "verdict": "pass"
+}

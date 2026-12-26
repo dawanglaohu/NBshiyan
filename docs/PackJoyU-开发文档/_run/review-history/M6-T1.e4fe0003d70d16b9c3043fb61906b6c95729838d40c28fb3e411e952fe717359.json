@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "aa1d902d5be60d0b53b54c2056d0acdf4822ce89e1782edea4373ddb7751adb9",
+  "evidence": [
+    "定义统计查询范围与核心来源DTO（M6-T1）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 7f0aed46cfb1，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 src/lib/server/ops/stats-query.ts:54。"
+  ],
+  "recordId": "e4fe0003d70d16b9c3043fb61906b6c95729838d40c28fb3e411e952fe717359",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M6-T1",
+  "verdict": "pass"
+}

@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "70736369bdde873c766470f0a53e797eb7a371d997987dba01826b5b8ff3d6d9",
+  "evidence": [
+    "终验公开媒体与3D访客路径（M7-T1）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对应实现或验收位置 e2e/visitor-media-integration.spec.ts:49。",
+    "e2e/visitor-media-integration.spec.ts:166 在双语及三种视口对同源发布字节、GLB 操作、产品到询价链路做端到端核对；桌面原件、两份 GIF 361 帧顺序和循环及选定成片海报已经 verify-sources.py 重新验证。"
+  ],
+  "recordId": "3b66bd4968b007087e0be8009530be1ff95f62e9570897475a1e74e0d5b1acd9",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M7-T1",
+  "verdict": "pass"
+}

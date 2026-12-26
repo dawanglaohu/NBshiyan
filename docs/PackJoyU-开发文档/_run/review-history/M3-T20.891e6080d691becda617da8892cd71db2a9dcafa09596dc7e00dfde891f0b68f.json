@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "7475f28f5ff64281058c680cb6df9ed241fb759bac90847093c5a85340139b7d",
+  "evidence": [
+    "将本人换验证器接入受限重绑（M3-T20）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 29d324c6ab44，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 src/app/api/admin/account/2fa/reset/route.ts:22。"
+  ],
+  "recordId": "891e6080d691becda617da8892cd71db2a9dcafa09596dc7e00dfde891f0b68f",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M3-T20",
+  "verdict": "pass"
+}

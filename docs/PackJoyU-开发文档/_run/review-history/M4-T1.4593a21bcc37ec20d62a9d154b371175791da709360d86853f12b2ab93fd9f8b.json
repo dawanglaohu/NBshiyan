@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "c2cf0241ed135ba7d573819bc0dee4c0745100ea685e7b5770bb729effa94b68",
+  "evidence": [
+    "原子保存咨询首消息及唯一通知出箱（M4-T1）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 d907c4537a46，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 prisma/schema.prisma:662。"
+  ],
+  "recordId": "4593a21bcc37ec20d62a9d154b371175791da709360d86853f12b2ab93fd9f8b",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M4-T1",
+  "verdict": "pass"
+}

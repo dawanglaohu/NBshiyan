@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "6d7385cc56723d0f7dea85f8be431809e022340cc2c6bf1c3c1b05b0e468583d",
+  "evidence": [
+    "补 M5-T3 E-82 超范围日的非空服务路径与原有数据保留用例（R7-T14077261）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 16e38c4ad5b2，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 tests/analytics-aggregate.db.test.ts:369。"
+  ],
+  "recordId": "8ca9b2235b6a5ac7f29be93f34d0e56b2084d898315ad302ad18515c946f6a71",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "R7-T14077261",
+  "verdict": "pass"
+}

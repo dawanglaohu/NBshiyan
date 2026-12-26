@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "4be85f7558e81ba1f1f271722e78c4842c22803050624d57233af644e7b1cb9f",
+  "evidence": [
+    "统一文件身份比较以通过Windows路径负例（R3-T87287564）：核对共享源差异 01、05、07、11、12、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 9d8bfac9e9cd，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 scripts/lint-ru-yo.mjs:13。"
+  ],
+  "recordId": "14882f2e661147a80b4a3e1276a548cf0272f7505cdb6a2dc9cebeff468f5206",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "R3-T87287564",
+  "verdict": "pass"
+}

@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "5e366a5048fcb915051f5708f91480885b590e4d573e3f5107879fe4fea89e25",
+  "evidence": [
+    "_run/batches/batch-3-20261022.md 核对返工 R3-T92231765 的原始 stable-key baseline-crlf-harness、批次集合与先后顺序，历史记录内容和状态保留。",
+    "_run/batch-records/batch-3-20261022.json 已按 3.11.3 补齐该围栏的能力、规则和阶段，R3-T92231765 未加入第 19 节的原任务集合。",
+    "_run/task-bindings/R3-T92231765.json 的仓库、分支和 PR #417 已核对合并记录。原契约复核 d2c508cd4f85 的证据保存在 review-history。"
+  ],
+  "recordId": "9b0d42167851f44bac2b2f993cbc1c02c660ba6a5091a63ad6b04ee28c24b1ff",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "R3-T92231765",
+  "verdict": "pass"
+}

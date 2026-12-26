@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "154a1456c6197ec7422b5a74b4e2750aa04217410c6091677383350134fa1db6",
+  "evidence": [
+    "持久化严格白名单分析事件（M5-T6）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 783e753ef3d9，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 prisma/schema.prisma:460。"
+  ],
+  "recordId": "4dcd1f4a7256ef40b46ddf79e485815be03bb57bc57fd29bddf6f812388c0200",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M5-T6",
+  "verdict": "pass"
+}

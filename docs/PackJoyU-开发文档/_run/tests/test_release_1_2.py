@@ -1,5 +1,4 @@
-"""1.2.0 新增行为的回归：待复验被看见且不锁下游、生成器指纹退出契约哈希、生成器漂移报警、
-落地记录随 docs-data.js 走、工作区清理清单。"""
+"""Versioned maintenance: explicit migration, review history, runtime projections and ownership."""
 import argparse
 import contextlib
 import io
@@ -9,18 +8,20 @@ import subprocess
 import sys
 import tempfile
 import unittest
-import unittest.mock
+from unittest.mock import patch
 
 SCRIPTS = Path(__file__).resolve().parents[1]
 if (SCRIPTS / 'scripts').is_dir():
-    SCRIPTS = SCRIPTS / 'scripts'
+    SCRIPTS /= 'scripts'
 sys.path.insert(0, str(SCRIPTS))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import handoff_contract as hc
 import build_docs
 import maintain_docs as maintenance
 import review
-from test_maintenance import fixture
+import workflow_data
+import workflow_state
+from test_maintenance import fixture, runtime_fixture, update_definitions
 
 
 def git(base, *args):
@@ -35,8 +36,8 @@ class RevalidationAndDriftTests(unittest.TestCase):
         self.base.mkdir()
         self.doc = fixture(self.base)
         self.addCleanup(self.temp.cleanup)
+        update_definitions(self.doc, {f'M1-T{i}': {'sectionRefs': [{'section': 1, 'block': '概述与目标'}]} for i in range(1, 4)})
 
-    # ---- helpers ----
     def run_build(self):
         with contextlib.redirect_stdout(io.StringIO()):
             return maintenance.build(self.doc)
@@ -46,153 +47,125 @@ class RevalidationAndDriftTests(unittest.TestCase):
 
     def verify_task(self, task='M1-T1', patch_id=None):
         item = {'scope': 'task-contract', 'tasks': {task: {'contractHash': self.state()['contracts'][task]['hash'],
-                'verdict': 'pass', 'evidence': ['19 节任务条款与输入/范围/测试阶段已逐项核对；回归样例。']}}}
+                'verdict': 'pass', 'evidence': ['Fixture contract clauses, inputs and test phases checked (19节 M1-T1).']}}}
         path = self.doc / '_run/real-evidence.json'
         hc.write_json(path, item)
         with contextlib.redirect_stdout(io.StringIO()):
             return maintenance.verify(self.doc, argparse.Namespace(task=task, evidence=str(path), patch=patch_id))
 
     def land(self, *ids):
-        buf = io.StringIO()
-        with contextlib.redirect_stdout(buf):
-            code = build_docs.mark_landed(str(self.doc), list(ids))
-        self.assertEqual(code, 0, buf.getvalue())
-        return buf.getvalue()
-
-    def begin(self, patch='P1', task='M1-T1'):
+        runtime_fixture(self.doc, {task: 'done' for task in ids})
+        self.run_build()
         with contextlib.redirect_stdout(io.StringIO()):
-            maintenance.begin(self.doc, argparse.Namespace(task=task, patch=patch, pr='42', reason='修正条款'))
+            self.assertEqual(build_docs.mark_landed(str(self.doc), list(ids)), 0)
 
-    def sync(self, patch='P1'):
-        buf = io.StringIO()
-        with contextlib.redirect_stdout(buf):
-            code = maintenance.sync(self.doc, argparse.Namespace(patch=patch))
-        return code, buf.getvalue()
+    def begin(self, revision='P1', task='M1-T1'):
+        with contextlib.redirect_stdout(io.StringIO()):
+            maintenance.begin(self.doc, argparse.Namespace(task=task, patch=revision, pr='42', reason='修正已确认条款'))
 
-    def section_file(self, num):
-        for n, title, _, _ in review.REQUIRED_SECTIONS:
-            if n == num:
-                return self.doc / review.SECTION_GROUP[n] / (f'{n:02d}-' + title + '.md')
-        raise KeyError(num)
+    def sync(self, revision='P1'):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = maintenance.sync(self.doc, argparse.Namespace(patch=revision))
+        return code, out.getvalue()
+
+    def section_file(self, number):
+        return hc.source_file(self.doc, number)[0]
 
     def payload(self):
-        src = (self.doc / 'docs-data.js').read_text(encoding='utf-8')
-        return json.loads(src[len('window.DOCS = '):].strip().rstrip(';'))
+        text = (self.doc / 'docs-data.js').read_text(encoding='utf-8')
+        return json.loads(text[len('window.DOCS = '):].strip().rstrip(';'))
 
     def tool(self, *args):
-        run = subprocess.run([sys.executable, '-B', str(self.doc / '_run/maintain_docs.py'), str(self.doc), *args],
-                             capture_output=True, text=True, encoding='utf-8', timeout=120)
-        return run
+        return subprocess.run([sys.executable, '-B', str(self.doc / '_run/maintain_docs.py'), str(self.doc), *args],
+                              capture_output=True, text=True, encoding='utf-8', timeout=120)
 
     def status_json(self, *args):
-        run = self.tool('status', *args)
-        out = run.stdout
-        return run.returncode, json.loads(out[out.index('{'):]), run.stderr
+        result = self.tool('status', *args)
+        self.assertIn(result.returncode, (0, 1), result.stdout + result.stderr)
+        return result.returncode, json.loads(result.stdout), result.stderr
 
-    # ---- 第 3 项：待复验标记 ----
     def test_sync_records_patch_history_with_changed_fields_and_reports_landed_tasks(self):
-        self.run_build()
-        self.verify_task('M1-T1'); self.verify_task('M1-T2')
-        self.land('M1-T1', 'M1-T2')
-        # 补丁 1：只改 M1-T1 自己的任务行
+        self.run_build(); self.verify_task('M1-T1'); self.verify_task('M1-T2'); self.land('M1-T1', 'M1-T2')
         self.begin('P1')
-        src = self.doc / '04-执行/19-模块任务拆分.md'
-        src.write_text(src.read_text(encoding='utf-8').replace('校验第1组字符串长度', '校验第一组字符串长度'), encoding='utf-8')
+        source = self.section_file(19)
+        # 标题属于展示字段，改它不动契约；这里改 M1-T1 自己的验收文字。
+        rows = source.read_text(encoding='utf-8').split('\n')
+        rows = [row.replace('2) 非空输入原样返回', '2) 非空输入逐字节原样返回') if row.startswith('| M1-T1 |') else row for row in rows]
+        source.write_text('\n'.join(rows), encoding='utf-8')
         code, out = self.sync('P1')
         self.assertEqual(code, 0, out)
         needs = hc.read_json(self.doc / '_run/revalidation.json')
         self.assertEqual(sorted(needs), ['M1-T1'])
-        self.assertEqual([p['patch'] for p in needs['M1-T1']['patches']], ['P1'])
         self.assertEqual(needs['M1-T1']['patches'][0]['changedFields'], ['task'])
         self.assertEqual(needs['M1-T1']['previousStatus'], 'done')
-        self.assertIn('已落地任务被标为待复验', out)
-        self.assertIn('M1-T1：19 节任务行', out)
-        self.assertIn('不锁下游', out)
-        # 补丁 2：只改共享章节 → 已落地的 M1-T1、M1-T2 都被标记，并写明「仅共享章节 <文件> 变化」；未落地的 M1-T3 不进标记
         self.begin('P2', 'M1-T2')
         shared = self.section_file(1)
-        rel = shared.relative_to(self.doc).as_posix()
-        shared.write_text(shared.read_text(encoding='utf-8') + '\n补充一句共享约束。\n', encoding='utf-8')
+        shared.write_text(shared.read_text(encoding='utf-8') + '\n补充已声明共享约束。\n', encoding='utf-8')
         code, out = self.sync('P2')
+        self.assertEqual(code, 0, out)
         needs = hc.read_json(self.doc / '_run/revalidation.json')
         self.assertEqual(sorted(needs), ['M1-T1', 'M1-T2'])
-        self.assertEqual([p['patch'] for p in needs['M1-T1']['patches']], ['P1', 'P2'])   # 追加不覆盖
-        self.assertEqual(needs['M1-T2']['patches'][-1]['changedFields'], ['sections:' + rel])
-        self.assertIn('M1-T2：仅共享章节 ' + rel + ' 变化', out)
-        self.assertIn('--landed <ID>', out)
-        # 交接台：两个都是 recheck；maintenance.js 的 needsReview 同步
-        marker = (self.doc / '_run/maintenance.js').read_text(encoding='utf-8')
-        self.assertIn('"needsReview": ["M1-T1", "M1-T2"]', marker)
+        self.assertEqual([entry['patch'] for entry in needs['M1-T1']['patches']], ['P1', 'P2'])
+        self.assertIn('sections:' + shared.relative_to(self.doc).as_posix() + '#概述与目标', needs['M1-T2']['patches'][-1]['changedFields'])
+        self.assertIn('"needsReview": ["M1-T1", "M1-T2"]', (self.doc / '_run/maintenance.js').read_text(encoding='utf-8'))
 
-    def test_mark_landed_lists_remaining_revalidation(self):
-        self.run_build()
-        self.verify_task('M1-T1'); self.verify_task('M1-T2')
-        self.land('M1-T1', 'M1-T2')
-        self.begin('P1')
+    def test_confirm_revalidation_clears_only_current_pass_and_preserves_history(self):
+        self.run_build(); self.land('M1-T1', 'M1-T2'); self.begin()
         shared = self.section_file(1)
-        shared.write_text(shared.read_text(encoding='utf-8') + '\n补充一句共享约束。\n', encoding='utf-8')
-        self.sync('P1')
-        self.assertEqual(sorted(hc.read_json(self.doc / '_run/revalidation.json')), ['M1-T1', 'M1-T2'])
-        self.verify_task('M1-T1', patch_id='P1')
-        out = self.land('M1-T1')
-        self.assertIn('仍待复验的已落地任务：M1-T2', out)
-        self.assertIn('workspace', out)
-        self.assertEqual(sorted(hc.read_json(self.doc / '_run/revalidation.json')), ['M1-T2'])
+        shared.write_text(shared.read_text(encoding='utf-8') + '\n追加约束。\n', encoding='utf-8')
+        self.sync()
+        self.verify_task('M1-T1', 'P1')
+        self.assertEqual(set(hc.read_json(self.doc / '_run/revalidation.json')), {'M1-T1', 'M1-T2'})
+        # This is a unit fixture for the authoritative code-review record, not live code/GitHub acceptance.
+        runtime = runtime_fixture(self.doc, {'M1-T1': 'done', 'M1-T2': 'done'}, main_reviews=['M1-T1'])
+        evidence = {'recordId': 'code-pass-1', 'taskId': 'M1-T1', 'contractHash': self.state()['contracts']['M1-T1']['hash'],
+                    'head': runtime['tasks']['M1-T1']['reviewHead'], 'githubHead': runtime['tasks']['M1-T1']['githubHead'],
+                    'mergeCommit': runtime['tasks']['M1-T1']['mergeCommit'], 'round': 1, 'verdict': 'pass', 'reworkItems': [], 'evidence': ['fixture code verification, tests/test_fixture.py:1 exit 0']}
+        hc.write_json(self.doc / '_run/code-reviews.json', {'schemaVersion': 2, 'records': [evidence]})
+        runtime_fixture(self.doc, {'M1-T1': 'done', 'M1-T2': 'done'}, main_reviews=['M1-T1'])
+        with contextlib.redirect_stdout(io.StringIO()):
+            maintenance.confirm_revalidation(self.doc, argparse.Namespace(task='M1-T1', record='code-pass-1', transaction='revalidation-1'))
+        self.assertEqual(set(hc.read_json(self.doc / '_run/revalidation.json')), {'M1-T2'})
+        history = hc.read_json(self.doc / '_run/revalidation-history.json')['records']
+        self.assertEqual(history[0]['codeReviewId'], 'code-pass-1')
+        self.assertEqual(history[0]['revisions'][0]['patch'], 'P1')
 
-    def test_recheck_state_in_built_reader_does_not_lock_downstream(self):
-        data, _ = maintenance.state(self.doc)
-        src = self.doc / '04-执行/19-模块任务拆分.md'
-        # 让 M1-T2 依赖 M1-T1
-        text = src.read_text(encoding='utf-8').replace('| M1-T2 | 校验第2组字符串长度 | M1 | 无 |', '| M1-T2 | 校验第2组字符串长度 | M1 | M1-T1 |')
-        src.write_text(text, encoding='utf-8')
-        self.run_build()
-        self.verify_task('M1-T1')
-        self.land('M1-T1')
-        self.begin('P1')
+    def test_recheck_state_does_not_revoke_verified_dependency_landing(self):
+        source = self.section_file(19)
+        source.write_text(source.read_text(encoding='utf-8').replace('| M1-T2 | 校验第2组字符串长度 | M1 | 无 |', '| M1-T2 | 校验第2组字符串长度 | M1 | M1-T1 |'), encoding='utf-8')
+        presentation = hc.read_json(self.doc / '_run/presentation.json')
+        presentation['handoff']['wrapupGate'] = False
+        hc.write_json(self.doc / '_run/presentation.json', presentation)
+        self.run_build(); runtime_fixture(self.doc, {'M1-T1': 'done', 'M1-T2': 'todo'}); self.run_build(); self.begin()
         shared = self.section_file(1)
-        shared.write_text(shared.read_text(encoding='utf-8') + '\n补充一句共享约束。\n', encoding='utf-8')
-        self.sync('P1')
+        shared.write_text(shared.read_text(encoding='utf-8') + '\n追加约束。\n', encoding='utf-8')
+        self.sync()
         payload = self.payload()
-        core = build_docs.HTML[build_docs.HTML.index('var HO = PR.handoff || {};'):build_docs.HTML.index('C.metrics = function(){')]
-        js = """const vm=require('node:vm'),fs=require('node:fs');const x=JSON.parse(fs.readFileSync(0,'utf8'));
-const c={D:x.payload,DT:x.payload.data,PR:x.payload.pres,window:{PROGRESS:{},MAINTENANCE:x.maint},localStorage:{getItem:()=>null},esc:String};
-vm.createContext(c);vm.runInContext(x.core,c);console.log(JSON.stringify({t1:c.stOf('M1-T1'),t2locked:c.implLocked('M1-T2'),t2:c.stOf('M1-T2'),
-review:c.promptFor('review','M1-T1'),resume:c.promptFor('resume','M1-T1'),impl:c.promptFor('impl','M1-T2')}));"""
-        maint = json.loads((self.doc / '_run/maintenance.js').read_text(encoding='utf-8').split('=', 1)[1].strip().rstrip(';'))
-        run = subprocess.run(['node', '-e', js], input=json.dumps({'payload': payload, 'core': core, 'maint': maint}),
-                             text=True, encoding='utf-8', capture_output=True, check=True)
-        r = json.loads(run.stdout)
-        self.assertEqual(r['t1'], 'recheck')
-        self.assertEqual(r['t2'], 'todo')
-        self.assertFalse(r['t2locked'])
-        self.assertIn('# 实现任务 M1-T2', r['impl'])
-        self.assertIn('复验已落地任务 M1-T1', r['review'])
-        self.assertIn('继续复验已落地任务 M1-T1', r['resume'])
-        # 派发导出与浏览器同源
-        self.assertEqual(payload['dispatch']['M1-T1']['review'], r['review'])
-        self.assertEqual(payload['dispatch']['M1-T1']['resume'], r['resume'])
+        maintenance_marker = json.loads((self.doc / '_run/maintenance.js').read_text(encoding='utf-8').split('=', 1)[1].strip().rstrip(';'))
+        script = "const fs=require('fs'),vm=require('vm');let x=JSON.parse(fs.readFileSync(0,'utf8')),c={D:x.payload,DT:x.payload.data,PR:x.payload.pres,window:{MAINTENANCE:x.maintenance},localStorage:{getItem:()=>null},esc:String};vm.createContext(c);vm.runInContext(x.core,c);console.log(JSON.stringify({first:c.stOf('M1-T1'),landed:c.isLanded('M1-T1'),waiting:c.waitingOn(c.taskById('M1-T2')),mode:c.modeFor(c.taskById('M1-T1'),'review')}));"
+        result = subprocess.run(['node', '-e', script], input=json.dumps({'payload': payload, 'maintenance': maintenance_marker,
+            'core': build_docs.prompt_compiler_core(payload['progress'], maintenance_marker)}), text=True, encoding='utf-8', capture_output=True, check=True)
+        state = json.loads(result.stdout)
+        self.assertEqual(state, {'first': 'recheck', 'landed': True, 'waiting': [], 'mode': '已落地复验'})
 
-    def test_sync_normalizes_legacy_baseline_saved_with_compiler_in_context(self):
-        self.run_build(); self.verify_task('M1-T1'); self.land('M1-T1'); self.verify_task('M1-T2'); self.land('M1-T2')
-        self.begin('P1')
+    def test_revision_schema_upgrade_requires_explicit_migration(self):
+        self.run_build(); self.begin()
         path = self.doc / '_run/patches/P1.json'
-        rec = hc.read_json(path)
-        legacy = hc.legacy_hashes(rec['baseline'], 'old-compiler-fingerprint')
-        for tid, c in rec['baseline']['contracts'].items():
-            c['context']['compiler'] = 'old-compiler-fingerprint'
-            c['hash'] = legacy[tid]
-        hc.write_json(path, rec)
-        src = self.doc / '04-执行/19-模块任务拆分.md'
-        src.write_text(src.read_text(encoding='utf-8').replace('校验第1组字符串长度', '校验第一组字符串长度'), encoding='utf-8')
-        code, out = self.sync('P1')
-        self.assertEqual(hc.read_json(path)['affected'], ['M1-T1'])          # 不是全部任务
-        self.assertEqual(sorted(hc.read_json(self.doc / '_run/revalidation.json')), ['M1-T1'])
+        original = hc.read_json(path); original.pop('schemaVersion')
+        hc.write_json(path, original)
+        with self.assertRaisesRegex(ValueError, 'MIGRATION_REQUIRED'):
+            self.sync()
+        workflow_data.migrate_project(self.doc, self.base, 'revision-migration')
+        converted = hc.read_json(path)
+        self.assertEqual(converted['schemaVersion'], 2)
+        self.assertEqual({key: value for key, value in converted.items() if key != 'schemaVersion'}, original)
+        self.assertEqual(self.sync()[0], 0)
 
-    # ---- 第 4 项：生成器指纹退出契约哈希 ----
     def test_contract_hash_ignores_compiler_fingerprint(self):
         checked = self.state()
         self.assertNotIn('compiler', checked['contracts']['M1-T1']['context'])
-        with unittest.mock.patch.object(hc, 'compiler_hash', return_value='another-generator'):
+        with patch.object(hc, 'compiler_hash', return_value='another-generator'):
             again = self.state()
             self.assertEqual(again['contracts']['M1-T1']['hash'], checked['contracts']['M1-T1']['hash'])
             self.assertNotEqual(again['sourceVersion'], checked['sourceVersion'])
@@ -201,166 +174,130 @@ review:c.promptFor('review','M1-T1'),resume:c.promptFor('resume','M1-T1'),impl:c
         import install_project
         with contextlib.redirect_stdout(io.StringIO()):
             install_project.install(self.doc, root=self.base)
-        run = self.tool('build'); self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
-        # 用安装后的工具登记复核（契约哈希与进程内 analyze 一致，因为不含生成器指纹）
-        self.verify_task('M1-T1')
-        run = self.tool('build'); self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
-        code, before, _ = self.status_json()
-        self.assertEqual(before['stale'], [])
+        self.assertEqual(self.tool('build').returncode, 0)
+        self.verify_task()
+        self.assertEqual(self.tool('build').returncode, 0)
+        _, before, _ = self.status_json()
         self.assertTrue(before['tasks']['M1-T1']['ready'])
-        records = hc.read_json(self.doc / '_run/task-reviews.json')
-        self.assertIn('compiler', records['M1-T1'])                     # verify 附带指纹供审计
-        # 升级生成器：改一行
-        gen = self.doc / '_run/build_docs.py'
-        gen.write_text(gen.read_text(encoding='utf-8') + '\n# upgraded generator\n', encoding='utf-8')
-        code, mid, _ = self.status_json()
-        self.assertEqual(mid['stale'], ['生成器版本已变更'])
-        self.assertTrue(mid['tasks']['M1-T1']['ready'])                  # 复核记录仍有效
-        self.assertTrue(any('tool-version.json 不一致：build_docs.py' in s for s in mid['runtimeDrift']))
-        run = self.tool('build'); self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
-        code, after, _ = self.status_json()
-        self.assertEqual(after['stale'], [])
-        self.assertTrue(after['tasks']['M1-T1']['ready'])                # 不需要重新 verify
-        self.assertEqual(hc.read_json(self.doc / '_run/task-reviews.json')['M1-T1']['contractHash'],
-                         records['M1-T1']['contractHash'])
+        generator = self.doc / '_run/build_docs.py'
+        generator.write_text(generator.read_text(encoding='utf-8') + '\n# changed workflow text\n', encoding='utf-8')
+        _, changed, _ = self.status_json()
+        self.assertIn('生成器版本已变更', changed['stale'])
+        self.assertTrue(changed['tasks']['M1-T1']['ready'])
+        self.assertTrue(any('tool-version.json 不一致：build_docs.py' in line for line in changed['runtimeDrift']))
+        self.assertEqual(self.tool('build').returncode, 0)
+        self.assertEqual(self.status_json()[1]['stale'], [])
 
-    def test_build_migrates_legacy_review_records_when_only_compiler_changed(self):
-        self.run_build(); self.verify_task('M1-T1')
-        checked = self.state()
-        manifest = hc.read_json(self.doc / '_run/build-manifest.json')
-        records = hc.read_json(self.doc / '_run/task-reviews.json')
-        records['M1-T1']['contractHash'] = hc.legacy_hashes(checked, manifest['compiler'])['M1-T1']
-        hc.write_json(self.doc / '_run/task-reviews.json', records)
-        self.assertFalse(hc.readiness(self.doc, checked)['M1-T1']['ready'])
-        buf = io.StringIO()
-        with contextlib.redirect_stdout(buf):
-            maintenance.build(self.doc)
-        self.assertIn('复核记录已按新契约公式迁移', buf.getvalue())
-        self.assertTrue(hc.readiness(self.doc, self.state())['M1-T1']['ready'])
-        self.assertIn('migratedFrom', hc.read_json(self.doc / '_run/task-reviews.json')['M1-T1'])
-        # 语义变了的记录不迁移
-        records = hc.read_json(self.doc / '_run/task-reviews.json')
-        records['M1-T1']['contractHash'] = 'something-else'
-        hc.write_json(self.doc / '_run/task-reviews.json', records)
-        with contextlib.redirect_stdout(io.StringIO()):
-            maintenance.build(self.doc)
+    def test_build_and_migration_do_not_relabel_unproven_legacy_review_pass(self):
+        self.run_build(); self.verify_task()
+        path = self.doc / '_run/task-reviews.json'
+        records = hc.read_json(path)
+        records['M1-T1']['contractHash'] = 'historical-contract-formula'
+        hc.write_json(path, records)
+        before = path.read_bytes()
+        self.run_build()
+        self.assertEqual(path.read_bytes(), before)
+        workflow_data.migrate_project(self.doc, self.base, 'legacy-review')
+        self.assertEqual(path.read_bytes(), before)
         self.assertFalse(hc.readiness(self.doc, self.state())['M1-T1']['ready'])
 
-    # ---- 第 5 项：生成器未提交/漂移报警 ----
     def test_uncommitted_generator_change_is_reported_until_committed(self):
         import install_project
         with contextlib.redirect_stdout(io.StringIO()):
-            install_project.install(self.doc, root=self.base)
-        git(self.base, 'init')
-        git(self.base, 'symbolic-ref', 'HEAD', 'refs/heads/main')
-        run = self.tool('build'); self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
-        code, st, err = self.status_json()
-        self.assertTrue(any('未提交' in s and '未跟踪' in s for s in st['runtimeDrift']))   # 还没 add
-        self.assertEqual(code, 1)
+            install_project.install(self.doc, self.base)
+        git(self.base, 'init'); git(self.base, 'symbolic-ref', 'HEAD', 'refs/heads/main')
+        self.assertEqual(self.tool('build').returncode, 0)
+        self.assertTrue(any('未提交' in line for line in self.status_json()[1]['runtimeDrift']))
         git(self.base, 'add', '-A'); git(self.base, 'commit', '-q', '-m', 'baseline')
-        code, st, err = self.status_json()
-        self.assertEqual([s for s in st['runtimeDrift'] if '未提交' in s], [])
-        gen = self.doc / '_run/build_docs.py'
-        gen.write_text(gen.read_text(encoding='utf-8') + '\n# local fix\n', encoding='utf-8')
-        code, st, err = self.status_json()
-        self.assertTrue(any('生成器有未提交改动：build_docs.py' in s for s in st['runtimeDrift']))
-        self.assertIn('未提交', err)
+        self.assertFalse(any('未提交' in line for line in self.status_json()[1]['runtimeDrift']))
+        generator = self.doc / '_run/build_docs.py'
+        generator.write_text(generator.read_text(encoding='utf-8') + '\n# changed\n', encoding='utf-8')
+        code, state, error = self.status_json()
         self.assertEqual(code, 1)
-        run = self.tool('build'); self.assertIn('[生成器] 生成器有未提交改动：build_docs.py', run.stdout)
-        git(self.base, 'add', '-A'); git(self.base, 'commit', '-q', '-m', 'fix')
-        code, st, err = self.status_json()
-        self.assertEqual([s for s in st['runtimeDrift'] if '未提交' in s], [])
-        self.assertTrue(any('tool-version.json 不一致：build_docs.py' in s for s in st['runtimeDrift']))  # 本地补丁未登记
+        self.assertIn('未提交', error)
+        git(self.base, 'add', '-A'); git(self.base, 'commit', '-q', '-m', 'record change')
+        self.assertFalse(any('未提交' in line for line in self.status_json()[1]['runtimeDrift']))
+        self.assertTrue(any('tool-version.json 不一致' in line for line in self.status_json()[1]['runtimeDrift']))
 
-    # ---- 第 7 项：落地记录随 docs-data.js 走，笔记写 LF ----
-    def test_mark_landed_updates_payload_progress_and_writes_lf(self):
-        self.run_build(); self.verify_task('M1-T1'); self.verify_task('M1-T2')
-        self.land('M1-T1')
+    def test_a_change_of_runtime_state_leaves_every_task_note_as_it_was(self):
+        """笔记入库，运行时状态不入库：任务进入审查、落地都不改笔记，所以任何检出里构建之后笔记仍是提交时的样子。"""
+        self.run_build()
+        folder = self.doc / '图谱/任务'
+        notes = {path.name: path.read_bytes() for path in sorted(folder.glob('*.md'))}
+        self.assertEqual(sorted(notes), ['M1-T1.md', 'M1-T2.md', 'M1-T3.md'])
+        for text in notes.values():
+            self.assertNotRegex(text.decode('utf-8'), r'(?m)^(status|runtime_source):')
+        for states in ({'M1-T1': 'review'}, {'M1-T1': 'done', 'M1-T2': 'doing'}):
+            runtime_fixture(self.doc, states)
+            self.run_build()
+            self.assertEqual({path.name: path.read_bytes() for path in sorted(folder.glob('*.md'))}, notes, states)
+        self.assertEqual(self.payload()['progress']['M1-T1'], 'done')
+
+    def test_merged_projection_writes_lf_and_ignores_forged_progress_file(self):
+        self.run_build(); self.land('M1-T1')
         note = (self.doc / '图谱/任务/M1-T1.md').read_bytes()
         self.assertNotIn(b'\r\n', note)
-        self.assertIn(b'status: done', note)
-        self.assertEqual(self.payload()['progress'], {'M1-T1': 'done'})
-        self.assertEqual(hc.stale_reasons(self.doc), [])                    # 清单同步了 docs-data.js 的指纹
-        self.land('M1-T2')                                                   # 第二次 --landed 不被当成产物过期拒绝
-        self.assertEqual(self.payload()['progress'], {'M1-T1': 'done', 'M1-T2': 'done'})
-        # 新检出：没有本机 progress.js，也没跑脚本，docs-data.js 里就有落地记录
-        (self.doc / '_run/progress.js').unlink()
-        self.assertEqual(build_docs.read_progress(str(self.doc)), {'M1-T1': 'done', 'M1-T2': 'done'})
-        # 重建后 payload.progress 与笔记一致，且不因为 progress 而每次重写
-        self.run_build()
-        self.assertEqual(self.payload()['progress'], {'M1-T1': 'done', 'M1-T2': 'done'})
+        self.assertNotRegex(note.decode('utf-8'), r'(?m)^(status|runtime_source):')
+        self.assertEqual(self.payload()['progress']['M1-T1'], 'done')
+        (self.doc / '_run/progress.js').write_text('window.PROGRESS = {"M1-T3":"done"};\n', encoding='utf-8')
+        self.assertNotIn('M1-T3', build_docs.progress_state(str(self.doc)))
+        self.land('M1-T2')
+        self.assertEqual(build_docs.progress_state(str(self.doc)), {'M1-T1': 'done', 'M1-T2': 'done'})
 
     def test_no_text_write_without_explicit_newline(self):
-        src = (SCRIPTS / 'build_docs.py').read_text(encoding='utf-8-sig')
+        source = (SCRIPTS / 'build_docs.py').read_text(encoding='utf-8-sig')
         import re
-        for m in re.finditer(r'open\(([^)]*)\)', src):
-            args = m.group(1)
-            if '"w"' in args or "'w'" in args:
-                self.assertIn('newline', args, m.group(0))
+        for match in re.finditer(r'open\(([^)]*)\)', source):
+            arguments = match.group(1)
+            if '"w"' in arguments or "'w'" in arguments:
+                self.assertIn('newline', arguments)
 
-    # ---- 第 8 项：工作区清理清单 ----
-    def test_workspace_lists_leftovers_of_landed_tasks_only(self):
-        import install_project
+    def test_workspace_reports_bound_owner_and_blocks_cleanup_without_clearance(self):
         git(self.base, 'init')
-        git(self.base, 'symbolic-ref', 'HEAD', 'refs/heads/main')
-        with contextlib.redirect_stdout(io.StringIO()):
-            install_project.install(self.doc, root=self.base)
-        self.run_build()
-        parent = self.base.parent
-        for tid in ('M1-T1', 'M1-T3'):
-            note = self.doc / '图谱/任务' / (tid + '.md')
-            note.write_text(note.read_text(encoding='utf-8').replace('status: todo', 'status: done', 1), encoding='utf-8')
-        self.assertEqual(build_docs.progress_state(str(self.doc)), {'M1-T1': 'done', 'M1-T3': 'done'})
-        (parent / 'regression-m1-t1').mkdir()                 # 已落地、不在 worktree list → 列出
-        (parent / 'regression-m1-t2').mkdir()                 # 未落地 → 不列
-        (parent / '.codex-plans' / 'regression-m1-t1').mkdir(parents=True)
-        (parent / '.codex-plans' / 'regression-m1-t2').mkdir(parents=True)
-        git(self.base, 'add', '-A'); git(self.base, 'commit', '-q', '-m', 'baseline')
-        git(self.base, 'worktree', 'add', '-b', 'task/M1-T3', str(parent / 'regression-m1-t3'), 'HEAD')   # 活工作树 → 不列
-        buf = io.StringIO()
-        with contextlib.redirect_stdout(buf):
-            self.assertEqual(maintenance.workspace(self.doc, None), 0)
-        out = buf.getvalue()
-        self.assertIn('rm -rf "' + (parent / 'regression-m1-t1').as_posix() + '"', out)
-        self.assertIn('rm -rf "' + (parent / '.codex-plans/regression-m1-t1').as_posix() + '"', out)
-        self.assertNotIn('regression-m1-t2', out)
-        self.assertNotIn('regression-m1-t3', out)
-        self.assertIn('git worktree prune', out)
-        run = self.tool('workspace')
-        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
-        self.assertIn('regression-m1-t1', run.stdout)
+        runtime_fixture(self.doc, {'M1-T1': 'done', 'M1-T2': 'doing'})
+        import workflow_state
+        bindings = workflow_state.stored_bindings(self.doc)
+        paths = [self.base.parent / 'regression-m1-t1', self.base.parent / 'regression-m1-t2']
+        for task, path in zip(('M1-T1', 'M1-T2'), paths):
+            path.mkdir()
+            bindings['tasks'][task]['worktree'] = '../' + path.name
+            bindings['tasks'][task]['planning'] = '../.codex-plans/' + path.name
+        workflow_state.write_bindings(self.doc, bindings)
+        # Changed ownership must be reverified before cleanup; no guessed directory produces deletion text.
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            self.assertEqual(maintenance.workspace(self.doc, None), 1)
+        report = json.loads(output.getvalue())
+        self.assertEqual(report['runtimeStatus'], 'stale')
+        self.assertEqual({owner['owner'] for owner in report['owners']}, {'M1-T1', 'M1-T2'})
+        self.assertTrue(all(owner['cleanup'] == 'blocked' for owner in report['owners']))
+        self.assertNotIn('rm -rf', output.getvalue())
+        self.assertTrue(all(path.exists() for path in paths))
 
-    # ---- 第 9 项：交接手册随项目生成 ----
     def test_install_renders_handoff_manual_idempotently_and_survives_vault_rebuild(self):
         import install_project
         self.run_build()
-        (self.base / 'AGENTS.md').write_text('# 回归项目\n\n用户自己写的一段。\n', encoding='utf-8')
+        (self.base / 'AGENTS.md').write_text('# Project\n\nUser authored instructions.\n', encoding='utf-8')
         with contextlib.redirect_stdout(io.StringIO()):
-            install_project.install(self.doc, root=self.base)
-        agents = (self.base / 'AGENTS.md').read_text(encoding='utf-8')
-        claude = (self.base / 'CLAUDE.md').read_text(encoding='utf-8')
-        for text in (agents, claude):
+            install_project.install(self.doc, self.base)
+        first = {name: (self.base / name).read_bytes() for name in ('AGENTS.md', 'CLAUDE.md')}
+        for value in first.values():
+            text = value.decode('utf-8')
             self.assertIn('<!-- handoff:begin -->', text)
-            self.assertIn('<!-- handoff:end -->', text)
-            self.assertIn('../regression-<id>', text)
-            self.assertIn('docs/契约回归', text)
-            self.assertNotIn('<repo>', text)
             self.assertNotIn('<docs>', text)
-            self.assertIn('语义复核不是派发条件', text)
-            self.assertIn('git worktree prune', text)
-        self.assertIn('用户自己写的一段。', agents)
-        first = (agents, claude)
+            self.assertNotIn('<repo>', text)
+            # 区块是指针：指向已安装的完整手册，自己不带手册正文。
+            self.assertIn('_run/handoff-manual.md', text)
+            self.assertNotIn('refresh-runtime', text)
+        self.assertIn('refresh-runtime', (self.doc / '_run/handoff-manual.md').read_text(encoding='utf-8'))
         with contextlib.redirect_stdout(io.StringIO()):
-            install_project.install(self.doc, root=self.base)
-        self.assertEqual(first, ((self.base / 'AGENTS.md').read_text(encoding='utf-8'), (self.base / 'CLAUDE.md').read_text(encoding='utf-8')))
-        run = subprocess.run([sys.executable, '-B', str(self.doc / '_run/build_vault.py'), str(self.doc), '--root', str(self.base)],
-                             capture_output=True, text=True, encoding='utf-8', timeout=60)
-        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+            install_project.install(self.doc, self.base)
+        self.assertEqual(first, {name: (self.base / name).read_bytes() for name in first})
+        self.assertEqual(self.tool('build').returncode, 0)
         after = (self.base / 'AGENTS.md').read_text(encoding='utf-8')
         self.assertIn('<!-- vault:begin -->', after)
         self.assertIn('<!-- handoff:begin -->', after)
-        self.assertIn('语义复核不是派发条件', after)
-        self.assertIn('用户自己写的一段。', after)
+        self.assertIn('User authored instructions.', after)
 
 
 if __name__ == '__main__':

@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "730abd8012193cc21a6f5af78e2a78b7f43ed1ec453e9a90bf906f69f647b525",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:48 M3-T21 迁移原询盘列表、详情与往来邮件视觉。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "src/components/admin/InquiryList.tsx:46 历史询盘按原权限检索和回复邮件，清除筛选后仍在历史页。 验收路径见 e2e/admin-legacy-inquiries-visual.spec.ts。",
+    "_run/task-bindings/M3-T21.json 的仓库、分支和 PR #532 已核对合并记录。原契约复核 a8ea8793862b 的证据保存在 review-history。"
+  ],
+  "recordId": "93ccaa536009a8b0f3e8870634907b52b137065830f79f2b75a44d5d2334cd1f",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M3-T21",
+  "verdict": "pass"
+}

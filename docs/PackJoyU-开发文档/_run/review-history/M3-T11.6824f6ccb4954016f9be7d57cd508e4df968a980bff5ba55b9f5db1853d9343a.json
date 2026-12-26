@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "b012ba0e7b6ce237244beb8d6a7b387aec2a044940ff506543ce91c88ab2b38f",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:38 M3-T11 接通独立恢复及受限重绑向导。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "图谱/任务/M3-T11.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+    "_run/task-bindings/M3-T11.json 的仓库、分支和 PR #590 已核对合并记录。原契约复核 96f44509d87f 的证据保存在 review-history。"
+  ],
+  "recordId": "6824f6ccb4954016f9be7d57cd508e4df968a980bff5ba55b9f5db1853d9343a",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M3-T11",
+  "verdict": "pass"
+}

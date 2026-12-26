@@ -1,0 +1,34 @@
+{
+  "batch": 16,
+  "date": "2026-12-02",
+  "id": "batch-16-20261202",
+  "note": "本人更改登录方式会撤销旧设备会话。运营须重新登录再回复，访客可以留在原产品咨询。",
+  "pr": "https://github.com/dawanglaohu/NBshiyan/pull/598",
+  "repairSchema": 1,
+  "repairTasks": [],
+  "required_checks": [
+    "tests"
+  ],
+  "round": 1,
+  "schemaVersion": 2,
+  "skip_reason": "",
+  "skip_source": "",
+  "sourceFrontmatter": {
+    "batch": "16",
+    "date": "2026-12-02",
+    "note": "本人更改登录方式会撤销旧设备会话。运营须重新登录再回复，访客可以留在原产品咨询。",
+    "pr": "https://github.com/dawanglaohu/NBshiyan/pull/598",
+    "repair_schema": "1",
+    "tasks": "M2-T8, M3-T12",
+    "tests": "pass",
+    "verdict": "clean"
+  },
+  "sourceHash": "0217aeb9b728d6afc69387dcaa28a0950f00093530147d667917cdf69414fc4f",
+  "sourcePath": "_run/batches/batch-16-20261202.md",
+  "tasks": [
+    "M2-T8",
+    "M3-T12"
+  ],
+  "tests": "pass",
+  "verdict": "clean"
+}

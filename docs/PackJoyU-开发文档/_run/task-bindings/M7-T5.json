@@ -1,0 +1,12 @@
+{
+  "baseBranch": "main",
+  "branch": "task/M7-T5",
+  "contractHash": "71304235ef6c1cdfbf31636a4bb8cc54cbf703b8b5e90f1c453b27883bd36e7d",
+  "pr": 609,
+  "prState": "created",
+  "repository": "dawanglaohu/NBshiyan",
+  "schemaVersion": 2,
+  "setupState": "ready",
+  "taskId": "M7-T5",
+  "worktree": "../NBshiyan-m7-t5"
+}

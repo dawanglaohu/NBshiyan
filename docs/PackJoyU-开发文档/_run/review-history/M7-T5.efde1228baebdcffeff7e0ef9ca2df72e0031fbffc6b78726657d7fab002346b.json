@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "71304235ef6c1cdfbf31636a4bb8cc54cbf703b8b5e90f1c453b27883bd36e7d",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:91 M7-T5 终验受限恢复与单管理员兜底。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "图谱/任务/M7-T5.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+    "_run/task-bindings/M7-T5.json 的仓库、分支和 PR #609 已核对合并记录。原契约复核 9109b635b8ff 的证据保存在 review-history。"
+  ],
+  "recordId": "efde1228baebdcffeff7e0ef9ca2df72e0031fbffc6b78726657d7fab002346b",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M7-T5",
+  "verdict": "pass"
+}

@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "afdde49e6710a1df9b5bad1a8a5c77f1c711b2fa4aa618017af1bd7e3889483c",
+  "evidence": [
+    "显示本人设备并退出指定设备（M3-T8）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 bb2027cf1e5d，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 src/app/admin/account/page.tsx:22。"
+  ],
+  "recordId": "ae39744a5d05b30038791bb4235d169f960b5d2bb311cf3fe15dd3dace37b09b",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M3-T8",
+  "verdict": "pass"
+}

@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "0e35c424d6efd5c2556ce736cc4188e41e04fe2700033403c81d60744e5c4d4e",
+  "evidence": [
+    "贯通产品咨询与人工收件回复（M2-T8）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 e178b9b5cea9，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 src/app/[locale]/products/page.tsx:62。"
+  ],
+  "recordId": "8bb2e2b2976073cf5c7f21926fbe37b59a3ed19c89c8fd83a58f9f33c5d9f09e",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M2-T8",
+  "verdict": "pass"
+}

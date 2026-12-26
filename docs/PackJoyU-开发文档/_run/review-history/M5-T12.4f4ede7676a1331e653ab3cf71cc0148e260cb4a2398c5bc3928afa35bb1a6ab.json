@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "1ff97ff4b781a6269560d570c9f8f0041396915338e0d4c79245f1e0a6985d84",
+  "evidence": [
+    "补齐13个自然月无身份日聚合的3D耗时、配对终态与日级独立访客（M5-T12）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 2181616c91ea，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 prisma/schema.prisma:767。"
+  ],
+  "recordId": "4f4ede7676a1331e653ab3cf71cc0148e260cb4a2398c5bc3928afa35bb1a6ab",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M5-T12",
+  "verdict": "pass"
+}

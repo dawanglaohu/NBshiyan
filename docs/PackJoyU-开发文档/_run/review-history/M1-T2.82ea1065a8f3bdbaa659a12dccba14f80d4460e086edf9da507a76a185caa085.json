@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "c4b47b4175b0d03aec2f15209678928366ff463630781a16f85b6eba6cab36e6",
+  "evidence": [
+    "导出新增领域共享schema与DTO（M1-T2）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 6e783e0635b2，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 src/lib/contracts/common.ts:3。"
+  ],
+  "recordId": "82ea1065a8f3bdbaa659a12dccba14f80d4460e086edf9da507a76a185caa085",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M1-T2",
+  "verdict": "pass"
+}

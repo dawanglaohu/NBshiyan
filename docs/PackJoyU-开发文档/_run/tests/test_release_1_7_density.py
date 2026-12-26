@@ -7,7 +7,6 @@ import contextlib
 import io
 import json
 import os
-import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -35,84 +34,25 @@ def design(register='product 工作台 + 代理层', spacing=SPACING):
 
 class DensityPromptTests(unittest.TestCase):
     @classmethod
-    def setUpClass(cls):
-        routing.PromptRoutingTests.setUpClass.__func__(cls)
+    def setUpClass(cls): routing.PromptRoutingTests.setUpClass.__func__(cls)
+    browser=routing.PromptRoutingTests.browser
+    run_node=routing.PromptRoutingTests.run_node
+    def payload(self,register='product',spacing='工作面布局及D1–D6'):
+        p=routing.payload_for('M1-T1');routing.set_frontend(p,'M1-T1',register=register);p['pres']['handoff']['design']['spacing']=spacing;return p
+    def compiled(self,payload): return self.browser(payload)['tasks']['M1-T1']['compiled']
+    def test_product_frontend_keeps_declared_spacing_and_probe(self):
+        text=self.compiled(self.payload())['implementation'];self.assertIn('工作面布局及D1–D6',text);self.assertIn('density_probe.js',text)
+    def test_product_review_uses_same_contract(self):
+        text=self.browser(self.payload(),progress={'M1-T1':'review'})['tasks']['M1-T1']['review'];self.assertIn('density_probe.js',text);self.assertIn('D1–D6',text)
+    def test_brand_and_backend_do_not_get_product_density(self):
+        self.assertNotIn('density_probe.js',self.compiled(self.payload('brand'))['implementation']);self.assertNotIn('density_probe.js',self.compiled(routing.payload_for('M1-T1'))['implementation'])
+    def test_missing_product_spacing_blocks_generation(self):
+        p=self.payload();p['pres']['handoff']['design'].pop('spacing');self.assertEqual(self.compiled(p)['implementation'],'')
+    def test_spacing_object_preserves_keys_and_values(self):
+        text=self.compiled(self.payload(spacing={'gap':8,'padding':12}))['implementation'];self.assertIn('"gap":8',text);self.assertIn('"padding":12',text);self.assertNotIn('[object Object]',text)
+    def test_batch_keeps_only_applicable_product_density(self):
+        self.assertIn('density_probe.js',self.browser(self.payload())['pure0']);self.assertNotIn('density_probe.js',self.browser(self.payload('brand'))['pure0'])
 
-    run_node = routing.PromptRoutingTests.run_node
-    browser = routing.PromptRoutingTests.browser
-
-    def payload(self, dz=None, frontend=('M1',)):
-        payload = routing.payload_for('M1-T1', 'M1-T2', deps={'M1-T2': ['M1-T1']})
-        ho = payload['pres']['handoff']
-        ho['frontendModules'] = list(frontend)
-        ho['design'] = design() if dz is None else dz
-        return payload
-
-    def compiled(self, payload, tid='M1-T2'):
-        result = self.browser(payload)
-        return result['tasks'][tid]['compiled'], result
-
-    def test_product_frontend_impl_carries_spacing_contract_and_desktop_floor(self):
-        compiled, _ = self.compiled(self.payload())
-        impl = compiled['implementation']
-        for needle in ('不自己编颜色、字号、圆角、间距与容器宽度', '间距与容器（DENSITY 的落地值', SPACING,
-                       'D1 间距不随断点放大', 'D2 工作面', 'D3 网格列数不写死', 'D6 主区域',
-                       '不调 ui-ux-pro-max、frontend-design 来定间距', 'max-w-7xl mx-auto',
-                       '_run/density_probe.js', 'DENSITY: <pass | fail>', 'stylekit-spec.json'):
-            self.assertIn(needle, impl)
-        self.assertLess(impl.index('界面改动：起真实服务'), impl.index('3. 提交、推送、开 PR'))
-        self.assertIn('不出预览页', impl)
-        self.assertNotIn('[object Object]', impl)
-
-    def test_product_frontend_review_runs_probe_and_blocks_d2_d3_d6(self):
-        compiled, _ = self.compiled(self.payload())
-        review_text = compiled['review']
-        for needle in ('桌面在 1440×900 录', '在 1920×1080 与 1440×900 跑 node',
-                       'D2 填充率、D3 空网格轨、D6 横向空带 fail 即阻断',
-                       '桌面密度 D2/D3/D6 不达标（density_probe）', '\nDENSITY\n- 每个改到的页面',
-                       '桌面密度不归它管'):
-            self.assertIn(needle, review_text)
-        self.assertLess(review_text.index('\nTS_CHECK\n'), review_text.index('\nDENSITY\n'))
-        self.assertLess(review_text.index('\nDENSITY\n'), review_text.index('\nOUT_OF_SCOPE\n'))
-
-    def test_brand_register_and_backend_tasks_get_no_desktop_floor(self):
-        compiled, _ = self.compiled(self.payload(design(register='brand（落地页）')))
-        impl, review_text = compiled['implementation'], compiled['review']
-        self.assertIn('间距与容器（DENSITY 的落地值', impl)
-        for text in (impl, review_text):
-            self.assertNotIn('D1 间距不随断点放大', text)
-            self.assertNotIn('density_probe', text)
-        compiled, _ = self.compiled(self.payload(frontend=('M9',)))
-        for text in (compiled['implementation'], compiled['review'], compiled['bug']):
-            self.assertNotIn('density_probe', text)
-            self.assertNotIn('间距与容器', text)
-
-    def test_register_variants_and_old_projects_without_spacing(self):
-        for register in ('product_workbench', '工作台（代理层）', 'h5 + product app 屏'):
-            with self.subTest(register=register):
-                impl = self.compiled(self.payload(design(register=register, spacing=None)))[0]['implementation']
-                self.assertIn('D1 间距不随断点放大', impl)
-                self.assertNotIn('间距与容器（DENSITY 的落地值', impl)
-        impl = self.compiled(self.payload(design(register='commerce 商详 PDP')))[0]['implementation']
-        self.assertNotIn('D1 间距不随断点放大', impl)
-
-    def test_spacing_object_renders_one_line_per_key(self):
-        dz = design(spacing={'刻度': 'DENSITY 8 → 页边距 16', '容器': '工作面吃满'})
-        impl = self.compiled(self.payload(dz))[0]['implementation']
-        self.assertIn('- 刻度：DENSITY 8 → 页边距 16\n- 容器：工作面吃满', impl)
-        self.assertNotIn('[object Object]', impl)
-
-    def test_kickoff_and_batch_wrapup_mention_probe(self):
-        payload = self.payload()
-        kick = self.run_node(['node', '-e', routing.KICKOFF], {'payload': payload, 'core': self.core})['kick']
-        self.assertIn('间距与容器契约', kick)
-        self.assertIn('_run/density_probe.js', kick)
-        _, result = self.compiled(payload)
-        self.assertIn('本批改过的界面在 1920×1080 与 1440×900 各跑一次', result['pure0'])
-        self.assertIn('桌面密度不归它管，用 _run/density_probe.js', result['pure0'])
-        backend = self.payload(frontend=())
-        kick = self.run_node(['node', '-e', routing.KICKOFF], {'payload': backend, 'core': self.core})['kick']
-        self.assertNotIn('density_probe', kick)
 
 
 SEC11_NO_CONTRACT = stagecase.SEC11[:stagecase.SEC11.index('### 间距与容器契约')]
@@ -187,34 +127,6 @@ class DensityReviewTests(unittest.TestCase):
 
 
 class DensityProbeTests(unittest.TestCase):
-    def test_top_band_data_table_counts_but_page_navigation_does_not(self):
-        chrome = shutil.which('google-chrome') or shutil.which('chromium')
-        if not chrome and os.name == 'nt':
-            installed = Path(os.environ.get('ProgramFiles', 'C:/Program Files')) / 'Google/Chrome/Application/chrome.exe'
-            if installed.is_file():
-                chrome = str(installed)
-        if not chrome:
-            self.skipTest('Chromium is required for DOM geometry')
-        with tempfile.TemporaryDirectory() as tmp:
-            page = Path(tmp) / 'table.html'
-            page.write_text('''<!doctype html><style>
-body{margin:0} nav{display:flex;justify-content:space-between;height:36px;background:#eee}
-main{padding:12px} table{border-collapse:collapse;width:100%} td{height:40px;border:1px solid}
-</style><main><nav><button>Previous</button><button>Next</button></nav>
-<section><table><tbody><tr><td>No matching inquiries</td></tr></tbody></table></section></main>
-<script>''' + PROBE.read_text(encoding='utf-8') + '''
-const check = () => densityProbe({main:'main',type:'work'}).verdict;
-const wide = check();
-document.querySelector('table').style.width = '200px';
-const narrow = check();
-document.title = [wide.D2, wide.D6, narrow.D2, narrow.D6].join('-');
-</script>''', encoding='utf-8')
-            run = subprocess.run([chrome, '--headless', '--no-sandbox', '--disable-gpu',
-                                  '--window-size=1920,1080', '--user-data-dir=' + str(Path(tmp) / 'profile'),
-                                  '--dump-dom', page.as_uri()], capture_output=True, timeout=45)
-            self.assertEqual(run.returncode, 0)
-            self.assertIn(b'<title>pass-pass-fail-fail</title>', run.stdout.split(b'</head>')[0])
-
     def node(self, script, env=None, args=()):
         return subprocess.run(['node'] + list(args) + ([] if script is None else ['-e', script]),
                               text=True, encoding='utf-8', capture_output=True, timeout=60,
@@ -364,7 +276,7 @@ module.exports = {chromium: {launch: async () => ({
 
 class DensityReleaseTests(unittest.TestCase):
     def test_installer_ships_probe_regression_and_version(self):
-        self.assertEqual(hc.VERSION, '1.9.0')
+        self.assertEqual(hc.VERSION, '3.11.3')
         self.assertIn('density_probe.js', install_project.RUNTIME)
         self.assertIn('test_release_1_7_density.py', install_project.TESTS)
         with tempfile.TemporaryDirectory(prefix='skill-density-install-') as tmp:

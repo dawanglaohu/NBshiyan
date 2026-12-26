@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "20a9cd01568909e6aca1c643f386d33cbe9783d887c0838fd4f3c9bb690a20b6",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:62 M4-T10 幂等追加访客消息并更新咨询保留期限。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "图谱/任务/M4-T10.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+    "_run/task-bindings/M4-T10.json 的仓库、分支和 PR #566 已核对合并记录。原契约复核 a271fc30a32b 的证据保存在 review-history。"
+  ],
+  "recordId": "20d4596c8b062d1d9584e438fc04b02284a61bf3fc8fc44b9416b4dd004018d4",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M4-T10",
+  "verdict": "pass"
+}

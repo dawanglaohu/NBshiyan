@@ -1,0 +1,410 @@
+{
+  "batch": 3,
+  "date": "2026-10-22",
+  "id": "batch-3-20261022",
+  "note": "第3批已完成限定收口；实际复核四项，M1-T6/M1-T9按用户要求免于本轮重审；两处根因已修，六项验证返工仍保留。",
+  "pr": "https://github.com/dawanglaohu/NBshiyan/pull/407",
+  "repairSchema": 1,
+  "repairTasks": [
+    {
+      "accept": "1) 逐项复现11条失败并在受支持Windows/Linux检出验证通过。2) 保留SQL、后台guard、UI行为与所有安全断言；不删除断言或降低验收，不改生产行为迁就文本匹配。3) LF/CRLF输入与真实Bash调用均有因果回归。",
+      "batch": 3,
+      "capabilities": [
+        "backend"
+      ],
+      "deps": [
+        "M1-T8",
+        "M2-T4",
+        "M3-T14",
+        "M5-T1"
+      ],
+      "edges": [],
+      "est": 1.0,
+      "id": "R3-T92231765",
+      "input": "最终全量运行11项因CRLF失败；10项源码断言仅在内存转LF后通过，deploy/smoke-lib.sh真Bash读取出现\\r语法错。证据见本记录evidence.json baselineTriage。",
+      "integrationTask": null,
+      "jev": "model=jev-1.14.0; adjudicate pick=A(high 0.98); adopt=take(A); judgments.jsonl label=batch-3:baseline",
+      "module": "M1",
+      "output": "换行策略或测试读取/执行适配及同场景回归",
+      "paths": [
+        ".gitattributes",
+        "tests/admin-enroll-hardening-347-348.test.ts",
+        "tests/admin-enroll-p1.test.ts",
+        "tests/admin-inquiry-history-331.test.ts",
+        "tests/admin-mail-states-74.test.ts",
+        "tests/admin-p3-350.test.ts",
+        "tests/article-og-route.test.ts",
+        "tests/home-entry-grid-308.test.ts",
+        "tests/locale-enum-values.test.ts",
+        "tests/mail-routes.test.ts",
+        "tests/site-settings-read-350.test.ts"
+      ],
+      "record": "batch-3-20261022",
+      "ruleIds": [
+        "arch-shared-errors",
+        "arch-shared-env",
+        "arch-shared-types",
+        "arch-shared-naming",
+        "arch-backend-layout",
+        "arch-backend-layers",
+        "arch-backend-data",
+        "arch-backend-middleware",
+        "arch-backend-tx",
+        "arch-backend-utils",
+        "arch-backend-errors",
+        "arch-backend-config",
+        "arch-backend-di",
+        "arch-backend-jobs",
+        "project-conventions"
+      ],
+      "severity": "S2",
+      "sourceTasks": [
+        "M1-T8",
+        "M2-T4",
+        "M3-T14",
+        "M5-T1"
+      ],
+      "stableKey": "baseline-crlf-harness",
+      "stage": "integration",
+      "title": "使源码断言与Shell验证在实际检出换行下可靠执行",
+      "wiring": []
+    },
+    {
+      "accept": "1) 实际Windows与Linux运行三条用例通过。2) 生产mock剔除、俄文校验与扫描覆盖保持，新增slash/backslash同文件身份及真实坏文件负例。3) 不通过缩小发现范围或改空列表过关。",
+      "batch": 3,
+      "capabilities": [
+        "cli"
+      ],
+      "deps": [
+        "M1-T8",
+        "M2-T4",
+        "M3-T14",
+        "M5-T1"
+      ],
+      "edges": [],
+      "est": 1.0,
+      "id": "R3-T87287564",
+      "input": "最终全量3条失败：tests/lint-ru-yo.test.ts:39与tests/prod-mocks-strip.test.ts:24/47；仅内存规范反斜杠后断言通过。",
+      "integrationTask": null,
+      "jev": "model=jev-1.14.0; adjudicate pick=A(high 0.98); adopt=take(A); judgments.jsonl label=batch-3:baseline",
+      "module": "M1",
+      "output": "只读文件发现与测试身份比较适配",
+      "paths": [
+        "tests/lint-ru-yo.test.ts",
+        "tests/prod-mocks-strip.test.ts",
+        "scripts/lint-ru-yo.mjs",
+        "scripts/lint-ru-yo.d.mts"
+      ],
+      "record": "batch-3-20261022",
+      "ruleIds": [
+        "arch-shared-errors",
+        "arch-shared-env",
+        "arch-shared-types",
+        "arch-shared-naming",
+        "project-conventions"
+      ],
+      "severity": "S2",
+      "sourceTasks": [
+        "M1-T8",
+        "M2-T4",
+        "M3-T14",
+        "M5-T1"
+      ],
+      "stableKey": "baseline-path-harness",
+      "stage": "integration",
+      "title": "统一文件身份比较以通过Windows路径负例",
+      "wiring": []
+    },
+    {
+      "accept": "1) Linux真实运行六项全部通过且拒绝不可写/根目录/public/.next/逃逸链接/覆盖。2) Windows前置能力明确验证并保留适用平台中性断言；不可用不能冒充通过。3) 保留生产路径与权限规则，不删除安全用例；完整运行记录区分pass/fail/skip。",
+      "batch": 3,
+      "capabilities": [
+        "cli"
+      ],
+      "deps": [
+        "M1-T8",
+        "M2-T4",
+        "M3-T14",
+        "M5-T1"
+      ],
+      "edges": [],
+      "est": 1.5,
+      "id": "R3-T09233008",
+      "input": "最终全量6项失败：prod-env-check两处POSIX路径、三处symlink准备EPERM、storage mode0666不等于0600；安全待测分支没有都实际执行。",
+      "integrationTask": null,
+      "jev": "model=jev-1.14.0; adjudicate pick=A(high 0.98); adopt=take(A); judgments.jsonl label=batch-3:baseline",
+      "module": "M3",
+      "output": "适用平台验证分层与真实Linux安全证据",
+      "paths": [
+        "tests/prod-env-check.test.ts",
+        "tests/storage-local.test.ts",
+        "tests/storage.test.ts",
+        ".github/workflows/ci.yml"
+      ],
+      "record": "batch-3-20261022",
+      "ruleIds": [
+        "arch-shared-errors",
+        "arch-shared-env",
+        "arch-shared-types",
+        "arch-shared-naming",
+        "project-conventions"
+      ],
+      "severity": "S2",
+      "sourceTasks": [
+        "M1-T8",
+        "M2-T4",
+        "M3-T14",
+        "M5-T1"
+      ],
+      "stableKey": "baseline-posix-storage-harness",
+      "stage": "integration",
+      "title": "在适用平台执行存储权限与符号链接安全验收",
+      "wiring": []
+    },
+    {
+      "accept": "1) 真Windows/Linux各跑七项导入/placeholder/food-claim/links保护用例通过。2) 错误解释器仍明确失败并保留stderr；不删除保护断言或把9009当通过。3) 与已提交import.ndjson一致性在真实解释器验证。",
+      "batch": 3,
+      "capabilities": [
+        "cli"
+      ],
+      "deps": [
+        "M1-T8",
+        "M2-T4",
+        "M3-T14",
+        "M5-T1"
+      ],
+      "edges": [],
+      "est": 0.5,
+      "id": "R3-T21757567",
+      "input": "最终全量7条sanity-import测试spawn python3命中WindowsApps别名退出9009；本机python.exe3.13.7实际可用，导入断言未执行。",
+      "integrationTask": null,
+      "jev": "model=jev-1.14.0; adjudicate pick=A(high 0.98); adopt=take(A); judgments.jsonl label=batch-3:baseline",
+      "module": "M1",
+      "output": "可配置Python测试运行入口及启动失败诊断",
+      "paths": [
+        "tests/sanity-import.test.ts",
+        "docs/content/sanity-import/build.py",
+        "docs/content/sanity-import/linkmap.py",
+        "pnpm-lock.yaml"
+      ],
+      "record": "batch-3-20261022",
+      "ruleIds": [
+        "arch-shared-errors",
+        "arch-shared-env",
+        "arch-shared-types",
+        "arch-shared-naming",
+        "project-conventions"
+      ],
+      "severity": "S2",
+      "sourceTasks": [
+        "M1-T8",
+        "M2-T4",
+        "M3-T14",
+        "M5-T1"
+      ],
+      "stableKey": "baseline-python-runtime",
+      "stage": "integration",
+      "title": "让内容导入用例使用实际Python并执行全部保护断言",
+      "wiring": []
+    },
+    {
+      "accept": "1) ADMIN_RESET_TEST_DATABASE_URL指向一次性PG17，三项数据库测试零环境skip全部通过。2) 并发重置串行、密码与sessionVersion正确；每次实际令牌签发恰有对应审计。3) 不删除生产auth.enroll_token_issued、不放宽为任意审计数；确认拒绝者不写审计。",
+      "batch": 3,
+      "capabilities": [
+        "backend",
+        "cli"
+      ],
+      "deps": [
+        "M1-T8",
+        "M2-T4",
+        "M3-T14",
+        "M5-T1"
+      ],
+      "edges": [],
+      "est": 0.5,
+      "id": "R3-T71889698",
+      "input": "真实独立PG17两项测试在tests/admin-reset-initial-password.db.test.ts:119/136失败；scripts/admin-reset-initial-password-lib.mjs:149-154明确还写auth.enroll_token_issued。",
+      "integrationTask": null,
+      "jev": "model=jev-1.14.0; adjudicate pick=A(high 0.98); adopt=take(A); judgments.jsonl label=batch-3:baseline",
+      "module": "M3",
+      "output": "与真实安全审计契约一致的数据库并发回归",
+      "paths": [
+        "tests/admin-reset-initial-password.db.test.ts",
+        "scripts/admin-reset-initial-password-lib.mjs"
+      ],
+      "record": "batch-3-20261022",
+      "ruleIds": [
+        "arch-shared-errors",
+        "arch-shared-env",
+        "arch-shared-types",
+        "arch-shared-naming",
+        "arch-backend-layout",
+        "arch-backend-layers",
+        "arch-backend-data",
+        "arch-backend-middleware",
+        "arch-backend-tx",
+        "arch-backend-utils",
+        "arch-backend-errors",
+        "arch-backend-config",
+        "arch-backend-di",
+        "arch-backend-jobs",
+        "project-conventions"
+      ],
+      "severity": "S2",
+      "sourceTasks": [
+        "M1-T8",
+        "M2-T4",
+        "M3-T14",
+        "M5-T1"
+      ],
+      "stableKey": "reset-audit-expectations",
+      "stage": "integration",
+      "title": "保留令牌签发审计并修正重置并发测试预期",
+      "wiring": []
+    },
+    {
+      "accept": "1) 精确head在Linux完成冻结安装/build，确有standalone/server.js，STANDALONE_TEST=1启动测试零环境skip。2) 真standalone+独立PG跑现有首页导航/目录/同意/RUM及已有后台路径，禁止应用API拦截或状态注入；保存trace/GIF和请求结果。3) 只对已实现的后台工作面在真实登录下跑1920x1080和1440x900 densityProbe；未实现的下游功能不得宣称完成，任何适用失败另登记返工，不降低17节标准。",
+      "batch": 3,
+      "capabilities": [
+        "docs",
+        "cli"
+      ],
+      "deps": [
+        "M1-T8",
+        "M2-T4",
+        "M3-T14",
+        "M5-T1"
+      ],
+      "edges": [],
+      "est": 1.5,
+      "id": "R3-T22883505",
+      "input": "两次Windowspnpm build在standalone复制symlink EPERM失败；只有已编译bundle经next start的真浏览器/CSS/API/RUM/GIF通过，不能冒充standalone。公开品牌产品页探索密度1920 D2/D6失败而1440通过，不是已登录后台验收。",
+      "integrationTask": null,
+      "jev": "model=jev-1.14.0; adjudicate pick=A(high 0.98); adopt=take(A); judgments.jsonl label=batch-3:baseline",
+      "module": "M1",
+      "output": "受支持Linux构建、真实standalone主冒烟、适用后台测量及证据记录",
+      "paths": [
+        ".github/workflows/ci.yml",
+        "playwright.config.ts",
+        "e2e/brand-smoke.spec.ts",
+        "e2e/global-setup.ts",
+        "tests/standalone-start.test.ts",
+        "docs/PackJoyU-开发文档/_run/batches/batch-3-20261022.md",
+        "docs/PackJoyU-开发文档/_run/batches/batch-3-20261022.evidence.json"
+      ],
+      "record": "batch-3-20261022",
+      "ruleIds": [
+        "arch-shared-errors",
+        "arch-shared-env",
+        "arch-shared-types",
+        "arch-shared-naming",
+        "project-conventions"
+      ],
+      "severity": "S2",
+      "sourceTasks": [
+        "M1-T8",
+        "M2-T4",
+        "M3-T14",
+        "M5-T1"
+      ],
+      "stableKey": "supported-standalone-smoke",
+      "stage": "integration",
+      "title": "补齐Linux独立产物与适用后台密度实证",
+      "wiring": []
+    },
+    {
+      "accept": "1) 真实登录下用 node .next/standalone/server.js，对询盘、账号权限、产品规格、规格编辑、站点设置、组织信息、3D 模型在 1920x1080 与 1440x900 重跑同一 densityProbe，十四项 D1–D6 与 overflow 全部 pass。2) 不降低 fill、leftGap、gap、pad 阈值，不修改 density_probe.js 的判定。3) 样品申请、内容、数据看板、未归类邮件仍不得记为完成。4) 回归留在 e2e/brand-smoke.spec.ts 的同一次 standalone 冒烟里。",
+      "batch": 3,
+      "capabilities": [
+        "frontend"
+      ],
+      "deps": [
+        "M1-T8",
+        "M2-T4",
+        "M3-T14",
+        "M5-T1",
+        "R3-T22883505"
+      ],
+      "edges": [],
+      "est": 1.5,
+      "id": "R3-T75625096",
+      "input": "精确 head 8ec1dd4 的 GitHub Actions run 39897468015 产物 standalone-smoke.json。服务为 node .next/standalone/server.js，Postgres 17，Playwright Chromium。densityProbe（density=7，gutter=16，gap=16，pad=16，main=main.adm-main）十四次测量。通过六次：询盘 1920x1080 work fill 0.971 leftGap 25、1440x900 work fill 0.961 leftGap 24；产品规格 1920x1080 fill 0.971 leftGap 25、1440x900 fill 0.961 leftGap 24；规格编辑 1920x1080 fill 0.972 leftGap 24、1440x900 fill 0.961 leftGap 24。失败八次：账号权限 1920x1080 与 1440x900 work 仅 D4（fill 0.972/0.961，leftGap 24.5/24）；站点设置两档 form D2/D3（1920 fill 0.67 leftGap 48，1440 fill 0.923 leftGap 48）；组织信息两档 form 仅 D2（1920 fill 0.67 leftGap 48，1440 fill 0.613 leftGap 48）；3D 模型两档 form 仅 D4（fill 0.972/0.961，leftGap 24/24）。leftGap 48 大于 gutter+24=40。未改 D1–D6，未改后台样式。正式探针在 batch-3-20261022.evidence.json 的 r3t22883505.probes；本机空库预检只在 localPrecheck。",
+      "integrationTask": null,
+      "jev": "model=jev-1.14.0; adjudicate pick=A(high 0.82); adopt=take(A); judgments.jsonl label=R3-T22883505:impl",
+      "module": "M3",
+      "output": "上述十四次测量全部 pass，且产品规格与规格编辑保持通过",
+      "paths": [
+        "src/app/admin/admin.css",
+        "src/components/admin/AdminShell.tsx",
+        "src/components/admin/InquiryList.tsx",
+        "src/components/admin/users/UsersAdmin.tsx",
+        "src/components/admin/settings/settings.css",
+        "src/components/admin/settings/AboutSettings.tsx",
+        "src/components/admin/settings/OrgSettings.tsx",
+        "src/components/admin/models/models.css",
+        "src/components/admin/models/ModelUpload.tsx",
+        "src/components/admin/specs/specs.css",
+        "src/components/admin/specs/SpecEditor.tsx",
+        "e2e/brand-smoke.spec.ts"
+      ],
+      "record": "batch-3-20261022",
+      "ruleIds": [
+        "arch-shared-errors",
+        "arch-shared-env",
+        "arch-shared-types",
+        "arch-shared-naming",
+        "arch-frontend-layout",
+        "arch-frontend-tier",
+        "arch-frontend-ui",
+        "arch-frontend-route",
+        "arch-frontend-state",
+        "arch-frontend-api",
+        "arch-frontend-utils",
+        "arch-frontend-errors",
+        "arch-frontend-env",
+        "arch-frontend-build",
+        "project-conventions"
+      ],
+      "severity": "S2",
+      "sourceTasks": [
+        "M1-T8",
+        "M2-T4",
+        "M3-T14",
+        "M5-T1"
+      ],
+      "stableKey": "admin-density-applicable-failures",
+      "stage": "integration",
+      "title": "修正已登录后台适用工作面的密度失败",
+      "wiring": []
+    }
+  ],
+  "required_checks": [
+    "tests"
+  ],
+  "round": 1,
+  "schemaVersion": 2,
+  "skip_reason": "",
+  "skip_source": "",
+  "sourceFrontmatter": {
+    "batch": "3",
+    "date": "2026-10-22",
+    "note": "第3批已完成限定收口；实际复核四项，M1-T6/M1-T9按用户要求免于本轮重审；两处根因已修，六项验证返工仍保留。",
+    "pr": "https://github.com/dawanglaohu/NBshiyan/pull/407",
+    "repair_schema": "1",
+    "tasks": "M1-T6, M1-T8, M1-T9, M2-T4, M3-T14, M5-T1",
+    "tests": "fail",
+    "verdict": "open"
+  },
+  "sourceHash": "fa692588023a3fd26c85c84ca566721e38d9c6ee5c74013d38245e62a08be58f",
+  "sourcePath": "_run/batches/batch-3-20261022.md",
+  "tasks": [
+    "M1-T6",
+    "M1-T8",
+    "M1-T9",
+    "M2-T4",
+    "M3-T14",
+    "M5-T1"
+  ],
+  "tests": "fail",
+  "verdict": "open"
+}

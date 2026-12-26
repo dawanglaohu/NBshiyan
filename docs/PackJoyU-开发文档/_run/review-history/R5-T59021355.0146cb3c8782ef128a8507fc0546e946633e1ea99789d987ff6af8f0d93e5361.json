@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "504c6a15ec2e1ebf86a38b2c384a4ef8386a6a8d01fb4b79073ec0484c5ad9b9",
+  "evidence": [
+    "普通登录拒绝非空恢复码且不建设备会话（R5-T59021355）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 c8cf3af54041，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 src/lib/server/admin/login.ts:243。"
+  ],
+  "recordId": "0146cb3c8782ef128a8507fc0546e946633e1ea99789d987ff6af8f0d93e5361",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "R5-T59021355",
+  "verdict": "pass"
+}

@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "b6b06766a47adb0dd3c64a6baa80dbc16891ad4954e9b1bf3737c4644d5534d4",
+  "evidence": [
+    "迁移既有模型上传和预览工作流视觉（M3-T23）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 d94b8ac031db，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 src/components/admin/models/ModelUpload.tsx:34。"
+  ],
+  "recordId": "05f7453d9e6ec9eade13eedd19728597d1a9e8dc3ef4ac5ef55dafc378c02247",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M3-T23",
+  "verdict": "pass"
+}

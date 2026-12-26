@@ -1,49 +1,148 @@
-# 派活与落地流程
+# Dispatch and landing manual
 
-这一段是实施方、审查方和交接台使用者共用的操作手册，由 `install_project.py` 从 `_run/handoff-manual.md`（技能的 `references/handoff-manual.md` 副本）渲染进 `AGENTS.md` 与 `CLAUDE.md` 的两个 handoff 标记之间；重装工具会更新这一段，标记之外的内容不动。改流程先改技能里的手册，再重装。
+This manual is installed with the tools at `<docs>/_run/handoff-manual.md`; the handoff marker blocks of AGENTS.md/CLAUDE.md carry only a pointer to it, with the actual documentation root and project identifier. A task prompt already carries the commands of its round, so read this manual when one of its situations arises. `<docs>` is the installed documentation directory and `<repo>` the project identifier. Use current task/transaction IDs, PRs and heads. `_run/project-config.json` records only where the documentation sits inside the project, so another checkout needs no reinstall.
 
-路径均相对项目根 `<主检出>`（用 `git worktree list` 查看本机实际位置）；`<id>` 指小写任务 ID（如 `m2-t1`），`<ID>` 指原始任务 ID（如 `M2-T1`）。
+## Console and state
 
-### 1. 交接台怎么读
+Open `<docs>/index.html` and select the task handoff console (open directly over `file://` for zero-dependency offline viewing and prompt copying; run `node "<docs>/_run/run.js" bridge.py "<docs>" register-protocol` once to register the user-level `unattended://` URL protocol and trust this docs directory so clicking "⚡ Launch Online Console" in the offline top bar silently starts or reuses the single-instance local service and opens the online console; without protocol registration, double-click the sibling `open-console.cmd` / `open-console.command` / `open-console.sh` launcher to trust and open automatically, or run `node "<docs>/_run/run.js" bridge.py "<docs>" serve --open` manually; the online console natively supports seven first-class agents—`codex`, `claude`, `antigravity (agy)`, `dsh (DeepSeek Harness)`, `opencode`, `grok`, and `pi`—plus declarative ACP dialects including `devin`, isolated international `codebuddy` and domestic `codebuddy-cn` [accepting only dedicated `CODEBUDDY_CN_API_KEY` / `CODEBUDDY_CN_AUTH_TOKEN`, scrubbing international keys in child processes while isolating `CODEBUDDY_INTERNET_ENVIRONMENT=internal` + `.codebuddy-cn`], and `qwen-code` [unverified dialects stay hidden until installed and never enter default automatic route pools]; its top bar provides force-bypass "🔄 Refresh Models" post-login model & per-model effort discovery [disabling effortless models as `无档位` and omitting effort flags on dispatch], explicit Agent + Model + Effort selection across `impl` / `review` / `bug` / `batch`, five automation presets [`manual` / default `semi_merge` (matching 3.8.1) / `semi_wrapup` / `auto_batch` / `auto_pipeline`, prompting a confirmation modal to review and persist `maxAutoCheckpoints`, `maxWrapupRounds`, `maxRepairsPerRound`, and `maxWallHours` before entering or starting full-auto modes and locking preset/fence toggles while active], end-to-end `impl → heterogeneous review → bounded auto-resume → merge → optional automated batch wrap-up (verify-only path-allowlist oracle & verdict routing, scoped by default to the currently active unlanded batch and subsequent newly landed batches without auto-backfilling historical landed batches) → cross-batch continuation` loops, pipeline trail inspection, live logs, Orca/terminal takeover, and clean "⏻ Stop Service" shutdown). Pure local repositories without a GitHub `origin` receive actionable `gh repo create` guidance before task preparation. Prompts have current task, mandatory requirements, required skills, actions and completion evidence. Select applicability, deduplicate, then verify behavior. Missing required skills/material block dependent work.
 
-- 入口：`<docs>/index.html`（双击或本地静态服务打开）→ 侧栏「任务交接台」。
-- **批次**（第 N 批）= 依赖层级，只表示「谁必须等谁」。**窗口**（lane）= 把未落地任务排进 N 个会话，同时避开 `taskPaths + supportPaths` 的文件冲突。窗口用于顺序与工期预测；批次收口默认作为紧邻下一批的实施闸门。
-- 状态五格显示：待派 → 进行中 → 审查中 → 已落地，外加「已落地·待复验」。来源三处：任务笔记头部 `status`（随代码进仓库，`build_docs.py` 把它写进 `docs-data.js` 的 `progress`，本机 `_run/progress.js` 只是覆盖）、`_run/maintenance.js`（进仓库：`pendingTasks` 补丁同步锁、`needsReview` 待复验）、浏览器 localStorage（手点或复制提示词自动推进）。显示取更靠后的一格；`pendingTasks` 里的任务显示「审查中」。自 2026-10-24 起，审查这一格的交接台文案是「由 PR 上 bot 审查替代」。
-- **审查提示词（2026-10-24 起）**：交接台里各任务的「审查提示词」不再派发。实施由 grok cli 完成后直接开 PR，团队 bot 在 GitHub PR 上审查。「审查」按钮只保留核对用文本。
-- **「实施」按钮亮的条件**（生成器 `implLocked`，行、任务卡、复制入口共用）：本任务是待派；前置**全部**已落地（含「已落地·待复验」）；契约没有明确错误（`task-contracts.json` 的 H01–H11 检查）、结构检查没过期、本任务不在同步中的文档补丁里；紧邻上一批全部落地时，其最新收口记录须为 `clean`/`fixed`（`open` 或无记录上锁；`handoff.wrapupGate:false` 可关闭，不追溯更早批次）。**语义复核不是派发条件，是审查第一步**：审查提示词让审查方在本轮登记 `verify`，`--landed` 拒绝没登记的任务。同批次其他任务在进行中、审查中都不影响本任务。
-- 两句提示怎么读：「N 个还没落地」= 有任务在途；「当前没有可派任务」= 前置没落地、紧邻上一批未收口或有遗留、补丁在同步或契约有明确错误；收口看批次标题，其他原因点该行「审查」。「N 个已落地任务待复验」= 被补丁 `sync` 标为待复验，**仍算已落地、不锁下游**，处理见第 4 节。
-- 顶部「任务契约已复核 N/M」只是统计，不参与解锁。
-- 每批标题行右侧有「批次收口」：该批全部任务已落地（含「已落地·待复验」）才亮，未落齐灰掉、title 列出未落地任务。标题三种显示：未落齐追加「· 未收口」；落齐无记录追加「· 可收口」；有记录时按钮变「再收口一次」、标题追加「· 已收口 <日期> · 干净|已修|有遗留」。顶部提示句列出「已全部落地、尚未收口」的批次。批次可折叠：含在跑或可派任务的批默认展开，全落地的批默认折叠，手动开合记本机，复制「实施」自动展开该批、不折叠别的；进行中 / 审查中的状态标签带呼吸点，`prefers-reduced-motion` 下关闭。**默认是闸门（1.4.0）**：只检查紧邻的上一批；上一批全部落地但无收口记录或最新记录的 `verdict` 为 `open` 时，紧邻的下一批「实施」上锁并从可派集合排除，直到记录为 `clean`/`fixed`。不递归追溯更早批次；`handoff.wrapupGate:false` 退回 1.3 行为。窗口工期预测不变，复制收口提示词不改任务状态。
+A prompt does not carry section text. Mandatory requirements list each cited block as `path # block @ version`; the command in step 1 of the actions prints all of them, and the remaining actions start after it. The text comes in pages small enough that no limit on command output truncates them: the last line of a page that is not the last names the option for the next one (`--page N`), and the last page ends with the list. The command first compares the current contract of this documentation root with the contract the prompt was compiled with; when they differ it reports the mismatch and prints no text. Then sync the document revision into this worktree, or copy the prompt again. The list on the last page is the CONTEXT item of the completion evidence: the implementer records it unchanged in the verification block of the task note, and the reviewer compares it line by line with the citations in the review prompt.
 
-### 2. 一个任务的完整生命周期
+A prompt names the documentation root once: `DOCS="<absolute path of the documentation root in this round's worktree>"`. Commands and paths after that say `$DOCS`. In a shell that does not keep variables, write the assignment before each command; a command without it fails at once instead of reaching another checkout. A rule line carries the rule ID and the first eight characters of its version; `source-version --rule <rule ID>` gives the source file, block and whole version.
 
-0. **派发前核对（可选）**：待派任务的「审查」按钮给出「派发前核对任务要求」提示词，`python <docs>/_run/maintain_docs.py <docs> status --task <ID>` 拿证据模板，核对后 `verify --task <ID> --evidence <JSON>`。提前做完只是让审查阶段少一道工序，不做也能派。
-1. **实施**：复制「实施」发给实施模型（状态自动推到进行中）。实施方在自己的工作树里做：`git fetch origin main && git worktree add -b task/<ID> ../<repo>-<id> origin/main`，进去后按 05 节技术栈装依赖，`gh stack init --base main task/<ID>`，实现并自检，`git add -- <路径…>`（不用 `git add -A`），`git commit`，`gh stack push && gh stack submit --auto --open`，回填任务笔记两个受保护区块后 `python <docs>/_run/build_vault.py <docs>`，回报末行 `READY_FOR_REVIEW`。不合并。
-2. **审查**：自 2026-10-24 起，这一步不再从交接台派发。实施完成后直接开 PR，由团队 bot 在 GitHub PR 上审查；交接台状态为「由 PR 上 bot 审查替代」。下面仍是 PR 上要核对的事。审查方：`maintain_docs.py <docs> status --task <ID>` 核契约，`gh pr diff task/<ID>` 后在该分支复跑测试与 lint（红即阻断），逐条验收标准与边界指到文件:行，执行反造假扫描；判断层任务再核真实调用与低置信分支。实施方回报的每条「自行裁决」都复用全部候选、补入 diff 事实，跑 `typesafe_ask.py run adjudicate`（UI/UX 用 `design`）；普通技术与 UI/UX 选择不交用户，缺真实 model/line、skipped/error 或动作未落实均不判 pass。`run review` 仍只是代码断言的第二意见。只有阻断项打回，最多两轮；本轮登记契约复核，`--landed` 会拒绝没登记的任务。局部文档问题走第 4 节补丁。
-3. **落地**（知识库回填在该任务的工作树里做完再推送）：回填质量核查 → `build_vault.py <docs>` → `python <docs>/_run/build_docs.py <docs> --landed <ID>`（写任务笔记 `status`、`docs-data.js` 的 `progress` 与本机 `progress.js`）→ `git add <docs> && git commit -m "<ID> 回填知识库并记录落地" && gh stack push` → 跑最小充分测试。实施方只推分支开 PR，不自己合并、不开 auto-merge。PR 由 bot 审查通过、必过检查全绿后，由全栈锁定审过的 head 用 merge commit 合并。
-4. **清理**（落地当场做，不留到以后）：`gh pr list --state open --base task/<ID> --json number --jq length` 为 0 → `git worktree remove ../<repo>-<id>`（node_modules 报 not empty 就再 `rm -rf` 该目录）→ `git branch -d task/<ID>` → `rm -rf ../.codex-plans/<repo>-<id>`。漏了哪些用 `maintain_docs.py <docs> workspace` 列出（只打印命令，不删）。
-5. **主检出同步**：在 `<主检出>` 里 `git pull`，刷新交接台即可——落地记录随 `docs-data.js` 进了仓库，换检出目录不必重跑 `--landed`。下游按前置与收口闸门解锁；本批落齐先执行第 7 步。
-6. **查 bug** 是独立动作，不改状态：某层落地前想再扫一遍，或一批落地后查跨模块接缝，点它。
-7. **批次收口**（一批全部落地后、派下一批之前；默认为闸门）：复制该批标题右侧的「批次收口」发给新会话。收口方跑全量测试、真实端到端冒烟（有界面的 product 项目另在 1920×1080 / 1440×900 跑 `_run/density_probe.js`）、逐任务复核与接缝检查；能安全修的当场修。每个仍未通过、未修或需独立范围的问题都在记录的「返工任务」下写一个完整 `task` 围栏，普通技术或 UI/UX 岔路口先交 Jev，不交用户。`python <docs>/_run/build_docs.py <docs> --batches` 会为围栏生成稳定的 `R<批>-T<编号>` 未落地任务、契约、任务笔记和派发提示词，并在交接台单列「批次收口返工」；原任务状态和原批次集合不改。返工任务逐个实施、审查、`--landed` 后再收口，新的 `clean`/`fixed` 记录才能解锁下一批。没有遗留时仍提交收口记录；旧版 open 没围栏会显示迁移提醒，必须重收口补任务，不能直接写 fixed 绕过。
+Batches are the wrap-up checkpoints: those pinned in `handoff.checkpoints`, otherwise the dependency layers; `maintain_docs.py <docs> checkpoints` shows the checkpoints in effect and where each wrap-up record belongs. Offline window prediction, batch task ordering, and online Rust autopilot share one scheduling kernel (`computeSchedule`) and one unified viewport (`handoffView`: focused 3-batch window / all batches / custom range, folding out-of-range batches into summary bars below and inlining repair tasks directly under their source batch): unprepared tasks (`!binding.worktree` on a non-`stale` snapshot) are scheduled prospectively while preserving bound-worktree failure checks, `stale` gates, and manual offline copy gates; intra-checkpoint file-conflict tasks split into conflict-free waves (`Wave 1 / Wave 2 / …`) with lane badges (`Lane 1..6`), conflict-file attribution, and merge-to-unblock hints; the window forecast section surfaces a sticky autopilot control bar, five-state checkpoint action bars (one-click batch wrap-up dispatch, wrap-up PR merge, and single-batch autopilot), lane-header next-ready task dispatch buttons, and a click popover on timeline SVG task blocks. Window count syncs bidirectionally with online `maxConcurrency`, defaulting to `checkpoint_first` continuous progression (with optional `rolling` mode and `pauseOnBatchComplete` fence). Hard-blocked tasks and affected descendants fold into a structured diagnostic drawer without start-time commitments.
 
-### 3. 工作目录纪律
+Task state projects verified facts for the bound GitHub PR: todo, doing, review, waiting_merge, done. Browser clicks/copies record only doing/review intentions and cannot create done. MERGED alone means landed; QUEUED remains waiting. Missing/stale snapshots block execution.
 
-- 主检出 `<主检出>` 只做：`git pull`、`--landed`、看交接台。**不在里面切分支干活**，任何提交（包括文档、生成器修改）都在工作树里做；同一时间常有别的会话在主检出里 pull。
-- 一个任务只允许两个仓库外目录：工作树 `../<repo>-<id>`（窗口序列用 `../<repo>-w<N>`）与 planning `../.codex-plans/<repo>-<id>/`（task_plan / findings / progress、探针脚本、日志）；批次收口用 `../<repo>-batch-<n>` 与 `../.codex-plans/<repo>-batch-<n>/`，同样只此两个。**不许 `git clone` 一份仓库，不许自造 `../<repo>-review-<id>`、`../<ID>-review.<随机>` 之类目录**；审查方在同一个工作树里干活。
-- **绝不在 Windows 侧跑 `git worktree prune`**：WSL 建的活工作树在 Windows 显示 prunable，prune 会打断正在干活的会话。
-- 工作树用完必删（第 2 节第 4 步）；planning 目录随任务一起删。定期跑 `maintain_docs.py <docs> workspace` 核对，它也列出遗留的 batch 目录（`../<repo>-batch-*` 与 `.codex-plans/<repo>-batch-*`）：`git worktree list` 之外还挂着的同级目录都是漏删的。
+Implementation needs landed prerequisites, valid current contract, no synchronization lock or active effective-path conflict, and complete current binding/skills/references. pending follows those conditions; revise blocks. There is one exception to landed prerequisites (stack start): a task that was prepared on its prerequisite's open pull request with `prepare-task --parent-pr <PR>` and has only that one unlanded direct prerequisite may start; the tasks below it in the stack are not path conflicts. From the third layer on the prompt reminds of the cost of rebasing layer by layer, without blocking; listing the task in `handoff.stackStart.waive` silences the reminder. Rolling progress follows a task's own prerequisites; once the adjacent previous batch fully lands, apply its latest wrap-up gate: a missing record is a reminder; an open record blocks while an S1 repair task from that batch has not landed; with wrapupGate set to "strict" a missing or open record blocks. wrapupGate=false explicitly disables it; an exception bound to an open record expires when a new round appears.
 
-### 4. 文档补丁与「待复验」标记
+## Query and prepare a new task
 
-- 审查中发现任务定义漏列路径、条款矛盾：`maintain_docs.py <docs> begin --task <ID> --patch <补丁ID> --pr <PR号> --reason <依据>` → 改源文档/`task-contracts.json` → `sync --patch <补丁ID>` → 复核受影响契约 → `verify --task <ID> --evidence <JSON> --patch <补丁ID>` → 在原分支提交源补丁与产物并 push，继续原 PR。不重跑需求、架构和整套生成流程。
-- `sync` 会按契约哈希传播把**已落地**任务写进 `_run/revalidation.json`（每条记 `patches[]` 历史与 `changedFields`，追加不覆盖），并在结尾打印被标记的任务和原因——只有共享章节变化时写明「仅共享章节 <文件> 变化」。交接台显示「已落地·待复验」，**不锁下游**。任务默认引用 10 节等共享章节，改一处共享章节会波及所有已落地任务，这是提醒去复验，不是把它们退回。
-- 清除只能走复验流程，不能手删标记、不能手点状态：点该行「审查」得到「复验已落地任务」提示词 → 按 `revalidation.json` 里本任务的 `changedFields` 与补丁 JSON 的 `changes` 只核变化条款 → 对照 main 上的代码与测试 → 写真实证据（`_run/<ID>.revalidation-<日期>.evidence.json`）→ `verify --task <ID> --evidence <文件>`（不带 `--patch`）→ `build_docs.py <docs> --landed <ID…>` → 提交 `_run/{revalidation.json,maintenance.js,task-reviews.json,build-manifest.json}`、`docs-data.js` 与证据文件。
-- 每次 `--landed` 结尾会列出仍待复验的任务，不为空当场处理。
+```text
+node "<docs>/_run/run.js" maintain_docs.py "<docs>" status --task M1-T1
+node "<docs>/_run/run.js" maintain_docs.py "<docs>" export-evidence --task M1-T1 --output M1-T1.evidence.json
+```
 
-### 5. 生成器与工具链的改动规则
+status is read-only. export-evidence creates a template explicitly and preserves filled versions. Contract pre-review verifies current clauses and registers pending/pass/revise through verify; it does not create an empty code PR.
 
-- `_run/build_docs.py`、`handoff_contract.py`、`maintain_docs.py`、`review.py`、`compile_prompts.js`、`build_vault.py`、`stage.py`、`typesafe_ask.py`、`density_probe.js` 是流程本身，**改了必须当场提交进 main**。`status`、`build` 和 Stop hook 会报「生成器有未提交改动」「生成器与 tool-version.json 不一致」，不阻断但 `status` 退出码非 0；看到就处理。
-- 改前后都跑 `python -B -m unittest discover -s <docs>/_run/tests -p "test_*.py"`；改解锁/路由规则先加回归用例。
-- 生成器指纹只进构建清单，不进任务契约哈希：升级生成器后 `status` 报 `stale=['生成器版本已变更']`，跑一次 `maintain_docs.py <docs> build` 即可，已有复核记录全部保留，不需要逐任务重新 `verify`。
-- 任务分支合并 main 时 `_run/` 产物几乎必冲突：`task-contracts.json` 手工保留双方条目，其余产物取 main，再在分支上重跑 `sync --patch`（无补丁时 `build`）让产物与源一致；**生成器脚本本身取更新的一方，绝不拿旧版覆盖**。
-- `_run/batches/*.md`（批次收口记录）是源不是产物，随收口 PR 提交；普通记录只派生 `batchRecords`，含 `task` 围栏的 `open` 记录还派生 `repairTasks`、`R<批>-T<编号>` 任务、契约、任务笔记和 dispatch，并因此进入输入指纹。`dispatchBatches` 始终只描述 19 节原任务批次，返工任务不会改写历史批次集合。
+Each task's binding is one tracked file, `_run/task-bindings/<task ID>.json` (schemaVersion 2): taskId, repository, worktree, branch, baseBranch, prState, setupState, contractHash and baseHead; created adds pr, and a task built on an open PR adds parent.pr. prepare-task creates the file in the task worktree; afterwards only that task's branch changes it, and it reaches the base branch with the task's PR. The main checkout changes no tracked binding file; the tasks it prepared are recorded in the untracked `_run/task-local.json`. Write worktree as a path relative to the root of the main checkout (such as `../<repo>-m1-t1`). A binding holds no stack: which official stack the PR is in, its members and each member's head are read from GitHub by capture-head and kept, with head and remoteHead, in the local gitignored task-heads.json. In the main checkout execute:
+
+```text
+node "<docs>/_run/run.js" maintain_docs.py "<docs>" prepare-task --task M1-T1 --transaction M1-T1-prepare
+node "<docs>/_run/run.js" maintain_docs.py "<docs>" execution-check --task M1-T1 --action dispatch
+```
+
+prepare-task needs no prior registration: the repository is the origin of the main checkout, the branch and base branch come from the handoff settings, and the worktree defaults to `../<repo>-<lowercase task ID>`; `--worktree`, `--branch`, `--base-branch` and `--repository` override them. When the task builds on an open PR, add `--parent-pr <PR number>`: the worktree starts at that PR's head; a task whose parent has landed starts from the base branch, without this argument. Stop on an occupied directory or branch; a task that is already prepared only resumes its original transaction. Record explicit worktree/planning owners. Never switch branches in another task's checkout or run git worktree prune from Windows.
+
+## Implement, backfill, hand off
+
+Copy the current implementation prompt and complete real production entry behavior, acceptance and edges inside the bound worktree. Reproduce defects before causal fixes. Fill code/notes/verification while preserving history, and commit the backfill with code before review.
+
+```text
+node "<docs>/_run/run.js" build_vault.py "<docs>"
+node "<docs>/_run/run.js" build_vault.py "<docs>" --check --tasks M1-T1
+node "<docs>/_run/run.js" maintain_docs.py "<docs>" execution-check --task M1-T1 --action submit
+```
+
+Before push/submit, invoke dsh-pre-push-checks for the actual diff. Create/update PRs through the bound gh-stack flow; a single-layer branch outside an official stack runs `bind-pr --task <task> --create` in the task worktree after pushing: an open PR is only bound, one is created only when none exists, several report PR_AMBIGUOUS, and the PR head must equal the local HEAD; it changes only pr and prState in the binding file, which is then committed, pushed and followed by a cap-bound capture-head. Commit the actual PR number/static identity after creation; capture-head records local head and remoteHead after pushing. Check affected layers immediately after stack sync publishes rewritten history. Report actual uncreated/PR_OPEN/waiting_merge/MERGED/CLOSED_UNMERGED.
+
+Real interface work retains StyleKit specifications, state/viewport checks and real-service GIFs. Product judgments retain actual model and threshold behavior. Fixtures cannot replace actual calls. Missing enabled skills or required environment remain blocked.
+
+## Review and rework
+
+Review actual base/head and run tests at the reviewed head. One initial checklist ends with pass/rework/doc-issue. Rework verification covers previous blockers, listed items and direct regressions only. Read rounds from `_run/code-reviews.json`; PR history uses REVIEW-ROUND N, with numbered instructions in a rework fence.
+
+After the final commit of code/backfill/static identity, capture the head. Never commit local head/review control records back into the reviewed head:
+
+```text
+node "<docs>/_run/run.js" maintain_docs.py "<docs>" capture-head --task M1-T1 --transaction M1-T1-head-for-review
+```
+
+Here `<docs>` is the actual documentation root inside the bound task worktree, installed and bound by prepare-task. After implementation, run `finish --task M1-T1` to print the verification skeleton. Prefer `--task/--verdict/--evidence [--rework-item]` for `record-review` so tools fill recordId, contractHash, head and round (`--input` remains supported); once passed, run `next --task M1-T1 --after review` for merge and archive steps:
+
+```text
+node "<docs>/_run/run.js" maintain_docs.py "<docs>" record-review --task M1-T1 --verdict pass --evidence "<file:line, command and exit code>"
+node "<docs>/_run/run.js" maintain_docs.py "<docs>" next --task M1-T1 --after review
+node "<docs>/_run/run.js" maintain_docs.py "<docs>" refresh-runtime --transaction M1-T1-review-state
+```
+
+When orchestrated by the console bridge, if a reviewer only prints a structured numbered `rework` fence at the end of its reply (at least one numbered item plus one locatable evidence line and no conflicting verdict), the bridge writes an `[reply-extract]` record and `<docs>/_run/local/review-digests/<recordId>.md` (readable via `read_context.py "$DOCS" --review-digest <recordId>`) before launching resume; weaker drafts stop in `NeedsAttention` for one-click "Adopt Tail Rework" (`[reply-adopted]`) in the console. `pass` and `doc-issue` are never inferred from reply text. Rework resume must commit a new head (`NO_NEW_COMMITS_SINCE_REVIEW` blocks re-review on an unchanged head).
+
+For landed audit/revalidation, capture-head in verified main records main reviewHead, original PR githubHead and original mergeCommit. Review input sets head=reviewHead and supplies githubHead/mergeCommit; confirm checks all three and the current contract. Use that main mode even after task-worktree removal; unlanded tasks use their task head. Store raw Jev/calibration/review inputs in ignored, archived _run/control-inputs/ so the committed worktree stays clean.
+
+After pushing a rework head update the binding and reference the original rework recordId via reworkSource. Resume the same task/worktree/PR without reinitializing it. Ordinary done selects read-only landed audit. Revalidation checks changed clauses/direct regressions only; new defects get a separate repair binding.
+
+## Authorized source revisions
+
+Fix omissions, stale paths or contradictory source clauses within the original task/branch/PR. --patch is the revision ID:
+
+```text
+node "<docs>/_run/run.js" maintain_docs.py "<docs>" begin --task M1-T1 --patch M1-T1-R1 --pr 42 --reason "依据已确认契约修正必要路径"
+node "<docs>/_run/run.js" maintain_docs.py "<docs>" sync --patch M1-T1-R1
+node "<docs>/_run/run.js" maintain_docs.py "<docs>" export-evidence --task M1-T1 --output M1-T1-R1.evidence.json
+node "<docs>/_run/run.js" maintain_docs.py "<docs>" verify --task M1-T1 --evidence "<docs>/_run/M1-T1-R1.evidence.json" --patch M1-T1-R1
+```
+
+Edit source after begin, then sync. Fill current contractHash and real evidence after export, then verify. Omit --pr before PR creation. Authorized ordinary maintenance does not rerun requirements/architecture, weaken acceptance or enlarge scope. changedFields/sourceChanges define revalidation scope; retain old evidence/history. After a real pass for current landed code, execute:
+
+```text
+node "<docs>/_run/run.js" maintain_docs.py "<docs>" confirm-revalidation --task M1-T1 --record M1-T1-review-round-2 --transaction M1-T1-revalidation-2
+```
+
+The entry checks code pass for current contractHash/head, MERGED facts and the corresponding marker, then appends completion history. Contract verify cannot replace it. Retry the same transaction entry after correcting failure.
+
+For an unlanded split, begin preserves the baseline; prepare candidate children, per-clause owners and six same-generator costs:
+
+```text
+node "<docs>/_run/run.js" maintain_docs.py "<docs>" assess-split --patch M1-T1-R1 --input "<docs>/_run/control-inputs/M1-T1-split-input.json" --transaction M1-T1-split-1
+```
+
+Supply childTaskIds/proposal/originalPrompts/candidatePrompts. sync follows only when semantics say split, coverage/costs pass and original/child versions match. Character count alone does not justify splitting.
+
+## Finite decisions and authorization
+
+Use Jev adjudicate for finite implementation/review/bug/wrap-up forks, and design for UI/UX. First prepare sourced state and 2–5 feasible options:
+
+```text
+node "<docs>/_run/run.js" typesafe_ask.py --log "<docs>/_run/judgments.jsonl" --label M1-T1 run adjudicate --state "<docs>/_run/control-inputs/M1-T1-fork.json"
+```
+
+Execute valid take, recording low-confidence risk. needs_owner=yes/unsure means red_line. Without a valid answer retain awaiting_judgment. Calibration independently uses --enabled true|false and --config-source; disabled records disabled, enabled missing prerequisites return blocked. Spending, irreversible deletion, agreed-scope changes and external commitments require existing authorization. Do not reconfirm ordinary recovery or authorized source revisions.
+
+## Merge and refresh state
+
+```text
+node "<docs>/_run/run.js" maintain_docs.py "<docs>" execution-check --task M1-T1 --action merge
+```
+
+Merge an independent PR with current-head matching. Same-repository dependency chains use queried official stack number/members and repository CI. Take the merge target from `stackVerification.mergeTarget` in the output of `execution-check --action merge`. For a partial merge add `--through <PR number>` to the check, which verifies the exact prefix; a stack on GitHub that differs from the one captured returns STACK_MEMBERS_CHANGED: run capture-head again. When GitHub reports a conflict with the base, the merge check returns MERGE_CONFLICT or STACK_MEMBER_CONFLICTING; rebase, resolve and run capture-head again before repeating it. After a partial merge GitHub rewrites the branches of the remaining layers: in each remaining layer's worktree run `gh stack sync`, repeat the checks and capture-head, then run the merge check. With one worktree per task, restack with `git rebase <lower branch>` in each layer's worktree, not with `gh stack rebase`. After every PR actually reports MERGED, run:
+
+```text
+node "<docs>/_run/run.js" maintain_docs.py "<docs>" refresh-runtime --transaction M1-T1-merged-state
+node "<docs>/_run/run.js" maintain_docs.py "<docs>" build --mode formal --transaction M1-T1-reader
+```
+
+Never write done before merge. A failed refresh retains the old snapshot as stale; retry only the state transaction and retain merged PR history. Other checkouts refresh/build locally after syncing, then reload the page.
+
+## Wrap-up and cleanup
+
+When the batch is fully MERGED, execute real CLI/API/Web/desktop/docs checks for its capabilities. Check supply/demand, shared files, state transitions, owner routes and cross-task interfaces. Every seam identifies tasks, owner, action and evidence.
+
+Records have immutable IDs and increasing integer rounds; batch task sets remain stable. verdict is open/clean/fixed; tests is pass/fail/skipped. skipped requires empty required_checks and complete skip_reason/skip_source. Missing mandatory conditions mean blocked, never clean/fixed.
+
+Every unresolved issue gets a complete task fence: stable-key, title, module, source-tasks, depends-on, input, output, acceptance, edges, paths, estimate, severity, jev. Import with `node "<docs>/_run/run.js" build_docs.py "<docs>" --batches` to generate repair tasks. Preserve original tasks, historical batches and earlier records; create a new round after repairs actually land. When dispatched through the bridge, batch wrap-up prepares a dedicated wrap-up worktree mirroring landed control state; wrap-up verification enforces a `--no-renames` path allowlist and byte-for-byte baseline parity on executable gate scripts (forbidding business-code edits or tampering with `_run/` scripts and root `AGENTS.md`/`CLAUDE.md`): only when dispatched automatically (`autoMode == true`) under full-auto presets (`auto_batch` / `auto_pipeline`) with verified read-only parity does `clean/fixed` with `tests: pass` auto-merge the record PR and continue up to `maxAutoCheckpoints`, or `open` with repair tasks auto-merge to import repairs at `sourceBatch - 0.5` priority back into implementation; manually triggered wrap-ups always require explicit human merge confirmation (and never launder tainted branches), while `tests: skipped`, `open` with zero repairs, or guardrail ceilings (`maxWrapupRounds` / `maxRepairsPerRound` / `maxWallHours`) halt cleanly with a structured takeover card.
+
+Before cleanup archive controls from the actual task documentation root to verified main. MAIN_DOCS is its actual documentation path:
+
+```text
+node "<docs>/_run/run.js" maintain_docs.py "<docs>" archive-control --task M1-T1 --destination "MAIN_DOCS" --transaction M1-T1-archive
+node "MAIN_DOCS/_run/run.js" maintain_docs.py "MAIN_DOCS" refresh-runtime --archive "MAIN_DOCS/_run/control-archive/M1-T1/M1-T1-archive.json" --transaction M1-T1-main-refresh
+```
+
+Retain heads, reviews, intentions, judgments and fact/transaction history. When sharing across checkouts, publish the independent archive under existing evidence-publication authority without rewriting the reviewed business head. Then return to verified main, release processes and confirm MERGED with zero open dependents. Task worktrees follow task lifetime; window worktrees follow the entire sequence. Preserve failed normal cleanup rather than force-deleting directories. workspace reads actual bindings/occupancy and stops when Git queries fail.
+
+## Data, tools and delivery
+
+Preserve authoritative sources, reviews, revisions, judgments, backfill, wrap-ups and GitHub facts individually. Merge by task/contract/record ID; contradictory keys return EVIDENCE_CONFLICT. Rebuild reader, dispatch JSON, index and snapshots from sources; never choose one side of the whole _run tree to resolve a conflict. When task binding files conflict in a merge or rebase, run `node "<docs>/_run/run.js" maintain_docs.py "<docs>" resolve-bindings`: each file takes the version of its task's branch, and other conflicts are left as they are; when the tools in the project cannot run because they are in conflict themselves, run the same command through `scripts/run.js` of the skill directory.
+
+Upgrade the full release manifest and migrate explicitly; formal execution accepts only current format. Track workflow and task-contract versions separately. Publish one version after relevant regressions and real behavior acceptance. Chinese source and English installed instructions preserve each proposition; scripts/tests match after LF normalization.

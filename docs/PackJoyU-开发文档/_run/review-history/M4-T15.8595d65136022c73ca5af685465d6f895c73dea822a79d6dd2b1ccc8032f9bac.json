@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "d30d7c69268b59b15e34e1110aed8257a6ea01fc391d64f77c306bf60d2eedcf",
+  "evidence": [
+    "移除Tawk接线并说明必要人工咨询（M4-T15）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 099cb3b3d2cd，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 security-headers.ts:7。"
+  ],
+  "recordId": "8595d65136022c73ca5af685465d6f895c73dea822a79d6dd2b1ccc8032f9bac",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M4-T15",
+  "verdict": "pass"
+}
