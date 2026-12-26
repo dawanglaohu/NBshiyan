@@ -365,6 +365,12 @@
 }
 
 @media (max-width: 767px) {
+  .stats-meta-bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: anywhere;
+  }
+
   .stats-filter-actions {
     margin-top: 0;
     width: 100%;
