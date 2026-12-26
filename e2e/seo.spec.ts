@@ -43,7 +43,7 @@ test.describe('SEO（#144 评论 6150724426）', () => {
   test('5b. 404 页有 12 个品类入口', async ({ page }) => {
     test.fixme(true, '前端 [locale]/not-found.tsx（#122 设计）尚未合并');
     await page.goto('/en/does-not-exist');
-    await expect(page.getByRole('main').getByRole('link', { name: /Get a quote/i })).toBeVisible();
+    await expect(page.getByRole('main').getByRole('link', { name: /Chat with us/i })).toBeVisible();
   });
 
   test('6. sitemap 200，所有地址 200，每条带 hreflang alternates', async ({ request }) => {

@@ -79,8 +79,8 @@ test('#350 About 文案键：en / ru 两边完全一致且非空；没有任何�
   assert.equal(en.About.imagesTitle, 'Our factory');
   assert.equal(ru.About.imagesTitle, 'Наше производство');
   assert.equal(ru.About.home.eyebrow, 'Наше производство');
-  // CTA 按钮用 Nav.quote：RU 必须是 «Запросить расчёт»
-  assert.equal(ru.Nav.quote, 'Запросить расчёт');
+  // CTA 按钮用 Nav.quote，直接进入聊天
+  assert.equal(ru.Nav.quote, 'Написать в чат');
   assert.equal(ru.Nav.about, 'О компании');
   assert.match(read('../src/app/[locale]/about/page.tsx'), /cta=\{nav\('quote'\)\}/);
 });

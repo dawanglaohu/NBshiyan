@@ -96,6 +96,7 @@ type ChatContainerProps = {
   entryButtonRef: RefObject<HTMLButtonElement | null>;
   draftRef?: RefObject<ChatDraft | null>;
   productName?: string;
+  quoteProducts?: string;
   onInquiryFallback?: () => void;
   inline?: boolean;
   visible?: boolean;
@@ -170,6 +171,7 @@ export default function ChatContainer({
   entryButtonRef,
   draftRef,
   productName,
+  quoteProducts,
   onInquiryFallback,
   inline = false,
   visible = true,
@@ -209,6 +211,7 @@ export default function ChatContainer({
   sessionPhaseRef.current = sessionPhase;
   const visibleRef = useRef(visible);
   visibleRef.current = visible;
+  const ignoredResumeId = useRef<string | null>(null);
   const resumeIdRef = useRef(resumeConversationId);
   resumeIdRef.current = resumeConversationId;
   const localeRef = useRef<ClientLocale>(locale);
@@ -509,7 +512,8 @@ export default function ChatContainer({
         commitThread((prev) => ({ ...prev, terminalReason: null }));
       }
 
-      const resumeId = options?.resetTerminal || threadRef.current.conversation ? null : resumeIdRef.current;
+      const resumeId = options?.resetTerminal || threadRef.current.conversation || resumeIdRef.current === ignoredResumeId.current
+        ? null : resumeIdRef.current;
       const result = await (resumeId
         ? fetchChatConversationUpdates(resumeId, 0, locale, { signal: controller.signal })
         : openChatSession(locale, { signal: controller.signal }));
@@ -528,6 +532,13 @@ export default function ChatContainer({
       }
 
       if ('conversation' in result.data) {
+        // A product link must never append to an unrelated conversation restored from this browser.
+        if (productSlug && result.data.conversation.productSlug !== productSlug) {
+          ignoredResumeId.current = resumeId;
+          sessionPhaseRef.current = 'idle';
+          setSessionPhase('idle');
+          return false;
+        }
         applyUpdatesRef.current(result.data.conversation.id, result.data);
       } else if (!result.data.available) {
         setSessionPhase('unavailable');
@@ -540,7 +551,7 @@ export default function ChatContainer({
       setSessionError(null);
       return true;
     },
-    [commitThread, locale, t],
+    [commitThread, locale, productSlug, t],
   );
 
   useEffect(() => {
@@ -1104,7 +1115,7 @@ export default function ChatContainer({
       role="region"
       aria-labelledby={titleId}
       data-testid="chat-panel"
-      data-live-chat={deferSession || undefined}
+      data-live-chat
       data-conversation-id={conversation?.id ?? ''}
       data-last-seq={lastSeq}
       data-status={terminalReason ?? sessionPhase}
@@ -1112,12 +1123,12 @@ export default function ChatContainer({
       <header className="pj-chat-header">
         <div className="pj-chat-header-title-group">
           <h2 id={titleId} className="pj-chat-title">
-            {t(deferSession ? 'liveTitle' : 'panelTitle')}
+            {t('liveTitle')}
             {productName && <> · {productName}</>}
           </h2>
           {sessionPhase === 'ready' && terminalReason === null && (
             <span className="pj-chat-badge" data-testid="chat-availability-status">
-              {t(deferSession ? 'liveStatus' : 'offlineMessage')}
+              {t('liveStatus')}
             </span>
           )}
         </div>
@@ -1159,7 +1170,7 @@ export default function ChatContainer({
 
         {(sessionPhase === 'ready' || sessionPhase === 'idle') && terminalReason === null && (
           <p className="pj-chat-note" data-testid="chat-offline-note">
-            {t(deferSession ? 'liveNote' : 'offlineNote')}
+            {t('liveNote')}
           </p>
         )}
 
@@ -1299,8 +1310,17 @@ export default function ChatContainer({
         </div>
       )}
 
+      {quoteProducts && !conversation && (
+        <button type="button" className="pj-chat-quote" disabled={composerDisabled || submitting || !!pendingRetry}
+          onClick={() => {
+            setBodyText((text) => text ? text + '\n' + quoteProducts : quoteProducts);
+            bodyInputRef.current?.focus();
+          }}>
+          {t('addProducts', { products: quoteProducts })}
+        </button>
+      )}
       <Composer
-        sendOnEnter={deferSession}
+        sendOnEnter
         showEmailField={conversation === null}
         email={email}
         bodyText={bodyText}

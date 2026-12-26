@@ -72,7 +72,7 @@ export default function ProductChatEntry({ available, slug, name, open, onOpenCh
           draftRef={draftRef}
           onThreadChange={setThread}
           onClose={() => onOpenChange(null)}
-          onInquiryFallback={() => router.push({ pathname: PUBLIC_ROUTES.contact.path, query: { product: slug } })}
+          onInquiryFallback={() => router.push(PUBLIC_ROUTES.contact.path + '?product=' + encodeURIComponent(slug) + '&email=1#contact-email')}
           entryButtonRef={buttonRef}
         />,
         document.body,

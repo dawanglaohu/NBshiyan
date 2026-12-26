@@ -5,7 +5,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import type { ChatSummaryPageDTO, ChatSummaryQuery } from '@/lib/contracts/chat';
 import { createChatPoller, type ChatPoller } from '@/lib/client/chat-poller';
 import { fetchAdminChatInbox } from '@/lib/client/chat';
-import { ADMIN_ROUTES } from '@/lib/navigation/routes';
+import { ADMIN_ROUTES, INQUIRY_INBOX } from '@/lib/navigation/routes';
 
 type InboxFilters = Pick<ChatSummaryQuery, 'status' | 'unreadOnly'>;
 type InboxSelection = { filters: InboxFilters; cursors: string[] };
@@ -101,9 +101,9 @@ export function OperatorInboxLink({ active }: { active: boolean }) {
   const { allowed, unread } = useOperatorInbox();
   if (!allowed) return null;
   return (
-    <Link href={ADMIN_ROUTES.chat.path} prefetch={false} data-testid={ADMIN_ROUTES.chat.entryId}
-      aria-current={active ? 'page' : undefined} lang="en">
-      Human conversations
+    <Link href={INQUIRY_INBOX} prefetch={false} data-testid={ADMIN_ROUTES.chat.entryId}
+      aria-current={active ? 'page' : undefined}>
+      在线客服
       {unread !== null && unread > 0 && <span className="count operator-chat-nav-count" data-testid="admin-chat-unread"
         aria-label={unreadMessageLabel(unread)}>{unread}</span>}
     </Link>
@@ -158,10 +158,10 @@ export default function InboxContainer({ selectedId }: { selectedId?: string }) 
             <ul className="operator-chat-list">
               {page.items.map((item) => (
                 <li key={item.id}>
-                  <Link href={ADMIN_ROUTES.chat.path + '/' + encodeURIComponent(item.id)} prefetch={false}
+                  <Link href={INQUIRY_INBOX + '?conversation=' + encodeURIComponent(item.id)} prefetch={false}
                     data-testid={'chat-thread-link-' + item.id} aria-current={item.id === selectedId ? 'page' : undefined}>
                     <span className="operator-chat-identity">
-                      <strong>{item.email ?? item.productSlug ?? item.sourcePath ?? 'Visitor'}</strong>
+                      <strong>{item.email ?? item.productSlug ?? 'Visitor · ' + item.id.slice(-6)}</strong>
                       <span>{item.id}</span>
                     </span>
                     <span>{item.status === 'OPEN' ? 'Open' : 'Closed'}</span>

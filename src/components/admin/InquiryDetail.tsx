@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import { INQUIRY_HISTORY } from '@/lib/navigation/routes';
 import { useEffect, useRef, useState } from 'react';
 import { adminApi, REVIEW_THRESHOLD, SOURCE_LABEL, STATUS_LABEL, type AdminUser, type InquiryDetail, type InquiryStatus } from '@/lib/admin/api';
 import InquiryNotFound from './InquiryNotFound';
@@ -82,7 +83,7 @@ export default function InquiryDetailView({ id, role }: { id: string; role?: str
   if (inq === undefined) {
     return <div className="inq-state" data-testid="inq-state-scope">
       {err
-        ? <p ref={errRef} tabIndex={-1} className="muted" role="alert">{errorText(err)} <Link href="/admin/inquiries">返回列表</Link></p>
+        ? <p ref={errRef} tabIndex={-1} className="muted" role="alert">{errorText(err)} <Link href={INQUIRY_HISTORY}>返回列表</Link></p>
         : <p className="muted">加载中…</p>}
     </div>;
   }
@@ -104,7 +105,7 @@ export default function InquiryDetailView({ id, role }: { id: string; role?: str
 
   return (
     <div className="inq-detail" data-testid="inq-detail-scope">
-      <div className="adm-crumb"><Link href="/admin/inquiries">询盘</Link> / {inq.ref}</div>
+      <div className="adm-crumb"><Link href={INQUIRY_HISTORY}>询盘</Link> / {inq.ref}</div>
       <div className="adm-hd">
         <h1>{anon ? `询盘 ${inq.ref}` : c.company ?? c.name}</h1>
         <StatusBadge status={inq.status} />

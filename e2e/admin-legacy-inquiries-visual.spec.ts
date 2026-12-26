@@ -75,6 +75,7 @@ async function contextFor(browser: Browser, state: SessionState, testInfo: TestI
 async function createSyntheticInquiry(page: Page, tag: string, site: EdgeTestSite): Promise<string> {
   await page.context().setExtraHTTPHeaders(trustedEdgeHeaders(site));
   await page.goto(`${BASE}/en/contact`);
+  await page.getByTestId('contact-email-toggle').click();
   await page.getByRole('button', { name: 'Next' }).click();
   await page.getByRole('button', { name: 'Next' }).click();
   await page.getByLabel(/^Name/).fill(`QA ${tag}`);
@@ -363,7 +364,7 @@ test.describe('M3-T21 询盘/邮件视觉迁移（ADMIN 整组一次登录）', 
         mutations.push({ method: r.method(), path: u.pathname, body: r.postData() ?? '' });
       }
     });
-    await page.goto(`${BASE}/admin/inquiries`);
+    await page.goto(`${BASE}/admin/inquiries?view=history`);
     // display:contents wrapper 用真实子节点判定 ready，不对零 bbox 的 wrapper 用 toBeVisible。
     await expect(page.locator('.inq-list > h1')).toBeVisible();
     await expect(page.locator('.inq-list > .adm-card')).toBeVisible();
@@ -458,7 +459,7 @@ test.describe('M3-T21 询盘/邮件视觉迁移（ADMIN 整组一次登录）', 
     // 不含表格数据行、用户姓名、邮箱正文；select 折叠时只显示静态「全部」文案。
     // 断言通过后才截；失败由 afterEach 留诊断、不写假路径，不改 DOM 内容来遮。
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto(`${BASE}/admin/inquiries`);
+    await page.goto(`${BASE}/admin/inquiries?view=history`);
     const filters = page.locator('.inq-list .adm-filters');
     await expect(filters).toBeVisible();
     const pngPath = testInfo.outputPath(`inquiry-visual-${Date.now()}.png`);
@@ -490,7 +491,7 @@ test.describe('M3-T21 询盘/邮件视觉迁移（ADMIN 整组一次登录）', 
       page = await viewCtx.newPage();
       // 先挂响应等待再导航：列表首帧数据未返回时测密度会把「加载中…」判成布局缺陷。
       const listWait = listResponseWaiter(page);
-      await page.goto(`${BASE}/admin/inquiries`);
+      await page.goto(`${BASE}/admin/inquiries?view=history`);
       await expect(page.locator('.inq-list > .adm-card')).toBeVisible();
       const listResp = await listWait;
       await assertListReady(page, listResp);
@@ -588,7 +589,7 @@ test.describe('M3-T21 询盘/邮件视觉迁移（ADMIN 整组一次登录）', 
   test('density_probe 负控：把 fill 破坏后验收函数必须明确失败（不是只判字段存在）', async () => {
     test.setTimeout(90_000);
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto(`${BASE}/admin/inquiries`);
+    await page.goto(`${BASE}/admin/inquiries?view=history`);
     await expect(page.locator('.inq-list > .adm-card')).toBeVisible();
     const good = await density(page, { type: 'work', density: 7, main: '.adm-main', gutter: 16, gap: 16, pad: 16 });
     expect(() => assertDesktopDensity(good, '正常')).not.toThrow();
@@ -698,7 +699,7 @@ test.describe('M3-T21 询盘/邮件视觉迁移（ADMIN 整组一次登录）', 
       document.addEventListener('DOMContentLoaded', check, { once: true });
       check();
     });
-    await page.goto(`${BASE}/admin/inquiries`);
+    await page.goto(`${BASE}/admin/inquiries?view=history`);
     await expect(page.locator('.inq-list > .adm-card')).toBeVisible();
     const loadingRowSeen = await page.evaluate(() => (window as unknown as { __m3t21LoadingSeen?: boolean }).__m3t21LoadingSeen === true);
     r.loadingRowSeen = loadingRowSeen;
@@ -788,7 +789,7 @@ test.describe('M3-T21 询盘/邮件视觉迁移（ADMIN 整组一次登录）', 
       // SALES 本人可见列表：列表页 200、.inq-list 渲染、本人 scope 的 GET 成功（不造数据）。
       stage('sales-own-list');
       const salesPage = await salesCtx.newPage();
-      const listResp = await salesPage.goto(`${BASE}/admin/inquiries`);
+      const listResp = await salesPage.goto(`${BASE}/admin/inquiries?view=history`);
       expect(listResp, 'SALES 本人列表页须有真实响应').not.toBeNull();
       expect(listResp!.status(), 'SALES 列表页须 200').toBe(200);
       await expect(salesPage.locator('.inq-list > .adm-card')).toBeVisible();
@@ -846,7 +847,7 @@ test.describe('M3-T21 询盘/邮件视觉迁移（ADMIN 整组一次登录）', 
     const tag = `m3t21-err-${Date.now()}`;
     const ref = await createSyntheticInquiry(page, tag, 'admin-legacy:error-400');
     // createSyntheticInquiry 结束时仍在 /en/contact 成功页：先真实进入后台列表再操作。
-    await page.goto(`${BASE}/admin/inquiries`);
+    await page.goto(`${BASE}/admin/inquiries?view=history`);
     await expect(page.locator('.inq-list > .adm-card')).toBeVisible();
     await expect(page.locator('.inq-list > h1')).toBeVisible();
 

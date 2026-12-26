@@ -206,7 +206,7 @@ test('M4-T6 footer login, persisted inbox paging, unseen sequence and revocation
   const synced = watchThread(operator, id, 0);
   const readFirst = readPOST(operator, id);
   await operator.getByTestId('chat-thread-link-' + id).click();
-  await expect(operator).toHaveURL('/admin/chat/' + id);
+  await expect(operator).toHaveURL('/admin/inquiries?conversation=' + id);
   const thread = AdminChatSyncDTOSchema.parse(await readResponseJson(await synced, operator.context()));
   expect(thread.messages[0].bodyText).toBe(body);
   await expect(operator.getByText(body, { exact: true })).toBeVisible();
@@ -294,7 +294,7 @@ test('M4-T6 mobile drawer and sticky header cannot acknowledge occluded bodies',
   }, { times: 1 });
   try {
     await operator.getByTestId('chat-thread-link-' + id).tap();
-    await expect(operator).toHaveURL('/admin/chat/' + id);
+    await expect(operator).toHaveURL('/admin/inquiries?conversation=' + id);
     await fetched;
     await menu.tap();
     await expect(shell).toHaveAttribute('data-nav', 'open');

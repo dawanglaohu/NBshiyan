@@ -97,13 +97,20 @@ section.block h2{font-size:var(--fs-h2);margin:0 0 24px}
 .wizard .iq-product-context{border:2px solid var(--pj-border);border-radius:var(--pj-radius);background:var(--pj-bg);color:var(--pj-fg);padding:12px 16px}
 .wizard .iq-product-context-name{margin:0;font-size:16px;line-height:24px;font-weight:600}
 .wizard .iq-product-context-specs{margin:0;padding-left:20px;font-size:14px;line-height:20px;color:var(--ink-2)}
-.contact-intro{max-width:640px;color:var(--ink-2)}
-.contact-surface{max-width:1240px;margin-left:0;margin-right:auto;padding:48px 20px 96px}
-.contact-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,400px);grid-template-areas:"quote chat";gap:24px;align-items:start}
-.contact-body>*{min-width:0}
-.contact-form{grid-area:quote}
-.contact-rail{grid-area:chat}
-@media (max-width:767px){.contact-body{grid-template-columns:minmax(0,1fr);grid-template-areas:"chat" "quote";gap:24px}}
+.contact-surface{max-width:1240px;padding:36px 20px 80px}
+.contact-body{max-width:800px;margin-inline:auto}
+.contact-body h1{font-size:var(--fs-h2);line-height:1.15;margin:0 0 12px;text-wrap:balance}
+.contact-intro{margin:0 0 20px;color:var(--ink-2)}
+.contact-form{margin-top:16px;scroll-margin-top:calc(var(--header-h) + 16px)}
+.contact-form summary{padding:12px 0;min-height:44px;cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.contact-form summary:focus-visible{outline:2px solid var(--pj-accent);outline-offset:2px}
+.contact-form[open] summary{margin-bottom:8px}
+@media (max-width:767px){
+  .contact-surface{padding:20px 16px calc(88px + var(--consent-h,0px))}
+  .contact-body h1{font-size:24px}
+  .contact-intro{font-size:14px;line-height:1.45;margin-bottom:14px}
+  .contact-form summary{padding-inline-end:62px}
+}
 /* #307 成功卡片滚进可视区时不被吸顶页头挡住（手机端页头不吸顶） */
 /* 滚动落点 = 吸顶导航实际高度（全局 --header-h，实测 73px）+ 16px；
    ≤767px 导航不吸顶（position:static），只留 16px */

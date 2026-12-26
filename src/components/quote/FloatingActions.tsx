@@ -15,7 +15,7 @@ export default function FloatingActions() {
   // 收起规则只在 ≤767px 生效。桌面端没有折叠，expanded 初始为 false，不能据此把按钮标成 inert。
   const [narrow, setNarrow] = useState(false);
   const fabRef = useRef<HTMLDivElement>(null);
-  // #116 询价流程（/contact 里的 InquiryWizard）中手机端隐藏悬浮按钮组，避免挡住选项
+  // 联系页已有聊天入口，手机上隐藏附加按钮组，给聊天和邮件表单留出空间。
   const inQuote = usePathname() === '/contact';
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 767px)');

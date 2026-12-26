@@ -535,14 +535,15 @@ test.describe('M4-T5 visitor first-party chat composer & UX boundaries', () => {
       expect(panelBox).not.toBeNull();
 
       if (!vp.isMobile) {
-        expect(Math.abs(panelBox!.width - 400)).toBeLessThanOrEqual(1);
-        const wizardAction = page.locator('.contact-form button:visible').first();
+        expect(Math.abs(panelBox!.width - 800)).toBeLessThanOrEqual(1);
+        const wizardAction = page.getByTestId('contact-email-toggle');
         const entryAfterBox = await entryBtn.boundingBox();
         const wizardBox = await wizardAction.boundingBox();
         expect(rectsOverlap(panelBox!, entryAfterBox!)).toBe(false);
-        if (wizardBox) expect(rectsOverlap(panelBox!, wizardBox)).toBe(false);
+        expect(wizardBox).not.toBeNull();
+        expect(rectsOverlap(panelBox!, wizardBox!)).toBe(false);
       } else {
-        expect(Math.abs(panelBox!.width - (vp.width - 40))).toBeLessThanOrEqual(1);
+        expect(Math.abs(panelBox!.width - (vp.width - 32))).toBeLessThanOrEqual(1);
         expect(panelBox!.height).toBeLessThanOrEqual(vp.height - 32);
 
         for (const testId of ['chat-close', 'chat-email', 'chat-message', 'chat-send']) {

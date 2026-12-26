@@ -1,12 +1,12 @@
 'use client';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { adminApi, usingMock } from '@/lib/admin/api';
 import AdminSessionActivity, { reportAdminActivity } from '@/components/admin/auth/AdminSessionActivity';
 import { getAccount } from '@/lib/client/account';
 import type { AccountDTO } from '@/lib/contracts/account';
-import { ADMIN_ROUTES } from '@/lib/navigation/routes';
+import { ADMIN_ROUTES, INQUIRY_HISTORY, INQUIRY_INBOX, isInquiryHistory } from '@/lib/navigation/routes';
 import { OperatorInboxLink, OperatorInboxProvider } from './chat/InboxContainer';
 import { signOut } from 'next-auth/react';
 import UnassignedNav from './mail/UnassignedNav';
@@ -17,7 +17,6 @@ import { DRAWER_FOCUSABLE, DRAWER_MQ, drawerKeyAction } from '@/lib/admin/drawer
 
 // adminOnly：只给 ADMIN 显示（#350 站点设置：SALES / EDITOR 侧栏看不到；直接打开由服务端拦截）
 const NAV: { href: string; label: string; ready?: boolean; adminOnly?: boolean; testId?: string; prefetch?: boolean }[] = [
-  { href: '/admin/inquiries', label: '询盘', ready: true },
   { href: '/admin/samples', label: '样品申请' }, { href: '/admin/models/new', label: '3D 模型', ready: true },
   { href: '/admin/specs', label: '产品规格', ready: true }, { href: '/admin/content', label: '内容' },
   { href: ADMIN_ROUTES.stats.path, label: '数据看板', ready: true, testId: ADMIN_ROUTES.stats.entryId, prefetch: false },
@@ -28,6 +27,8 @@ const NAV: { href: string; label: string; ready?: boolean; adminOnly?: boolean; 
 /** role：layout 从服务端会话读出；只用于决定是否显示仅 ADMIN 的入口，权限仍由服务端页面 / 接口判断 */
 export default function AdminShell({ children, role }: { children: React.ReactNode; role?: string }) {
   const path = usePathname();
+  const search = useSearchParams();
+  const historyActive = path.startsWith(INQUIRY_INBOX + '/') || (path === INQUIRY_INBOX && isInquiryHistory(search));
   const [newCount, setNewCount] = useState<number>();
   const [account, setAccount] = useState<AccountDTO | null>(null);
   // 401 / 撤销后立即清本账号内容，并取消在途的账号读取（E-03、E-70）。
@@ -54,7 +55,6 @@ export default function AdminShell({ children, role }: { children: React.ReactNo
     setAccountCleared(true);
   }, []);
   const seenPath = useRef<string | null>(null);
-  useEffect(() => { adminApi.listInquiries({ status: 'NEW', pageSize: 1 }).then((d) => setNewCount(d.total)).catch(() => {}); }, [path]);
   // 只在真实操作时续期：路由变化、指针、按键、提交。第一次渲染、定时器、焦点和可见性变化都不上报。
   useEffect(() => {
     if (seenPath.current === null) {
@@ -94,7 +94,7 @@ export default function AdminShell({ children, role }: { children: React.ReactNo
     return () => mq.removeEventListener('change', sync);
   }, []);
   const close = useCallback((restore = true) => { setOpen(false); if (restore) toggleRef.current?.focus(); }, []);
-  useEffect(() => { setOpen(false); }, [path]);
+  useEffect(() => { setOpen(false); }, [path, search]);
   useEffect(() => {
     if (!open) return;
     navRef.current?.querySelector<HTMLElement>(DRAWER_FOCUSABLE)?.focus();
@@ -115,9 +115,19 @@ export default function AdminShell({ children, role }: { children: React.ReactNo
   const chatPath = ADMIN_ROUTES.chat.path;
   const currentRole = account?.role ?? role;
   const chatEnabled = !accountCleared && (currentRole === 'ADMIN' || currentRole === 'SALES');
+  const chatActive = path === chatPath || path.startsWith(chatPath + '/') || (path === INQUIRY_INBOX && !historyActive);
+
+  useEffect(() => {
+    if (!chatEnabled) return;
+    let live = true;
+    adminApi.listInquiries({ status: 'NEW', pageSize: 1 })
+      .then((data) => { if (live) setNewCount(data.total); })
+      .catch(() => {});
+    return () => { live = false; };
+  }, [path, historyActive, chatEnabled]);
 
   return (
-    <OperatorInboxProvider enabled={chatEnabled} showPage={path === chatPath || path.startsWith(chatPath + '/')}>
+    <OperatorInboxProvider enabled={chatEnabled} showPage={chatActive}>
     <MailGateContext.Provider value={mailGate}>
     <div className="adm" data-nav={open ? 'open' : 'closed'} data-mail={mailGate.state}>
       <AdminSessionActivity onUnauthorized={onUnauthorized} />
@@ -131,12 +141,17 @@ export default function AdminShell({ children, role }: { children: React.ReactNo
       <nav ref={navRef} id="adm-nav" className="adm-side" aria-label="后台导航" onKeyDown={onKey} inert={hidden || undefined}>
         <div className="brand">Pack<i>Joy</i>U<small>Admin</small></div>
         {mobile && <button type="button" className="adm-nav-close" aria-label="关闭导航菜单" onClick={() => close()}><span aria-hidden="true">✕</span></button>}
+        <OperatorInboxLink active={chatActive} />
+        {chatEnabled && (
+          <Link href={INQUIRY_HISTORY} prefetch={false} aria-current={historyActive ? 'page' : undefined}>
+            历史询盘{newCount ? <span className="count" aria-label={newCount + ' 条新询盘'}>{newCount}</span> : null}
+          </Link>
+        )}
         {NAV.filter((n) => !n.adminOnly || role === 'ADMIN').map((n) => n.ready
           ? <Link key={n.href} href={n.href} data-testid={n.testId} prefetch={n.prefetch} aria-current={path.startsWith(n.href) ? 'page' : undefined}>
-              {n.label}{n.href === '/admin/inquiries' && newCount ? <span className="count" aria-label={`${newCount} 条新询盘`}>{newCount}</span> : null}
+              {n.label}
             </Link>
           : <a key={n.href} className="soon" role="link" aria-disabled="true" title="待开发">{n.label}</a>)}
-        <OperatorInboxLink active={path === chatPath || path.startsWith(chatPath + '/')} />
         {UNASSIGNED_MAIL_LIVE && mailEnabled && mailGate.state !== 'off' && role === 'ADMIN' && <UnassignedNav active={path.startsWith('/admin/mail')} />}
         {/* 账号区：角色与账号数据来自 GET /api/admin/account（服务端会话），不由客户端推断。 */}
         <div className="adm-account" data-testid="admin-account">

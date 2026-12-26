@@ -304,7 +304,7 @@ test.describe('standalone 主冒烟', () => {
     await expect.poll(() => hits.some((h) => h.method === 'POST' && h.path === '/api/rum' && h.status === 204), { timeout: 20_000 }).toBe(true);
 
     await loginSmokeAdmin(page);
-    await page.goto('/admin/inquiries');
+    await page.goto('/admin/inquiries?view=history');
     await expect(page.getByRole('heading', { level: 1, name: /询盘管理/ })).toBeVisible();
     await expect.poll(() => hits.some((h) => h.method === 'GET' && h.path === '/api/admin/inquiries' && h.status === 200), { timeout: 20_000 }).toBe(true);
     await shot(page, testInfo, '02-admin-inquiries.png');

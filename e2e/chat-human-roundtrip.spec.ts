@@ -144,8 +144,12 @@ async function visitorReceipt(visitor: Page, response: Response) {
 
 async function openInbox(page: Page) {
   if (page.viewportSize()?.width === 390) await page.locator('.adm-menu').tap();
-  await page.getByRole('link', { name: /Human conversations/ }).click();
-  await expect(page).toHaveURL('/admin/chat');
+  const entry = page.getByRole('link', { name: /在线客服/ });
+  await expect(entry).toHaveAttribute('href', '/admin/inquiries');
+  await entry.click();
+  await expect(page).toHaveURL('/admin/inquiries');
+  await expect(page.getByTestId('inq-list-scope')).toHaveCount(0);
+  await expect(page.getByTestId('operator-chat-send')).toHaveCount(0);
 }
 
 async function openThread(page: Page, id: string) {
@@ -154,6 +158,7 @@ async function openThread(page: Page, id: string) {
     page.getByTestId('chat-thread-link-' + id).click(),
   ]);
   expect(response.status()).toBe(200);
+  await expect(page).toHaveURL('/admin/inquiries?conversation=' + id);
   return AdminChatSyncDTOSchema.parse(await readResponseJson(response, page.context()));
 }
 
@@ -300,6 +305,9 @@ for (const [index, viewport] of VIEWPORTS.entries()) {
         await visitor.getByTestId('chat-close').click();
         await expect(visitorPanel).toBeHidden();
       }
+      await editor.fill('Line one');
+      await editor.press('Shift+Enter');
+      await expect(editor).toHaveValue('Line one\n');
       await Promise.all(operators.map((page, i) => page.getByLabel('Reply message', { exact: true }).fill(replies[i])));
       await editor.scrollIntoViewIfNeeded();
       await capture(admin, folder, '02-operator-reply-draft');
@@ -307,7 +315,7 @@ for (const [index, viewport] of VIEWPORTS.entries()) {
         const button = page.getByTestId('operator-chat-send');
         const [response] = await Promise.all([
           waitResponse(page, 'POST', INBOX_API + '/' + id + '/messages'),
-          mobile ? button.tap() : button.click(),
+          page === admin ? editor.press('Enter') : mobile ? button.tap() : button.click(),
         ]);
         expect([200, 201]).toContain(response.status());
         return ChatMessageRequestSchema.parse(response.request().postDataJSON());
@@ -403,6 +411,17 @@ for (const [index, viewport] of VIEWPORTS.entries()) {
       await expect(visitor.getByTestId('chat-terminal-banner')).toBeVisible();
       await expect(visitor.getByTestId('chat-send')).toBeDisabled();
       await capture(visitor, folder, '05-visitor-closed');
+      if (mobile) await admin.locator('.adm-menu').tap();
+      await admin.getByRole('link', { name: /历史询盘/ }).click();
+      await expect(admin).toHaveURL('/admin/inquiries?view=history');
+      const history = admin.getByTestId('inq-list-scope');
+      await expect(history).toBeVisible();
+      await expect(admin.getByTestId('operator-chat-send')).toHaveCount(0);
+      await history.getByRole('searchbox').fill('sample-carton');
+      await history.getByRole('button', { name: '搜索', exact: true }).click();
+      await history.getByRole('button', { name: '清除筛选' }).click();
+      await expect(admin).toHaveURL('/admin/inquiries?view=history');
+      await expect(history).toBeVisible();
       expect(await db.chatMessage.count({ where: { conversationId: id } })).toBe(3);
       expect(await db.chatConversation.findUnique({ where: { id }, select: { status: true, version: true } }))
         .toEqual({ status: 'CLOSED', version: fromOperator.conversation.version + 1 });

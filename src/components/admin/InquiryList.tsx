@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import { INQUIRY_HISTORY } from '@/lib/navigation/routes';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { adminApi, REVIEW_THRESHOLD, STATUS_LABEL, type AdminUser, type InquiryQuery, type InquiryStatus, type InquirySummary, type Page } from '@/lib/admin/api';
@@ -42,9 +43,10 @@ export default function InquiryList() {
   }, [key]);
   const set = (patch: Record<string, string | undefined>) => {
     const n = new URLSearchParams(sp);
+    n.set('view', 'history');
     for (const [k, v] of Object.entries(patch)) { if (v) n.set(k, v); else n.delete(k); }
     if (!('page' in patch)) n.delete('page');
-    router.replace(`/admin/inquiries${n.size ? `?${n}` : ''}`);
+    router.replace('/admin/inquiries?' + n.toString());
   };
   const row = (r: InquirySummary) => {
     const cls = ['row', needsReview(r) ? 'review' : r.status === 'NEW' && !r.assignee ? 'unassigned' : ''].join(' ').trim();
@@ -83,7 +85,7 @@ export default function InquiryList() {
         </select>
         <button className="adm-btn" type="submit">搜索</button>
         <label className="muted"><input type="checkbox" checked={includeAnon} onChange={(e) => set({ anon: e.target.checked ? '1' : undefined, page: query.page && query.page > 1 ? String(query.page) : undefined })} /> 含已匿名化</label>
-        {sp.size > 0 && <button className="adm-btn" type="button" onClick={() => { setQ(''); router.replace('/admin/inquiries'); }}>清除筛选</button>}
+        {sp.size > (sp.has('view') ? 1 : 0) && <button className="adm-btn" type="button" onClick={() => { setQ(''); router.replace(INQUIRY_HISTORY); }}>清除筛选</button>}
       </form>
       <div className="adm-card">
         <table className="adm-inq-table">

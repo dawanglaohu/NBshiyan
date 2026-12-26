@@ -102,6 +102,8 @@ test('EN: card inquire-product carries the same product/spec into the wizard and
 
   await first.getByTestId('inquire-product').click();
   await expect(page).toHaveURL(new RegExp(`/en/contact\\?product=${card.slug}$`));
+  await expect(page.getByTestId('chat-message')).toBeEditable();
+  await page.getByTestId('contact-email-toggle').click();
   await expect(page.getByTestId('inquiry-product-context')).toContainText(card.name);
   const shownSpecs = (await page.getByTestId('inquiry-product-specs').locator('li').allTextContents()).map(norm);
   expect(shownSpecs).toEqual(card.specs.slice(0, 3));
@@ -140,6 +142,8 @@ test('RU 390: card entry preselects the same product/spec and submits a real Inq
   expect(inquiryPosts).toBe(0);
   await first.getByTestId('inquire-product').click();
   await expect(page).toHaveURL(new RegExp(`/ru/contact\\?product=${card.slug}$`));
+  await expect(page.getByTestId('chat-message')).toBeEditable();
+  await page.getByTestId('contact-email-toggle').click();
   await expect(page.getByTestId('inquiry-product-context')).toContainText(card.name);
   const shownSpecs = (await page.getByTestId('inquiry-product-specs').locator('li').allTextContents()).map(norm);
   expect(shownSpecs).toEqual(card.specs.slice(0, 3));
@@ -182,6 +186,8 @@ test('EN 390: card name/spec and inquiry entry stay visible and submit a real In
   expect(inquiryPosts).toBe(0);
   await first.getByTestId('inquire-product').click();
   await expect(page).toHaveURL(new RegExp(`/en/contact\\?product=${card.slug}$`));
+  await expect(page.getByTestId('chat-message')).toBeEditable();
+  await page.getByTestId('contact-email-toggle').click();
   await expect(page.getByTestId('inquiry-product-context')).toContainText(card.name);
   const shownSpecs = (await page.getByTestId('inquiry-product-specs').locator('li').allTextContents()).map(norm);
   expect(shownSpecs).toEqual(card.specs.slice(0, 3));
@@ -221,6 +227,8 @@ test('API: non-catalog WIZARD is 400 and from=quote keeps CART prefill', async (
   await page.goto('/en');
   await page.evaluate(() => localStorage.setItem('pj-quote-v1', JSON.stringify([{ slug: 'gift-boxes' }])));
   await page.goto('/en/contact?from=quote&product=color-boxes');
+  await expect(page.getByTestId('chat-message')).toBeEditable();
+  await page.getByTestId('contact-email-toggle').click();
   await expect(page.getByRole('checkbox', { name: 'Gift Boxes' })).toBeChecked();
   await expect(page.getByRole('checkbox', { name: 'Color Boxes' })).not.toBeChecked();
 });
@@ -298,6 +306,8 @@ test('catalog: gift-boxes card keeps its category key; published READY and desig
     expect(await page.locator(`[data-testid="inquire-product"][data-slug="${publishedSlug}"]`).count()).toBe(0);
     await entry.click();
     await expect(page).toHaveURL(/\/en\/contact\?product=gift-boxes$/);
+  await expect(page.getByTestId('chat-message')).toBeEditable();
+  await page.getByTestId('contact-email-toggle').click();
     await expect(page.getByTestId('inquiry-product-context')).toContainText('Gift Boxes');
   } catch (error) {
     failure = error;
@@ -330,6 +340,8 @@ test('invalid product with an old CART leaves the wizard empty instead of substi
   await dismissConsent(page);
   await page.evaluate(() => localStorage.setItem('pj-quote-v1', JSON.stringify([{ slug: 'gift-boxes' }])));
   await page.goto('/en/contact?product=not-a-catalog-product');
+  await expect(page.getByTestId('chat-message')).toBeEditable();
+  await page.getByTestId('contact-email-toggle').click();
   await expect(page.getByRole('button', { name: /Quote list \(1\)/ })).toBeVisible();
   await expect(page.getByRole('checkbox', { name: 'Gift Boxes' })).not.toBeChecked();
   await expect(page.getByRole('checkbox', { name: 'Corrugated Boxes' })).not.toBeChecked();

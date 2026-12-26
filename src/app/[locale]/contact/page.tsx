@@ -12,24 +12,28 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageMetadata({ locale, path: '/contact', title: t('metaTitle'), description: t('metaDescription'), ogSlug: 'contact', ogAlt: t('ogImageAlt') });
 }
 
-export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function ContactPage({ params, searchParams }: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ product?: string; from?: string; email?: string }>;
+}) {
   const { locale } = await params;
   setRequestLocale(locale);
   await connection();
   const { chatAvailable } = getServerConfig();
+  const { product, from, email } = await searchParams;
+  const fromQuote = from === 'quote';
   const t = await getTranslations('Contact');
-  // 11-UI:217：询盘主体为操作面——左对齐表单 + 320px 联系方式旁栏，窄屏顺序堆叠（不采用居中窄卡外壳）。
   return (
     <main className="container contact-surface">
-      <h1 style={{ fontSize: 'var(--fs-h2)', marginTop: 0 }}>{t('title')}</h1>
-      <p className="contact-intro">{t('intro')}</p>
       <div className="contact-body">
-        <aside className="contact-rail">
-          <ContactChatEntry available={chatAvailable} />
-        </aside>
-        <div className="contact-form">
+        <h1>{t('title')}</h1>
+        {chatAvailable && <p className="contact-intro">{t('intro')}</p>}
+        <ContactChatEntry available={chatAvailable} fromQuote={fromQuote}
+          product={typeof product === 'string' ? product : undefined} />
+        <details className="contact-form" id="contact-email" open={!chatAvailable || email === '1'}>
+          <summary data-testid="contact-email-toggle">{t('emailForm')}</summary>
           <InquiryWizard />
-        </div>
+        </details>
       </div>
     </main>
   );

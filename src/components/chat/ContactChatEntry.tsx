@@ -3,10 +3,9 @@
 import '@/app/[locale]/contact/contact-chat.css';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { Button } from '@/components/ui/Button';
 import { useQuote } from '@/components/quote/QuoteProvider';
 import { usePathname, useRouter } from '@/i18n/navigation';
-import { CHAT_PANEL_OPENED_EVENT, resolveChatProductSlug, sanitizeChatSourcePath } from '@/lib/client/chat';
+import { CHAT_PANEL_OPENED_EVENT, isPublishedProductSlug, resolveChatProductSlug, sanitizeChatSourcePath } from '@/lib/client/chat';
 import { IdSchema } from '@/lib/contracts/common';
 import { PUBLIC_ROUTES } from '@/lib/navigation/routes';
 import ChatContainer, { type PersistedChatThreadState } from './ChatContainer';
@@ -32,12 +31,40 @@ export function FloatingChatEntry() {
   return pathname !== PUBLIC_ROUTES.contact.path && available ? <ContactChatEntry available floating /> : null;
 }
 
-export default function ContactChatEntry({ available, floating = false }: { available: boolean; floating?: boolean }) {
+type ContactChatProps = {
+  available: boolean;
+  floating?: boolean;
+  product?: string;
+  fromQuote?: boolean;
+};
+
+export default function ContactChatEntry({ product, fromQuote, ...props }: ContactChatProps) {
+  const { items, loaded } = useQuote();
+  const names = useTranslations('Products.names');
+  if (fromQuote && !loaded) return null;
+  const slugs = items.map((item) => item.slug);
+  const search = fromQuote ? '?from=quote' : product ? '?product=' + encodeURIComponent(product) : '';
+  const productSlug = resolveChatProductSlug(search, slugs);
+  const productName = productSlug && names.has(productSlug) ? names(productSlug) : undefined;
+  const quoteProducts = fromQuote && slugs.length > 1
+    ? slugs.filter(isPublishedProductSlug).map((slug) => names.has(slug) ? names(slug) : slug)
+    : [];
+
+  return <ContactChat key={search} {...props} productSlug={productSlug} productName={productName}
+    quoteProducts={quoteProducts.join(', ')} />;
+}
+
+function ContactChat({ available, floating = false, productSlug, productName, quoteProducts }: {
+  available: boolean;
+  floating?: boolean;
+  productSlug?: string;
+  productName?: string;
+  quoteProducts: string;
+}) {
   const t = useTranslations('Chat');
   const locale = useLocale() === 'ru' ? 'ru' : 'en';
   const pathname = usePathname();
   const router = useRouter();
-  const { items } = useQuote();
   const panelId = useId();
   const returnFocusRef = useRef<HTMLButtonElement | null>(null);
   const storedIdRef = useRef<string | null>(null);
@@ -45,7 +72,6 @@ export default function ContactChatEntry({ available, floating = false }: { avai
   const [open, setOpen] = useState(!floating);
   const [focusRequest, setFocusRequest] = useState(0);
   const [resumeId, setResumeId] = useState<string | null>(null);
-  const [productSlug, setProductSlug] = useState<string | undefined>();
   const [unread, setUnread] = useState(false);
 
   useEffect(() => {
@@ -58,10 +84,6 @@ export default function ContactChatEntry({ available, floating = false }: { avai
       }
     } catch { /* The current page still works if browser storage is blocked. */ }
   }, [available]);
-
-  useEffect(() => {
-    setProductSlug(resolveChatProductSlug(window.location.search, items.map((item) => item.slug)));
-  }, [items, pathname]);
 
   const onThreadChange = useCallback((thread: PersistedChatThreadState | null) => {
     const id = thread?.conversation.id ?? null;
@@ -97,15 +119,9 @@ export default function ContactChatEntry({ available, floating = false }: { avai
 
   return (
     <div className={floating ? undefined : 'pj-contact-chat'}>
-      {!floating && (
-        <Button type="button" context="public" variant="secondary" id="contact-human-chat"
-          ref={returnFocusRef} data-testid="contact-human-chat" aria-controls={panelId} aria-expanded={open}
-          onClick={(event) => openChat(event.currentTarget)}>
-          {t('entryButton')}
-        </Button>
-      )}
       <button type="button" id="floating-human-contact" className="pj-chat-launcher"
-        aria-label={t(!open && unread ? 'launcherUnread' : 'launcherLabel')}
+        ref={returnFocusRef} data-testid={!floating ? 'contact-human-chat' : undefined}
+        aria-label={t(!open && unread ? 'launcherUnread' : !floating && open ? 'entryButton' : 'launcherLabel')}
         aria-controls={open || focusRequest > 0 || resumeId ? panelId : undefined} aria-expanded={open}
         onClick={(event) => openChat(event.currentTarget)}>
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -115,11 +131,11 @@ export default function ContactChatEntry({ available, floating = false }: { avai
         {!open && unread && <span className="pj-chat-unread-dot" data-testid="chat-launcher-unread" />}
       </button>
       {(!floating || open || focusRequest > 0 || resumeId) && (
-        <ChatContainer panelId={panelId} locale={locale} productSlug={productSlug}
+        <ChatContainer panelId={panelId} locale={locale} productSlug={productSlug} productName={productName} quoteProducts={quoteProducts}
           sourcePath={sanitizeChatSourcePath(locale, pathname)} persistedThread={null}
           onThreadChange={onThreadChange} onClose={close} entryButtonRef={returnFocusRef}
           inline={!floating} visible={open} deferSession focusRequest={focusRequest} resumeConversationId={resumeId}
-          onInquiryFallback={floating ? () => router.push(PUBLIC_ROUTES.contact.path) : undefined}
+          onInquiryFallback={floating ? () => router.push('/contact?email=1#contact-email') : undefined}
         />
       )}
     </div>

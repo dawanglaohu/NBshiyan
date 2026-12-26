@@ -273,6 +273,9 @@ for (const { locale, width, height, touch, size } of cases) {
       if (touch) await inquiry.tap();
       else await inquiry.click();
       await expect(page).toHaveURL(new RegExp('/' + locale + '/contact\\?product=' + SLUG + '$'));
+      await expect(page.getByTestId('chat-message')).toBeEditable();
+      await expect(page.getByTestId('chat-panel')).toContainText(name);
+      await page.getByTestId('contact-email-toggle').click();
       const context = page.getByTestId('inquiry-product-context');
       await expect(context.getByText(name, { exact: true })).toBeVisible();
       await expect(context.locator('li')).toHaveCount(3);

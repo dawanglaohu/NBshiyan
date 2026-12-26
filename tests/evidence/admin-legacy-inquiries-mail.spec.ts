@@ -86,6 +86,7 @@ async function account(req: APIRequestContext) {
 
 async function createInquiry(page: Page): Promise<{ id: string; ref: string }> {
   await page.goto(`${BASE}/en/contact`);
+  await page.getByTestId('contact-email-toggle').click();
   await page.getByRole('button', { name: 'Next' }).click();
   await page.getByRole('button', { name: 'Next' }).click();
   await page.getByLabel(/^Name/).fill('Synthetic Mail Evidence');

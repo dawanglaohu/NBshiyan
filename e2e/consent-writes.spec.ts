@@ -71,6 +71,7 @@ for (const button of ['Save choices', 'Reject all', 'Accept all'] as const) {
     await page.setViewportSize({ width: 1440, height: 900 });
     await seedLegacyChat(page, SEED_ANALYTICS, `twk_uuid_${button.replace(/\s+/g, '_')}`, SEED_TS);
     await page.goto('/en/contact');
+  await page.getByTestId('contact-email-toggle').click();
     await expect(page.locator('.iq-step')).toContainText('Step 1 of 3');
     await page.locator('form.wizard').getByRole('button', { name: 'Next' }).click();
     await expect(page.locator('.iq-step')).toContainText('Step 2 of 3');

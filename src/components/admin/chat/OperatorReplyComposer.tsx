@@ -92,6 +92,11 @@ export default function OperatorReplyComposer({ id, disabled, onSaved, onFailure
         readOnly={sending}
         aria-invalid={Boolean(fieldError)}
         aria-describedby={`${inputId}-field ${inputId}-feedback`}
+        onKeyDown={(event) => {
+          if (event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing) return;
+          event.preventDefault();
+          if (!event.repeat && !disabled && !sending && !waiting) event.currentTarget.form?.requestSubmit();
+        }}
         onChange={(event) => {
           setBodyText(event.target.value);
           setFieldError('');

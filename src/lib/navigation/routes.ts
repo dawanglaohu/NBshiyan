@@ -12,6 +12,17 @@ export const PUBLIC_ROUTES = {
 export type PublicRouteId = keyof typeof PUBLIC_ROUTES;
 
 /** Admin routes registered by this layer; display hint only, never authorization. */
+export const INQUIRY_INBOX = '/admin/inquiries';
+export const INQUIRY_HISTORY = INQUIRY_INBOX + '?view=history';
+
+const INQUIRY_FILTERS = ['status', 'q', 'from', 'to', 'product', 'assignee', 'page', 'anon'];
+
+/** Preserve bookmarks for the previous filtered list, even without an explicit history tab. */
+export function isInquiryHistory(query: Pick<URLSearchParams, 'has' | 'get'>) {
+  return query.get('view') === 'history' ||
+    (!query.has('conversation') && INQUIRY_FILTERS.some((field) => query.has(field)));
+}
+
 export const ADMIN_ROUTES = {
   account: {
     id: 'admin-account',

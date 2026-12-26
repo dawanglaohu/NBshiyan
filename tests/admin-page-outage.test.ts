@@ -147,7 +147,7 @@ before(async () => {
     { href: '/admin/account/devices', render: devices },
     { href: '/admin/chat', render: () => inbox() },
     { href: '/admin/chat/abc', render: () => thread({ params: Promise.resolve({ id: 'abc' }) }) },
-    { href: '/admin/inquiries', render: () => inquiries() },
+    { href: '/admin/inquiries', render: () => inquiries({ searchParams: Promise.resolve({}) }) },
     { href: '/admin/inquiries/abc', render: () => inquiryId({ params: Promise.resolve({ id: 'abc' }) }) },
     { href: '/admin/mail/unassigned', render: () => mail() },
     { href: '/admin/models/new', render: () => models() },

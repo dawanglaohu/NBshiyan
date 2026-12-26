@@ -1,6 +1,14 @@
 # 后端接口文档（初稿）
 
-前端在接口完成前可按此结构写模拟数据。除 logo 上传外，所有公开提交接口都要求 Cloudflare Turnstile token，并按 IP 限流。
+询盘表单提交使用 Cloudflare Turnstile 验证和 IP 限流。人工聊天使用第一方会话和独立的限流规则。
+
+## 在线咨询
+
+访客从联系页或悬浮窗发起会话。首次主动联系时调用 POST /api/chat/session，发送首条消息调用 POST /api/chat/conversations。消息正文必填，邮箱可选，单个产品使用已发布的 productSlug。服务端以必要 cookie 鉴权。
+
+在 /api/chat/conversations/[id] 和 /api/admin/chat/conversations/[id] 两个路径下，GET 按 afterSeq 增量读取，POST messages 追加消息，POST read 确认实际可见的连续消息。运营端从 GET /api/admin/chat/conversations 获取列表，只有 ADMIN 和 SALES 能读写。PATCH 关闭时校验 expectedVersion。重试沿用原 clientMessageId 和正文。
+
+后台页面 /admin/inquiries?conversation=[id] 选择聊天。历史询盘列表使用 /admin/inquiries?view=history，详情沿用 /admin/inquiries/[id]。邮件报价继续使用下方接口。字段和错误码见 [接口约定](PackJoyU-开发文档/02-设计/10-接口约定.md)。
 
 ## 公开接口
 

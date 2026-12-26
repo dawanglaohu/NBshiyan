@@ -61,6 +61,10 @@ async function submitInquiry(page: Page, card: Locator, locale: View['locale']) 
     page.waitForURL('/' + locale + '/contact?product=' + SLUG, { waitUntil: 'commit', timeout: 30_000 }),
     act(page, card.getByTestId('inquire-product')),
   ]);
+  if (await page.getByTestId('chat-panel').count()) {
+    await expect(page.getByTestId('chat-message')).toBeEditable();
+    await page.getByTestId('contact-email-toggle').click();
+  }
   await expect(page.getByTestId('inquiry-product-context')).toBeVisible();
   const next = page.locator('.iq-actions button[type="submit"]');
   await act(page, next);
@@ -128,10 +132,10 @@ async function login(page: Page, db: PrismaClient, role: Role) {
 async function openInbox(page: Page, id: string) {
   if (page.viewportSize()?.width === 390) await page.locator('.adm-menu').tap();
   const [response] = await Promise.all([
-    waitFor(page, 'GET', INBOX_API), page.getByRole('link', { name: /Human conversations/ }).click(),
+    waitFor(page, 'GET', INBOX_API), page.getByRole('link', { name: /在线客服/ }).click(),
   ]);
   expect(response.status()).toBe(200);
-  await expect(page).toHaveURL('/admin/chat');
+  await expect(page).toHaveURL('/admin/inquiries');
   const inbox = ChatSummaryPageDTOSchema.parse(await readResponseJson(response, page.context()));
   expect(inbox.items.filter((item) => item.id === id)).toEqual([expect.objectContaining({ productSlug: SLUG })]);
   const row = page.getByTestId('chat-thread-link-' + id);

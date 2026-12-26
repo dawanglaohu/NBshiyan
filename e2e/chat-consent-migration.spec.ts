@@ -27,6 +27,9 @@ for (const viewport of VIEWPORTS) {
     await page.goto('/en/contact');
     await expect(page.getByRole('region', { name: 'Live chat' })).toBeVisible();
     await expect(page.getByTestId('chat-message')).toBeEditable();
+    await expect(page.locator('.iq-step')).toBeHidden();
+    await page.getByTestId('contact-email-toggle').click();
+    await expect(page.locator('.iq-step')).toBeVisible();
     await expect(page.locator('.iq-step')).toContainText('Step 1 of 3');
 
     const watched = [...external.urls, ...app];

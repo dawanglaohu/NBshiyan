@@ -86,6 +86,8 @@ export default function InquiryWizard() {
   const [emailJumpTick, setEmailJumpTick] = useState(0);
   useEffect(() => {
     const onJump = () => {
+      const disclosure = stepRef.current?.closest('details');
+      if (disclosure) disclosure.open = true;
       emailJump.current = true;
       setStep(2);
       setEmailJumpTick((n) => n + 1);

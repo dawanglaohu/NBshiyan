@@ -11,7 +11,10 @@ async function checkContact(page: Page, widths: number[]) {
       const panel = page.getByRole('region', { name: title, exact: true });
       await expect(panel).toBeVisible();
       await expect(panel.getByTestId('chat-message')).toBeEditable();
-      await expect(page.locator('#contact-chat-switch, #inquiry-email-entry')).toHaveCount(0);
+      await expect(page.getByTestId('chat-panel')).toHaveCount(1);
+      await expect(page.getByTestId('contact-email-toggle')).toBeVisible();
+      await expect(page.locator('form.wizard')).toBeHidden();
+      await expect(panel.getByTestId('chat-message')).toBeInViewport();
       await expect(page.getByTestId('contact-human-chat')).toHaveAttribute('aria-expanded', 'true');
       if (width < 768) {
         const banner = page.getByRole('region', { name: consentName, exact: true });
@@ -19,7 +22,7 @@ async function checkContact(page: Page, widths: number[]) {
         const menuButton = page.locator('header.site .menu-btn');
         await expect(banner).toBeVisible();
         const [chat, quote, bubble, consentBox, menu] = await Promise.all([
-          panel.boundingBox(), page.locator('.contact-form').boundingBox(),
+          panel.boundingBox(), page.getByTestId('contact-email-toggle').boundingBox(),
           launcher.boundingBox(), banner.boundingBox(), menuButton.boundingBox(),
         ]);
         expect(chat!.y + chat!.height).toBeLessThan(quote!.y);
@@ -41,7 +44,7 @@ test('Contact defaults to live chat in English and Russian on desktop', async ({
 
 test.describe('Touch viewports', () => {
   test.use({ isMobile: true, hasTouch: true });
-  test('Contact shows chat above quote and keeps top menu and chat launcher clear', async ({ page }) => {
+  test('Contact opens chat before the optional email form and keeps the mobile menu clear', async ({ page }) => {
     await checkContact(page, [320, 390]);
   });
 });

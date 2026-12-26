@@ -212,7 +212,7 @@ test('changing reduced motion while the film plays keeps the current slide', asy
 });
 
 test('both overlay links navigate to the localized destinations', async ({page}) => {
-  for (const [label, target] of [['Get a quote', '/en/contact'], ['Explore products in 3D', '/en/products']]) {
+  for (const [label, target] of [['Chat with us', '/en/contact'], ['Explore products in 3D', '/en/products']]) {
     await openHome(page);
     await hero(page).getByRole('link', {name: label, exact:true}).click();
     await expect(page).toHaveURL(new RegExp(target+'$'));
