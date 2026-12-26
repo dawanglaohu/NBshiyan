@@ -224,8 +224,14 @@ test('API: non-catalog WIZARD is 400 and from=quote keeps CART prefill', async (
   expect(await db.inquiryItem.count({ where: { productSlug: 'not-a-catalog-product' } })).toBe(before);
 
   // from=quote 仍按原 CART 清单预填；同 URL 的 product 参数不得覆盖。
-  await page.goto('/en');
-  await page.evaluate(() => localStorage.setItem('pj-quote-v1', JSON.stringify([{ slug: 'gift-boxes' }])));
+  await page.goto('/en/products');
+  await dismissConsent(page);
+  const addGift = page.locator('#gift-boxes').getByRole('button', { name: 'Add to quote', exact: true });
+  await expect(addGift).toBeVisible();
+  // Merely opening a page must not commit an empty list over a newer browser value.
+  expect(await page.evaluate(() => localStorage.getItem('pj-quote-v1'))).toBeNull();
+  await addGift.click();
+  await expect(page.getByRole('button', { name: 'Quote list (1)', exact: true })).toBeVisible();
   await page.goto('/en/contact?from=quote&product=color-boxes');
   await expect(page.getByTestId('chat-panel')).toBeHidden();
   await expect(page.locator('form.wizard')).toBeVisible();

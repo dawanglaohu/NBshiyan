@@ -19,20 +19,24 @@ const QuoteCtx = createContext<Ctx | null>(null);
 
 export function QuoteProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<QuoteItem[]>([]);
-  const [loaded, setLoaded] = useState(false);
   const [open, setOpen] = useState(false);
   const [notice, setNotice] = useState('');
   const t = useTranslations('Quote');
-  const itemsRef = useRef(items); itemsRef.current = items;
+  const itemsRef = useRef(items);
   const noticeTimer = useRef<number | undefined>(undefined);
-  // 询价清单存在 localStorage，刷新和换页都保留
+  // 页面初始化只读取，避免把旧快照写回并覆盖另一个页面刚保存的产品。
   useEffect(() => {
-    try { setItems(parseQuoteItems(localStorage.getItem(KEY))); } catch {}
-    setLoaded(true);
+    try {
+      const saved = parseQuoteItems(localStorage.getItem(KEY));
+      itemsRef.current = saved;
+      setItems(saved);
+    } catch {}
   }, []);
-  useEffect(() => {
-    if (loaded) try { localStorage.setItem(KEY, JSON.stringify(items)); } catch {}
-  }, [items, loaded]);
+  const save = useCallback((next: QuoteItem[]) => {
+    itemsRef.current = next;
+    setItems(next);
+    try { localStorage.setItem(KEY, JSON.stringify(next)); } catch {}
+  }, []);
   const add = useCallback((slug: string) => {
     const r = addQuoteItem(itemsRef.current, slug);
     if (r.status === 'full') {
@@ -41,11 +45,11 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
       window.clearTimeout(noticeTimer.current); noticeTimer.current = window.setTimeout(() => setNotice(''), 6000);
       return false;
     }
-    if (r.status === 'added') { itemsRef.current = r.items; setItems(r.items); }
+    if (r.status === 'added') save(r.items);
     return true;
-  }, [t]);
-  const remove = useCallback((slug: string) => setItems((p) => p.filter((i) => i.slug !== slug)), []);
-  const clear = useCallback(() => setItems([]), []);
+  }, [save, t]);
+  const remove = useCallback((slug: string) => save(itemsRef.current.filter((i) => i.slug !== slug)), [save]);
+  const clear = useCallback(() => save([]), [save]);
   const full = items.length >= QUOTE_MAX_ITEMS;
   const value = useMemo(() => ({ items, add, full, remove, clear, open, setOpen }), [items, add, full, remove, clear, open]);
   return (
