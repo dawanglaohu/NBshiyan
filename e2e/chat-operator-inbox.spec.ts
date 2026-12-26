@@ -76,7 +76,7 @@ async function submitConsultation(page: Page, bodyText: string) {
   await openHome(page);
   await page.locator('.hero').getByRole('button', { name: 'Chat with us' }).click();
   await expect(page).toHaveURL('/en');
-  await page.getByLabel('Message').fill(bodyText);
+  await page.getByRole('textbox', { name: 'Message', exact: true }).fill(bodyText);
   const posted = page.waitForResponse((response) =>
     new URL(response.url()).pathname === VISITOR_API && response.request().method() === 'POST');
   await page.getByTestId('chat-send').click();

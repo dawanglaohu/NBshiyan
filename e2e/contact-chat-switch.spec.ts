@@ -75,6 +75,20 @@ async function checkChat(page: Page, widths: number[]) {
 test('Chat opens in place from the hero, navigation, footer and contact form', async ({ page }) => {
   test.setTimeout(90_000);
   await checkChat(page, [1440, 768]);
+
+  // A saved multi-product quote opens a draft here, without moving to the quote form.
+  await page.evaluate(() => localStorage.setItem('pj-quote-v1', JSON.stringify([
+    { slug: 'gift-boxes' }, { slug: 'color-boxes' },
+  ])));
+  await page.goto('/en');
+  await page.getByRole('button', { name: 'Quote list (2)', exact: true }).click();
+  await openOnPage(page, page.getByRole('button', { name: 'Discuss in chat' }), 768);
+  await expect(page.getByRole('dialog', { name: 'Quote list' })).toBeHidden();
+  await page.getByRole('button', { name: /Add products to message/ }).click();
+  await expect(page.getByTestId('chat-message')).toHaveValue('Gift Boxes, Color Boxes');
+  await expect(page.getByTestId('chat-receipt')).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#floating-human-contact')).toBeFocused();
 });
 
 test.describe('Touch viewports', () => {

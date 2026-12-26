@@ -141,7 +141,7 @@ test.describe('M4-T5 consent-gated chat_start analytics producer', () => {
     });
 
     await page.getByLabel('Email (optional)').fill('lead@example.com');
-    await page.getByLabel('Message').fill('Need 5000 color boxes with foil print');
+    await page.getByRole('textbox', { name: 'Message', exact: true }).fill('Need 5000 color boxes with foil print');
     await page.getByTestId('chat-send').click();
     await expect(page.getByTestId('chat-receipt')).toContainText('Received, awaiting human handling', {
       timeout: 15_000,
@@ -162,7 +162,7 @@ test.describe('M4-T5 consent-gated chat_start analytics producer', () => {
 
     // Reply in same thread does NOT emit another chat_start
     const countBeforeReply = chatStarts.length;
-    await page.getByLabel('Message').fill('Second follow-up reply');
+    await page.getByRole('textbox', { name: 'Message', exact: true }).fill('Second follow-up reply');
     await page.getByTestId('chat-send').click();
     await expect(page.getByTestId('chat-message-item')).toHaveCount(2);
     await page.waitForTimeout(300);
@@ -201,7 +201,7 @@ test.describe('M4-T5 consent-gated chat_start analytics producer', () => {
 
     await page.getByTestId('contact-human-chat').click();
     await expect(page.getByTestId('chat-availability-status')).toHaveText('Chat available');
-    await page.getByLabel('Message').fill('Necessary inquiry while analytics declined');
+    await page.getByRole('textbox', { name: 'Message', exact: true }).fill('Necessary inquiry while analytics declined');
     await page.getByTestId('chat-send').click();
     await expect(page.getByTestId('chat-receipt')).toContainText('Received, awaiting human handling');
     expect(analyticsCalls).toEqual([]);
@@ -214,7 +214,7 @@ test.describe('M4-T5 consent-gated chat_start analytics producer', () => {
     await page.getByTestId('contact-human-chat').click();
     await expect(page.getByTestId('chat-availability-status')).toHaveText('Chat available');
     await page.getByTestId('chat-refresh').click();
-    await page.getByLabel('Message').fill('Reply after post-consent');
+    await page.getByRole('textbox', { name: 'Message', exact: true }).fill('Reply after post-consent');
     await page.getByTestId('chat-send').click();
     await expect(page.getByTestId('chat-message-item')).toHaveCount(2);
     await page.waitForTimeout(300);
@@ -251,7 +251,7 @@ test.describe('M4-T5 consent-gated chat_start analytics producer', () => {
       }
       await route.continue();
     });
-    await page.getByLabel('Message').fill('First attempt fails 400');
+    await page.getByRole('textbox', { name: 'Message', exact: true }).fill('First attempt fails 400');
     await page.getByTestId('chat-send').click();
     await expect(page.getByText('Bad body')).toBeVisible();
     await page.waitForTimeout(200);
@@ -259,7 +259,7 @@ test.describe('M4-T5 consent-gated chat_start analytics producer', () => {
 
     // Clean retry succeeds and emits chat_start WITHOUT forged productSlug or ?query
     await page.unroute('**/api/chat/conversations');
-    await page.getByLabel('Message').fill('Valid message with forged URL param stripped');
+    await page.getByRole('textbox', { name: 'Message', exact: true }).fill('Valid message with forged URL param stripped');
     await page.getByTestId('chat-send').click();
     await expect(page.getByTestId('chat-receipt')).toContainText('Received, awaiting human handling');
 
@@ -318,7 +318,7 @@ test.describe('M4-T5 consent-gated chat_start analytics producer', () => {
 
     const msgText = `R3 declined lost response [${marker}]`;
     await page.getByLabel('Email (optional)').fill('original@example.test');
-    await page.getByLabel('Message').fill(msgText);
+    await page.getByRole('textbox', { name: 'Message', exact: true }).fill(msgText);
     await page.getByTestId('chat-send').click();
     await expect(page.getByTestId('chat-send-error')).toBeVisible({ timeout: 20_000 });
     expect(capturedClientConvId).toBeTruthy();
@@ -428,7 +428,7 @@ test.describe('M4-T5 consent-gated chat_start analytics producer', () => {
       await route.continue();
     });
 
-    await page.getByLabel('Message').fill(`R3 consented lost response [${marker}]`);
+    await page.getByRole('textbox', { name: 'Message', exact: true }).fill(`R3 consented lost response [${marker}]`);
     await page.getByTestId('chat-send').click();
     await expect(page.getByTestId('chat-send-error')).toBeVisible({ timeout: 20_000 });
     expect(postedEvents.filter((e) => e.kind === 'chat_start')).toHaveLength(0);

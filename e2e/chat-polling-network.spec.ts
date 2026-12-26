@@ -133,7 +133,7 @@ test.describe('M4-T9 chat polling, offline retry, and revocation stop', () => {
     await expect(page.getByTestId('chat-availability-status')).toHaveText('Chat available');
 
     const marker = randomUUID().slice(0, 8);
-    await page.getByLabel('Message').fill(`Poll baseline [${marker}]`);
+    await page.getByRole('textbox', { name: 'Message', exact: true }).fill(`Poll baseline [${marker}]`);
     const createResPromise = page.waitForResponse(
       (res) => res.url().endsWith('/api/chat/conversations') && res.request().method() === 'POST',
     );
@@ -462,7 +462,7 @@ test.describe('M4-T9 chat polling, offline retry, and revocation stop', () => {
     await page.getByTestId('contact-human-chat').click();
     await expect(page.getByTestId('chat-availability-status')).toHaveText('Chat available');
 
-    await page.getByLabel('Message').fill(`Msg #1 [${marker}]`);
+    await page.getByRole('textbox', { name: 'Message', exact: true }).fill(`Msg #1 [${marker}]`);
     const cResPromise = page.waitForResponse(
       (res) => res.url().endsWith('/api/chat/conversations') && res.request().method() === 'POST',
     );
@@ -721,7 +721,7 @@ test.describe('M4-T9 chat polling, offline retry, and revocation stop', () => {
       }),
     ]);
 
-    await page.getByLabel('Message').fill(`Visitor seq18 [${marker}]`);
+    await page.getByRole('textbox', { name: 'Message', exact: true }).fill(`Visitor seq18 [${marker}]`);
     await page.getByTestId('chat-send').click();
     await expect(page.getByTestId('chat-receipt')).toHaveAttribute('data-seq', '18');
     await expect(page.getByTestId('chat-panel')).toHaveAttribute('data-last-seq', '16');
@@ -778,7 +778,7 @@ test.describe('M4-T9 chat polling, offline retry, and revocation stop', () => {
     await page.getByTestId('contact-human-chat').click();
     await expect(page.getByTestId('chat-availability-status')).toHaveText('Chat available');
 
-    const msgInput = page.getByLabel('Message');
+    const msgInput = page.getByRole('textbox', { name: 'Message', exact: true });
     const emailInput = page.getByLabel('Email (optional)');
     const firstDraft = `Truncated-first [${marker}]`;
     const firstEmail = `retry-${marker}@example.com`;
@@ -957,17 +957,17 @@ test.describe('M4-T9 chat polling, offline retry, and revocation stop', () => {
     const offlineMsg = `Unsaved offline draft [${marker}]`;
     const offlineMail = `offline-${marker}@example.com`;
     await page.getByLabel('Email (optional)').fill(offlineMail);
-    await page.getByLabel('Message').fill(offlineMsg);
+    await page.getByRole('textbox', { name: 'Message', exact: true }).fill(offlineMsg);
 
     await page.context().setOffline(true);
     await page.getByTestId('chat-send').click();
     await expect(page.getByTestId('chat-send-error')).toBeVisible({ timeout: 15_000 });
     await expect(page.getByTestId('chat-retry')).toBeVisible();
     await expect(page.getByTestId('chat-fallback-email')).toBeVisible();
-    await expect(page.getByLabel('Message')).toHaveValue(offlineMsg);
+    await expect(page.getByRole('textbox', { name: 'Message', exact: true })).toHaveValue(offlineMsg);
     await expect(page.getByLabel('Email (optional)')).toHaveValue(offlineMail);
     // Offline before saving keeps draft editable in memory
-    await expect(page.getByLabel('Message')).toBeEditable();
+    await expect(page.getByRole('textbox', { name: 'Message', exact: true })).toBeEditable();
 
     const storageDump = await page.evaluate(() => ({
       ls: JSON.stringify(localStorage),
@@ -984,7 +984,7 @@ test.describe('M4-T9 chat polling, offline retry, and revocation stop', () => {
     await page.context().setOffline(false);
     await page.reload();
     await page.getByTestId('contact-human-chat').click();
-    await expect(page.getByLabel('Message')).toHaveValue('');
+    await expect(page.getByRole('textbox', { name: 'Message', exact: true })).toHaveValue('');
     await expect(page.getByLabel('Email (optional)')).toHaveValue('');
   });
 
@@ -1001,7 +1001,7 @@ test.describe('M4-T9 chat polling, offline retry, and revocation stop', () => {
 
     const retainedEmail = `same-${marker}@example.com`;
     await page.getByLabel('Email (optional)').fill(retainedEmail);
-    await page.getByLabel('Message').fill(`C1 open message [${marker}]`);
+    await page.getByRole('textbox', { name: 'Message', exact: true }).fill(`C1 open message [${marker}]`);
     const c1Promise = page.waitForResponse(
       (res) => res.url().endsWith('/api/chat/conversations') && res.request().method() === 'POST',
     );
@@ -1017,7 +1017,7 @@ test.describe('M4-T9 chat polling, offline retry, and revocation stop', () => {
 
     // Create an unsent draft in the composer before visitor session expires
     const unsentDraft = `Keep my unsent draft [${marker}]`;
-    await page.getByLabel('Message').fill(unsentDraft);
+    await page.getByRole('textbox', { name: 'Message', exact: true }).fill(unsentDraft);
 
     // Expire & revoke visitor session in DB (7-day idle & 30-day hard ceiling / revokedAt)
     const getStatuses: number[] = [];
@@ -1042,7 +1042,7 @@ test.describe('M4-T9 chat polling, offline retry, and revocation stop', () => {
     await expect(page.getByTestId('chat-terminal-banner')).toBeVisible({ timeout: 10_000 });
     await expect(page.getByTestId('chat-start-new')).toHaveText('Start a new conversation');
     await expect(page.getByTestId('chat-send')).toBeDisabled();
-    await expect(page.getByLabel('Message')).toHaveValue(unsentDraft);
+    await expect(page.getByRole('textbox', { name: 'Message', exact: true })).toHaveValue(unsentDraft);
     expect(getStatuses).toEqual([401]);
 
     // Wait 3.5s -> zero further background polls after terminal stop
@@ -1071,7 +1071,7 @@ test.describe('M4-T9 chat polling, offline retry, and revocation stop', () => {
     await page.getByTestId('chat-start-new').click();
     await expect(page.getByTestId('chat-availability-status')).toHaveText('Chat available');
     await page.getByLabel('Email (optional)').fill(retainedEmail);
-    await page.getByLabel('Message').fill(`C2 fresh thread [${marker}]`);
+    await page.getByRole('textbox', { name: 'Message', exact: true }).fill(`C2 fresh thread [${marker}]`);
     await page.getByTestId('chat-send').click();
     await expect(page.getByTestId('chat-receipt')).toHaveAttribute('data-seq', '1');
     const c2Id = (await page.getByTestId('chat-panel').getAttribute('data-conversation-id'))!;
@@ -1238,7 +1238,7 @@ test.describe('M4-T9 chat polling, offline retry, and revocation stop', () => {
         await route.continue();
       });
 
-      await page.getByLabel('Message').fill(`Visual probe [${vp.width}]`);
+      await page.getByRole('textbox', { name: 'Message', exact: true }).fill(`Visual probe [${vp.width}]`);
       await page.getByTestId('chat-send').click();
 
       const retryBtn = page.getByTestId('chat-retry');

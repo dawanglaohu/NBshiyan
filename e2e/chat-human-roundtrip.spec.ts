@@ -67,13 +67,17 @@ async function home(page: Page) {
   await expect(banner).toBeHidden();
 }
 
-async function contact(page: Page) {
+async function contact(page: Page, folder?: string) {
   await home(page);
+  await expect(page.getByTestId('chat-panel')).toBeHidden();
+  await capture(page, folder, '00-home');
+  const initial = await page.evaluate(() => [window.history.length, window.scrollY]);
   if (page.viewportSize()?.width === 390) await page.locator('header.site .menu-btn').click();
   await page.locator('header.site').getByRole('button', { name: 'Chat with us', exact: true }).click();
   await expect(page).toHaveURL('/en');
   await expect(page.getByTestId('chat-panel')).toHaveCSS('position', 'fixed');
   await expect(page.getByTestId('chat-message')).toBeEditable();
+  expect(await page.evaluate(() => [window.history.length, window.scrollY])).toEqual(initial);
 }
 
 async function login(page: Page, role: Role) {
@@ -97,7 +101,10 @@ async function login(page: Page, role: Role) {
   await page.getByTestId('login-email').fill(email);
   await page.getByTestId('login-password').fill(PASSWORD);
   await page.getByTestId('login-totp').fill(authenticator.generate(RUN_AUTH_TOTP));
-  await page.getByTestId('login-submit').click();
+  await Promise.all([
+    page.waitForURL(/\/admin\/stats(?:\?.*)?$/, { waitUntil: 'domcontentloaded' }),
+    page.getByTestId('login-submit').click(),
+  ]);
   await expect(page.getByTestId('admin-account-role')).toHaveText(role);
   return id;
 }
@@ -110,9 +117,10 @@ function waitResponse(page: Page, method: string, pathname: string) {
   return page.waitForResponse((response) => matches(response.request(), method, pathname));
 }
 
-async function createThread(visitor: Page, bodyText: string) {
-  await contact(visitor);
+async function createThread(visitor: Page, bodyText: string, folder?: string) {
+  await contact(visitor, folder);
   await visitor.getByLabel('Message', { exact: true }).fill(bodyText);
+  await capture(visitor, folder, '00-open');
   const [response] = await Promise.all([
     waitResponse(visitor, 'POST', VISITOR_API), visitor.getByTestId('chat-message').press('Enter'),
   ]);
@@ -252,7 +260,7 @@ for (const [index, viewport] of VIEWPORTS.entries()) {
       }
     }
     try {
-      const received = await createThread(visitor, threadBody);
+      const received = await createThread(visitor, threadBody, folder);
       const id = received.conversationId;
       await capture(visitor, folder, '00-visitor-received');
       const replay = await visitor.request.post(VISITOR_API, { headers: { Origin: BASE }, data: received.requestBody });
