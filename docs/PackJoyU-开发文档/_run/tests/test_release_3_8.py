@@ -22,7 +22,7 @@ import time
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from test_maintenance import fixture, hc, SCRIPTS
+from test_maintenance import fixture, hc, SCRIPTS, release_sources
 from test_release_3_4 import RealGitConsoleFixture, _write_real_exe_shim
 import bridge
 import build_docs
@@ -228,10 +228,11 @@ class Release38ModelCatalogAndAcpTests(unittest.TestCase):
     def test_version_is_3_8_1_and_registered_and_bilingual_manual_synced(self):
         self.assertEqual(hc.VERSION, '3.11.3')
         self.assertIn('test_release_3_8.py', install_project.TESTS)
-        skill_root = SCRIPTS.parent
+        skill_root = release_sources()
         zh_manual = (skill_root / 'references/handoff-manual.md').read_text(encoding='utf-8')
         zh_stages = (skill_root / 'references/stages.md').read_text(encoding='utf-8')
-        for kw in ('antigravity', 'dsh', 'ACP', '🔄 刷新模型'):
+        refresh_label = 'Refresh Models' if zh_manual.startswith('# Dispatch and landing') else '🔄 刷新模型'
+        for kw in ('antigravity', 'dsh', 'ACP', refresh_label):
             self.assertIn(kw, zh_manual)
         for kw in ('antigravity', 'dsh', 'ACP'):
             self.assertIn(kw, zh_stages)

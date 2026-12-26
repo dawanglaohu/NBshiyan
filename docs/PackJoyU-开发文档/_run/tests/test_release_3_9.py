@@ -16,7 +16,7 @@ import unittest
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from test_maintenance import fixture, hc, SCRIPTS
+from test_maintenance import fixture, hc, SCRIPTS, release_sources
 from test_release_3_4 import (
     RealGitConsoleFixture,
     _http_req,
@@ -43,7 +43,7 @@ class M0HygieneAndElicitationTests(RealGitConsoleFixture):
         self.assertEqual(hc.VERSION, '3.11.3')
         self.assertIn('test_release_3_9.py', install_project.TESTS)
         self.assertIn('test_release_3_9_1.py', install_project.TESTS)
-        skill_root = SCRIPTS.parent
+        skill_root = release_sources()
         zh_manual = (skill_root / 'references/handoff-manual.md').read_text(encoding='utf-8')
         zh_stages = (skill_root / 'references/stages.md').read_text(encoding='utf-8')
         zh_hist = (skill_root / 'references/history.md').read_text(encoding='utf-8')

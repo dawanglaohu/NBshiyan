@@ -90,7 +90,7 @@ def parse_issue_tasks(text, name):
         if not paths or any(not path_valid(p) for p in paths):
             raise ValueError('%s/%s 的 paths 须为无通配符的仓库相对路径' % (name, tid))
         module = values['module']
-        if not re.fullmatch(r'M\d{1,2}', module):
+        if not re.fullmatch(r'M\d+', module):
             raise ValueError('%s/%s 的 module 须为 M<n>' % (name, tid))
         edges = split_list(values['edges'])
         if any(not re.fullmatch(r'E-\d{1,3}', e) for e in edges):

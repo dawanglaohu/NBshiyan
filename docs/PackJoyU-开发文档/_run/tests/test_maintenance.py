@@ -24,6 +24,18 @@ import maintain_docs as maintenance
 import review
 
 
+def release_sources():
+    """Find the complete matching skill package for checks of references outside the project runtime."""
+    if SCRIPTS.name == 'scripts':
+        return SCRIPTS.parent
+    for agent in ('.agents', '.codex', '.claude'):
+        root = Path.home() / agent / 'skills' / 'unattended-run'
+        skill = root / 'SKILL.md'
+        if skill.is_file() and ('version: "' + hc.VERSION + '"') in skill.read_text(encoding='utf-8-sig'):
+            return root
+    raise FileNotFoundError('unattended-run ' + hc.VERSION + ' release references are required')
+
+
 def legacy_fixture(base):
     doc = base / 'docs' / '契约回归'
     from skill_registry import load_catalog
