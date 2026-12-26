@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "a3d12d2c878fe6e8d44492fde34e3f130dcf1032a50bba8df87f393fe88b01a6",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:66 核对 M4-T14 在真实双端会话接通人工回复与关闭 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "e2e/chat-human-roundtrip.spec.ts:75 访客在首页原地打开小窗，客服沿用在线回复工作台。收起小窗后未展示的回复仍为未读，重开后可见。 验收路径见 e2e/chat-human-roundtrip.spec.ts。"
+  ],
+  "recordId": "a32c8bb8de6aa1eff6ce293e1229e65703c2c73ca93c685c58ad4849095580be",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M4-T14",
+  "verdict": "pass"
+}

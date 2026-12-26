@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "156935e6bfeacd3062e54f99415c6c7ffe9b9492d06ea86ed65f878221dac3c9",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:29 M3-T2 校验登录方式并原子核销当前验证器时间步。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "图谱/任务/M3-T2.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+    "_run/task-bindings/M3-T2.json 的仓库、分支和 PR #478 已核对合并记录。原契约复核 5ff90ac2a458 的证据保存在 review-history。"
+  ],
+  "recordId": "cb621e07d320d89a223c0f57d2bed439b45b1dcc56849e4aab7533d0f151405a",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M3-T2",
+  "verdict": "pass"
+}

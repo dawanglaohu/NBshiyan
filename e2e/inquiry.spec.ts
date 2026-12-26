@@ -2,7 +2,7 @@ import { test, expect } from './fixtures';
 
 async function toStep3(page: import('@playwright/test').Page, path = '/en/contact') {
   await page.goto(path);
-  await page.getByTestId('contact-email-toggle').click();
+  await expect(page.locator('form.wizard')).toBeVisible();
   await page.getByRole('button', { name: 'Next' }).click();
   await page.getByRole('button', { name: 'Next' }).click();
   await expect(page.getByLabel(/Name/)).toBeVisible();

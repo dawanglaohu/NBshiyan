@@ -128,13 +128,8 @@ test.describe('M4-T9 chat polling, offline retry, and revocation stop', () => {
     await banner.getByRole('button', { name: 'Reject all', exact: true }).click();
     await expect(banner).toBeHidden();
 
-    // Navigate from home visible entry control to /en/contact
-    const homeQuote = page.locator('.hero a[href*="/contact"]').first();
-    await expect(homeQuote).toBeVisible();
-    await homeQuote.click();
-    await expect(page).toHaveURL(/\/en\/contact(?:\?.*)?$/);
-
-    await page.getByTestId('contact-human-chat').click();
+    await page.locator('.hero').getByRole('button', { name: 'Chat with us' }).click();
+    await expect(page).toHaveURL('/en');
     await expect(page.getByTestId('chat-availability-status')).toHaveText('Chat available');
 
     const marker = randomUUID().slice(0, 8);

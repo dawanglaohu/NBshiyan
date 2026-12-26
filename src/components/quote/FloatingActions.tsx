@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
 import { useQuote } from './QuoteProvider';
-import { FloatingChatEntry } from '@/components/chat/ContactChatEntry';
+import { ChatButton } from '@/components/chat/ContactChatEntry';
 
 // 询价清单和回到顶部按钮在手机上收成一个菜单。
 export default function FloatingActions() {
@@ -62,7 +62,6 @@ export default function FloatingActions() {
           {expanded ? '×' : '☰'}{!expanded && items.length > 0 && <span className="badge">{items.length}</span>}
         </button>
       </div>
-      <div hidden={open}><FloatingChatEntry /></div>
       {open && (
         <>
           <div className="drawer-mask" onClick={() => setOpen(false)} />
@@ -85,7 +84,10 @@ export default function FloatingActions() {
             )}
             <footer>
               {items.length > 0 ? (
-                <Link className="btn" style={{ width: '100%' }} href="/contact?from=quote" onClick={() => setOpen(false)}>{q('continue')}</Link>
+                <ChatButton className="btn" fromQuote fallback="/contact?from=quote" onOpen={() => {
+                  setExpanded(false);
+                  setOpen(false);
+                }}>{q('continue')}</ChatButton>
               ) : (
                 <Link className="btn ghost" style={{ width: '100%' }} href="/products" onClick={() => setOpen(false)}>{q('browse')}</Link>
               )}

@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "05c9948f5a239c805370af77030505bb9c40042adffff3ed1e85d59d0e8a522e",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:75 核对 M5-T8 注册聚合作业并接通真实5分钟cron 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "图谱/任务/M5-T8.md 核对共享章节 17 更新。浮窗入口和测试路径有变，本任务定义、依赖和有效文件范围未变。"
+  ],
+  "recordId": "15508f9d924ec0cafbfb710c98afe1d9d321dfd73499e2860c24643fcf9bb42b",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M5-T8",
+  "verdict": "pass"
+}

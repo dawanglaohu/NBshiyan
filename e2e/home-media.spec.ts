@@ -211,13 +211,15 @@ test('changing reduced motion while the film plays keeps the current slide', asy
   await expectFilmPlaying(page);
 });
 
-test('both overlay links navigate to the localized destinations', async ({page}) => {
-  for (const [label, target] of [['Chat with us', '/en/contact'], ['Explore products in 3D', '/en/products']]) {
-    await openHome(page);
-    await hero(page).getByRole('link', {name: label, exact:true}).click();
-    await expect(page).toHaveURL(new RegExp(target+'$'));
-    await expect(page.locator('main h1')).toBeVisible();
-  }
+test('hero opens chat in place and the product link navigates to the catalog', async ({page}) => {
+  await openHome(page);
+  await hero(page).getByRole('button', { name: 'Chat with us', exact: true }).click();
+  await expect(page).toHaveURL('/en');
+  await expect(page.getByTestId('chat-message')).toBeEditable();
+  await page.getByTestId('chat-close').click();
+  await hero(page).getByRole('link', { name: 'Explore products in 3D', exact: true }).click();
+  await expect(page).toHaveURL('/en/products');
+  await expect(page.locator('main h1')).toBeVisible();
 });
 
 for (const viewport of [{width:1920,height:1080}, {width:1440,height:900}, {width:390,height:844}]) {

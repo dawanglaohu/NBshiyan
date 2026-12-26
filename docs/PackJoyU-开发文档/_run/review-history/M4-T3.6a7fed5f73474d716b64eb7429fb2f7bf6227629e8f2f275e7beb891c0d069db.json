@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "a1a87a99ead5a5df8fae4da0df243e72b672e7d0919db63ed47a329f42ff582d",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:55 核对 M4-T3 查询当前授权运营的收件箱及读状态 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "图谱/任务/M4-T3.md 核对共享章节 17 更新。浮窗入口和测试路径有变，本任务定义、依赖和有效文件范围未变。"
+  ],
+  "recordId": "6a7fed5f73474d716b64eb7429fb2f7bf6227629e8f2f275e7beb891c0d069db",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M4-T3",
+  "verdict": "pass"
+}

@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "ad01ed2d036af3f6099e9254c4cce2e4e2c2c7c854d94e35568a4c82a04860f9",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:68 M5-T1 建立JobState租约与代次仓储原语。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "图谱/任务/M5-T1.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+    "_run/task-bindings/M5-T1.json 的仓库、分支和 PR #404 已核对合并记录。原契约复核 3b2bee79376f 的证据保存在 review-history。"
+  ],
+  "recordId": "851d7d4c0a9c6c9ee97702445de7b5ab4ef14cb75f5b108619f467159fb75f6a",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M5-T1",
+  "verdict": "pass"
+}

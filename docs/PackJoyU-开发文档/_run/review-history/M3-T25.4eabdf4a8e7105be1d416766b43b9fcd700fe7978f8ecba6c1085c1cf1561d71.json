@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "f5fe778699cbc7eea4baa1615473656414f6c09bb985a69809af7e9252a58623",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:52 核对 M3-T25 统一既有站点设置和账号表完整视觉 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "图谱/任务/M3-T25.md 核对共享章节 07、11、12、17 更新。浮窗入口和测试路径有变，本任务定义、依赖和有效文件范围未变。"
+  ],
+  "recordId": "4eabdf4a8e7105be1d416766b43b9fcd700fe7978f8ecba6c1085c1cf1561d71",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M3-T25",
+  "verdict": "pass"
+}

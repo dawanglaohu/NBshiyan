@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "eefb83e87be6a5e2c20543d931067b38fd8056721a27be156b65c1311718ab32",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:27 核对 M2-T8 贯通产品咨询与人工收件回复 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "src/components/chat/ProductChatEntry.tsx:66 产品卡打开带产品信息的浮窗，原产品页路径用于消息来源与分析。 验收路径见 e2e/chat-start-analytics.spec.ts。"
+  ],
+  "recordId": "461c3ec83f2c01c5e25766799156352d94e0b9fb50651f679f5610ac57252fa0",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M2-T8",
+  "verdict": "pass"
+}

@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "e62a58ab4eeed07d02a2ecc468262cb5567a6155b79cef1d7eb2ac8363fd7d60",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:32 核对 M3-T5 接通受限重入绑定与最终一次确认 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "图谱/任务/M3-T5.md 核对共享章节 17 更新。浮窗入口和测试路径有变，本任务定义、依赖和有效文件范围未变。"
+  ],
+  "recordId": "2bcd319a06ad16ab3a90fcd743f992a809a7b84606e5c281168c3cb6da442901",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M3-T5",
+  "verdict": "pass"
+}

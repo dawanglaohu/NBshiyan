@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "c6bf9d65a9da54d2e4c978d7fe1d8b5cd6860899bf520725ad3c1d611dcfed27",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:64 核对 M4-T12 注册既有邮件队列真实POST调度 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "图谱/任务/M4-T12.md 核对共享章节 17 更新。浮窗入口和测试路径有变，本任务定义、依赖和有效文件范围未变。"
+  ],
+  "recordId": "c567d4d0f27378143a2bbe8aa5458ce9e1df836007f623c4f4b8a8084fab727c",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M4-T12",
+  "verdict": "pass"
+}

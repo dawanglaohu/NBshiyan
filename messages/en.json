@@ -6,6 +6,7 @@
     "ogImageAlt": "PackJoyU custom packaging: boxes, paper cups and printing"
   },
   "Nav": {
+    "emailQuote": "Email quote",
     "home": "Home",
     "products": "3D Products",
     "about": "About",
@@ -329,11 +330,10 @@
     "menu": "Quick actions"
   },
   "Contact": {
-    "metaTitle": "Chat with our packaging team | PackJoyU",
-    "metaDescription": "Chat directly with PackJoyU about packaging, quantities and pricing, or request a detailed quote by email.",
-    "title": "Talk to our packaging team",
-    "intro": "Ask about materials, quantities or pricing. Just type a message to start.",
-    "emailForm": "Request a detailed quote by email",
+    "metaTitle": "Request a packaging quote | PackJoyU",
+    "metaDescription": "Request a detailed packaging quote from PackJoyU by email.",
+    "title": "Request a quote",
+    "intro": "Share your packaging requirements and we’ll send a quote by email.",
     "ogImageAlt": "PackJoyU: Request a quote for custom packaging"
   },
   "Inquiry": {
@@ -479,7 +479,7 @@
     "about": "Custom paper packaging and printing — from sample to bulk order.",
     "categories": "Products",
     "contact": "Contact",
-    "contactText": "Tell us about your project — a packaging specialist will reply by email.",
+    "contactText": "Ask our packaging team about your project. You can also request a detailed quote by email.",
     "privacy": "Privacy policy",
     "adminLogin": "Administrator sign-in",
     "otherLang": "Русский",

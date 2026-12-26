@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "c62e1987593fe5c12e40c43f9758148bb4a56df49699d49b7f90ec500e7bfe59",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:77 M5-T10 呈现ADMIN时区表单与保存反馈。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "图谱/任务/M5-T10.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+    "_run/task-bindings/M5-T10.json 的仓库、分支和 PR #556 已核对合并记录。原契约复核 8c724d46c9bd 的证据保存在 review-history。"
+  ],
+  "recordId": "70474cbbb357ad0448096f92a18f2219f32332fabe89a24d1bc1db544ba2c25f",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M5-T10",
+  "verdict": "pass"
+}

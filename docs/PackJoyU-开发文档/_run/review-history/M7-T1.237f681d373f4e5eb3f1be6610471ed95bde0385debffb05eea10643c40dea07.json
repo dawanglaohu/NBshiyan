@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "7f5468a14728afbe98009f1a6797b009ae21c01c1f61ef0a63e69d095b4451d1",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:87 核对 M7-T1 终验公开媒体与3D访客路径 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "图谱/任务/M7-T1.md 核对共享章节 07、11、12、17 更新。浮窗入口和测试路径有变，本任务定义、依赖和有效文件范围未变。"
+  ],
+  "recordId": "237f681d373f4e5eb3f1be6610471ed95bde0385debffb05eea10643c40dea07",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M7-T1",
+  "verdict": "pass"
+}

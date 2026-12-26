@@ -74,9 +74,8 @@ async function openHome(page: Page) {
 
 async function submitConsultation(page: Page, bodyText: string) {
   await openHome(page);
-  await page.locator('.hero a[href*="/contact"]').first().click();
-  await expect(page).toHaveURL(/\/en\/contact(?:\?.*)?$/);
-  await page.getByTestId('contact-human-chat').click();
+  await page.locator('.hero').getByRole('button', { name: 'Chat with us' }).click();
+  await expect(page).toHaveURL('/en');
   await page.getByLabel('Message').fill(bodyText);
   const posted = page.waitForResponse((response) =>
     new URL(response.url()).pathname === VISITOR_API && response.request().method() === 'POST');

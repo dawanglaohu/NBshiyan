@@ -51,8 +51,8 @@
 }
 
 .recovery-codes {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
   gap: var(--pj-admin-block-gap);
   margin: 0;
   padding: 0;

@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "35d99013ebdb4db355cdae9b72a45c3e00c950a8b3afd09a424088c7b65f8644",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:18 核对 M1-T8 接通统一fetch取消与错误适配 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "图谱/任务/M1-T8.md 核对共享章节 17 更新。浮窗入口和测试路径有变，本任务定义、依赖和有效文件范围未变。"
+  ],
+  "recordId": "3e849ba04720daace1c1e3ea24a1b3005d3fe93e363ecf9b03dafe3619817016",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M1-T8",
+  "verdict": "pass"
+}

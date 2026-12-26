@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "aa9f13922e83fb8732fbb7c9a72f9e69656e70e9f018fba4318d2ea57e8b6a4c",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:12 核对 M1-T2 导出新增领域共享schema与DTO 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "图谱/任务/M1-T2.md 核对共享章节 17 更新。浮窗入口和测试路径有变，本任务定义、依赖和有效文件范围未变。"
+  ],
+  "recordId": "251f97a16d7c18cc4e83eee31cbcf11a13bd293cab7c64a29dd04e799bc395b1",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M1-T2",
+  "verdict": "pass"
+}

@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "789150b37ff147c9fe6562fc6c34a83b7afca59795b42642c831afd0ddc4fa6b",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:58 M4-T6 接通运营收件箱和只读会话页。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "src/app/admin/inquiries/page.tsx:27 在线客服从原询盘地址进入。会话选择、未读与历史筛选各有明确入口。 验收路径见 e2e/chat-operator-inbox.spec.ts。",
+    "_run/task-bindings/M4-T6.json 的仓库、分支和 PR #584 已核对合并记录。原契约复核 5779f05eb9bb 的证据保存在 review-history。"
+  ],
+  "recordId": "c0139bfd6fbc49ef1ed2e5f15b3910fe091bec646821591379f55dc85604f4d4",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M4-T6",
+  "verdict": "pass"
+}

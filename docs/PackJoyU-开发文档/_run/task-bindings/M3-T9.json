@@ -1,7 +1,7 @@
 {
   "baseBranch": "main",
   "branch": "task/M3-T9",
-  "contractHash": "da407c2be81419aadd74403f4eaac06399898bf3aead1aa7e1b63072e07b806d",
+  "contractHash": "c47ccdee101ea5bbcb4827b5189881bda34d991a76ad315f11d336d8e30d0393",
   "pr": 600,
   "prState": "created",
   "repository": "dawanglaohu/NBshiyan",

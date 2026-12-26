@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "5b7bd15c503f6ee9fa496a75cb2691630080809df739ba73cfebc892539dc0dd",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:39 M3-T12 接通个人安全页与共享新鲜验证对话框。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "图谱/任务/M3-T12.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+    "_run/task-bindings/M3-T12.json 的仓库、分支和 PR #595 已核对合并记录。原契约复核 182ed235ea91 的证据保存在 review-history。"
+  ],
+  "recordId": "eb339472b6f6a1a513565be16c104c89575551b851f4c979e203b4c82aee54a0",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M3-T12",
+  "verdict": "pass"
+}

@@ -1,6 +1,6 @@
 {
   "M1-T1": {
-    "contractHash": "9b7e00df7f9224b999520ea5d17e696a28d7462f8107e4984ed4534adf587aa4",
+    "contractHash": "b716db96fd4c42e9f0f3f09bc6c190f4784fafd662d86b6e19708abdccb459a8",
     "patches": [
       {
         "changedFields": [
@@ -19,12 +19,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M1-T2": {
-    "contractHash": "b27762ed849ca2b192de4b6f79860dda07a85b7698e451382fc7743c9db75f36",
+    "contractHash": "aa9f13922e83fb8732fbb7c9a72f9e69656e70e9f018fba4318d2ea57e8b6a4c",
     "patches": [
       {
         "changedFields": [
@@ -43,12 +52,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M1-T3": {
-    "contractHash": "57b522ddcbdefe0b66efc3842f43e4776915dc0872b8728bd5edf6a54228cab1",
+    "contractHash": "e72beaf0c6aaced347f699198c7ada8913e9fa440ee284d78467f925531f1d1c",
     "patches": [
       {
         "changedFields": [
@@ -67,12 +85,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M1-T4": {
-    "contractHash": "014190df50825fffab83349a05c35529be538c36de8060a8fa79760f74b99077",
+    "contractHash": "761195422c05dace84796cf036663aeb4af0e1be34393fc6ab8f5e757b6758be",
     "patches": [
       {
         "changedFields": [
@@ -91,12 +118,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M1-T5": {
-    "contractHash": "204765d29a45a72866a2dc4229133d06efd0efaf6b457868d101c14c3675d047",
+    "contractHash": "93ad208324a1b3fdadfaf60231654fc304be92a42eaece169f3387634798ffe3",
     "patches": [
       {
         "changedFields": [
@@ -115,12 +151,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M1-T6": {
-    "contractHash": "2a83f2ea5344a09a83d0f58b336de5d47120f86698c2b1f763452a8f64455e30",
+    "contractHash": "ad9e6055df9e2052aef8e3c76e315aa391e50f3675757ed3f4303cd1885ce5db",
     "patches": [
       {
         "changedFields": [
@@ -139,12 +184,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M1-T7": {
-    "contractHash": "d92f506864fef2ee0b73f3715aa919140791d5ca273b9aef3804a8cf949aa905",
+    "contractHash": "385f659cca59e2f409646cbe259f3f16095c646b2b529711d30a87fef56b0674",
     "patches": [
       {
         "changedFields": [
@@ -163,12 +217,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M1-T8": {
-    "contractHash": "00e6d2d708e3c1ccb7ef158b597b91f865b41c9c5917a07af56c69c814dad80f",
+    "contractHash": "35d99013ebdb4db355cdae9b72a45c3e00c950a8b3afd09a424088c7b65f8644",
     "patches": [
       {
         "changedFields": [
@@ -187,12 +250,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M1-T9": {
-    "contractHash": "a356fb7eea77dc9966b8054fe3df117c152c6579d770ebcb7d7ab287a6b664c3",
+    "contractHash": "b61bdb182b47d00f4f1e5acbec7d225be3f7349fede4ffe6f94e4e3115ec6d71",
     "patches": [
       {
         "changedFields": [
@@ -211,12 +283,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M2-T1": {
-    "contractHash": "4063295c5d2030d56115427cc84df02ef8df94913fc8fda2559fbd92c73a22a1",
+    "contractHash": "bb9c63d88fcf2f18587625274fc40f6899468a9dea90ed6326607ca6041f8fdd",
     "patches": [
       {
         "changedFields": [
@@ -235,12 +316,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M2-T2": {
-    "contractHash": "b58ce384a474900fd69b750d1dffea7bb48925c562c09a8cf9b2524f0ffad603",
+    "contractHash": "41d6d088252c36bf69d3a7275bf98e1dfd761eb4906113fdf1a7b50747e2b452",
     "patches": [
       {
         "changedFields": [
@@ -259,12 +349,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M2-T3": {
-    "contractHash": "f019e873500a3b03ceb327d634e5bd364d0fb4caa8250aee85e46b79b9c74a86",
+    "contractHash": "a4ac3b2fa9eb7958296e8275bff75c17a34d55555ab3e89dbaac0772b520bd22",
     "patches": [
       {
         "changedFields": [
@@ -283,12 +382,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M2-T4": {
-    "contractHash": "b0693f5deac3240a0076869c4df5d0d1eaaad1b7c52f9403d2c7cdc112763650",
+    "contractHash": "2f3e54ce2b50d3ca7440b4a605f29e4fd8670a2fba6e321b0ad49120e19d4288",
     "patches": [
       {
         "changedFields": [
@@ -307,12 +415,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M2-T5": {
-    "contractHash": "bc149ee83aea19d51a696164be1fef1e367cfdfd13729a3aaa9bc2559887ca23",
+    "contractHash": "b400097c7cce7b53e336e29180ad4ae3694306e92ec8a423062447c58ef9d23f",
     "patches": [
       {
         "changedFields": [
@@ -337,12 +454,22 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion",
+          "task"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M2-T6": {
-    "contractHash": "abac1917c503d2ae87492c888f4fbda9429ea9923961bde956abd5d4a87c93bd",
+    "contractHash": "a6998e723af74fc0ac71aaf74f306e390b0ba2bf891b29674cfe72cf919b4c2a",
     "patches": [
       {
         "changedFields": [
@@ -361,12 +488,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M2-T7": {
-    "contractHash": "b12ee517ab17e0d3406873e7c1a5dfb45e5c5b5508d9ae11b1bf0c71f33fa8b5",
+    "contractHash": "87bafee4ec2ac07f4bd6673a28a3f5c98906703e3a76fded6cc5c0cfc7c12e88",
     "patches": [
       {
         "changedFields": [
@@ -385,12 +521,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M2-T8": {
-    "contractHash": "501e72052a1ba1005b2e2ef92efaefa7098c21ebbd4f142cbe725b6f4340fb2f",
+    "contractHash": "eefb83e87be6a5e2c20543d931067b38fd8056721a27be156b65c1311718ab32",
     "patches": [
       {
         "changedFields": [
@@ -409,12 +554,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M3-T1": {
-    "contractHash": "cadb2b07bcbbb8e0dbb840a653390eba0723e7edcc97241437cb0212f3c3578f",
+    "contractHash": "a06b03eded1914a2981f3ea9e3d4ee9b0815d5bd66c641c36253d272962706cb",
     "patches": [
       {
         "changedFields": [
@@ -433,12 +587,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M3-T10": {
-    "contractHash": "9d2384b84d8e1e8d276d4d88f057cd858e785777092bb3544b0458ff0891e199",
+    "contractHash": "08d3a03fa4b62676a27881ed4d8c1b8aa2f6ef762d9861e9ae304db8a3900dbd",
     "patches": [
       {
         "changedFields": [
@@ -457,12 +620,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M3-T11": {
-    "contractHash": "b012ba0e7b6ce237244beb8d6a7b387aec2a044940ff506543ce91c88ab2b38f",
+    "contractHash": "3cf6cfbd2348d51491bbef397a6ac8efbbb9397b0df2adc38e2906fe141a917e",
     "patches": [
       {
         "changedFields": [
@@ -481,12 +653,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M3-T12": {
-    "contractHash": "5b7bd15c503f6ee9fa496a75cb2691630080809df739ba73cfebc892539dc0dd",
+    "contractHash": "7c32380e07d3ad61f3d804579d2846f73acf8cf568932f4bfe59845ee8a887ac",
     "patches": [
       {
         "changedFields": [
@@ -505,12 +686,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M3-T13": {
-    "contractHash": "92b528cf75cb9de99434a5611283c725d9413649e27dbb5e61ae62a610fce89d",
+    "contractHash": "49cb24bb95cd51ac87b142199404076592ab027f915240d6a8bc96c705578fa6",
     "patches": [
       {
         "changedFields": [
@@ -529,12 +719,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M3-T14": {
-    "contractHash": "d694f3c89f43300b79093182b5e2479be57babdeee44eebc937a34b7b2505e35",
+    "contractHash": "294d253af9239348c2baa370619a94ddc1169b8093af1fb644d9276286dc6845",
     "patches": [
       {
         "changedFields": [
@@ -553,12 +752,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M3-T15": {
-    "contractHash": "e149a0fa8a28c08b35c8bdd400e8d89345f5b650ca1568851f30734b14337909",
+    "contractHash": "e068b4b628e2ce41d57bb9431119c7a482850b531e5b138b7a0e564aa2951222",
     "patches": [
       {
         "changedFields": [
@@ -577,12 +785,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M3-T16": {
-    "contractHash": "76f9769aadd601360c916096ed72dbc1c9d93b64e14ef75080e6312e90d7fe44",
+    "contractHash": "0b3d2b9076293da62d51f4cd6bb631dc51f6ff441d62f70e47253f281b44a406",
     "patches": [
       {
         "changedFields": [
@@ -601,12 +818,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M3-T17": {
-    "contractHash": "9bcefd5177d0557073dd1dba26de694368d8bb12bb0ef5a6e7167bd13f28921a",
+    "contractHash": "55e16fad4984bd19b2aded37a539610acb9f2d8d055d24dbba6ede918bd4c4f7",
     "patches": [
       {
         "changedFields": [
@@ -625,12 +851,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M3-T18": {
-    "contractHash": "d3ffaeb962182158bb527361975e5ad10a22df75aff961e94518e1b57d44a409",
+    "contractHash": "193099821f40fa872b133f0fe058cab392de8f3b2de0e45b589eadbac0045807",
     "patches": [
       {
         "changedFields": [
@@ -649,12 +884,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M3-T19": {
-    "contractHash": "8b09294f552d12234646a4ae1fdc773700a3c384e75fdb966b5754d892887cda",
+    "contractHash": "4a257ab4f1f7065703744775678cd4235037ee63a9f020ee989c0e09dbafbbe0",
     "patches": [
       {
         "changedFields": [
@@ -673,12 +917,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M3-T2": {
-    "contractHash": "156935e6bfeacd3062e54f99415c6c7ffe9b9492d06ea86ed65f878221dac3c9",
+    "contractHash": "96195f881be4556af21fd764c4488d31f58523ec509281650ec0ac930aebdcc0",
     "patches": [
       {
         "changedFields": [
@@ -697,12 +950,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M3-T20": {
-    "contractHash": "4454fd44d9fbb13e47d766f53f5b7d77415476af0d99e834ae13d93e3eca15df",
+    "contractHash": "e24361277fcebfe3bfdba442c397a2ee1afd53b11f358fedfc9377bac6201e5d",
     "patches": [
       {
         "changedFields": [
@@ -721,12 +983,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M3-T21": {
-    "contractHash": "730abd8012193cc21a6f5af78e2a78b7f43ed1ec453e9a90bf906f69f647b525",
+    "contractHash": "df96d6570d8e6e1d77c531e54c3682619b91de2eff096ed12130852121521d86",
     "patches": [
       {
         "changedFields": [
@@ -751,12 +1022,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M3-T22": {
-    "contractHash": "522353a7dff4b3e29386a887683367b8ccb90363c9ab0c96f5c237d4b381da0c",
+    "contractHash": "fc7e61d3753005f90cb1dceed4c19b5321f23d9d53d0ab09bcd309f7bfa2b199",
     "patches": [
       {
         "changedFields": [
@@ -775,12 +1055,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M3-T23": {
-    "contractHash": "6393c51b5464eec595da407cf2a290636b12789ec9638699de52ca1e4283c290",
+    "contractHash": "04936df7ba3f19171c9e50a204275d795be8fd05bc9cfdbeb3e3818978b15589",
     "patches": [
       {
         "changedFields": [
@@ -799,12 +1088,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M3-T24": {
-    "contractHash": "5e6f2f35d16e710f2e02ad2b82ae3a2a2f868edca5714f27103b26216b05194e",
+    "contractHash": "906935821d9d40fc5a30c113bd3a475b9305b5d38a5dc3d8e0c2fe16e7ee17b2",
     "patches": [
       {
         "changedFields": [
@@ -823,12 +1121,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M3-T25": {
-    "contractHash": "a1c78ffe21e02234c7e7816a6d07f26474c824daabf79c8a11f01a8f7d9c85cb",
+    "contractHash": "f5fe778699cbc7eea4baa1615473656414f6c09bb985a69809af7e9252a58623",
     "patches": [
       {
         "changedFields": [
@@ -847,12 +1154,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M3-T3": {
-    "contractHash": "c72cd62509aef6adf143827d5c0c183f105fe95c4a68374f2710cb30fdd8390e",
+    "contractHash": "02053c098afa704f98a0dc64154738515833cf27d7f0811c1b71c9363061a84c",
     "patches": [
       {
         "changedFields": [
@@ -871,12 +1187,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M3-T4": {
-    "contractHash": "313d1d78fd7cf0f62da0ad78fa6723d3e3365dd7548c470b5c7fa8847cf7ae1e",
+    "contractHash": "482a72995fb84cbd83352233f171a5cdd8b25c757a8ecba913f72636386b97fb",
     "patches": [
       {
         "changedFields": [
@@ -895,12 +1220,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M3-T5": {
-    "contractHash": "1222964f95f559d1a78498da6f48fc5ff1355ef2ecadbe347e2cb1b359b7009e",
+    "contractHash": "e62a58ab4eeed07d02a2ecc468262cb5567a6155b79cef1d7eb2ac8363fd7d60",
     "patches": [
       {
         "changedFields": [
@@ -919,12 +1253,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M3-T6": {
-    "contractHash": "ea694b691b7c4a40e909062810ba35623ec4e96c44a16846e52d530df89acb82",
+    "contractHash": "d09f713b51d02cde4ac5cad03bbe6e953ec77342439fd97b4d1d9a57062967f6",
     "patches": [
       {
         "changedFields": [
@@ -943,12 +1286,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M3-T7": {
-    "contractHash": "944f9d9f6d658a61627b068165adb75bf6346f868cb4c5c0e5bbb6b680b4e2e6",
+    "contractHash": "5dd34c26855e48603fb5e2edaf07b992f80c64584965ebe608e2ce5aa9f3bb7b",
     "patches": [
       {
         "changedFields": [
@@ -967,12 +1319,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M3-T8": {
-    "contractHash": "3030b8d5975c3a4bfca159e0efe60f0d755c9db040735dca9cdca6548b99e972",
+    "contractHash": "bbc1fe38afdc4a97acb83036f6f4fddcfa448c335c858a7d3c49164f0765f4ee",
     "patches": [
       {
         "changedFields": [
@@ -991,12 +1352,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M3-T9": {
-    "contractHash": "da407c2be81419aadd74403f4eaac06399898bf3aead1aa7e1b63072e07b806d",
+    "contractHash": "c47ccdee101ea5bbcb4827b5189881bda34d991a76ad315f11d336d8e30d0393",
     "patches": [
       {
         "changedFields": [
@@ -1015,12 +1385,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M4-T1": {
-    "contractHash": "d38ac92341e2908c483b68d52d9f5d1db327aeec33c0067daffb8da3ebf97fbd",
+    "contractHash": "3d89e5aa60670fcd013fea07adb1a02d07aba2eda3df15f0b2400e14dadbcd87",
     "patches": [
       {
         "changedFields": [
@@ -1039,12 +1418,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M4-T10": {
-    "contractHash": "20a9cd01568909e6aca1c643f386d33cbe9783d887c0838fd4f3c9bb690a20b6",
+    "contractHash": "9bca89a010c14d4c6dcb2379dc91421ab150626112d8600947b856e52e1b6f80",
     "patches": [
       {
         "changedFields": [
@@ -1063,12 +1451,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M4-T11": {
-    "contractHash": "75e985da1f1cb284c710122c6d8642625696f8a5577cdf26d949e9426db0062d",
+    "contractHash": "a147730cdda51bd65e288d0981c581fc9536018654fc562f365d22e9d9daa7c5",
     "patches": [
       {
         "changedFields": [
@@ -1087,12 +1484,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M4-T12": {
-    "contractHash": "e2de531d3f8b05a428526adf689c0af24cd8b8eb76e8acfd75aaf6674b12e871",
+    "contractHash": "c6bf9d65a9da54d2e4c978d7fe1d8b5cd6860899bf520725ad3c1d611dcfed27",
     "patches": [
       {
         "changedFields": [
@@ -1111,12 +1517,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M4-T13": {
-    "contractHash": "9216637babf0196384ba41cd09acf1624ed30c2d735fdb236c7ce5727051ba2b",
+    "contractHash": "ea291455bbe9067087c108148f646b7e05f79ba7ac7f37d6d86e467f4d76ae3a",
     "patches": [
       {
         "changedFields": [
@@ -1135,12 +1550,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M4-T14": {
-    "contractHash": "a15817deb69b4a483f7e635a4d020908bc06a4e88794639215c7aaac8ec79073",
+    "contractHash": "a3d12d2c878fe6e8d44492fde34e3f130dcf1032a50bba8df87f393fe88b01a6",
     "patches": [
       {
         "changedFields": [
@@ -1165,12 +1589,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M4-T15": {
-    "contractHash": "4dab3a532fbe8ab8cf69018273e592f060d0799b2b6318c1d92e8c8b6a2cf76f",
+    "contractHash": "cbadb8b34e264b85d94597f4812e492a4c6ffc12a700d2048f5047abb5da4c1c",
     "patches": [
       {
         "changedFields": [
@@ -1191,12 +1624,22 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion",
+          "task"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M4-T2": {
-    "contractHash": "0956435d53932e7bfbf8caca2f03318e32561ad8a59087d08487a211138a2ee0",
+    "contractHash": "f6c917515ec30dd6310eba667b1079c3ff42bfa9a015399ea88dffe378b476ff",
     "patches": [
       {
         "changedFields": [
@@ -1215,12 +1658,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M4-T3": {
-    "contractHash": "054ee22b30f54ef12350624651ec1569477f15a3046b4bb7f391c84f14d412ed",
+    "contractHash": "a1a87a99ead5a5df8fae4da0df243e72b672e7d0919db63ed47a329f42ff582d",
     "patches": [
       {
         "changedFields": [
@@ -1239,12 +1691,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M4-T4": {
-    "contractHash": "f0171f8267b9d53dce3eadf6ff44518f3af570f62765217cfa84e86dad5eee6f",
+    "contractHash": "a97e67981ba253d5f1f7ac0ae8976dbd2878202be5518e2a0b312b0187058a2a",
     "patches": [
       {
         "changedFields": [
@@ -1263,12 +1724,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M4-T5": {
-    "contractHash": "9c5edc524f0d5e076368e0b97ea3be6291633040028f2a8762bfcd4d7f0f73b4",
+    "contractHash": "cbb881a7cda97a579ed4701656461c8b326721a2abebb18628187ab3ba7f9b28",
     "patches": [
       {
         "changedFields": [
@@ -1293,12 +1763,24 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "definition",
+          "effectivePaths",
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion",
+          "task"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M4-T6": {
-    "contractHash": "789150b37ff147c9fe6562fc6c34a83b7afca59795b42642c831afd0ddc4fa6b",
+    "contractHash": "7fcf2d1fa1a55bd441a6646c4c0cf0e5b91107b3752462b73b707057f6c7683d",
     "patches": [
       {
         "changedFields": [
@@ -1323,12 +1805,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M4-T7": {
-    "contractHash": "b7ad280117c97e0c833b54c66bda6a85e33922e232ac027516f9345f7c2b895d",
+    "contractHash": "7f33cfb54c47eca2e18704faad96dbcef4b6df4656c0de5cb2023fc72b3b5595",
     "patches": [
       {
         "changedFields": [
@@ -1347,12 +1838,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M4-T8": {
-    "contractHash": "f270048666b6f58484454d8ec694955b3fce5b0652bb6d335c71f826a7f817d8",
+    "contractHash": "8663cc84751d83daf0d1040ef28f89335ef25c287c3529729a2e20c621000ba1",
     "patches": [
       {
         "changedFields": [
@@ -1371,12 +1871,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M4-T9": {
-    "contractHash": "78631ad496ab1e0fd23a8a10ff86ab8c066170fffe271c6016c9c389aca10975",
+    "contractHash": "08ed16947178a24bed4cd7a52b76cc026feec27613df86eb0bb77bf48f137c70",
     "patches": [
       {
         "changedFields": [
@@ -1395,12 +1904,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M5-T1": {
-    "contractHash": "ad01ed2d036af3f6099e9254c4cce2e4e2c2c7c854d94e35568a4c82a04860f9",
+    "contractHash": "a47c723259bf81f3cc1b3a7a0400c6c00842125968d5d74155c02fcb7c7de2cd",
     "patches": [
       {
         "changedFields": [
@@ -1419,12 +1937,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M5-T10": {
-    "contractHash": "c62e1987593fe5c12e40c43f9758148bb4a56df49699d49b7f90ec500e7bfe59",
+    "contractHash": "0b923ebca04136869072132486fdcafbc6ebf10da948c9b7932d910b84707faf",
     "patches": [
       {
         "changedFields": [
@@ -1443,12 +1970,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M5-T11": {
-    "contractHash": "9386dde50a0b321f3d31a39093869dd1b7e4bc188a7e41bf5776a8ed5b812e02",
+    "contractHash": "cabf761d529e624e9450fd895c1d43c7309474d0696b8ac977c1b09de6c890b0",
     "patches": [
       {
         "changedFields": [
@@ -1467,12 +2003,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M5-T12": {
-    "contractHash": "372244bc6a214599a4c64c15d948b1958d5a92e95a12b84e4cd83295f854a25f",
+    "contractHash": "d7a9ef4225b26bf9c4dce085b16b16162480fa307523ee3cf8e21a5adf5cbf9e",
     "patches": [
       {
         "changedFields": [
@@ -1491,12 +2036,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M5-T2": {
-    "contractHash": "a5f17cc49da9e7d222192bf81cfde8fc50c367f8034806c6309d08f2e52ac8f4",
+    "contractHash": "410b7100b9b8d3c8251b59493d1592fffbceb2a5584446ebedbc720736c8e12d",
     "patches": [
       {
         "changedFields": [
@@ -1515,12 +2069,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M5-T3": {
-    "contractHash": "3a91c0849739c711e3b9e8f795cd838be854089d4b7a8166c86bc739f62dcce2",
+    "contractHash": "eff056e03fe53add3fb16e871c59d96c56c17fffcfaef1d1bd4553966f2a5c8b",
     "patches": [
       {
         "changedFields": [
@@ -1539,12 +2102,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M5-T4": {
-    "contractHash": "9f6a961459317f57eb430ac1bcbcb862f6c0f769e205dbecae24c1dccfe3ef32",
+    "contractHash": "406a2e91adc3cbe01bf545c94bfaa615819dc60b9b5054cc74a973daa8100755",
     "patches": [
       {
         "changedFields": [
@@ -1563,12 +2135,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M5-T5": {
-    "contractHash": "36834dfbafcc7d8c8b9575a827f3d9510aa5936861f387e3297a3170e60e69c3",
+    "contractHash": "f2ff460f9b50134d0d02607bdad2c3e3886ecb8798671c7df85fd43297260ec5",
     "patches": [
       {
         "changedFields": [
@@ -1587,12 +2168,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M5-T6": {
-    "contractHash": "8144a37c7e9bb185a8d582201920afcd3a1ed045b6fe906f0cdac9bfb88ac7c7",
+    "contractHash": "2a6ce67f7c2c2daa176f60d41df58d1b8d72fc2afd66e2f5800166ad95312f86",
     "patches": [
       {
         "changedFields": [
@@ -1611,12 +2201,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M5-T7": {
-    "contractHash": "e42b8317868f09adbb0717666b7ffdf221f4c3e424d149f709b664c141e4719a",
+    "contractHash": "0f36f0a4e281b8f6a225ba2b42ce43cc7f0a277e9f79266cd6e8437290b5bf42",
     "patches": [
       {
         "changedFields": [
@@ -1635,12 +2234,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M5-T8": {
-    "contractHash": "5e49602c535841147444d73afe405cc84dc022ff4e5bb4e27b537bfc07be71db",
+    "contractHash": "05c9948f5a239c805370af77030505bb9c40042adffff3ed1e85d59d0e8a522e",
     "patches": [
       {
         "changedFields": [
@@ -1659,12 +2267,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M5-T9": {
-    "contractHash": "fc2bbd020dd71f51f5a17b7b86cb30b419ea666506ca39e015b9079699b90a7d",
+    "contractHash": "9089d52101bc973668dc1552527e2a814cb86eed195c48a4a75e21e3e31898a0",
     "patches": [
       {
         "changedFields": [
@@ -1683,12 +2300,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M6-T1": {
-    "contractHash": "aacfa238730fd57811bfd74eaa05ff06143879a75fc5480af45ae2b20c146b27",
+    "contractHash": "771b57cff31e2e526ccfb3bf3eeb0e67d28019b4bffeb0f063a1dbe17c91b5bc",
     "patches": [
       {
         "changedFields": [
@@ -1707,12 +2333,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M6-T2": {
-    "contractHash": "9252ff5732f89fb8796551851461850937ea7426c444e8ac3e067660eeafba7f",
+    "contractHash": "7f2eb04a9ca780ee16d182cd1965372c28b2259626367c6a12d463ffed5104a7",
     "patches": [
       {
         "changedFields": [
@@ -1731,12 +2366,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M6-T3": {
-    "contractHash": "18f16f0606c8d34e44bca66eb204fdedf4cae6430898b6692977531e264b16f9",
+    "contractHash": "f19f83cf9ee51aee125ef156890a43cebe088a6f0e1c66bb225c3b71dadecf45",
     "patches": [
       {
         "changedFields": [
@@ -1755,12 +2399,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M6-T4": {
-    "contractHash": "2c5eab131fa422b89740ff250e4752129a2205cbbd8f9adbab2e76f0163216d9",
+    "contractHash": "2c31cd1afe61cd3f2a5a26ed91fcc608265ca5b1947efca2ba5ceae9e4b5e5aa",
     "patches": [
       {
         "changedFields": [
@@ -1779,12 +2432,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M6-T5": {
-    "contractHash": "a30149c89181841ab26a6c0dc8d4cf97a754289a2f9b16dff4deb541de471c64",
+    "contractHash": "e25f97954a7dddef2c5169fe19b324f1a60a397ff30c6baf044eb10a23ffd63e",
     "patches": [
       {
         "changedFields": [
@@ -1803,12 +2465,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M6-T6": {
-    "contractHash": "60790bce1183c027ada1847d7ff0fee5d0151d9f246ab6c9bd3a50242379114d",
+    "contractHash": "6ac18b82ff3d3a692e5bf4a60b02f484c6b34da85e29b353602f14ea4f2d9eec",
     "patches": [
       {
         "changedFields": [
@@ -1827,12 +2498,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M6-T7": {
-    "contractHash": "e891f3650f503e371f6e5515c1b08ef50297a97ad63a80648d607a418d1cc65f",
+    "contractHash": "3edc5649d02a46fae3bf3fb10dae4f286014071bc349d327889d2882de611540",
     "patches": [
       {
         "changedFields": [
@@ -1851,12 +2531,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M7-T1": {
-    "contractHash": "49c73bf46021ab21f39f40c2b041da616012ad4e18896572d36dd68ad1c3d650",
+    "contractHash": "7f5468a14728afbe98009f1a6797b009ae21c01c1f61ef0a63e69d095b4451d1",
     "patches": [
       {
         "changedFields": [
@@ -1875,12 +2564,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M7-T10": {
-    "contractHash": "41950fb8c2d9ff9fb2ac9006d2d1a1001276b0155e34856df5b75b94ba9a2d30",
+    "contractHash": "0cb21332932bf6fd63676ce617cedccf40e3c6650240662fd9a31c84bd22cf6b",
     "patches": [
       {
         "changedFields": [
@@ -1899,12 +2597,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M7-T2": {
-    "contractHash": "299ede69b1924cfe5668493399079f014c1118e47bf352fd9aadf01e1a283a2e",
+    "contractHash": "37df59404ab9698fa9bcd50f1185c09ecdef95231d772d32e21424400ed97ab9",
     "patches": [
       {
         "changedFields": [
@@ -1923,12 +2630,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M7-T3": {
-    "contractHash": "b394c63ff64f6996623809bec0adb071183d329bc36a6cbac2a1feb707b04773",
+    "contractHash": "3faadc159197436040ac60334e64871295bac9c75463d715c64b2c5eca0d06cb",
     "patches": [
       {
         "changedFields": [
@@ -1947,12 +2663,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M7-T4": {
-    "contractHash": "813f1a015cd20cffadac85e887d2b6179fd4c1449851de1215c1bb1623f9f148",
+    "contractHash": "b6e10235000f157e22f6a2e6cbea1b4b9ac753b4723512b3268359790d9e6935",
     "patches": [
       {
         "changedFields": [
@@ -1971,12 +2696,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M7-T5": {
-    "contractHash": "71304235ef6c1cdfbf31636a4bb8cc54cbf703b8b5e90f1c453b27883bd36e7d",
+    "contractHash": "473fb72c46660624453659d2319c10573e20d0282944bed713dccea72ae1a4eb",
     "patches": [
       {
         "changedFields": [
@@ -1995,12 +2729,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M7-T6": {
-    "contractHash": "3e656869fe885ac66354095da4920de360ea7a8f65a1258af5bf671229298871",
+    "contractHash": "9e3fcce8f8530ed122c7c5f78200e669b2107867bacef13cf34fca61edd380b8",
     "patches": [
       {
         "changedFields": [
@@ -2019,12 +2762,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M7-T7": {
-    "contractHash": "a4bf0676d8e7476f802d7d6db0191b9399495cbe77a157a1ff8b7f1fc406a45e",
+    "contractHash": "074f338d15de023db6e472208a15933d53f9dd27c46f6e25dfac6b72bf28dcad",
     "patches": [
       {
         "changedFields": [
@@ -2043,12 +2795,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M7-T8": {
-    "contractHash": "b1095a31b0f6125b6f412ab4aa7cbe1de55413f782557c41d38f9673581861fb",
+    "contractHash": "9ba0c8ef8956ea631089bb371d4b5d4ae862f74fb1dd0110b51acb66c7adc7b9",
     "patches": [
       {
         "changedFields": [
@@ -2067,12 +2828,21 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"
   },
   "M7-T9": {
-    "contractHash": "a485cce4f4db0a8a7fb40046be444175a16f5458842acb95451aced57d74a839",
+    "contractHash": "3050fba7ed04928b2aae36540e04c5bd9f4b2bffc4c9d9fb508a9b91233ae240",
     "patches": [
       {
         "changedFields": [
@@ -2091,6 +2861,15 @@
         ],
         "patch": "inquiry-chat-20261226",
         "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
       }
     ],
     "previousStatus": "done"

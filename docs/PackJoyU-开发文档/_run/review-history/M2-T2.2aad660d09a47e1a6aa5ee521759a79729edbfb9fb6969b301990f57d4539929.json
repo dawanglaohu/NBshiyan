@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "41d6d088252c36bf69d3a7275bf98e1dfd761eb4906113fdf1a7b50747e2b452",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:21 核对 M2-T2 修正模型直接拖动与滚轮焦点 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "图谱/任务/M2-T2.md 核对共享章节 07、11、12、17 更新。浮窗入口和测试路径有变，本任务定义、依赖和有效文件范围未变。"
+  ],
+  "recordId": "2aad660d09a47e1a6aa5ee521759a79729edbfb9fb6969b301990f57d4539929",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M2-T2",
+  "verdict": "pass"
+}

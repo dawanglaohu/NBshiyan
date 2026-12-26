@@ -99,17 +99,20 @@ section.block h2{font-size:var(--fs-h2);margin:0 0 24px}
 .wizard .iq-product-context-specs{margin:0;padding-left:20px;font-size:14px;line-height:20px;color:var(--ink-2)}
 .contact-surface{max-width:1240px;padding:36px 20px 80px}
 .contact-body{max-width:800px;margin-inline:auto}
-.contact-body h1{font-size:var(--fs-h2);line-height:1.15;margin:0 0 12px;text-wrap:balance}
+.contact-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.contact-heading .btn{min-height:44px}
+.contact-body h1{font-size:var(--fs-h2);line-height:1.15;margin:0;text-wrap:balance}
+.drawer footer .btn{width:100%}
 .contact-intro{margin:0 0 20px;color:var(--ink-2)}
 .contact-form{margin-top:16px;scroll-margin-top:calc(var(--header-h) + 16px)}
-.contact-form summary{padding:12px 0;min-height:44px;cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:4px}
-.contact-form summary:focus-visible{outline:2px solid var(--pj-accent);outline-offset:2px}
-.contact-form[open] summary{margin-bottom:8px}
+
+
+
 @media (max-width:767px){
   .contact-surface{padding:20px 16px calc(88px + var(--consent-h,0px))}
   .contact-body h1{font-size:24px}
   .contact-intro{font-size:14px;line-height:1.45;margin-bottom:14px}
-  .contact-form summary{padding-inline-end:62px}
+
 }
 /* #307 成功卡片滚进可视区时不被吸顶页头挡住（手机端页头不吸顶） */
 /* 滚动落点 = 吸顶导航实际高度（全局 --header-h，实测 73px）+ 16px；

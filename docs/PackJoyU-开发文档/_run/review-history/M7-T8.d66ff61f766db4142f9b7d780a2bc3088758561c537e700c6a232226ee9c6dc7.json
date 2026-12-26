@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "b1095a31b0f6125b6f412ab4aa7cbe1de55413f782557c41d38f9673581861fb",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:94 M7-T8 核对恢复候选的当前来源与安全批准。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "图谱/任务/M7-T8.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+    "_run/task-bindings/M7-T8.json 的仓库、分支和 PR #611 已核对合并记录。原契约复核 68b18b0a66be 的证据保存在 review-history。"
+  ],
+  "recordId": "d66ff61f766db4142f9b7d780a2bc3088758561c537e700c6a232226ee9c6dc7",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M7-T8",
+  "verdict": "pass"
+}

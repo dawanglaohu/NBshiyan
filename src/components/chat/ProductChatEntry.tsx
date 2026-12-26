@@ -22,6 +22,7 @@ type ProductChatEntryProps = {
 
 export default function ProductChatEntry({ available, slug, name, open, onOpenChange }: ProductChatEntryProps) {
   const t = useTranslations('Chat');
+  const nav = useTranslations('Nav');
   const locale = useLocale() === 'ru' ? 'ru' : 'en';
   const pathname = usePathname();
   const router = useRouter();
@@ -59,7 +60,7 @@ export default function ProductChatEntry({ available, slug, name, open, onOpenCh
           onOpenChange(open ? null : slug);
         }}
       >
-        {t('entryButton')}<span className="sr-only"> · {name}</span>
+        {nav('quote')}<span className="sr-only"> · {name}</span>
       </Button>
       {open && createPortal(
         <ChatContainer

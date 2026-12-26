@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "473fb72c46660624453659d2319c10573e20d0282944bed713dccea72ae1a4eb",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:91 核对 M7-T5 终验受限恢复与单管理员兜底 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "src/app/admin-recovery/recovery.css:55 恢复结果列表采用随容器宽度调整列数的网格，核对完整显示和页面密度。 验收路径见 e2e/admin-recovery-integration.spec.ts。"
+  ],
+  "recordId": "83a8c6a937733cba320e39691b19b7456f5d3fd0d285f73a2472a951468d6806",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M7-T5",
+  "verdict": "pass"
+}

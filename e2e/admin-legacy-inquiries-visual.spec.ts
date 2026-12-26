@@ -75,7 +75,7 @@ async function contextFor(browser: Browser, state: SessionState, testInfo: TestI
 async function createSyntheticInquiry(page: Page, tag: string, site: EdgeTestSite): Promise<string> {
   await page.context().setExtraHTTPHeaders(trustedEdgeHeaders(site));
   await page.goto(`${BASE}/en/contact`);
-  await page.getByTestId('contact-email-toggle').click();
+  await expect(page.locator('form.wizard')).toBeVisible();
   await page.getByRole('button', { name: 'Next' }).click();
   await page.getByRole('button', { name: 'Next' }).click();
   await page.getByLabel(/^Name/).fill(`QA ${tag}`);

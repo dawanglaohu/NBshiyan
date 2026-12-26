@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "7c32380e07d3ad61f3d804579d2846f73acf8cf568932f4bfe59845ee8a887ac",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:39 核对 M3-T12 接通个人安全页与共享新鲜验证对话框 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "图谱/任务/M3-T12.md 核对共享章节 07、11、12、17 更新。浮窗入口和测试路径有变，本任务定义、依赖和有效文件范围未变。"
+  ],
+  "recordId": "b0fe98b7b437d3eb0f7d3573886fa4555f7af7988d0f466a572545939d880bad",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M3-T12",
+  "verdict": "pass"
+}

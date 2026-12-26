@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "f19f83cf9ee51aee125ef156890a43cebe088a6f0e1c66bb225c3b71dadecf45",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:82 核对 M6-T3 登记存储备份报告与运维采样 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "图谱/任务/M6-T3.md 核对共享章节 17 更新。浮窗入口和测试路径有变，本任务定义、依赖和有效文件范围未变。"
+  ],
+  "recordId": "307d6496b1737dd6fe2fb84a11f286eb4793228e4b8c3bd2b244320580077912",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M6-T3",
+  "verdict": "pass"
+}

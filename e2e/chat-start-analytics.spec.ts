@@ -90,25 +90,23 @@ test.describe('M4-T5 consent-gated chat_start analytics producer', () => {
       }
     });
 
-    await page.goto('/en/products');
+    await page.goto('/en');
     await chooseConsent(page.getByRole('button', { name: 'Accept all' }));
+    await page.locator('.hero a[href="/en/products"]').click();
+    await expect(page).toHaveURL('/en/products');
 
-    // Navigate from products page to contact page via visible product inquiry CTA
-    await page.locator(`a[href*="/contact?product=${productSlug}"]`).first().click();
-    await expect(page).toHaveURL(new RegExp(`/en/contact\\?product=${productSlug}`));
-
-    // Capture current navigationId from page_view on /en/contact
     await expect
-      .poll(() => postedEvents.filter((e) => e.kind === 'page_view' && e.path === '/en/contact').length)
+      .poll(() => postedEvents.filter((e) => e.kind === 'page_view' && e.path === '/en/products').length)
       .toBeGreaterThanOrEqual(1);
-    const contactPageView = [...postedEvents]
+    const productsPageView = [...postedEvents]
       .reverse()
-      .find((e) => e.kind === 'page_view' && e.path === '/en/contact')!;
-    const navigationId = String(contactPageView.navigationId);
+      .find((e) => e.kind === 'page_view' && e.path === '/en/products')!;
+    const navigationId = String(productsPageView.navigationId);
     expect(navigationId).toMatch(/^[0-9a-f-]{36}$/i);
 
     // Opening chat window alone must NOT emit chat_start
-    await page.getByTestId('contact-human-chat').click();
+    await page.locator('[data-testid="chat-product"][data-slug="' + productSlug + '"]').click();
+    await expect(page).toHaveURL('/en/products');
     await expect(page.getByTestId('chat-availability-status')).toHaveText('Chat available');
     await page.waitForTimeout(200);
     expect(postedEvents.filter((e) => e.kind === 'chat_start')).toHaveLength(0);
@@ -156,7 +154,7 @@ test.describe('M4-T5 consent-gated chat_start analytics producer', () => {
 
     const emitted = chatStarts[0];
     expect(emitted.navigationId).toBe(navigationId);
-    expect(emitted.path).toBe('/en/contact');
+    expect(emitted.path).toBe('/en/products');
     expect(emitted.productSlug).toBe(productSlug);
     expect(Object.keys(emitted).sort()).toEqual(
       ['eventId', 'kind', 'locale', 'navigationId', 'occurredAt', 'path', 'productSlug'].sort(),
@@ -177,7 +175,7 @@ test.describe('M4-T5 consent-gated chat_start analytics producer', () => {
     expect(dbEvents).toHaveLength(1);
     expect(dbEvents[0].eventId).toBe(emitted.eventId);
     expect(dbEvents[0].productSlug).toBe(productSlug);
-    expect(dbEvents[0].path).toBe('/en/contact');
+    expect(dbEvents[0].path).toBe('/en/products');
 
     await runAggregateNow(request);
     const afterCounts = await readSiteAndProductChatStarts(productSlug);
@@ -392,19 +390,19 @@ test.describe('M4-T5 consent-gated chat_start analytics producer', () => {
       }
     });
 
-    await page.goto('/en/products');
+    await page.goto('/en');
     await chooseConsent(page.getByRole('button', { name: 'Accept all' }));
-    await page.locator('a[href*="/contact?product=color-boxes"]').first().click();
-    await expect(page).toHaveURL(/\/en\/contact\?product=color-boxes/);
-
+    await page.locator('.hero a[href="/en/products"]').click();
+    await expect(page).toHaveURL('/en/products');
     await expect
-      .poll(() => postedEvents.filter((e) => e.kind === 'page_view' && e.path === '/en/contact').length)
+      .poll(() => postedEvents.filter((e) => e.kind === 'page_view' && e.path === '/en/products').length)
       .toBeGreaterThanOrEqual(1);
     const navigationId = String(
-      [...postedEvents].reverse().find((e) => e.kind === 'page_view' && e.path === '/en/contact')!.navigationId,
+      [...postedEvents].reverse().find((e) => e.kind === 'page_view' && e.path === '/en/products')!.navigationId,
     );
 
-    await page.getByTestId('contact-human-chat').click();
+    await page.locator('[data-testid="chat-product"][data-slug="color-boxes"]').click();
+    await expect(page).toHaveURL('/en/products');
     await expect(page.getByTestId('chat-availability-status')).toHaveText('Chat available');
 
     let dropStage = true;

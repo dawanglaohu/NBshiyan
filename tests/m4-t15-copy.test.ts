@@ -121,10 +121,12 @@ test('语言专家定稿：同意、隐私、联系和贺卡', () => {
   assert.equal(ru.Fab.chat, 'Связаться с нами');
 });
 
-test('联系页在线聊天在独立于同意设置的旁栏默认展开', () => {
+test('全站聊天按需悬浮，联系页保留独立的邮件表单', () => {
   const contact = readFileSync('src/app/[locale]/contact/page.tsx', 'utf8');
   const entry = readFileSync('src/components/chat/ContactChatEntry.tsx', 'utf8');
   assert.match(contact, /<ContactChatEntry available=\{chatAvailable\}/);
-  assert.match(entry, /useState\(!floating\)/);
+  assert.match(entry, /const \[open, setOpen\] = useState\(false\)/);
+  assert.match(entry, /<ChatContainer\b/);
+  assert.doesNotMatch(contact, /<ChatContainer\b/);
   assert.doesNotMatch(entry, /setConsent|pj-consent|tawk/i);
 });

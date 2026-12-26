@@ -70,8 +70,9 @@ async function home(page: Page) {
 async function contact(page: Page) {
   await home(page);
   if (page.viewportSize()?.width === 390) await page.locator('header.site .menu-btn').click();
-  await page.locator('header.site [data-testid="contact-link"]:visible').click();
-  await expect(page).toHaveURL(/\/en\/contact(?:\?.*)?$/);
+  await page.locator('header.site').getByRole('button', { name: 'Chat with us', exact: true }).click();
+  await expect(page).toHaveURL('/en');
+  await expect(page.getByTestId('chat-panel')).toHaveCSS('position', 'fixed');
   await expect(page.getByTestId('chat-message')).toBeEditable();
 }
 
@@ -300,11 +301,10 @@ for (const [index, viewport] of VIEWPORTS.entries()) {
       const visitorPanel = visitor.getByTestId('chat-panel');
       if (mobile) {
         await visitor.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-        await expect(visitorPanel).not.toBeInViewport();
-      } else {
-        await visitor.getByTestId('chat-close').click();
-        await expect(visitorPanel).toBeHidden();
+        await expect(visitorPanel).toBeInViewport({ ratio: 1 });
       }
+      await visitor.getByTestId('chat-close').click();
+      await expect(visitorPanel).toBeHidden();
       await editor.fill('Line one');
       await editor.press('Shift+Enter');
       await expect(editor).toHaveValue('Line one\n');
@@ -323,19 +323,13 @@ for (const [index, viewport] of VIEWPORTS.entries()) {
       const stored = await db.chatMessage.findMany({ where: { conversationId: id }, orderBy: { seq: 'asc' } });
       expect(stored.map(({ seq }) => seq)).toEqual([1, 2, 3]);
       expect(stored[0].authorId).toBeNull();
-      if (mobile) {
-        const replies = visitorPanel.locator('[data-sender="OPERATOR"]');
-        await expect(replies).toHaveCount(2);
-        await waitResponse(visitor, 'GET', VISITOR_API + '/' + id);
-        const readSeq = async () => (await db.chatConversation.findUniqueOrThrow({ where: { id } })).visitorReadSeq;
-        expect(await readSeq()).toBeLessThan(2);
-        await replies.last().scrollIntoViewIfNeeded();
-        await expect.poll(readSeq).toBe(3);
-      } else {
-        await expect(visitor.getByTestId('chat-launcher-unread')).toBeVisible();
-        await visitor.getByRole('button', { name: 'Open live chat, unread reply' }).click();
-        await expect(visitor.getByTestId('chat-launcher-unread')).toHaveCount(0);
-      }
+      const readSeq = async () => (await db.chatConversation.findUniqueOrThrow({ where: { id } })).visitorReadSeq;
+      await expect(visitorPanel.locator('[data-sender="OPERATOR"]')).toHaveCount(2);
+      await expect(visitor.getByTestId('chat-launcher-unread')).toBeVisible();
+      expect(await readSeq()).toBeLessThan(2);
+      await visitor.getByRole('button', { name: 'Open live chat, unread reply' }).click();
+      await expect(visitor.getByTestId('chat-launcher-unread')).toHaveCount(0);
+      await expect.poll(readSeq).toBe(3);
       // Chromium can evict a write response body. Correlate its request key with the stored row and both GETs.
       for (const [i, { clientMessageId, bodyText }] of posted.entries()) {
         const message = stored.find((row) => row.clientMessageId === clientMessageId);
@@ -365,6 +359,8 @@ for (const [index, viewport] of VIEWPORTS.entries()) {
       await capture(visitor, folder, '03-visitor-human-replies');
 
       await visitor.reload();
+      await expect(visitorPanel).toBeHidden();
+      await visitor.getByRole('button', { name: 'Open live chat', exact: true }).click();
       await expect(visitor.getByTestId('chat-panel')).toHaveAttribute('data-conversation-id', id);
       await expect(visitor.getByTestId('chat-message-item')).toHaveCount(3);
 

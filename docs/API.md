@@ -4,7 +4,7 @@
 
 ## 在线咨询
 
-访客从联系页或悬浮窗发起会话。首次主动联系时调用 POST /api/chat/session，发送首条消息调用 POST /api/chat/conversations。消息正文必填，邮箱可选，单个产品使用已发布的 productSlug。服务端以必要 cookie 鉴权。
+访客在当前页面的悬浮小窗发起会话，sourcePath 使用来源页面路径。首次主动联系时调用 POST /api/chat/session，发送首条消息调用 POST /api/chat/conversations。消息正文必填，邮箱可选，单个产品使用已发布的 productSlug。服务端以必要 cookie 鉴权。
 
 在 /api/chat/conversations/[id] 和 /api/admin/chat/conversations/[id] 两个路径下，GET 按 afterSeq 增量读取，POST messages 追加消息，POST read 确认实际可见的连续消息。运营端从 GET /api/admin/chat/conversations 获取列表，只有 ADMIN 和 SALES 能读写。PATCH 关闭时校验 expectedVersion。重试沿用原 clientMessageId 和正文。
 

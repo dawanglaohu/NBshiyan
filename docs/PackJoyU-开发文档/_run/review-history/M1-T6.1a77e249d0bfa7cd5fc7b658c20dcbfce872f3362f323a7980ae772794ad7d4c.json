@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "ad9e6055df9e2052aef8e3c76e315aa391e50f3675757ed3f4303cd1885ce5db",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:16 核对 M1-T6 核验已确认GIF及发布媒体集合 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "图谱/任务/M1-T6.md 核对共享章节 17 更新。浮窗入口和测试路径有变，本任务定义、依赖和有效文件范围未变。"
+  ],
+  "recordId": "1a77e249d0bfa7cd5fc7b658c20dcbfce872f3362f323a7980ae772794ad7d4c",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M1-T6",
+  "verdict": "pass"
+}

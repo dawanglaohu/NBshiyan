@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "04936df7ba3f19171c9e50a204275d795be8fd05bc9cfdbeb3e3818978b15589",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:50 核对 M3-T23 迁移既有模型上传和预览工作流视觉 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "图谱/任务/M3-T23.md 核对共享章节 07、11、12、17 更新。浮窗入口和测试路径有变，本任务定义、依赖和有效文件范围未变。"
+  ],
+  "recordId": "02c15a63da7c734adc4996e85380441fbab20daf588e75271092ea84aee66dc1",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M3-T23",
+  "verdict": "pass"
+}

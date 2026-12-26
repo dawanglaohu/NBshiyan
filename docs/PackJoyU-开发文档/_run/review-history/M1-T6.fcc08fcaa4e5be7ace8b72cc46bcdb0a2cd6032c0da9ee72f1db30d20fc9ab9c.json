@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "2a83f2ea5344a09a83d0f58b336de5d47120f86698c2b1f763452a8f64455e30",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:16 M1-T6 核验已确认GIF及发布媒体集合。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "图谱/任务/M1-T6.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+    "_run/task-bindings/M1-T6.json 的仓库、分支和 PR #410 已核对合并记录。原契约复核 d3e858d1d475 的证据保存在 review-history。"
+  ],
+  "recordId": "fcc08fcaa4e5be7ace8b72cc46bcdb0a2cd6032c0da9ee72f1db30d20fc9ab9c",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M1-T6",
+  "verdict": "pass"
+}

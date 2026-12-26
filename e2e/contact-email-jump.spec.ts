@@ -15,7 +15,7 @@ for (const viewport of [
     await page.setViewportSize(viewport);
     await preset(page);
     await page.goto('/en/contact');
-    await page.getByTestId('contact-email-toggle').click();
+    await expect(page.locator('form.wizard')).toBeVisible();
     await expect(page.locator('.iq-step')).toContainText('Step 1 of 3');
     await expect(page.locator('#iq-email')).toHaveCount(0);
     const next = page.locator('.iq-actions button[type="submit"]');

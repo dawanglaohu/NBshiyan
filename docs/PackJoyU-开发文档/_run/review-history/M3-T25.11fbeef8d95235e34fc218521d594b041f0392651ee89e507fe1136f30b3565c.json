@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "a1c78ffe21e02234c7e7816a6d07f26474c824daabf79c8a11f01a8f7d9c85cb",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:52 M3-T25 统一既有站点设置和账号表完整视觉。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "图谱/任务/M3-T25.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+    "_run/task-bindings/M3-T25.json 的仓库、分支和 PR #604 已核对合并记录。原契约复核 ef408a2bd1ee 的证据保存在 review-history。"
+  ],
+  "recordId": "11fbeef8d95235e34fc218521d594b041f0392651ee89e507fe1136f30b3565c",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M3-T25",
+  "verdict": "pass"
+}

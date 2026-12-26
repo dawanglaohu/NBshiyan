@@ -72,27 +72,22 @@ test.describe('M4-T5 visitor first-party chat composer & UX boundaries', () => {
     await banner.getByRole('button', { name: 'Reject all', exact: true }).click();
     await expect(banner).toBeHidden();
 
-    // Home visible entry control -> /en/contact
-    const homeQuote = page.locator('.hero a[href*="/contact"]').first();
-    await expect(homeQuote).toBeVisible();
-    await homeQuote.click();
-    await expect(page).toHaveURL(/\/en\/contact(?:\?.*)?$/);
-
-    // No session call on contact page mount
+    // Loading the homepage must not create a chat session.
     await page.waitForLoadState('networkidle');
     expect(sessionRequests).toEqual([]);
     expect(analyticsRequests).toEqual([]);
     expect(external.urls).toEqual([]);
     expect(await page.content()).not.toMatch(/tawk\.to/i);
 
-    const entryBtn = page.getByTestId('contact-human-chat');
+    const entryBtn = page.locator('.hero').getByRole('button', { name: 'Chat with us' });
     await expect(entryBtn).toBeVisible();
-    await expect(entryBtn).toHaveAccessibleName('Contact a person');
+    await expect(entryBtn).toHaveAccessibleName('Chat with us');
 
     const sessionResponsePromise = page.waitForResponse(
       (res) => res.url().includes('/api/chat/session') && res.request().method() === 'POST',
     );
     await entryBtn.click();
+    await expect(page).toHaveURL('/en');
     const sessionResponse = await sessionResponsePromise;
     expect(sessionResponse.status()).toBe(200);
     expect(sessionRequests).toEqual(['POST']);
@@ -535,13 +530,10 @@ test.describe('M4-T5 visitor first-party chat composer & UX boundaries', () => {
       expect(panelBox).not.toBeNull();
 
       if (!vp.isMobile) {
-        expect(Math.abs(panelBox!.width - 800)).toBeLessThanOrEqual(1);
-        const wizardAction = page.getByTestId('contact-email-toggle');
+        expect(Math.abs(panelBox!.width - 400)).toBeLessThanOrEqual(1);
         const entryAfterBox = await entryBtn.boundingBox();
-        const wizardBox = await wizardAction.boundingBox();
         expect(rectsOverlap(panelBox!, entryAfterBox!)).toBe(false);
-        expect(wizardBox).not.toBeNull();
-        expect(rectsOverlap(panelBox!, wizardBox!)).toBe(false);
+        expect(panelBox!.x + panelBox!.width).toBeLessThanOrEqual(vp.width - 16);
       } else {
         expect(Math.abs(panelBox!.width - (vp.width - 32))).toBeLessThanOrEqual(1);
         expect(panelBox!.height).toBeLessThanOrEqual(vp.height - 32);

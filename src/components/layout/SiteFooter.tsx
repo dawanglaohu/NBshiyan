@@ -1,3 +1,4 @@
+import { ChatButton } from '@/components/chat/ContactChatEntry';
 import NextLink from 'next/link';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
@@ -31,7 +32,7 @@ export default async function SiteFooter({ aboutVisible = false }: { aboutVisibl
         <div>
           <h2>{t('contact')}</h2>
           <p>{t('contactText')}</p>
-          <Link href="/contact" className="btn sm">{nav('quote')}</Link>
+          <ChatButton className="btn sm">{nav('quote')}</ChatButton>
         </div>
       </div>
       <div className="container bottom">

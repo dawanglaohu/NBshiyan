@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "e068b4b628e2ce41d57bb9431119c7a482850b531e5b138b7a0e564aa2951222",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:42 核对 M3-T15 通过真实活动写回会话期限并验证四条Auth.js路径 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "图谱/任务/M3-T15.md 核对共享章节 17 更新。浮窗入口和测试路径有变，本任务定义、依赖和有效文件范围未变。"
+  ],
+  "recordId": "2177d7f438040e8b9d624172e46376a63f82048edf78d66a01214fea04fcf230",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M3-T15",
+  "verdict": "pass"
+}

@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "a06b03eded1914a2981f3ea9e3d4ee9b0815d5bd66c641c36253d272962706cb",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:28 核对 M3-T1 将真实Auth.js会话绑定当前设备与权限 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "图谱/任务/M3-T1.md 核对共享章节 17 更新。浮窗入口和测试路径有变，本任务定义、依赖和有效文件范围未变。"
+  ],
+  "recordId": "52608765aa10d2ff5bc08a4b1bb8b5e3a601a71530ab7e0c460460b10b9bfca3",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M3-T1",
+  "verdict": "pass"
+}

@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "906935821d9d40fc5a30c113bd3a475b9305b5d38a5dc3d8e0c2fe16e7ee17b2",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:51 核对 M3-T24 迁移规格列表及品类编辑器视觉 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "图谱/任务/M3-T24.md 核对共享章节 07、11、12、17 更新。浮窗入口和测试路径有变，本任务定义、依赖和有效文件范围未变。"
+  ],
+  "recordId": "5c8e335e233634f8e576cc40b56ed114f01a099361c73729dacc7fec6a0b71f0",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M3-T24",
+  "verdict": "pass"
+}

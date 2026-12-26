@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "9ba0c8ef8956ea631089bb371d4b5d4ae862f74fb1dd0110b51acb66c7adc7b9",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:94 核对 M7-T8 核对恢复候选的当前来源与安全批准 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "图谱/任务/M7-T8.md 核对共享章节 17 更新。浮窗入口和测试路径有变，本任务定义、依赖和有效文件范围未变。"
+  ],
+  "recordId": "a9b9776e1fe5762479413c739f2cae85a61cf221b02537dcbd7eace6f6e8b508",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M7-T8",
+  "verdict": "pass"
+}

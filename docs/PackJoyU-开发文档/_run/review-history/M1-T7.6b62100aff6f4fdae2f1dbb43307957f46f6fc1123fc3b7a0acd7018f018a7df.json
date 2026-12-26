@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "385f659cca59e2f409646cbe259f3f16095c646b2b529711d30a87fef56b0674",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:17 核对 M1-T7 补齐共享视觉变量与原生UI包装 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "图谱/任务/M1-T7.md 核对共享章节 07、11、12、17 更新。浮窗入口和测试路径有变，本任务定义、依赖和有效文件范围未变。"
+  ],
+  "recordId": "6b62100aff6f4fdae2f1dbb43307957f46f6fc1123fc3b7a0acd7018f018a7df",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M1-T7",
+  "verdict": "pass"
+}

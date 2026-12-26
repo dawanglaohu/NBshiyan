@@ -98,7 +98,6 @@ type ChatContainerProps = {
   productName?: string;
   quoteProducts?: string;
   onInquiryFallback?: () => void;
-  inline?: boolean;
   visible?: boolean;
   deferSession?: boolean;
   focusRequest?: number;
@@ -173,7 +172,6 @@ export default function ChatContainer({
   productName,
   quoteProducts,
   onInquiryFallback,
-  inline = false,
   visible = true,
   deferSession = false,
   focusRequest = 0,
@@ -634,8 +632,17 @@ export default function ChatContainer({
   }, [deferSession, focusRequest, resumeConversationId, runSessionCheck]);
 
   useEffect(() => {
-    if (visible && (!deferSession || focusRequest > 0)) panelRef.current?.focus();
+    if (visible && (!deferSession || focusRequest > 0)) panelRef.current?.focus({ preventScroll: true });
   }, [deferSession, focusRequest, visible]);
+
+  const lastFocusedRequest = useRef(0);
+  useEffect(() => {
+    if (!visible || focusRequest <= lastFocusedRequest.current || sessionPhase !== 'ready') return;
+    lastFocusedRequest.current = focusRequest;
+    if (panelRef.current === document.activeElement && window.matchMedia('(pointer: fine)').matches) {
+      bodyInputRef.current?.focus({ preventScroll: true });
+    }
+  }, [focusRequest, sessionPhase, visible]);
 
   useEffect(() => {
     pollerRef.current?.syncTarget();
@@ -692,14 +699,14 @@ export default function ChatContainer({
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape' || !visible || (inline && !panelRef.current?.contains(document.activeElement))) return;
+      if (event.key !== 'Escape' || event.defaultPrevented || !visible) return;
       event.preventDefault();
       onClose();
-      entryButtonRef.current?.focus();
+      entryButtonRef.current?.focus({ preventScroll: true });
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [entryButtonRef, inline, onClose, visible]);
+  }, [entryButtonRef, onClose, visible]);
 
   useEffect(() => {
     const vv = window.visualViewport;
@@ -725,7 +732,7 @@ export default function ChatContainer({
 
   const handleCloseClick = () => {
     onClose();
-    entryButtonRef.current?.focus();
+    entryButtonRef.current?.focus({ preventScroll: true });
   };
 
   const handleFallbackEmail = () => {
@@ -1108,7 +1115,7 @@ export default function ChatContainer({
     <section
       ref={panelRef}
       id={panelId}
-      className={`pj-chat-panel${inline ? ' pj-chat-panel-inline' : ''}`}
+      className="pj-chat-panel"
       hidden={!visible}
       style={panelStyle}
       tabIndex={-1}
@@ -1140,11 +1147,16 @@ export default function ChatContainer({
               context="public"
               id="chat-refresh"
               data-testid="chat-refresh"
+              aria-label={t('refreshMessages')}
+              title={t('refreshMessages')}
               busy={refreshing}
               busyLabel={t('refreshing')}
               onClick={handleRefreshMessages}
             >
-              {t('refreshMessages')}
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M20 11a8 8 0 1 0-2.3 6.7M20 4v7h-7" />
+              </svg>
             </Button>
           )}
           <Button
@@ -1154,9 +1166,13 @@ export default function ChatContainer({
             id="chat-close"
             data-testid="chat-close"
             aria-label={t('closeChatAria')}
+            title={t('closeChat')}
             onClick={handleCloseClick}
           >
-            {t('closeChat')}
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <path d="m6 6 12 12M6 18 18 6" />
+            </svg>
           </Button>
         </div>
       </header>
@@ -1168,7 +1184,7 @@ export default function ChatContainer({
           </Status>
         )}
 
-        {(sessionPhase === 'ready' || sessionPhase === 'idle') && terminalReason === null && (
+        {messages.length === 0 && (sessionPhase === 'ready' || sessionPhase === 'idle') && terminalReason === null && (
           <p className="pj-chat-note" data-testid="chat-offline-note">
             {t('liveNote')}
           </p>

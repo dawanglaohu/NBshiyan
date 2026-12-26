@@ -6,7 +6,6 @@ import { addQuoteItem, parseQuoteItems, QUOTE_MAX_ITEMS, type QuoteItem } from '
 export type { QuoteItem };
 type Ctx = {
   items: QuoteItem[];
-  loaded: boolean;
   /** 返回 false 表示清单已满（20 项），没有添加；同时显示提示 */
   add: (slug: string) => boolean;
   full: boolean;
@@ -48,7 +47,7 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
   const remove = useCallback((slug: string) => setItems((p) => p.filter((i) => i.slug !== slug)), []);
   const clear = useCallback(() => setItems([]), []);
   const full = items.length >= QUOTE_MAX_ITEMS;
-  const value = useMemo(() => ({ items, loaded, add, full, remove, clear, open, setOpen }), [items, loaded, add, full, remove, clear, open]);
+  const value = useMemo(() => ({ items, add, full, remove, clear, open, setOpen }), [items, add, full, remove, clear, open]);
   return (
     <QuoteCtx.Provider value={value}>
       {children}

@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "78631ad496ab1e0fd23a8a10ff86ab8c066170fffe271c6016c9c389aca10975",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:61 M4-T9 集成聊天轮询、断网重试与失权停止。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "图谱/任务/M4-T9.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+    "_run/task-bindings/M4-T9.json 的仓库、分支和 PR #575 已核对合并记录。原契约复核 7bb479c7a26d 的证据保存在 review-history。"
+  ],
+  "recordId": "ab514b9d8130062f7f84383b1ae749d97dcc47f7e2be2b709e7d160d6d40abf4",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M4-T9",
+  "verdict": "pass"
+}

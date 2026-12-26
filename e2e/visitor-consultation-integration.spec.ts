@@ -61,10 +61,8 @@ async function submitInquiry(page: Page, card: Locator, locale: View['locale']) 
     page.waitForURL('/' + locale + '/contact?product=' + SLUG, { waitUntil: 'commit', timeout: 30_000 }),
     act(page, card.getByTestId('inquire-product')),
   ]);
-  if (await page.getByTestId('chat-panel').count()) {
-    await expect(page.getByTestId('chat-message')).toBeEditable();
-    await page.getByTestId('contact-email-toggle').click();
-  }
+  await expect(page.getByTestId('chat-panel')).toBeHidden();
+  await expect(page.locator('form.wizard')).toBeVisible();
   await expect(page.getByTestId('inquiry-product-context')).toBeVisible();
   const next = page.locator('.iq-actions button[type="submit"]');
   await act(page, next);

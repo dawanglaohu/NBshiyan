@@ -12,28 +12,23 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageMetadata({ locale, path: '/contact', title: t('metaTitle'), description: t('metaDescription'), ogSlug: 'contact', ogAlt: t('ogImageAlt') });
 }
 
-export default async function ContactPage({ params, searchParams }: {
-  params: Promise<{ locale: string }>;
-  searchParams: Promise<{ product?: string; from?: string; email?: string }>;
-}) {
+export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   await connection();
   const { chatAvailable } = getServerConfig();
-  const { product, from, email } = await searchParams;
-  const fromQuote = from === 'quote';
   const t = await getTranslations('Contact');
   return (
     <main className="container contact-surface">
       <div className="contact-body">
-        <h1>{t('title')}</h1>
-        {chatAvailable && <p className="contact-intro">{t('intro')}</p>}
-        <ContactChatEntry available={chatAvailable} fromQuote={fromQuote}
-          product={typeof product === 'string' ? product : undefined} />
-        <details className="contact-form" id="contact-email" open={!chatAvailable || email === '1'}>
-          <summary data-testid="contact-email-toggle">{t('emailForm')}</summary>
+        <div className="contact-heading">
+          <h1>{t('title')}</h1>
+          <ContactChatEntry available={chatAvailable} />
+        </div>
+        <p className="contact-intro">{t('intro')}</p>
+        <div className="contact-form" id="contact-email">
           <InquiryWizard />
-        </details>
+        </div>
       </div>
     </main>
   );
