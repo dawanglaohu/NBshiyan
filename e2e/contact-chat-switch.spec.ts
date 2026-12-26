@@ -89,6 +89,38 @@ test('Chat opens in place from the hero, navigation, footer and contact form', a
   await expect(page.getByTestId('chat-receipt')).toHaveCount(0);
   await page.keyboard.press('Escape');
   await expect(page.locator('#floating-human-contact')).toBeFocused();
+
+  // Reuse an active thread and then restore it after reload. Adding a quote is always explicit.
+  const input = page.getByTestId('chat-message');
+  const receipt = page.getByTestId('chat-receipt');
+  const messages = page.getByTestId('chat-message-item');
+  await openOnPage(page, page.locator('#floating-human-contact'), 768);
+  await input.fill('Can I order samples?');
+  await page.getByTestId('chat-send').click();
+  await expect(receipt).toHaveAttribute('data-seq', '1');
+  const id = await receipt.getAttribute('data-conversation-id');
+  expect(id).toBeTruthy();
+  await page.getByTestId('chat-close').click();
+
+  for (const [index, draft] of ['Compare prices', 'Compare lead times'].entries()) {
+    if (index) await page.reload();
+    await page.getByRole('button', { name: 'Quote list (2)', exact: true }).click();
+    await openOnPage(page, page.getByRole('button', { name: 'Discuss in chat' }), 768);
+    await expect(messages).toHaveCount(index + 1);
+    await input.fill(draft);
+    const add = page.getByRole('button', { name: /Add products to message/ });
+    await expect(add).toBeEnabled();
+    await add.click();
+    const body = draft + '\nGift Boxes, Color Boxes';
+    await expect(input).toHaveValue(body);
+    await expect(input).toBeFocused();
+    await expect(messages).toHaveCount(index + 1);
+    await page.getByTestId('chat-send').click();
+    await expect(receipt).toHaveAttribute('data-seq', String(index + 2));
+    await expect(receipt).toHaveAttribute('data-conversation-id', id!);
+    await expect(messages.last()).toContainText(body);
+    await page.getByTestId('chat-close').click();
+  }
 });
 
 test.describe('Touch viewports', () => {

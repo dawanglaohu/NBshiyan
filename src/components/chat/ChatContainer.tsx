@@ -1326,7 +1326,7 @@ export default function ChatContainer({
         </div>
       )}
 
-      {quoteProducts && !conversation && (
+      {quoteProducts && terminalReason === null && (
         <button type="button" className="pj-chat-quote" disabled={composerDisabled || submitting || !!pendingRetry}
           onClick={() => {
             setBodyText((text) => text ? text + '\n' + quoteProducts : quoteProducts);
