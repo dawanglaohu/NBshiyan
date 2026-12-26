@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "eec0caad2923cfa90683244c5d2d8cc2c9ec6822b3b9a2f002283bd4f659f58c",
+  "evidence": [
+    "注册聊天保留候选与默认拒绝真实清理（M4-T7）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 4e3d32281beb，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 src/lib/server/config.ts:178。"
+  ],
+  "recordId": "ffdc491adff37953a09258169a2c1b66e65da9ed77a213fe2f73eff852910dd1",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M4-T7",
+  "verdict": "pass"
+}

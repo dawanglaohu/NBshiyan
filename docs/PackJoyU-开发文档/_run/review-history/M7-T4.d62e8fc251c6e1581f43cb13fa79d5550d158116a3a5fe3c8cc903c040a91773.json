@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "b6e10235000f157e22f6a2e6cbea1b4b9ac753b4723512b3268359790d9e6935",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:90 核对 M7-T4 终验询盘聊天闭环与容量降级 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "e2e/visitor-consultation-integration.spec.ts:65 联系页提供详细报价。产品页直接聊天与邮件报价分别验证，后台沿用会话回复。 验收路径见 e2e/visitor-consultation-integration.spec.ts。"
+  ],
+  "recordId": "d62e8fc251c6e1581f43cb13fa79d5550d158116a3a5fe3c8cc903c040a91773",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M7-T4",
+  "verdict": "pass"
+}

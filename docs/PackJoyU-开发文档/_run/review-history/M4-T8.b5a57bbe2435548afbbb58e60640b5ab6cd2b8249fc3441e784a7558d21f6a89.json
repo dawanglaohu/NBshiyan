@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "8663cc84751d83daf0d1040ef28f89335ef25c287c3529729a2e20c621000ba1",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:60 核对 M4-T8 建立主动联系才签发的必要cookie 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "图谱/任务/M4-T8.md 核对共享章节 17 更新。浮窗入口和测试路径有变，本任务定义、依赖和有效文件范围未变。"
+  ],
+  "recordId": "b5a57bbe2435548afbbb58e60640b5ab6cd2b8249fc3441e784a7558d21f6a89",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M4-T8",
+  "verdict": "pass"
+}

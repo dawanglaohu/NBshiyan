@@ -1,0 +1,13 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "4314104fea979c8d1d0be014edf984f22c077d26ec6847b2e4d4380c4eaf6953",
+  "evidence": [
+    "补 M5-T3 同一连接内非 UTC 会话的时间边界证据（R7-T31416198）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 981e4f8c69fe，任务行、输入输出、有效路径、边界行及注册点逐项一致。"
+  ],
+  "recordId": "430383dca580516fef94a92ab09cd976c01073b299eb7b8c860e26676b8280dd",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "R7-T31416198",
+  "verdict": "pass"
+}

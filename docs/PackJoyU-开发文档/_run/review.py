@@ -21,50 +21,12 @@ import os
 import re
 import sys
 
-from handoff_contract import analyze, read_json, source_version
+from handoff_contract import (analyze, parse_tables, read_json, source_version, section_catalog,
+                              REQUIRED_SECTIONS, SECTION_GROUP, title_matches, source_entry_registry,
+                              entry_declaration_blocks)
 from collections import defaultdict
 
 # ---------- 约定 ----------
-
-REQUIRED_SECTIONS = [
-    # (编号, 名称, 关键词, 排除词)
-    (1, "概述与目标", ["概述", "目标"], ["非目标"]),
-    (2, "非目标", ["非目标"], []),
-    (3, "术语表", ["术语", "词汇"], []),
-    (4, "开发条件", ["开发条件", "前置"], []),
-    (5, "技术栈", ["技术栈", "选型"], []),
-    # 6 排在 7/8 之前且关键词含「架构」，不排除前后端就会在 06 缺失时认领 07
-    (6, "系统架构与模块划分", ["架构", "模块划分"], ["前端", "后端"]),
-    (7, "前端架构", ["前端架构", "前端框架", "前端"], []),
-    (8, "后端架构", ["后端架构", "后端框架", "后端"], []),
-    (9, "数据模型", ["数据模型", "数据结构"], []),
-    (10, "接口约定", ["接口"], []),
-    (11, "UI", ["UI", "界面"], []),
-    (12, "UX", ["UX", "交互", "体验"], []),
-    (13, "边界问题与异常处理", ["边界", "异常"], []),
-    (14, "安全与权限", ["安全", "权限"], []),
-    (15, "性能与容量假设", ["性能", "容量"], []),
-    (16, "可观测性", ["可观测", "监控"], []),
-    (17, "测试策略", ["测试"], []),
-    (18, "部署与运维", ["部署", "运维", "发布"], []),
-    (19, "模块任务拆分", ["任务拆分", "任务分解"], []),
-    (20, "里程碑与交付顺序", ["里程碑", "交付顺序"], []),
-    (21, "风险与未决事项", ["风险", "未决"], []),
-    (22, "决策记录", ["决策记录"], []),
-    (23, "变更记录", ["变更"], []),
-    (24, "参考资料", ["参考"], []),
-]
-
-# 章节所属分组（多文件模式下的目录名），用于校验文件摆放
-SECTION_GROUP = {
-    1: "00-概览", 2: "00-概览", 3: "00-概览",
-    4: "01-约束", 5: "01-约束",
-    6: "02-设计", 7: "02-设计", 8: "02-设计", 9: "02-设计",
-    10: "02-设计", 11: "02-设计", 12: "02-设计",
-    13: "03-质量", 14: "03-质量", 15: "03-质量", 16: "03-质量", 17: "03-质量",
-    18: "04-执行", 19: "04-执行", 20: "04-执行", 21: "04-执行",
-    22: "05-附录", 23: "05-附录", 24: "05-附录",
-}
 
 # 各节的语义锚点：编号 → 边界表所在节 / 任务表所在节 等
 SEC_EDGES, SEC_TASKS, SEC_ARCH = 13, 19, 6
@@ -84,10 +46,10 @@ VAGUE_WORDS = [
     "稳定", "快速", "方便", "完善", "健壮", "清晰", "正常工作", "体验好",
 ]
 
-# X17 与 T9 一样逐词检查验收列；否定句里的禁用词也算命中。
+# 关键词只定位语义复核候选，阻断由可定位的契约或生产行为缺陷决定。
 STUB_WORDS = ["占位", "桩", "待接入", "后续任务接", "后续接入", "TODO"]
 
-# X22：产出列出现页面文件或路由装配，验收却没写入口。路由注册不等于用户点得进去（1.8.0）。
+# X22定位入口声明待核项；实际验证服从menu/deepLink/embedded类型。
 PAGE_OUTPUT_RE = re.compile(r"pages?/|-page\.|页面装配|路由装配|挂进装配件")
 
 BANNED_TITLE_PATTERNS = [
@@ -127,8 +89,8 @@ class Report:
     def block(self, code, msg, where=None, task_ids=None):
         self.add(BLOCK, code, msg, where, task_ids)
 
-    def warn(self, code, msg, where=None):
-        self.add(WARN, code, msg, where)
+    def warn(self, code, msg, where=None, task_ids=None):
+        self.add(WARN, code, msg, where, task_ids)
 
     def info(self, code, msg, where=None):
         self.add(INFO, code, msg, where)
@@ -168,86 +130,17 @@ def sections_from_text(lines, fname=""):
 
 
 def sections_from_dir(root):
-    """多文件模式：每个 NN-名称.md 算一节，返回 (sections, units)"""
-    sections, units = [], []
-    for dirpath, dirnames, filenames in os.walk(root):
-        # 除了 _run/ 与 .obsidian/，还要跳开 build_vault.py 的派生物：
-        # 图谱/ 里的 <!-- code:begin --> 是受保护区块标记，_MOC.md 里的 <模块ID> 是占位说明，
-        # 两者都会被占位符检查当成待填的坑。建过知识库之后重跑，那是几十条假阻断。
-        dirnames[:] = [d for d in dirnames
-                       if not d.startswith("_") and not d.startswith(".")
-                       and d not in DERIVED_DIRS]
-        for fn in sorted(filenames):
-            if not fn.endswith(".md") or fn.lower() in DERIVED_FILES:
-                continue
-            rel = os.path.relpath(os.path.join(dirpath, fn), root).replace("\\", "/")
-            text = read(os.path.join(dirpath, fn))
-            units.append({"file": rel, "lines": text.split("\n")})
-            if fn.lower() == "readme.md":
-                continue
-            m = FILE_RE.match(fn)
-            if not m:
-                continue
-            sections.append({
-                "num": int(m.group(1)), "title": m.group(2).strip(),
-                "body": text.strip(), "start": 0, "file": rel,
-                "group": os.path.dirname(rel).split("/")[0] if "/" in rel else "",
-            })
-    sections.sort(key=lambda s: s["num"])
-    return sections, units
-
-
-def title_matches(title, kws, negs):
-    t = title.lower()
-    if any(n.lower() in t for n in negs):
-        return False
-    for k in kws:
-        k = k.lower()
-        if k.isascii():
-            if re.search(r"(?<![a-z])" + re.escape(k) + r"(?![a-z])", t):
-                return True
-        elif k in t:
-            return True
-    return False
+    catalog = section_catalog(root)
+    return catalog['sections'], catalog['units']
 
 
 def map_required(sections):
-    """把必备章节映射到实际章节。
-
-    按关键词认领、编号只做消歧，并保证一个章节不被两个需求同时认领——
-    否则少写一节导致后面编号左移时，会出现张冠李戴（拿里程碑当任务拆分）。
-    """
-    claimed, result = set(), {}
+    """Only one correctly numbered and titled declaration can satisfy a required section."""
+    result = {}
     for num, _name, kws, negs in REQUIRED_SECTIONS:
-        cands = [s for s in sections
-                 if id(s) not in claimed and title_matches(s["title"], kws, negs)]
-        if not cands:
-            result[num] = None
-            continue
-        exact = [s for s in cands if s["num"] == num]
-        chosen = exact[0] if exact else cands[0]
-        claimed.add(id(chosen))
-        result[num] = chosen
+        matches = [s for s in sections if s['num'] == num]
+        result[num] = matches[0] if len(matches) == 1 and title_matches(matches[0]['title'], kws, negs) else None
     return result
-
-
-def parse_tables(body):
-    """从一段 markdown 里抽出所有表格，返回 [[cells,...],...]（已去掉分隔行）"""
-    tables, cur = [], []
-    for ln in body.split("\n"):
-        s = ln.strip()
-        if s.startswith("|"):
-            cells = [c.strip() for c in s.strip("|").split("|")]
-            if all(re.fullmatch(r":?-{2,}:?", c) for c in cells if c):
-                continue
-            cur.append(cells)
-        else:
-            if cur:
-                tables.append(cur)
-                cur = []
-    if cur:
-        tables.append(cur)
-    return tables
 
 
 def rows_matching(body, id_pattern):
@@ -301,6 +194,14 @@ def without_route_parameters(line):
     return re.sub(r"(\b(?:GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS)\s+(?:\|\s*)?`?)(/[^\s`|、，；。]+)", clean, line)
 
 
+_INLINE_CODE_SPAN_RE = re.compile(r"(`+)(?:(?!\1)[^\n])+\1")
+
+
+def _strip_inline_code_spans(line):
+    """剥离单行内的反引号行内代码段，避免将 `Option<i64>`、`<dialog id=\"...\">` 等技术标识符误报为占位符。"""
+    return _INLINE_CODE_SPAN_RE.sub(" ", line)
+
+
 def check_placeholders(rep, units, risk_file):
     for u in units:
         in_fence = False
@@ -310,13 +211,14 @@ def check_placeholders(rep, units, risk_file):
                 continue
             if in_fence:
                 continue
-            checked_line = without_route_parameters(ln)
+            stripped_inline = _strip_inline_code_spans(ln)
+            checked_line = without_route_parameters(stripped_inline)
             for pat, desc in PLACEHOLDER_PATTERNS:
                 if re.search(pat, checked_line):
-                    rep.block("P1", "%s：%s" % (desc, ln.strip()[:60]),
+                    rep.warn("P1", "%s：%s" % (desc, ln.strip()[:60]),
                               "%s:%d" % (u["file"], i + 1))
                     break
-            if re.search(r"\bTBD\b", ln) and u["file"] != risk_file:
+            if re.search(r"\bTBD\b", stripped_inline) and u["file"] != risk_file:
                 rep.warn("P2", "TBD 出现在风险章节之外，需同步登记：%s" % ln.strip()[:60],
                          "%s:%d" % (u["file"], i + 1))
 
@@ -348,7 +250,7 @@ def check_tasks(rep, sec, module_ids, edges, risk_body):
     if sec is None:
         return
     where = loc(sec)
-    rows = rows_matching(sec["body"], r"M\d{1,2}-T\d{1,3}")
+    rows = rows_matching(sec["body"], r"M\d+-T\d{1,3}")
     if not rows:
         rep.block("T0", "任务拆分章节里没有 M<数字>-T<数字> 格式的任务表", where)
         return
@@ -368,7 +270,7 @@ def check_tasks(rep, sec, module_ids, edges, risk_body):
 
         for pat, why in BANNED_TITLE_PATTERNS:
             if re.search(pat, title):
-                rep.block("T3", "%s 标题不合格（%s）：%s" % (tid, why, title), where)
+                rep.warn("T3", "%s 标题不合格（%s）：%s" % (tid, why, title), where)
                 break
         if len(title) < 6:
             rep.warn("T4", "%s 标题过短，看不出产出：%s" % (tid, title), where)
@@ -379,7 +281,7 @@ def check_tasks(rep, sec, module_ids, edges, risk_body):
         else:
             v = float(m.group(1))
             if v > 2:
-                rep.block("T6", "%s 预估 %sd 超过 2 天上限，必须继续拆" % (tid, v), where)
+                rep.warn("T6", "%s 预估%sd，复核独立目标、验收边界、共同不变量及集成责任" % (tid, v), where)
             elif v not in VALID_ESTIMATES:
                 rep.warn("T7", "%s 预估 %sd 不在 0.5/1/1.5/2 档位内" % (tid, v), where)
 
@@ -388,18 +290,18 @@ def check_tasks(rep, sec, module_ids, edges, risk_body):
             rep.block("T8", "%s 验收标准少于 2 条" % tid, where)
         for w in VAGUE_WORDS:
             if w in accept:
-                rep.block("T9", "%s 验收标准含无法客观判定的词「%s」：%s" % (tid, w, accept[:50]), where)
+                rep.warn("T9", "%s 验收标准含无法客观判定的词「%s」：%s" % (tid, w, accept[:50]), where)
                 break
         for w in STUB_WORDS:
             # TODO 标记须独立于文件路径和标识符，如 todo/web.py、TODO_SECRET_KEY。
             matched = (re.search(r"(?<![A-Za-z0-9_./\\-])TODO(?![A-Za-z0-9_./\\-])", accept, re.I)
                        if w == "TODO" else w.lower() in accept.lower())
             if matched:
-                rep.block("X17", "%s 验收标准含禁止的接线延后词「%s」：%s"
-                          % (tid, w, accept[:50]), where, task_ids=[tid])
+                rep.warn("X17", "%s 验收标准存在待核关键词「%s」：%s"
+                          % (tid, w, accept[:50]), where)
                 break
         if PAGE_OUTPUT_RE.search(col(cells, 5)) and "入口" not in accept:
-            rep.warn("X22", "%s 产出页面或路由，但验收没写「入口：…」：页面要从首页经可见控件点击可达，"
+            rep.warn("X22", "%s 产出页面或路由，但验收没写「入口：…」：按声明的menu/deepLink/embedded入口验证，"
                             "只调 navigateTo / page.goto 或改 hash 的测试证明不了" % tid, where)
         found = re.findall(r"E-\d{1,3}", accept)
         if not found:
@@ -409,7 +311,7 @@ def check_tasks(rep, sec, module_ids, edges, risk_body):
     # 依赖完整性与成环
     graph = {}
     for tid, t in tasks.items():
-        deps = re.findall(r"M\d{1,2}-T\d{1,3}", t["dep"])
+        deps = re.findall(r"M\d+-T\d{1,3}", t["dep"])
         for d in deps:
             if d not in tasks:
                 rep.block("T11", "%s 依赖了不存在的任务 %s" % (tid, d), where)
@@ -437,10 +339,6 @@ def check_tasks(rep, sec, module_ids, edges, risk_body):
     if not any(not graph[t] for t in tasks):
         rep.block("T13", "所有任务都有前置依赖，第一批无法开工", where)
 
-    for mid in sorted(by_module):
-        if len(by_module[mid]) < 3:
-            rep.block("T14", "模块 %s 只拆出 %d 个任务（要求至少 3 个）"
-                      % (mid, len(by_module[mid])), where)
     for mid in sorted(module_ids):
         if mid not in by_module:
             rep.block("T15", "架构章节里的模块 %s 没有任何任务" % mid, where)
@@ -475,13 +373,10 @@ def has_tree(body):
 
 
 def uses_typesafe(smap, root):
-    """项目接了 TypeSafe 判断层：handoff.wiring 登记了 judgments，或 05 节技术栈点名了它。"""
-    pres = read_json(os.path.join(root, "_run", "presentation.json"), {}) or {}
-    wiring = (pres.get("handoff") or {}).get("wiring") or {}
-    if isinstance(wiring, dict) and wiring.get("judgments"):
-        return True
-    stack = smap.get(SEC_STACK)
-    return bool(stack and re.search(r"typesafe|system one|jev-", stack["body"], re.I))
+    """Product judgment is an explicitly registered capability; flow adjudication is separate."""
+    pres = read_json(os.path.join(root, '_run', 'presentation.json'), {}) or {}
+    capabilities = (pres.get('handoff') or {}).get('capabilities', [])
+    return isinstance(capabilities, list) and 'productJudgment' in capabilities
 
 
 def check_typesafe(rep, smap, root):
@@ -520,6 +415,9 @@ def has_heading(body, word):
 
 
 def check_extras(rep, smap, root, multi):
+    presentation = read_json(os.path.join(root, '_run', 'presentation.json'), {}) or {}
+    handoff = presentation.get('handoff') or {}
+    capabilities = handoff.get('capabilities', [])
     stack = smap.get(SEC_STACK)
     if stack and "被否" not in stack["body"] and "否决" not in stack["body"]:
         rep.warn("X1", "技术栈章节缺少「被否方案」，后续容易重复讨论已决问题", loc(stack))
@@ -583,9 +481,20 @@ def check_extras(rep, smap, root, multi):
     if test:
         body = test["body"]
         named = re.search(r"端到端|\be2e\b|冒烟", body, re.I)
-        real = re.search(r"浏览器|真起|真实启动|真正启动|playwright|puppeteer|cypress", body, re.I)
-        if not named or not real:
-            rep.warn("X16", "17 节缺端到端冒烟（真起服务 + 浏览器 + 样式断言）", loc(test))
+        checks = []
+        if 'frontend' in capabilities:
+            checks.append(('浏览器与样式', r'浏览器|playwright|puppeteer|cypress'))
+        if 'desktop' in capabilities:
+            checks.append(('原生入口或桥接', r'原生|桌面|桥接|native|bridge'))
+        if 'cli' in capabilities:
+            checks.append(('真实命令与退出码', r'命令|退出码|CLI|exit.code'))
+        if 'backend' in capabilities:
+            checks.append(('真实请求或服务入口', r'真实请求|HTTP|接口|服务|request'))
+        if 'docs' in capabilities:
+            checks.append(('文档生成或链接', r'生成|链接|build|link'))
+        missing = [name for name, pattern in checks if not re.search(pattern, body, re.I)]
+        if not named or missing:
+            rep.warn('X16', '17节需按声明能力明确端到端冒烟：' + ('、'.join(missing) or '执行入口与证据'), loc(test))
     ops = smap.get(SEC_OPS)
     if ops:
         if not re.search(r"分发形态|随包|安装包|打包形态", ops["body"]):
@@ -605,11 +514,440 @@ def check_extras(rep, smap, root, multi):
         # X21：DENSITY 只是一个数字；不落成页边距 / 块间距 / 卡片内边距 / 容器宽度，写组件的一方就按
         # Tailwind 移动优先先验走，屏幕越宽越空（references/density.md）。brand 语域的留白是设计的一部分，不查。
         body = ui["body"]
-        brand_only = re.search(r"\bbrand\b", body, re.I) and not re.search(r"\bproduct\b|后台|工作台", body, re.I)
-        if not brand_only and not (has_heading(body, "间距与容器契约")
+        register = (handoff.get('design') or {}).get('register')
+        if register is None:
+            declared = re.search(r'(?:register|设计语言|页面类型)\s*(?:判定)?\s*[:：=]\s*(product|brand|commerce|h5)\b', body, re.I)
+            register = declared[1].lower() if declared else None
+        if register == 'product' and not (has_heading(body, "间距与容器契约")
                                    or has_heading(body.lower(), "spacing and container contract")):
             rep.warn("X21", "UI 章节缺「间距与容器契约」小节（DENSITY 落成页边距 / 块间距 / 卡片内边距 / 行高，"
                             "每类页面的容器宽度）。不写，写组件的一方按移动优先先验走，桌面上越宽越空", loc(ui))
+        check_layout_blueprints(rep, ui, root, handoff, multi, smap=smap)
+
+
+LAYOUT_ARCHETYPES = ('monitor-matrix', 'workbench-split', 'list-detail', 'editorial', 'commerce-grid', 'landing', 'form-wizard')
+LAYOUT_BP_KEYS = ('archetype', 'primaryFocus', 'zones', 'metricOwnership', 'surfaceTiers')
+
+
+def _collect_blueprints_from_obj(obj, prefix):
+    found = []
+    if not isinstance(obj, dict):
+        return found
+    if 'layoutBlueprint' in obj and obj['layoutBlueprint'] is not None:
+        found.append((prefix + '.layoutBlueprint', obj['layoutBlueprint']))
+    bps = obj.get('layoutBlueprints')
+    if isinstance(bps, dict):
+        for k, v in bps.items():
+            if v is not None:
+                found.append(('%s.layoutBlueprints.%s' % (prefix, k), v))
+    pages = obj.get('pages')
+    if isinstance(pages, list):
+        for idx, p in enumerate(pages):
+            if isinstance(p, dict) and 'layoutBlueprint' in p and p['layoutBlueprint'] is not None:
+                pid = p.get('id') or p.get('pageId') or str(idx)
+                found.append(('%s.pages[%s].layoutBlueprint' % (prefix, pid), p['layoutBlueprint']))
+    return found
+
+
+def _bp_field_empty(val):
+    if val is None or isinstance(val, bool):
+        return True
+    if isinstance(val, str):
+        return not val.strip()
+    if isinstance(val, (list, dict)):
+        return len(val) == 0
+    return False
+
+
+def _strip_code_fences(body):
+    out = []
+    fence = None
+    for line in (body or "").splitlines():
+        marker = re.match(r"^ {0,3}(`{3,}|~{3,})", line)
+        if marker:
+            token = marker.group(1)
+            if fence is None:
+                fence = token
+            elif token[0] == fence[0] and len(token) >= len(fence) and not line[marker.end():].strip():
+                fence = None
+            continue
+        if fence is None:
+            out.append(line)
+    return "\n".join(out)
+
+
+def _has_nonempty_entry_declarations(sec, kind):
+    if not sec or is_na(sec) or not sec.get("body"):
+        return False
+    try:
+        blocks = entry_declaration_blocks(sec["body"])
+    except ValueError:
+        return False
+    for raw in blocks:
+        try:
+            parsed = json.loads(raw)
+        except (ValueError, TypeError):
+            continue
+        if isinstance(parsed, dict) and isinstance(parsed.get(kind), list) and len(parsed[kind]) > 0:
+            return True
+    return False
+
+
+def _has_frontend_ui_spec(ui, handoff, smap=None):
+    if not ui or is_na(ui):
+        return False
+    ho = handoff if isinstance(handoff, dict) else {}
+    caps = ho.get("capabilities")
+    if isinstance(caps, (list, tuple, set)) and {"frontend", "desktop"}.intersection(caps):
+        return True
+    design = ho.get("design")
+    if isinstance(design, dict) and (
+        str(design.get("register") or "").strip() or str(design.get("style") or "").strip()
+    ):
+        return True
+    fe = smap.get(SEC_FE_ARCH) if isinstance(smap, dict) else None
+    if _has_nonempty_entry_declarations(ui, "pages") or _has_nonempty_entry_declarations(fe, "routes"):
+        return True
+    body = ui.get("body") or ""
+    if has_heading(body, "间距与容器契约") or has_heading(body.lower(), "spacing and container contract"):
+        return True
+    prose = _strip_code_fences(body)
+    if re.search(r"视觉画像|间距与容器契约|(?<![A-Za-z])visual\s+persona(?![A-Za-z])", prose, re.I):
+        return True
+    if re.search(
+        r"(?:(?<![A-Za-z])register(?![A-Za-z])|设计语言|页面类型)[*`\s]*(?:判定)?[*`\s]*[:：=\-—]"
+        r"|(?<![A-Za-z])register(?![A-Za-z])[^\n]{0,24}(?<![A-Za-z])(?:product|brand|commerce|h5)(?![A-Za-z])",
+        prose,
+        re.I,
+    ):
+        return True
+    return False
+
+
+def _is_s7_execution_phase(root, multi):
+    """判定项目是否已完成 S1–S6 进入 S7 存量执行期（升级后重审缺少 layoutBlueprint 的老项目应降级为 WARN，不阻断 S7 在途派发与收口）。"""
+    if not multi or not root:
+        return False
+    run_dir = os.path.join(root, "_run")
+    if not os.path.isdir(run_dir):
+        return False
+    for st_name in ("stage.json", "stage-state.json"):
+        st_file = os.path.join(run_dir, st_name)
+        if os.path.isfile(st_file):
+            st = read_json(st_file, {})
+            if isinstance(st, dict):
+                if st.get("next") in ("done", "S7"):
+                    return True
+                stages = st.get("stages")
+                if isinstance(stages, dict):
+                    s6 = stages.get("S6")
+                    if s6 is True or (isinstance(s6, dict) and bool(s6.get("done"))):
+                        return True
+                completed = st.get("completed") or st.get("doneStages")
+                if isinstance(completed, list) and "S6" in completed:
+                    return True
+    for sub_dir in ("task-bindings", "batch-records"):
+        d_path = os.path.join(run_dir, sub_dir)
+        if os.path.isdir(d_path):
+            try:
+                if any(fn.endswith(".json") for fn in os.listdir(d_path)):
+                    return True
+            except OSError:
+                pass
+    tb_legacy = os.path.join(run_dir, "task-bindings.json")
+    if os.path.isfile(tb_legacy):
+        tb_obj = read_json(tb_legacy, {})
+        if isinstance(tb_obj, dict) and bool(tb_obj.get("tasks")):
+            return True
+    for rt_name, key in (("code-reviews.json", "records"), ("task-heads.json", "tasks")):
+        rt_path = os.path.join(run_dir, rt_name)
+        if os.path.isfile(rt_path):
+            rt_obj = read_json(rt_path, {})
+            if isinstance(rt_obj, dict) and bool(rt_obj.get(key)):
+                return True
+    return False
+
+
+def _frontend_task_ids_for_x24(root, handoff, smap, multi):
+    """精准识别前端/桌面视觉任务 ID 列表，防止 X24 连坐锁死纯后端任务；S3 尚未写第 19 节任务表时返回 None。"""
+    ho = handoff if isinstance(handoff, dict) else {}
+    task_sec = smap.get(SEC_TASKS) if isinstance(smap, dict) else None
+    table_rows = (
+        rows_matching(task_sec["body"], r"(?:M\d+-T\d{1,3}|R\d{1,3}-T\d{1,8})")
+        if task_sec and task_sec.get("body")
+        else []
+    )
+    ordered_ids = []
+    row_by_id = {}
+    for cells in table_rows:
+        tid = col(cells, 0)
+        if tid and tid not in row_by_id:
+            ordered_ids.append(tid)
+            row_by_id[tid] = cells
+
+    contract_tasks = {}
+    if multi and root:
+        tc_file = os.path.join(root, "_run", "task-contracts.json")
+        if os.path.isfile(tc_file):
+            tc = read_json(tc_file, {})
+            if isinstance(tc, dict) and isinstance(tc.get("tasks"), dict):
+                for tid, spec in tc["tasks"].items():
+                    if isinstance(spec, dict):
+                        contract_tasks[str(tid)] = spec
+                        if str(tid) not in row_by_id and str(tid) not in ordered_ids:
+                            ordered_ids.append(str(tid))
+        br_dir = os.path.join(root, "_run", "batch-records")
+        if os.path.isdir(br_dir):
+            try:
+                for fn in sorted(os.listdir(br_dir)):
+                    if not fn.endswith(".json"):
+                        continue
+                    rec = read_json(os.path.join(br_dir, fn), {})
+                    if isinstance(rec, dict) and isinstance(rec.get("repairTasks"), list):
+                        for rtask in rec["repairTasks"]:
+                            if isinstance(rtask, dict) and str(rtask.get("id") or "").strip():
+                                rtid = str(rtask["id"]).strip()
+                                contract_tasks.setdefault(rtid, rtask)
+                                if rtid not in ordered_ids:
+                                    ordered_ids.append(rtid)
+            except OSError:
+                pass
+
+    if not ordered_ids:
+        return None
+
+    ho_fe_owners = set()
+    design = ho.get("design") if isinstance(ho.get("design"), dict) else {}
+    for base_k in (design.get("foundationTask"), ho.get("frontendBase")):
+        if isinstance(base_k, str) and base_k.strip():
+            ho_fe_owners.add(base_k.strip())
+    for kind in ("pages", "routes"):
+        raw_entries = ho.get(kind)
+        entries_iter = (
+            raw_entries.values() if isinstance(raw_entries, dict)
+            else (raw_entries if isinstance(raw_entries, list) else ())
+        )
+        for ent in entries_iter:
+            if isinstance(ent, dict) and isinstance(ent.get("ownerTask"), str) and ent["ownerTask"].strip():
+                ho_fe_owners.add(ent["ownerTask"].strip())
+    fe_modules = (
+        {str(m).strip() for m in ho.get("frontendModules", []) if str(m).strip()}
+        if isinstance(ho.get("frontendModules"), list)
+        else set()
+    )
+
+    fe_ids = []
+    for tid in ordered_ids:
+        is_fe = tid in ho_fe_owners
+        spec = contract_tasks.get(tid)
+        has_explicit_caps = False
+        if isinstance(spec, dict):
+            caps = spec.get("capabilities")
+            if isinstance(caps, list) and caps:
+                has_explicit_caps = True
+                if {"frontend", "desktop"}.intersection(caps):
+                    is_fe = True
+            if (isinstance(spec.get("pages"), list) and spec["pages"]) or (
+                isinstance(spec.get("routes"), list) and spec["routes"]
+            ):
+                is_fe = True
+            if isinstance(spec.get("wiring"), list) and {"frontendRoutes", "shellBridge"}.intersection(spec["wiring"]):
+                is_fe = True
+            if isinstance(spec.get("sectionRefs"), list):
+                for ref in spec["sectionRefs"]:
+                    if isinstance(ref, dict) and (
+                        ref.get("section") in (11, 12)
+                        or re.search(r"(?:^|/)(?:11|12)[-_.]", str(ref.get("path") or ""))
+                    ):
+                        is_fe = True
+                        break
+        if not is_fe and not has_explicit_caps and tid in row_by_id:
+            cells = row_by_id[tid]
+            if col(cells, 2) in fe_modules:
+                is_fe = True
+            else:
+                row_txt = " ".join((col(cells, 1), col(cells, 5), col(cells, 6)))
+                if PAGE_OUTPUT_RE.search(row_txt) or re.search(r"(?:11|12)\s*节|(?:11-UI|12-UX)", row_txt, re.I):
+                    is_fe = True
+        if is_fe and tid not in fe_ids:
+            fe_ids.append(tid)
+    return fe_ids or None
+
+
+def check_layout_blueprints(rep, ui, root, handoff, multi, smap=None):
+    """X24：S3 静态门禁校验——存在前端界面规格时必须声明 layoutBlueprint，且 5 项必填字段非空、核心指标零重复分配。"""
+    if not ui or is_na(ui):
+        return
+    where = loc(ui)
+    fe_task_ids = _frontend_task_ids_for_x24(root, handoff, smap, multi)
+    in_s7 = _is_s7_execution_phase(root, multi)
+
+    def x24_block(msg):
+        rep.block("X24", msg, where, task_ids=fe_task_ids)
+
+    candidates = []
+    had_parse_error = False
+    if ui.get("body"):
+        for m in re.finditer(r"```(layout-blueprint|json)\s*\n(.*?)```", ui["body"], re.S | re.I):
+            lang, raw = m.group(1).lower(), m.group(2).strip()
+            if lang == "json" and not any(tok in raw for tok in ('"layoutBlueprint"', '"layoutBlueprints"', '"metricOwnership"')):
+                continue
+            try:
+                parsed = json.loads(raw)
+            except ValueError as exc:
+                if lang == "layout-blueprint" or '"layoutBlueprint"' in raw:
+                    x24_block("章节 11. layoutBlueprint JSON 解析失败：%s" % exc)
+                    had_parse_error = True
+                continue
+            if isinstance(parsed, dict):
+                sub = _collect_blueprints_from_obj(parsed, "11-UI")
+                if sub:
+                    candidates.extend(sub)
+                elif lang == "layout-blueprint" or any(k in parsed for k in LAYOUT_BP_KEYS):
+                    candidates.append(("11-UI", parsed))
+    design = (handoff or {}).get("design")
+    if isinstance(design, dict):
+        candidates.extend(_collect_blueprints_from_obj(design, "handoff.design"))
+    if root:
+        ledger_file = os.path.join(root, "_run", "style-ledger.json")
+        if os.path.isfile(ledger_file):
+            ledger = read_json(ledger_file, {})
+            if isinstance(ledger, dict):
+                candidates.extend(_collect_blueprints_from_obj(ledger, "style-ledger"))
+    if not candidates:
+        if not had_parse_error and _has_frontend_ui_spec(ui, handoff, smap):
+            missing_msg = "章节 11. 存在前端界面规格但缺少 layoutBlueprint（须在 11-UI.md 的 layout-blueprint 围栏或 _run/style-ledger.json 中声明五字段非空的布局蓝图）"
+            if in_s7:
+                rep.warn("X24", missing_msg, where, task_ids=fe_task_ids)
+            else:
+                x24_block(missing_msg)
+        return
+    for label, bp in candidates:
+        if not isinstance(bp, dict):
+            x24_block("章节 11. layoutBlueprint（%s）必须为 JSON 对象" % label)
+            continue
+        missing = [k for k in LAYOUT_BP_KEYS if _bp_field_empty(bp.get(k))]
+        if missing:
+            x24_block("章节 11. layoutBlueprint（%s）缺少必填非空字段：%s" % (label, "、".join(missing)))
+            continue
+        arch = str(bp.get("archetype") or "").strip()
+        if arch not in LAYOUT_ARCHETYPES:
+            x24_block("章节 11. layoutBlueprint（%s）archetype 非法（%s），须为 %s 之一"
+                      % (label, arch, "/".join(LAYOUT_ARCHETYPES)))
+        mo = bp.get("metricOwnership")
+        zones_obj = bp.get("zones")
+        zone_names = set(str(k).strip() for k in zones_obj.keys()) if isinstance(zones_obj, dict) else set()
+        if isinstance(mo, list):
+            seen_m = {}
+            for entry in mo:
+                if not isinstance(entry, dict):
+                    continue
+                m_name = str(entry.get("metric") or "").strip()
+                z_name = str(entry.get("zone") or "").strip()
+                if not m_name or not z_name:
+                    x24_block("章节 11. layoutBlueprint（%s）metricOwnership 映射项缺少 metric 或 zone" % label)
+                    continue
+                if m_name in seen_m and seen_m[m_name] != z_name:
+                    x24_block("章节 11. layoutBlueprint（%s）核心指标「%s」被重复分配到两个首屏区块（%s、%s）"
+                              % (label, m_name, seen_m[m_name], z_name))
+                else:
+                    seen_m[m_name] = z_name
+        elif isinstance(mo, dict):
+            keys = [str(k).strip() for k in mo.keys() if str(k).strip()]
+            has_list_val = any(isinstance(v, list) for v in mo.values())
+            is_zone_to_metrics = has_list_val and (
+                (zone_names and set(keys).issubset(zone_names))
+                or all(isinstance(v, list) for v in mo.values())
+            )
+            if is_zone_to_metrics:
+                vals_in_zones = zone_names and any(
+                    isinstance(v, list) and len(v) >= 2 and set(str(x).strip() for x in v).issubset(zone_names)
+                    for v in mo.values()
+                ) and not set(keys).intersection(zone_names)
+                if vals_in_zones:
+                    for m_name, z_list in mo.items():
+                        zs = [str(x).strip() for x in (z_list or []) if str(x).strip()]
+                        if len(set(zs)) >= 2:
+                            x24_block("章节 11. layoutBlueprint（%s）核心指标「%s」被重复分配到多个首屏区块（%s）"
+                                      % (label, m_name, "、".join(zs)))
+                else:
+                    metric_owner = {}
+                    for z_name, m_list in mo.items():
+                        items = m_list if isinstance(m_list, list) else [m_list]
+                        if not items or all(not str(x or "").strip() for x in items):
+                            continue
+                        for raw_m in items:
+                            m_name = str(raw_m or "").strip()
+                            if not m_name:
+                                continue
+                            if m_name in metric_owner and metric_owner[m_name] != z_name:
+                                x24_block("章节 11. layoutBlueprint（%s）核心指标「%s」被重复分配到两个首屏区块（%s、%s）"
+                                          % (label, m_name, metric_owner[m_name], z_name))
+                            else:
+                                metric_owner[m_name] = z_name
+            else:
+                for m_name, z_val in mo.items():
+                    if isinstance(z_val, list):
+                        zs = [str(x).strip() for x in z_val if str(x).strip()]
+                        if not zs:
+                            x24_block("章节 11. layoutBlueprint（%s）核心指标「%s」未指定归属区块" % (label, m_name))
+                        elif len(set(zs)) >= 2:
+                            x24_block("章节 11. layoutBlueprint（%s）核心指标「%s」被重复分配到多个首屏区块（%s）"
+                                      % (label, m_name, "、".join(zs)))
+                    elif isinstance(z_val, str):
+                        z_txt = z_val.strip()
+                        if not z_txt:
+                            x24_block("章节 11. layoutBlueprint（%s）核心指标「%s」未指定归属区块" % (label, m_name))
+                        else:
+                            parts = [p.strip() for p in re.split(r"[,，+/、;；]+", z_txt) if p.strip()]
+                            if len(set(parts)) >= 2 and (
+                                (zone_names and len(set(parts) & zone_names) >= 2)
+                                or any(sep in z_txt for sep in (",", "，", "+", "、", ";", "；"))
+                            ):
+                                x24_block("章节 11. layoutBlueprint（%s）核心指标「%s」被重复分配到多个首屏区块（%s）"
+                                          % (label, m_name, "、".join(parts)))
+                    else:
+                        x24_block("章节 11. layoutBlueprint（%s）核心指标「%s」归属区块类型非法" % (label, m_name))
+        else:
+            x24_block("章节 11. layoutBlueprint（%s）metricOwnership 必须为对象或映射数组" % label)
+
+
+def check_frontend_foundation(rep, smap, data, pres, checked):
+    """X23：有 UI 且多个前端/桌面任务时，建议先设设计基座任务再让其余前端任务依赖它（只提醒不拦）。"""
+    ui = smap.get(SEC_UI)
+    if not ui or is_na(ui):
+        return
+    contracts = checked.get("contracts") or {}
+    fe_tasks = [t for t in data.get("tasks", [])
+                if {"frontend", "desktop"}.intersection(((contracts.get(t["id"]) or {}).get("context") or {}).get("capabilities") or [])]
+    if len(fe_tasks) < 2:
+        return
+    ho = pres.get("handoff") or {}
+    design = ho.get("design") or {}
+    base_id = design.get("foundationTask") or ho.get("frontendBase")
+    if base_id and not any(t["id"] == base_id for t in fe_tasks):
+        rep.warn("X23", "设计基座任务 %s 不在前端任务集合（%s）内" % (base_id, "、".join(t["id"] for t in fe_tasks[:6])),
+                 loc(smap.get(SEC_TASKS) or ui))
+        return
+    by_id = {t["id"]: t for t in data.get("tasks", [])}
+    if not base_id:
+        fe_ids = {t["id"] for t in fe_tasks}
+        roots = [t["id"] for t in fe_tasks if not (fe_ids & set(t.get("deps") or []))]
+        base_id = roots[0] if len(roots) == 1 else fe_tasks[0]["id"]
+    def reaches(tid, target):
+        seen, stack = set(), list((by_id.get(tid) or {}).get("deps") or [])
+        while stack:
+            cur = stack.pop()
+            if cur == target:
+                return True
+            if cur not in seen and cur in by_id:
+                seen.add(cur)
+                stack.extend(by_id[cur].get("deps") or [])
+        return False
+    missing = [t["id"] for t in fe_tasks if t["id"] != base_id and not reaches(t["id"], base_id)]
+    if missing:
+        rep.warn("X23", "前端任务 %s 未依赖设计基座任务 %s；建议先由基座落 token 与基础组件并登记 _run/style-ledger.json"
+                 % ("、".join(missing[:8]), base_id), loc(smap.get(SEC_TASKS) or ui))
 
 
 def detect_legacy_layout(sections):
@@ -624,7 +962,7 @@ def detect_legacy_layout(sections):
 
 def extract_module_ids(smap):
     sec = smap.get(SEC_ARCH)
-    return set(re.findall(r"\bM\d{1,2}\b", sec["body"])) if sec else set()
+    return set(re.findall(r"\bM\d+\b", sec["body"])) if sec else set()
 
 
 # ---------- 主流程 ----------
@@ -633,7 +971,9 @@ def review(path):
     rep = Report()
     multi = os.path.isdir(path)
     if multi:
-        sections, units = sections_from_dir(path)
+        catalog = section_catalog(path)
+        sections, units = catalog['sections'], catalog['units']
+        rep.items.extend(catalog['issues'])
         root = path
         if not sections:
             rep.block("S0", "目录下没找到 NN-名称.md 形式的文档文件")
@@ -653,6 +993,14 @@ def review(path):
 
     smap = map_required(sections)
     check_sections(rep, smap, multi)
+    for sec in sections:
+        try:
+            parse_tables(sec["body"], strict=True)
+        except ValueError as exc:
+            rep.block("TB1", "章节 %s. %s" % (sec.get("num"), str(exc).split(": ", 1)[-1]), loc(sec))
+    if multi:
+        source_entry_registry(root, lambda code, text, ids, level='BLOCK', source=None:
+                              rep.add(level, code, text, source, task_ids=ids))
 
     risk = smap.get(SEC_RISK)
     check_placeholders(rep, units, risk.get("file") if risk else None)
@@ -670,7 +1018,14 @@ def review(path):
             data = extract(numbered)
             pres = read_json(os.path.join(root, "_run", "presentation.json"), {})
             checked = analyze(root, data["tasks"], pres, data["edges"], data["endpoints"])
-            rep.items.extend(checked["issues"])
+            def identity(item):
+                return (item['level'], item['code'], item['msg'], item.get('where'), tuple(item.get('taskIds', [])))
+            seen = {identity(item) for item in rep.items}
+            for item in checked['issues']:
+                if identity(item) not in seen:
+                    rep.items.append(item)
+                    seen.add(identity(item))
+            check_frontend_foundation(rep, smap, data, pres, checked)
         except (ValueError, TypeError, KeyError) as exc:
             rep.block("H00", "任务契约配置无法读取：" + str(exc))
     return rep

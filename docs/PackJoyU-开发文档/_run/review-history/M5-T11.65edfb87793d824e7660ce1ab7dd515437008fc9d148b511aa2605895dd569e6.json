@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "eeef1b88d4bf92d28991cc9abdf44a9f8a170a01fe84ed5eaeab11f0f52898ed",
+  "evidence": [
+    "注册默认dry-run的分析保留任务（M5-T11）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 10e705866122，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 src/lib/server/analytics/retention.ts:63。"
+  ],
+  "recordId": "65edfb87793d824e7660ce1ab7dd515437008fc9d148b511aa2605895dd569e6",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M5-T11",
+  "verdict": "pass"
+}

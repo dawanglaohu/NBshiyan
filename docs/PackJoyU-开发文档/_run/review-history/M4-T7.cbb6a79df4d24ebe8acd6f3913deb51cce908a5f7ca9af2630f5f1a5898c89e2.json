@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "b7ad280117c97e0c833b54c66bda6a85e33922e232ac027516f9345f7c2b895d",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:59 M4-T7 注册聊天保留候选与默认拒绝真实清理。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "图谱/任务/M4-T7.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+    "_run/task-bindings/M4-T7.json 的仓库、分支和 PR #572 已核对合并记录。原契约复核 eec0caad2923 的证据保存在 review-history。"
+  ],
+  "recordId": "cbb6a79df4d24ebe8acd6f3913deb51cce908a5f7ca9af2630f5f1a5898c89e2",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M4-T7",
+  "verdict": "pass"
+}

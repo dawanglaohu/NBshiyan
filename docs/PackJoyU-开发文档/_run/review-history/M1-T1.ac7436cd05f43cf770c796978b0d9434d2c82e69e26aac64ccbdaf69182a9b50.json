@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "9b7e00df7f9224b999520ea5d17e696a28d7462f8107e4984ed4534adf587aa4",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:11 M1-T1 接入8个核心品牌变量及既有路径真实冒烟。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "图谱/任务/M1-T1.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+    "_run/task-bindings/M1-T1.json 的仓库、分支和 PR #393 已核对合并记录。原契约复核 d1d5799a9563 的证据保存在 review-history。"
+  ],
+  "recordId": "ac7436cd05f43cf770c796978b0d9434d2c82e69e26aac64ccbdaf69182a9b50",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M1-T1",
+  "verdict": "pass"
+}

@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "7f2eb04a9ca780ee16d182cd1965372c28b2259626367c6a12d463ffed5104a7",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:81 核对 M6-T2 接入询盘与聊天只读业务计数 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "图谱/任务/M6-T2.md 核对共享章节 17 更新。浮窗入口和测试路径有变，本任务定义、依赖和有效文件范围未变。"
+  ],
+  "recordId": "2ab6bfff164c6f2e34866e3c7a0b614160fb6fccb905e8a0bac6ca5113ededaf",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M6-T2",
+  "verdict": "pass"
+}

@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "0956435d53932e7bfbf8caca2f03318e32561ad8a59087d08487a211138a2ee0",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:54 M4-T2 读取访客消息页并单调推进读位置。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "图谱/任务/M4-T2.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+    "_run/task-bindings/M4-T2.json 的仓库、分支和 PR #557 已核对合并记录。原契约复核 409a625aa597 的证据保存在 review-history。"
+  ],
+  "recordId": "4c1bbd43fa8d6dbd6637be0db6b0587d371ff48fd6473fb6179a722e8eea0785",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M4-T2",
+  "verdict": "pass"
+}

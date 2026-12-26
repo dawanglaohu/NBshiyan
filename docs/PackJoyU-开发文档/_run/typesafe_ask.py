@@ -10,8 +10,8 @@
 
 密钥查找顺序（找到第一个非空就停）：--key → 环境变量 TYPESAFE_API_KEY → 环境变量 TYPESAFE_ENV_FILE 指的文件
 → ~/.typesafe/.env → ~/.claude/skills/unattended-run/.env → 本脚本所在技能目录的 .env（scripts/ 的上一级）。
-.env 只认 KEY=VALUE 行（允许 export 前缀与引号）。找不到密钥不报错：输出 {"status":"skipped"} 并以退出码 2 结束，
-调用方照常往下走，把 TS_CHECK 记成 skipped——判断层是校准过的第二意见，从不阻塞流程。
+.env 只认 KEY=VALUE 行（允许 export 前缀与引号）。校准显式传 --enabled true|false 和 --config-source。
+关闭返回 disabled；启用后缺输入、凭据、模型或有效响应返回 blocked。adjudicate/design 始终为必需裁决。
 
 只用标准库，兼容 Python 3.8；429/529 按退避重试；state 超过上限直接拒绝（先在代码里过滤，别把整篇文档塞进去）。
 state 默认写英文：Jev 英文最准，中文能用但准度低；state 里中文字符占比超过 15% 时输出带 language_warning（不拒绝）。
@@ -19,7 +19,9 @@ state 默认写英文：Jev 英文最准，中文能用但准度低；state 里�
 import argparse
 import hashlib
 import json
+import math
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -33,7 +35,7 @@ HIGH, MEDIUM = 0.75, 0.5      # choice/score 的 confidence 分档
 YES, NO = 0.65, 0.35          # noul 的三态分界
 CJK_WARN_RATIO = 0.15         # state 里 CJK 字符占字母类字符的比例超过它就提醒改英文
 ENV_VAR = 'TYPESAFE_API_KEY'
-SKIPPED_EXIT = 2
+BLOCKED_EXIT = 4
 
 # ---------- 密钥 ----------
 
@@ -271,7 +273,8 @@ def t_task(state):
         'defers': noul('Does `task.accept` or `task.output` leave part of the work to a later task or "to be wired later"?'),
         'needs_gif': noul('Would a screen recording from the real service be the natural acceptance evidence for `task`?'),
         'needs_judgment': noul('Does `task` contain a step that must read free text or state to route, rank, extract or verify (a TypeSafe judgment)?'),
-        'size': score('How much work is `task` for one developer?', ['half a day', 'one day', 'one and a half days', 'two days', 'more than two days, should be split']),
+        'size': score('How much work is `task` for one developer?', ['half a day', 'one day', 'one and a half days', 'two days', 'more than two days']),
+        'granularity': choice('Considering independent deliverables, acceptance boundaries, shared invariants and final integration ownership in `task`, should it remain one task or be split? Prompt length alone is not a reason to split. Return insufficient_data when those facts are missing.', {'keep': 'One coherent independently verifiable deliverable', 'split': 'Several independent deliverables with explicit integration ownership', 'insufficient_data': 'Missing deliverable, invariant or integration ownership facts'}),
     }
 
 
@@ -332,7 +335,7 @@ def t_design(state):
                  'commerce': 'a shopping surface: product detail, listing, cart, checkout',
                  'h5': 'a screen that only ever opens on a phone inside an app or a campaign'}
     return {
-        'pick': choice('Given `requirement` (and `current` if present), which option in `options` best fits who uses the product and what they do on it? Prefer the plainer option when the requirement says nothing about look and feel.', opts),
+        'pick': choice('Given `requirement` (and `current` if present), which option in `options` best fits the target users, industry domain, and brand or product character described in the specification? Prefer a restrained option only when the project is a high-frequency internal operations or monitoring back-office tool and the specification expresses no visual or tonal preference at all.', opts),
         'register': choice('Which register does the product described in `requirement` belong to?', registers),
         'stated': noul('Does `requirement` express any preference about look and feel (a named reference product, a style word with direction, a colour, a density)?',
                        'The wording names a direction', 'Only undirected words such as nice, clean, premium, or nothing at all'),
@@ -345,7 +348,7 @@ def t_prompt(state):
     need(state, 'prompt')
     return {
         'placeholder': noul('Does `prompt` still contain an unfilled placeholder such as <...>, TODO or "to be decided"?'),
-        'asks_user': noul('Does `prompt` instruct the model to stop and ask a person before continuing, other than the three allowed stop conditions (contradictory acceptance criteria, cannot finish without changing the spec, needs a dependency outside the stack)?'),
+        'asks_user': noul('Does `prompt` instruct the model to stop and ask a person before continuing, other than the authorization boundaries of spending money, irreversible deletion, changing agreed scope, or legal/external commitments?'),
         'contradiction': noul('Do two requirements inside `prompt` contradict each other?'),
         'scope_clear': noul('Does `prompt` make clear which files may be changed and which must not?'),
     }
@@ -378,32 +381,113 @@ def tri(p):
     return 'yes' if p >= YES else ('no' if p <= NO else 'unsure')
 
 
-def verdicts(answers, ruling=None):
-    out = {}
-    for qid, ans in (answers or {}).items():
-        kind = ans.get('type')
-        if kind == 'noul':
-            out[qid] = {'p': round(float(ans.get('noul', 0)), 3), 'verdict': tri(float(ans.get('noul', 0)))}
-        elif kind == 'choice':
-            conf = float(ans.get('confidence', 0))
-            out[qid] = {'choice': ans.get('choice'), 'confidence': round(conf, 3), 'band': band(conf),
-                        'probabilities': ans.get('probabilities')}
+def numeric(value, where, minimum=0, maximum=1):
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+        raise ValueError(where + ': expected a finite number')
+    if not minimum <= value <= maximum:
+        raise ValueError(where + ': value outside [%s, %s]' % (minimum, maximum))
+    return value
+
+
+def validate_questions(questions):
+    if not isinstance(questions, dict) or not questions:
+        raise ValueError('questions: expected nonempty object')
+    for qid, q in questions.items():
+        if not isinstance(qid, str) or not qid.strip() or not isinstance(q, dict):
+            raise ValueError('questions: invalid question ID or object')
+        if not isinstance(q.get('instructions'), str) or not q['instructions'].strip():
+            raise ValueError(qid + '.instructions: required')
+        kind = q.get('type')
+        if kind == 'choice':
+            criteria = q.get('criteria')
+            if not isinstance(criteria, dict) or not 2 <= len(criteria) <= 255 or any(not isinstance(k, str) or not k.strip() for k in criteria):
+                raise ValueError(qid + '.criteria: expected at least two named choices')
         elif kind == 'score':
-            conf = float(ans.get('confidence', 0))
-            legend = ans.get('legend') or {}
-            level = max((ans.get('probabilities') or {'0': 1}).items(), key=lambda kv: kv[1])[0]
-            out[qid] = {'score': ans.get('score'), 'level': legend.get(str(level), level), 'confidence': round(conf, 3), 'band': band(conf)}
+            criteria = q.get('criteria')
+            if not isinstance(criteria, list) or not 2 <= len(criteria) <= 10:
+                raise ValueError(qid + '.criteria: expected 2-10 ordered levels')
+        elif kind != 'noul':
+            raise ValueError(qid + '.type: unknown question type')
+
+
+def validate_response(resp, questions, requested_model):
+    validate_questions(questions)
+    if not isinstance(resp, dict):
+        raise ValueError('response: expected object')
+    model = resp.get('model')
+    if not isinstance(model, str) or not re.fullmatch(r'jev-[A-Za-z0-9][A-Za-z0-9._-]*', model):
+        raise ValueError('model: required nonempty string')
+    if requested_model in ('jev-latest', 'jev-preview'):
+        if not model.startswith('jev-'):
+            raise ValueError('model: response is not a Jev model')
+    elif model != requested_model:
+        raise ValueError('model: response does not match requested version')
+    answers = resp.get('answers')
+    if not isinstance(answers, dict) or set(answers) != set(questions):
+        actual = set(answers) if isinstance(answers, dict) else set()
+        raise ValueError('answers: missing=%s unexpected=%s' % (sorted(set(questions)-actual), sorted(actual-set(questions))))
+    for qid, q in questions.items():
+        ans = answers[qid]
+        if not isinstance(ans, dict) or ans.get('type') != q['type']:
+            raise ValueError(qid + '.type: response type mismatch')
+        kind = q['type']
+        if kind == 'noul':
+            numeric(ans.get('noul'), qid + '.noul')
+            continue
+        numeric(ans.get('confidence'), qid + '.confidence')
+        expected = set(q['criteria']) if kind == 'choice' else {str(i) for i in range(len(q['criteria']))}
+        probs = ans.get('probabilities')
+        if not isinstance(probs, dict) or set(probs) != expected:
+            raise ValueError(qid + '.probabilities: expected every declared candidate')
+        for key, value in probs.items():
+            numeric(value, qid + '.probabilities.' + key)
+        if not math.isclose(sum(probs.values()), 1, abs_tol=0.01):
+            raise ValueError(qid + '.probabilities: sum must equal one')
+        if kind == 'choice':
+            if not isinstance(ans.get('choice'), str) or ans['choice'] not in expected:
+                raise ValueError(qid + '.choice: must be a declared candidate')
+        else:
+            numeric(ans.get('score'), qid + '.score', 0, len(q['criteria'])-1)
+            if not isinstance(ans.get('legend'), dict) or set(ans['legend']) != expected:
+                raise ValueError(qid + '.legend: expected every declared level')
+            if any(ans['legend'][str(i)] != level for i, level in enumerate(q['criteria'])):
+                raise ValueError(qid + '.legend: levels do not match requested criteria')
+    usage = resp.get('usage')
+    if not isinstance(usage, dict):
+        raise ValueError('usage: required object')
+    for key in ('input_tokens', 'output_tokens'):
+        value = usage.get(key)
+        if value is not None and (isinstance(value, bool) or not isinstance(value, int) or value < 0):
+            raise ValueError('usage.' + key + ': expected nonnegative integer or unreported null')
+    return answers
+
+
+def verdicts(answers, ruling=None):
+    """Interpret a response only after validate_response has accepted it."""
+    out = {}
+    for qid, ans in answers.items():
+        kind = ans['type']
+        if kind == 'noul':
+            out[qid] = {'p': round(ans['noul'], 3), 'verdict': tri(ans['noul'])}
+        elif kind == 'choice':
+            conf = ans['confidence']
+            out[qid] = {'choice': ans['choice'], 'confidence': round(conf, 3), 'band': band(conf),
+                        'probabilities': ans['probabilities']}
+        elif kind == 'score':
+            conf = ans['confidence']
+            level = max(ans['probabilities'], key=ans['probabilities'].get)
+            out[qid] = {'score': ans['score'], 'level': ans['legend'][level], 'confidence': round(conf, 3), 'band': band(conf)}
     if ruling is not None and 'pick' in out:
-        out['agreement'] = {'ruling': ruling, 'typesafe': out['pick'].get('choice'),
-                            'agree': str(out['pick'].get('choice')) == str(ruling), 'band': out['pick'].get('band')}
+        out['agreement'] = {'ruling': ruling, 'typesafe': out['pick']['choice'],
+                            'agree': out['pick']['choice'] == str(ruling), 'band': out['pick']['band']}
     return out
 
 
 def adopt_rule(template, v):
     """裁决模板的采纳规则，算好放进 verdicts['adopt']，调用方照做不再自己判：
-    red_line → 停下找用户（只有 adjudicate 的 needs_owner=yes 会到这）；
+    red_line → 停下找用户（adjudicate 的 needs_owner=yes/unsure 会到这）；
     take → 即使 confidence 是 low，仍采纳 Jev 的 pick 并标记风险；
-    spec_change / outside_stack 只是标记：采纳后走文档补丁或在回报点名。"""
+    spec_change / outside_stack 只是标记：采纳后进入已声明的文档修订或依赖动作。"""
     if template not in ('adjudicate', 'design') or 'pick' not in v:
         return None
     pick = v['pick']
@@ -413,9 +497,9 @@ def adopt_rule(template, v):
         return {'action': 'red_line', 'option': None, 'confidence': 'n/a',
                 'why': 'needs_owner 不是明确 no：花钱 / 不可逆删除 / 改范围 / 对外承诺的授权边界须由用户确认'}
     flags = [k for k in ('spec_change', 'outside_stack') if v.get(k, {}).get('verdict') == 'yes']
-    return {'action': 'take', 'option': pick['choice'], 'confidence': pick.get('band', 'low'),
-            'why': 'Jev 选 %s（%s）' % (pick['choice'], pick.get('band', 'low')) +
-                   ('；标记 ' + '/'.join(flags) + '，采纳后走文档补丁或在回报点名' if flags else '')}
+    return {'action': 'take', 'option': pick['choice'], 'confidence': pick['band'],
+            'why': 'Jev 选 %s（%s）' % (pick['choice'], pick['band']) +
+                   ('；标记 ' + '/'.join(flags) + '，采纳后进入已声明的文档修订或依赖动作' if flags else '')}
 
 
 def summary_line(template, v):
@@ -446,6 +530,8 @@ def load_state(args):
 
 
 def guard_state(state):
+    if not isinstance(state, dict) or not state:
+        raise ValueError('state: expected nonempty object')
     size = len(json.dumps(state, ensure_ascii=False))
     if size > MAX_STATE_CHARS:
         raise ValueError('state 有 %d 字符，超过 %d：先在代码里筛出问题需要的那几段再问，Jev 对无关细节敏感' % (size, MAX_STATE_CHARS))
@@ -482,21 +568,43 @@ def emit(obj, code=0):
     return code
 
 
-def skipped(reason, searched):
-    return emit({'status': 'skipped', 'reason': reason, 'searched': searched,
-                 'hint': '把 TYPESAFE_API_KEY=... 写进 ~/.typesafe/.env（全局）或技能目录的 .env；调用方照常继续，TS_CHECK 记 skipped'},
-                SKIPPED_EXIT)
+def blocked(args, code, missing, source, template=None, **details):
+    out = {'status': 'blocked', 'subjectId': args.label or template or args.cmd,
+           'code': code, 'missing': missing, 'source': source,
+           'retry': 'typesafe_ask.py ' + args.cmd + (' ' + template if template else '')}
+    if template in ('adjudicate', 'design'):
+        out['judgmentState'] = 'awaiting_judgment'
+    out.update(details)
+    return emit(out, BLOCKED_EXIT)
+
+
+def calibration_status(args, template):
+    if template in ('adjudicate', 'design'):
+        if args.enabled == 'false':
+            return blocked(args, 'REQUIRED_JUDGMENT_DISABLED', ['enabled=true'], args.config_source, template)
+        return None
+    if args.enabled is None or not args.config_source:
+        return blocked(args, 'CALIBRATION_CONFIG_MISSING', ['enabled', 'config-source'], 'CLI', template)
+    if args.enabled == 'false':
+        return emit({'status': 'disabled', 'subjectId': args.label or template, 'source': args.config_source,
+                     'enabled': False, 'template': template})
+    return None
 
 
 def cmd_check(args, opener=None):
     key, source, searched = find_key(args.key)
     if not key:
-        return skipped(ENV_VAR + ' not found', searched)
-    status, body = http('GET', base_url() + '/v1/models', key, timeout=args.timeout, opener=opener)
-    if status == 200:
-        names = [m.get('name') for m in (body.get('models') or [])]
-        return emit({'status': 'ok', 'key_source': source, 'models': names})
-    return emit({'status': 'error', 'http': status, 'key_source': source, 'body': body}, 3 if status == 401 else 4)
+        return blocked(args, 'CREDENTIAL_MISSING', [ENV_VAR], 'credential lookup', searched=searched)
+    try:
+        status, body = http('GET', base_url() + '/v1/models', key, timeout=args.timeout, opener=opener)
+        if status != 200:
+            return blocked(args, 'PROVIDER_HTTP_ERROR', ['GET /v1/models'], source, http=status)
+        models = body.get('models')
+        if not isinstance(models, list) or not models or any(not isinstance(m, dict) or not isinstance(m.get('name'), str) for m in models):
+            raise ValueError('models: expected nonempty named models')
+        return emit({'status': 'ok', 'key_source': source, 'models': [m['name'] for m in models]})
+    except (OSError, ValueError) as exc:
+        return blocked(args, 'PROVIDER_RESPONSE_INVALID', [str(exc)], source)
 
 
 def cmd_templates(args, opener=None):
@@ -510,40 +618,37 @@ def run_request(key, state, questions, model, timeout, opener=None):
     return status, resp, body
 
 
-def cmd_run(args, opener=None):
-    if args.template not in TEMPLATES:
-        return emit({'status': 'error', 'reason': '未知模板 ' + args.template, 'templates': sorted(TEMPLATES)}, 5)
+def execute(args, template, state, questions, model, opener=None):
+    if not args.log:
+        return blocked(args, 'JUDGMENT_LOG_MISSING', ['--log judgments.jsonl'], 'CLI', template)
     key, source, searched = find_key(args.key)
-    state = load_state(args)
-    try:
-        guard_state(state)
-        questions = TEMPLATES[args.template][0](state)
-    except ValueError as exc:
-        return emit({'status': 'error', 'reason': str(exc)}, 5)
-    if args.dry:
-        out = {'status': 'dry', 'template': args.template, 'questions': questions}
-        warn = language_warning(state)
-        if warn:
-            out['language_warning'] = warn
-        return emit(out)
     if not key:
-        return skipped(ENV_VAR + ' not found', searched)
-    status, resp, body = run_request(key, state, questions, args.model, args.timeout, opener)
-    if status != 200:
-        return emit({'status': 'error', 'http': status, 'body': resp, 'template': args.template}, 3 if status == 401 else 4)
-    v = verdicts(resp.get('answers'), getattr(args, 'ruling', None))
-    adopt = adopt_rule(args.template, v)
-    if args.template in ('adjudicate', 'design') and (not adopt or adopt.get('option') not in questions['pick']['criteria']
-                                                       and adopt.get('action') != 'red_line'):
-        return emit({'status': 'error', 'reason': 'Jev 未返回有效的候选裁决，不能自行代答', 'template': args.template}, 4)
+        return blocked(args, 'CREDENTIAL_MISSING', [ENV_VAR], 'credential lookup', template, searched=searched)
+    requested_model = model or os.environ.get('TYPESAFE_DEFAULT_MODEL') or DEFAULT_MODEL
+    if not isinstance(requested_model, str) or not re.fullmatch(r'jev-[A-Za-z0-9][A-Za-z0-9._-]*', requested_model):
+        return blocked(args, 'MODEL_INVALID', ['Jev model identifier'], 'model configuration', template)
+    try:
+        status, resp, body = run_request(key, state, questions, requested_model, args.timeout, opener)
+        if status != 200:
+            return blocked(args, 'PROVIDER_HTTP_ERROR', ['POST /v1/systemone'], source, template, http=status)
+        answers = validate_response(resp, questions, requested_model)
+    except (OSError, ValueError, TypeError) as exc:
+        return blocked(args, 'PROVIDER_RESPONSE_INVALID', [str(exc)], 'POST /v1/systemone', template)
+    v = verdicts(answers, getattr(args, 'ruling', None))
+    adopt = adopt_rule(template, v)
     if adopt:
         v['adopt'] = adopt
-    record = {'ts': time.strftime('%Y-%m-%dT%H:%M:%S'), 'template': args.template, 'model': resp.get('model'),
-              'state_sha256': hashlib.sha256(json.dumps(state, ensure_ascii=False, sort_keys=True).encode('utf-8')).hexdigest()[:16],
-              'label': args.label, 'verdicts': v, 'usage': resp.get('usage')}
-    append_log(args.log, record)
-    out = {'status': 'ok', 'template': args.template, 'model': resp.get('model'), 'key_source': source,
-           'verdicts': v, 'line': summary_line(args.template, v), 'usage': resp.get('usage')}
+    record = {'ts': time.strftime('%Y-%m-%dT%H:%M:%S'), 'template': template, 'model': resp['model'],
+              'state_sha256': hashlib.sha256(json.dumps(state, ensure_ascii=False, sort_keys=True).encode('utf-8')).hexdigest(),
+              'label': args.label, 'options': state.get('options'), 'action': adopt['action'] if adopt else 'calibration',
+              'configurationSource': args.config_source or 'required judgment rule', 'verdicts': v, 'usage': resp['usage'],
+              'usageReported': all(resp['usage'].get(k) is not None for k in ('input_tokens', 'output_tokens'))}
+    try:
+        append_log(args.log, record)
+    except OSError as exc:
+        return blocked(args, 'JUDGMENT_LOG_WRITE_FAILED', [str(exc)], args.log, template)
+    out = {'status': 'ok', 'template': template, 'model': resp['model'], 'key_source': source,
+           'verdicts': v, 'line': summary_line(template, v), 'usage': resp['usage']}
     warn = language_warning(state)
     if warn:
         out['language_warning'] = warn
@@ -551,29 +656,43 @@ def cmd_run(args, opener=None):
     return emit(out)
 
 
-def cmd_ask(args, opener=None):
-    key, source, searched = find_key(args.key)
-    req = json.loads(Path(args.input).read_text(encoding='utf-8-sig')) if args.input else json.loads(sys.stdin.read())
+def cmd_run(args, opener=None):
+    if args.template not in TEMPLATES:
+        return blocked(args, 'TEMPLATE_UNKNOWN', [args.template], 'TEMPLATES', args.template)
+    config_result = calibration_status(args, args.template)
+    if config_result is not None:
+        return config_result
     try:
-        guard_state(req.get('state'))
-    except ValueError as exc:
-        return emit({'status': 'error', 'reason': str(exc)}, 5)
-    if not key:
-        return skipped(ENV_VAR + ' not found', searched)
-    status, resp, body = run_request(key, req.get('state'), req.get('questions') or {}, req.get('model') or args.model, args.timeout, opener)
-    if status != 200:
-        return emit({'status': 'error', 'http': status, 'body': resp}, 3 if status == 401 else 4)
-    v = verdicts(resp.get('answers'))
-    append_log(args.log, {'ts': time.strftime('%Y-%m-%dT%H:%M:%S'), 'template': 'ask', 'model': resp.get('model'), 'label': args.label, 'verdicts': v, 'usage': resp.get('usage')})
-    out = {'status': 'ok', 'model': resp.get('model'), 'key_source': source, 'answers': resp.get('answers'), 'verdicts': v, 'usage': resp.get('usage')}
-    warn = language_warning(req.get('state'))
-    if warn:
-        out['language_warning'] = warn
-    return emit(out)
+        state = load_state(args)
+        guard_state(state)
+        questions = TEMPLATES[args.template][0](state)
+        validate_questions(questions)
+    except (OSError, ValueError, TypeError, AttributeError) as exc:
+        return blocked(args, 'JUDGMENT_INPUT_INVALID', [str(exc)], args.state or '--state-json/stdin', args.template)
+    if args.dry:
+        return emit({'status': 'dry', 'template': args.template, 'questions': questions,
+                     'language_warning': language_warning(state)})
+    return execute(args, args.template, state, questions, args.model, opener)
+
+
+def cmd_ask(args, opener=None):
+    config_result = calibration_status(args, 'ask')
+    if config_result is not None:
+        return config_result
+    try:
+        req = json.loads(Path(args.input).read_text(encoding='utf-8-sig')) if args.input else json.loads(sys.stdin.read())
+        state, questions = req['state'], req['questions']
+        guard_state(state)
+        validate_questions(questions)
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        return blocked(args, 'JUDGMENT_INPUT_INVALID', [str(exc)], args.input or 'stdin', 'ask')
+    return execute(args, 'ask', state, questions, req.get('model') or args.model, opener)
 
 
 def build_parser():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument('--enabled', choices=('true', 'false'), help='显式校准开关；最终裁决固定启用')
+    p.add_argument('--config-source', help='校准开关的具体配置路径和字段')
     p.add_argument('--key', help='直接给密钥（一般不用，走 .env）')
     p.add_argument('--model', help='默认 jev-latest；阈值调过就钉版本号')
     p.add_argument('--timeout', type=float, default=30.0)

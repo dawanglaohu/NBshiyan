@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "b0693f5deac3240a0076869c4df5d0d1eaaad1b7c52f9403d2c7cdc112763650",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:23 M2-T4 定义模型分析事件生命周期纯规则。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "图谱/任务/M2-T4.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+    "_run/task-bindings/M2-T4.json 的仓库、分支和 PR #400 已核对合并记录。原契约复核 ac26c2d3ab5e 的证据保存在 review-history。"
+  ],
+  "recordId": "7e2e94295b6a4256738b1b6db3473ccf951dcdd7f43f6f0d40daaba7a0cb0788",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M2-T4",
+  "verdict": "pass"
+}

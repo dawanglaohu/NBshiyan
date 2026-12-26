@@ -322,6 +322,8 @@
   box-shadow:var(--pj-shadow);
 }
 .inq-list > .adm-card{background:var(--pj-bg)}
+.inq-list .adm-pager{border-top:var(--pj-border-width) solid var(--pj-border);flex-wrap:wrap}
+.inq-list .adm-pager > .muted{margin-inline-end:auto}
 .inq-list .adm-tabs button[aria-pressed=true]{background:var(--pj-inverse);color:var(--pj-on-inverse);border-color:var(--pj-border)}
 .inq-list .adm-filters input,.inq-list .adm-filters select,.inq-list .adm-filters button,.inq-list .adm-pager button{min-height:var(--pj-touch-target)}
 .inq-list .adm-filters input:focus-visible,.inq-list .adm-filters select:focus-visible,.inq-list .adm-filters button:focus-visible,.inq-list .adm-pager button:focus-visible{

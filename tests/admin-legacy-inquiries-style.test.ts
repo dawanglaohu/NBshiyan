@@ -527,7 +527,7 @@ test('D2 就绪等待：导航前精确匹配列表 GET、先取响应再断言 
     const block = blockOf(text);
     // 1) 导航前挂等待
     const waiterCall = block.indexOf('const listWait = listResponseWaiter(page);');
-    const goto = block.indexOf('await page.goto(`${BASE}/admin/inquiries`);', waiterCall);
+    const goto = block.indexOf('await page.goto(`${BASE}/admin/inquiries?view=history`);', waiterCall);
     assert.ok(waiterCall >= 0 && goto > waiterCall, '每个视口必须先挂响应等待再导航');
     // 2) 先取响应、再断言 200
     assert.match(block, /const listResp = await listWait;/);
@@ -562,7 +562,7 @@ test('D2 就绪等待：导航前精确匹配列表 GET、先取响应再断言 
   check(source);
   // 负控：逐项破坏必须让守卫失败。
   const waiterLine = '      const listWait = listResponseWaiter(page);\n';
-  const gotoLine = '      await page.goto(`${BASE}/admin/inquiries`);\n';
+  const gotoLine = '      await page.goto(`${BASE}/admin/inquiries?view=history`);\n';
   const brokenNoWait = spliceBlock((b) => b.replace(waiterLine, '').replace(gotoLine, gotoLine + waiterLine));
   assert.notEqual(brokenNoWait, source);
   assert.throws(() => check(brokenNoWait), '把等待放到导航后必须被发现');

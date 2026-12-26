@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "2c5eab131fa422b89740ff250e4752129a2205cbbd8f9adbab2e76f0163216d9",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:83 M6-T4 交付可导航的核心数据看板页面。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "图谱/任务/M6-T4.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+    "_run/task-bindings/M6-T4.json 的仓库、分支和 PR #579 已核对合并记录。原契约复核 75b511a71bd8 的证据保存在 review-history。"
+  ],
+  "recordId": "7bcc997642cd74893f5d8da02d09e5451aaa58f55bc615e622c97a9371590e1f",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M6-T4",
+  "verdict": "pass"
+}

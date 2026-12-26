@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "b58ce384a474900fd69b750d1dffea7bb48925c562c09a8cf9b2524f0ffad603",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:21 M2-T2 修正模型直接拖动与滚轮焦点。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "图谱/任务/M2-T2.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+    "_run/task-bindings/M2-T2.json 的仓库、分支和 PR #504 已核对合并记录。原契约复核 55f33f3faefa 的证据保存在 review-history。"
+  ],
+  "recordId": "b45e5058b7824c2b0bf211e92ccd78fd9fb8f4044159aaa41746bfbb38f68be9",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M2-T2",
+  "verdict": "pass"
+}

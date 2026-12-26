@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "9089d52101bc973668dc1552527e2a814cb86eed195c48a4a75e21e3e31898a0",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:76 核对 M5-T9 建立版本化IANA时区与自然日仓储规则 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "图谱/任务/M5-T9.md 核对共享章节 17 更新。浮窗入口和测试路径有变，本任务定义、依赖和有效文件范围未变。"
+  ],
+  "recordId": "f07fbc6d5c3a525bd8205fc2e5ebbfe6d335a2cf67e102efa8bdc5eb79c1dfd8",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M5-T9",
+  "verdict": "pass"
+}

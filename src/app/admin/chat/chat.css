@@ -1,6 +1,6 @@
 .operator-chat-workspace {
   display: grid;
-  grid-template-columns: minmax(250px, .8fr) minmax(0, 1.5fr);
+  grid-template-columns: minmax(280px, 32%) minmax(0, 1fr);
   align-items: start;
   gap: var(--pj-admin-block-gap);
 }
@@ -22,7 +22,9 @@
 
 @media (max-width: 900px) {
   .operator-chat-workspace { grid-template-columns: minmax(0, 1fr); }
-  .operator-chat-workspace:has(a[aria-current='page']) .operator-chat-list { max-height: 12rem; }
+  .operator-chat-workspace[data-thread-open='true'] > :first-child,
+  .operator-chat-workspace .operator-chat-welcome { display: none; }
+  .operator-chat-workspace .operator-chat-list { max-height: none; }
 }
 
 .operator-chat {
@@ -45,6 +47,17 @@
   justify-content: space-between;
   gap: var(--pj-admin-block-gap);
 }
+.operator-chat-welcome {
+  display: grid;
+  gap: var(--pj-admin-block-gap);
+  min-height: min(60dvh, 560px);
+  border: var(--pj-border-width) solid var(--pj-border);
+  place-content: center;
+  text-align: center;
+  padding: var(--pj-admin-card-pad);
+}
+.operator-chat-welcome :where(h2, p) { margin: 0; }
+.operator-chat-welcome h2 { font-size: 1.25rem; }
 .operator-chat-heading h1 { font-size: 1.5rem; line-height: 1.25; }
 .operator-chat-filters,
 .operator-chat-pagination { justify-content: flex-start; }
@@ -133,7 +146,32 @@
   gap: var(--pj-admin-block-gap);
 }
 .operator-chat-summary dt { font-weight: 600; }
-.operator-chat-messages li { display: grid; gap: var(--pj-admin-block-gap); }
+.operator-chat-messages li {
+  display: grid;
+  gap: var(--pj-admin-block-gap);
+  justify-self: start;
+  width: fit-content;
+  max-width: min(92%, 66ch);
+  min-width: min(100%, 16rem);
+}
+.operator-chat-messages li[data-sender='OPERATOR'] {
+  justify-self: end;
+  background: color-mix(in srgb, var(--pj-accent) 8%, var(--pj-bg));
+  border-color: var(--pj-accent);
+}
+.operator-chat-messages li header { gap: 12px; }
+.operator-chat-messages li footer { flex-wrap: wrap; }
+.operator-chat-messages .operator-chat-body { font-size: 1rem; }
+.operator-chat-messages { grid-template-columns: minmax(0, 1fr); }
+.operator-chat-identity strong { overflow-wrap: anywhere; }
+.operator-chat-list a[aria-current='page']:not(:hover) {
+  background: color-mix(in srgb, var(--pj-accent) 8%, var(--pj-bg));
+}
+@media (min-width: 901px) {
+  .operator-chat-workspace > :first-child { position: sticky; top: var(--pj-admin-block-gap); }
+  .operator-chat-workspace .operator-chat-list { max-height: calc(100dvh - 280px); }
+}
+
 .operator-chat-body { white-space: pre-wrap; }
 .operator-chat-messages footer { justify-content: flex-start; }
 

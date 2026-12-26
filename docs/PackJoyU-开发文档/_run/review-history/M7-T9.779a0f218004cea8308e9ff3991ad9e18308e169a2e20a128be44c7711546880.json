@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "3050fba7ed04928b2aae36540e04c5bd9f4b2bffc4c9d9fb508a9b91233ae240",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:95 核对 M7-T9 验收既有分发脚本与隔离备份恢复链 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "图谱/任务/M7-T9.md 核对共享章节 17 更新。浮窗入口和测试路径有变，本任务定义、依赖和有效文件范围未变。"
+  ],
+  "recordId": "779a0f218004cea8308e9ff3991ad9e18308e169a2e20a128be44c7711546880",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M7-T9",
+  "verdict": "pass"
+}

@@ -1,0 +1,35 @@
+{
+  "batch": 17,
+  "date": "2026-12-03",
+  "id": "batch-17-20261203",
+  "note": "读设备按钮时可辨目标。恢复凭据到期会清除，需从原账号行重新验证。",
+  "pr": "https://github.com/dawanglaohu/NBshiyan/pull/603",
+  "repairSchema": 1,
+  "repairTasks": [],
+  "required_checks": [
+    "tests"
+  ],
+  "round": 1,
+  "schemaVersion": 2,
+  "skip_reason": "",
+  "skip_source": "",
+  "sourceFrontmatter": {
+    "batch": "17",
+    "date": "2026-12-03",
+    "note": "读设备按钮时可辨目标。恢复凭据到期会清除，需从原账号行重新验证。",
+    "pr": "https://github.com/dawanglaohu/NBshiyan/pull/603",
+    "repair_schema": "1",
+    "tasks": "M3-T8, M3-T9, M7-T1",
+    "tests": "pass",
+    "verdict": "fixed"
+  },
+  "sourceHash": "d1e21ec81bca7e863fd074dc3b9eb7051a2b707e2f8b7442fb4763200d0550d3",
+  "sourcePath": "_run/batches/batch-17-20261203.md",
+  "tasks": [
+    "M3-T8",
+    "M3-T9",
+    "M7-T1"
+  ],
+  "tests": "pass",
+  "verdict": "fixed"
+}

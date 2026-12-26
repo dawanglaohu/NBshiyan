@@ -6,11 +6,12 @@
     "ogImageAlt": "PackJoyU custom packaging: boxes, paper cups and printing"
   },
   "Nav": {
+    "emailQuote": "Email quote",
     "home": "Home",
     "products": "3D Products",
     "about": "About",
     "contact": "Contact",
-    "quote": "Get a quote",
+    "quote": "Chat with us",
     "menu": "Menu",
     "main": "Main navigation",
     "openMenu": "Open menu",
@@ -21,7 +22,7 @@
     "headline": "Packaging that sparks joy",
     "sub": "Custom paper packaging and printing, from sample to bulk order — explore every product in 3D.",
     "cta": "Explore products in 3D",
-    "ctaQuote": "Get a quote",
+    "ctaQuote": "Chat with us",
     "entryTitle": "Find your packaging",
     "entryAll": "All products",
     "premiumTitle": "Premium gift & wine boxes",
@@ -317,7 +318,7 @@
     "added": "In quote ✓",
     "remove": "Remove",
     "empty": "Your quote list is empty. Add products from the 3D catalog.",
-    "continue": "Continue to request",
+    "continue": "Discuss in chat",
     "browse": "Browse 3D catalog",
     "close": "Close",
     "full": "Your quote list is full ({max} items). Remove one to add another."
@@ -330,9 +331,9 @@
   },
   "Contact": {
     "metaTitle": "Request a packaging quote | PackJoyU",
-    "metaDescription": "Tell us about your packaging project and request a quote from PackJoyU.",
+    "metaDescription": "Request a detailed packaging quote from PackJoyU by email.",
     "title": "Request a quote",
-    "intro": "Three short steps. Only your contact details are required — pick “Not sure” for anything you have not decided yet.",
+    "intro": "Share your packaging requirements and we’ll send a quote by email.",
     "ogImageAlt": "PackJoyU: Request a quote for custom packaging"
   },
   "Inquiry": {
@@ -478,7 +479,7 @@
     "about": "Custom paper packaging and printing — from sample to bulk order.",
     "categories": "Products",
     "contact": "Contact",
-    "contactText": "Tell us about your project — a packaging specialist will reply by email.",
+    "contactText": "Ask our packaging team about your project. You can also request a detailed quote by email.",
     "privacy": "Privacy policy",
     "adminLogin": "Administrator sign-in",
     "otherLang": "Русский",
@@ -740,6 +741,7 @@
     "cta": "Have a project in mind? Tell us about it."
   },
   "Chat": {
+    "addProducts": "Add products to message · {products}",
     "entryButton": "Contact a person",
     "liveTitle": "Live chat",
     "liveStatus": "Chat available",

@@ -15,13 +15,23 @@ for (const viewport of [
     await page.setViewportSize(viewport);
     await preset(page);
     await page.goto('/en/contact');
+    await expect(page.locator('form.wizard')).toBeVisible();
     await expect(page.locator('.iq-step')).toContainText('Step 1 of 3');
     await expect(page.locator('#iq-email')).toHaveCount(0);
     const next = page.locator('.iq-actions button[type="submit"]');
     await next.click();
+    await expect(page.locator('.iq-step')).toContainText('Step 2 of 3');
     await next.click();
-    await page.locator('#iq-email').focus();
+    await expect(page.locator('.iq-step')).toContainText('Step 3 of 3');
+    await expect(page.locator('.iq-step')).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(page.locator('#iq-name')).toBeFocused();
+    await page.keyboard.press('Tab');
     await expect(page).not.toHaveURL(/mailto:/);
+    await expectEmailFieldClearOfHeader(page);
+
+    // Exercise field alignment even if the browser finished scrolling the step before Tab.
+    await page.locator('#iq-email').evaluate((el) => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
     await expectEmailFieldClearOfHeader(page);
   });
 }

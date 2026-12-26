@@ -18,16 +18,15 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
   await connection();
   const { chatAvailable } = getServerConfig();
   const t = await getTranslations('Contact');
-  // 11-UI:217：询盘主体为操作面——左对齐表单 + 320px 联系方式旁栏，窄屏顺序堆叠（不采用居中窄卡外壳）。
   return (
     <main className="container contact-surface">
-      <h1 style={{ fontSize: 'var(--fs-h2)', marginTop: 0 }}>{t('title')}</h1>
-      <p className="contact-intro">{t('intro')}</p>
       <div className="contact-body">
-        <aside className="contact-rail">
+        <div className="contact-heading">
+          <h1>{t('title')}</h1>
           <ContactChatEntry available={chatAvailable} />
-        </aside>
-        <div className="contact-form">
+        </div>
+        <p className="contact-intro">{t('intro')}</p>
+        <div className="contact-form" id="contact-email">
           <InquiryWizard />
         </div>
       </div>

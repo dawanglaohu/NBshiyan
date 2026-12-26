@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "df96d6570d8e6e1d77c531e54c3682619b91de2eff096ed12130852121521d86",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:48 核对 M3-T21 迁移原询盘列表、详情与往来邮件视觉 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "图谱/任务/M3-T21.md 核对共享章节 07、11、12、17 更新。浮窗入口和测试路径有变，本任务定义、依赖和有效文件范围未变。"
+  ],
+  "recordId": "82cee78a903abcebeaf84ed45d0aaff75eebce9c3b18d5510c753af028ecfd37",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M3-T21",
+  "verdict": "pass"
+}

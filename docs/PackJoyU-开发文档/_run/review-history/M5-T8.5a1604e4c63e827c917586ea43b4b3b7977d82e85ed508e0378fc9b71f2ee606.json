@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "5e49602c535841147444d73afe405cc84dc022ff4e5bb4e27b537bfc07be71db",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:75 M5-T8 注册聚合作业并接通真实5分钟cron。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "图谱/任务/M5-T8.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+    "_run/task-bindings/M5-T8.json 的仓库、分支和 PR #541 已核对合并记录。原契约复核 b0fad21c340f 的证据保存在 review-history。"
+  ],
+  "recordId": "5a1604e4c63e827c917586ea43b4b3b7977d82e85ed508e0378fc9b71f2ee606",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M5-T8",
+  "verdict": "pass"
+}

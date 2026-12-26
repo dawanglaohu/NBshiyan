@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "a25b7f0979e165a2883e775c948abad377b1a17d59efec8769fef601d568f655",
+  "evidence": [
+    "消费持久聊天通知并注册每分钟作业（M4-T4）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 aa0fc3c824dc，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 src/app/api/admin/cron/operations/route.ts:15。"
+  ],
+  "recordId": "f04c17df4096ea9f0ff3fe44ae84c06c2b4293b9f03bb51c8821e2d1576e69b0",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M4-T4",
+  "verdict": "pass"
+}

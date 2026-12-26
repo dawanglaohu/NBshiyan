@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "a30149c89181841ab26a6c0dc8d4cf97a754289a2f9b16dff4deb541de471c64",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:84 M6-T5 接入HTTP和邮件可靠性来源。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "图谱/任务/M6-T5.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+    "_run/task-bindings/M6-T5.json 的仓库、分支和 PR #578 已核对合并记录。原契约复核 cb70d33909cc 的证据保存在 review-history。"
+  ],
+  "recordId": "1c7a3ba4405255f918064079daa4784e4f6fb17dfdc9fa74f6374accc9174b98",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M6-T5",
+  "verdict": "pass"
+}

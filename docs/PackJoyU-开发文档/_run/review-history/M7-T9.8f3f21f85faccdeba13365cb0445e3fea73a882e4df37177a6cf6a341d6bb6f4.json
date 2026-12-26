@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "a485cce4f4db0a8a7fb40046be444175a16f5458842acb95451aced57d74a839",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:95 M7-T9 验收既有分发脚本与隔离备份恢复链。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "图谱/任务/M7-T9.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+    "_run/task-bindings/M7-T9.json 的仓库、分支和 PR #613 已核对合并记录。原契约复核 237e0261f056 的证据保存在 review-history。"
+  ],
+  "recordId": "8f3f21f85faccdeba13365cb0445e3fea73a882e4df37177a6cf6a341d6bb6f4",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M7-T9",
+  "verdict": "pass"
+}

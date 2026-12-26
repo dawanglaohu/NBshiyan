@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "074f338d15de023db6e472208a15933d53f9dd27c46f6e25dfac6b72bf28dcad",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:93 核对 M7-T7 终验运维来源与通知重启消费 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "图谱/任务/M7-T7.md 核对共享章节 17 更新。浮窗入口和测试路径有变，本任务定义、依赖和有效文件范围未变。"
+  ],
+  "recordId": "53afc278eb3196245f7606e85d999179937b32982fefc704d1c6366c564fd9ca",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M7-T7",
+  "verdict": "pass"
+}

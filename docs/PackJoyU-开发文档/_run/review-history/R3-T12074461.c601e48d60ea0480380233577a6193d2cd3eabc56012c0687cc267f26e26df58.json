@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "77b7e398971a299c8d4af650b21077659f39781917e03032b80ba97f1c3a46d7",
+  "evidence": [
+    "_run/batches/batch-3-20261024-r5.md 核对返工 R3-T12074461 的原始 stable-key section11-home-fill-1489、批次集合与先后顺序，历史记录内容和状态保留。",
+    "_run/batch-records/batch-3-20261024-r5.json 已按 3.11.3 补齐该围栏的能力、规则和阶段，R3-T12074461 未加入第 19 节的原任务集合。",
+    "_run/task-bindings/R3-T12074461.json 的仓库、分支和 PR #442 已核对合并记录。原契约复核 1311d57ab63a 的证据保存在 review-history。"
+  ],
+  "recordId": "c601e48d60ea0480380233577a6193d2cd3eabc56012c0687cc267f26e26df58",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "R3-T12074461",
+  "verdict": "pass"
+}

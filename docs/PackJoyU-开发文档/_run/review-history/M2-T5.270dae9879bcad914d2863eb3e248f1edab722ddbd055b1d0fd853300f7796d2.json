@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "bc149ee83aea19d51a696164be1fef1e367cfdfd13729a3aaa9bc2559887ca23",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:24 M2-T5 连接产品上下文到既有询盘表单。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "src/components/quote/InquireProductLink.tsx:11 产品卡传入已发布的 product，联系页先显示聊天并保留邮件报价预填和真实提交。 验收路径见 e2e/product-inquiry.spec.ts。",
+    "_run/task-bindings/M2-T5.json 的仓库、分支和 PR #552 已核对合并记录。原契约复核 050e2a7d8aef 的证据保存在 review-history。"
+  ],
+  "recordId": "270dae9879bcad914d2863eb3e248f1edab722ddbd055b1d0fd853300f7796d2",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M2-T5",
+  "verdict": "pass"
+}

@@ -34,9 +34,12 @@ class TypeSafeDocChecks(unittest.TestCase):
         pres = hc.read_json(self.doc / '_run/presentation.json')
         if registry is not None:
             pres['handoff']['wiring'] = registry
+            if 'judgments' in registry:pres['handoff']['capabilities']=['backend','productJudgment']
         hc.write_json(self.doc / '_run/presentation.json', pres)
         if definitions is not None:
-            hc.write_json(self.doc / '_run/task-contracts.json', {'schemaVersion': 1, 'tasks': definitions})
+            current=hc.read_json(self.doc / '_run/task-contracts.json')['tasks']
+            for task,value in definitions.items():current[task].update(value)
+            hc.write_json(self.doc / '_run/task-contracts.json', {'schemaVersion': 2, 'tasks': current})
 
     def section(self, number):
         return hc.source_file(self.doc, number)[0]
@@ -63,6 +66,7 @@ class TypeSafeDocChecks(unittest.TestCase):
                 else:
                     self.section(5).write_text('# 技术栈\n\n语义判断走 TypeSafe（System One，jev-latest）。\n\n## 被否方案\n\n自训分类器。\n',
                                                encoding='utf-8')
+                pres=hc.read_json(self.doc/'_run/presentation.json');pres['handoff']['capabilities']=['backend','productJudgment'];hc.write_json(self.doc/'_run/presentation.json',pres)
                 found = self.codes('X19', 'X20')
                 self.assertEqual(len(found['X19']), 1, found)
                 self.assertEqual(len(found['X20']), 1, found)
@@ -126,99 +130,41 @@ class TypeSafeDocChecks(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()):
             install_project.install(self.doc, root=Path(self.temp.name))
         self.assertTrue((self.doc / '_run/tests/test_release_1_5_typesafe.py').is_file())
-        self.assertEqual(hc.read_json(self.doc / '_run/tool-version.json')['version'], '1.9.0')
+        self.assertEqual(hc.read_json(self.doc / '_run/tool-version.json')['version'], '3.11.3')
 
 
 class TypeSafePromptTests(unittest.TestCase):
     @classmethod
-    def setUpClass(cls):
-        routing.PromptRoutingTests.setUpClass.__func__(cls)
+    def setUpClass(cls): routing.PromptRoutingTests.setUpClass.__func__(cls)
+    run_node=routing.PromptRoutingTests.run_node
+    browser=routing.PromptRoutingTests.browser
+    compiled=routing.PromptRoutingTests.compiled
 
-    run_node = routing.PromptRoutingTests.run_node
-    browser = routing.PromptRoutingTests.browser
-    view = gate.WrapupGateTests.view
+    def payload(self,product=False,frontend=False):
+        p=routing.payload_for('M1-T1')
+        if frontend:routing.set_frontend(p,'M1-T1')
+        if product:
+            cx=p['handoff']['contracts']['M1-T1']['context'];cx['capabilities'].append('productJudgment');cx['definition']['capabilities']=cx['capabilities'][:];cx['wiring']={'judgments':['src/judgments.ts']}
+        return p
+    def test_ordinary_adjudication_is_retained_without_product_layer(self):
+        text=self.compiled(self.payload())['tasks']['M1-T1']['implementation']
+        self.assertIn('run adjudicate --state',text);self.assertIn('--log',text)
+        self.assertNotIn('实现或验证产品判断层',text)
+    def test_product_layer_adds_separate_real_model_requirement(self):
+        text=self.compiled(self.payload(product=True))['tasks']['M1-T1']['implementation']
+        self.assertIn('实现或验证产品判断层',text);self.assertIn('真实model',text);self.assertIn('src/judgments.ts',text)
+        self.assertEqual(text.count('typesafe-ai@'),2)
+    def test_explicit_task_capability_controls_product_validation(self):
+        p=self.payload();p['pres']['handoff']['wiring']={'judgments':['src/unrelated.ts']}
+        self.assertNotIn('实现或验证产品判断层',self.compiled(p)['tasks']['M1-T1']['implementation'])
+    def test_batch_uses_product_model_evidence_only_when_applicable(self):
+        self.assertIn('产品判断层：核真实模型响应model',self.browser(self.payload(product=True))['pure0'])
+        self.assertNotIn('产品判断层：核真实模型响应model',self.browser(self.payload())['pure0'])
+    def test_export_and_browser_match_for_frontend_product_layer(self):
+        p=self.payload(product=True,frontend=True)
+        browser=self.browser(p)['tasks']['M1-T1']['compiled'];export=self.compiled(p)['tasks']['M1-T1']
+        for role in ('implementation','review','resume','bug'):self.assertEqual(browser[role],export[role])
 
-    def payload(self, judgments_path='packages/daemon/src/judgments.ts', frontend=False):
-        payload = routing.payload_for('M1-T1', 'M1-T2', deps={'M1-T2': ['M1-T1']})
-        payload['pres']['handoff']['wiring'] = {'judgments': judgments_path}
-        if frontend:
-            payload['pres']['handoff']['frontendModules'] = ['M1']
-        return payload
-
-    def test_uncovered_registry_adds_nothing(self):
-        result = self.browser(self.payload('server/judgments.ts'))
-        for tid in ('M1-T1', 'M1-T2'):
-            compiled = result['tasks'][tid]['compiled']
-            for kind in ('implementation', 'review', 'bug'):
-                self.assertNotIn('`typesafe-ai`', compiled[kind])
-                self.assertNotIn('TYPESAFE_API_KEY', compiled[kind])
-            self.assertNotIn('⑦', compiled['review'])
-            self.assertNotIn('⑤ 判断层', compiled['bug'])
-            self.assertIn('run adjudicate', compiled['implementation'])
-            self.assertNotIn('写判断层时', compiled['implementation'])
-        plain = self.browser(routing.payload_for('M1-T1'))['tasks']['M1-T1']['compiled']
-        self.assertNotIn('`typesafe-ai`', plain['review'])
-        self.assertIn('TypeSafe 复核（可选', plain['review'])
-
-    def test_covered_task_gets_skill_seventh_scan_and_key_rule(self):
-        for frontend in (False, True):
-            with self.subTest(frontend=frontend):
-                compiled = self.browser(self.payload(frontend=frontend))['tasks']['M1-T2']['compiled']
-                impl = compiled['implementation']
-                self.assertIn('`typesafe-ai`　写判断层时', impl)
-                self.assertIn('问题与阈值常量集中于此、与 10 节语义判断契约同 ID、一次真实调用记录了 model', impl)
-                self.assertIn('- judgments：packages/daemon/src/judgments.ts；', impl)
-                text = compiled['review']
-                self.assertIn('`typesafe-ai`　核判断层时', text)
-                scan = text.split('反造假扫描：', 1)[1].split('\n', 1)[0]
-                for needle in ('①', '⑥', '⑦ 判断层', '固定应答替换', '阈值门禁恒返回通过', 'argmax', 'model 字段'):
-                    self.assertIn(needle, scan)
-                key_step = ('10' if frontend else '9') + '. 判断层：TYPESAFE_API_KEY 未设置就不给结论'
-                self.assertIn(key_step, text)
-                self.assertLess(text.index(key_step), text.index('## 分级'))
-                grading = text.split('## 分级', 1)[1].split('## 结论', 1)[0]
-                self.assertIn('判断层客户端被固定应答替换', grading)
-                self.assertIn('测试钩子；判断层', grading)
-                bug = compiled['bug']
-                self.assertIn('⑤ 判断层', bug)
-                self.assertIn('低置信输入', bug)
-                self.assertIn('记录扫描命中位置', bug)
-                self.assertLess(text.index('反造假扫描'), text.index('## 分级'))
-
-    def test_contract_context_wiring_wins_over_path_coverage(self):
-        payload = self.payload('server/judgments.ts')
-        payload['handoff']['contracts']['M1-T1']['context'] = {'wiring': {'judgments': ['server/judgments.ts']}}
-        result = self.browser(payload)['tasks']
-        self.assertIn('`typesafe-ai`', result['M1-T1']['compiled']['implementation'])
-        self.assertIn('run adjudicate', result['M1-T2']['compiled']['implementation'])
-        self.assertNotIn('写判断层时', result['M1-T2']['compiled']['implementation'])
-
-    def test_kickoff_and_batch_prompts_follow_the_registry(self):
-        payload = self.payload()
-        kickoff = self.view(payload, progress={})['kickoff']
-        self.assertIn('5. 本项目接了 TypeSafe 判断层（System One，注册表 packages/daemon/src/judgments.ts）', kickoff)
-        self.assertIn('https://console.typesafe.ai/keys', kickoff)
-        self.assertIn('claude plugin install typesafe@typesafe-ai', kickoff)
-        self.assertIn('npx skills add typesafe-ai/skills --skill typesafe-ai', kickoff)
-        self.assertLess(kickoff.index('4. 确认栈工具可用'), kickoff.index('5. 本项目接了 TypeSafe'))
-        wrapup = self.browser(payload)['pure0']
-        self.assertIn('本批含判断层任务：跑 17 节的判断用例集并做一次真实调用', wrapup)
-        self.assertIn('`typesafe-ai`　核判断层接缝时', wrapup)
-        self.assertLess(wrapup.index('端到端冒烟'), wrapup.index('判断用例集'))
-        self.assertLess(wrapup.index('判断用例集'), wrapup.index('2. 逐任务'))
-        plain = routing.payload_for('M1-T1', 'M1-T2', deps={'M1-T2': ['M1-T1']})
-        self.assertNotIn('TypeSafe', self.view(plain, progress={})['kickoff'])
-        self.assertNotIn('判断用例集', self.browser(plain)['pure0'])
-
-    def test_exported_dispatch_matches_browser(self):
-        payload = self.payload()
-        exported = self.run_node(['node', str(routing.RUN / 'compile_prompts.js')],
-                                 {'payload': payload, 'core': self.core})
-        browser = self.browser(payload)
-        for tid in ('M1-T1', 'M1-T2'):
-            for kind in ('implementation', 'review', 'bug'):
-                self.assertEqual(exported['tasks'][tid][kind], browser['tasks'][tid]['compiled'][kind])
-        self.assertEqual(exported['batches']['0']['wrapup'], browser['pure0'])
 
 class _Resp(object):
     def __init__(self, body, status=200):
@@ -260,6 +206,10 @@ class TypeSafeAskTests(unittest.TestCase):
         (self.skill / 'scripts').mkdir(parents=True)
         self._home = unittest.mock.patch.object(Path, 'home', return_value=self.home)
         self._home.start()
+        original_is_dir = Path.is_dir
+        self._dirs = unittest.mock.patch.object(Path, 'is_dir', lambda path: False if path == Path('/mnt/c/Users') else original_is_dir(path))
+        self._dirs.start()
+        self.addCleanup(self._dirs.stop)
         self.addCleanup(self._home.stop)
         self._env = unittest.mock.patch.dict(os.environ, {}, clear=False)
         self._env.start()
@@ -268,6 +218,12 @@ class TypeSafeAskTests(unittest.TestCase):
             os.environ.pop(var, None)
 
     def run_cli(self, argv, opener=None):
+        argv = list(argv)
+        if 'run' in argv or 'ask' in argv:
+            if '--enabled' not in argv:
+                argv = ['--enabled', 'true', '--config-source', 'fixture#calibration.enabled'] + argv
+            if '--log' not in argv:
+                argv = ['--log', str(Path(self.temp.name) / 'judgments.jsonl')] + argv
         buf = _io.StringIO()
         with contextlib.redirect_stdout(buf):
             code = typesafe_ask.main(argv, opener=opener)
@@ -292,13 +248,13 @@ class TypeSafeAskTests(unittest.TestCase):
         (self.home / '.typesafe/.env').write_text('TYPESAFE_API_KEY=\n', encoding='utf-8')
         self.assertEqual(typesafe_ask.find_key(None, {}, script_dir)[0], 'installed-key')
 
-    def test_missing_key_is_skipped_exit_2_and_never_calls_network(self):
+    def test_enabled_missing_key_is_blocked_and_never_calls_network(self):
         opener = fake_opener([])
         code, out = self.run_cli(['check'], opener)
-        self.assertEqual((code, out['status']), (2, 'skipped'))
+        self.assertEqual((code, out['status']), (4, 'blocked'))
         self.assertIn('.typesafe/.env', ''.join(out['searched']))
         code, out = self.run_cli(['run', 'edge', '--state-json', '{"edge": {"scene": "s", "trigger": "t", "expect": "e"}}'], opener)
-        self.assertEqual((code, out['status']), (2, 'skipped'))
+        self.assertEqual((code, out['status']), (4, 'blocked'))
         self.assertEqual(opener.calls, [])
         code, out = self.run_cli(['run', 'edge', '--dry', '--state-json', '{"edge": {"scene": "s"}}'], opener)
         self.assertEqual((code, out['status']), (0, 'dry'))
@@ -320,7 +276,7 @@ class TypeSafeAskTests(unittest.TestCase):
         self.assertEqual(sorted(q['owner']['criteria']), ['M1', 'M2', 'none'])
         big = {'prompt': 'x' * (typesafe_ask.MAX_STATE_CHARS + 10)}
         code, out = self.run_cli(['run', 'prompt', '--dry', '--state-json', json.dumps(big)])
-        self.assertEqual((code, out['status']), (5, 'error'))
+        self.assertEqual((code, out['status']), (4, 'blocked'))
 
     def test_run_posts_template_interprets_answers_and_logs(self):
         (self.home / '.typesafe/.env').write_text('TYPESAFE_API_KEY=global-key\n', encoding='utf-8')
@@ -352,7 +308,7 @@ class TypeSafeAskTests(unittest.TestCase):
     def test_rate_limit_retries_then_succeeds_and_401_is_error(self):
         os.environ['TYPESAFE_API_KEY'] = 'env-key'
         opener = fake_opener([('http', 429, {'error': 'slow down'}),
-                              ('ok', {'model': 'jev-1.13.0', 'answers': {'placeholder': {'type': 'noul', 'noul': 0.1}}})])
+                              ('ok', {'model': 'jev-1.13.0', 'usage': {'input_tokens': 10, 'output_tokens': 4}, 'answers': {key: {'type': 'noul', 'noul': .1} for key in ('placeholder', 'asks_user', 'contradiction', 'scope_clear')}})])
         with unittest.mock.patch.object(typesafe_ask.time, 'sleep') as sleep:
             code, out = self.run_cli(['run', 'prompt', '--state-json', '{"prompt": "p"}'], opener)
         self.assertEqual((code, out['status']), (0, 'ok'))
@@ -360,7 +316,7 @@ class TypeSafeAskTests(unittest.TestCase):
         self.assertTrue(sleep.called)
         opener = fake_opener([('http', 401, {'error': 'bad key'})])
         code, out = self.run_cli(['check'], opener)
-        self.assertEqual((code, out['status'], out['http']), (3, 'error', 401))
+        self.assertEqual((code, out['status'], out['http']), (4, 'blocked', 401))
         opener = fake_opener([('ok', {'models': [{'name': 'jev-latest'}, {'name': 'jev-preview'}]})])
         code, out = self.run_cli(['check'], opener)
         self.assertEqual((code, out['models']), (0, ['jev-latest', 'jev-preview']))
@@ -375,14 +331,14 @@ class TypeSafeAskTests(unittest.TestCase):
         self.assertIn('language_warning', out)
         answers = {'sound': {'type': 'noul', 'noul': 0.9}, 'covered': {'type': 'noul', 'noul': 0.1}, 'irreversible': {'type': 'noul', 'noul': 0.1},
                    'pick': {'type': 'choice', 'choice': 'B', 'probabilities': {'A': 0.1, 'B': 0.9}, 'confidence': 0.9}}
-        opener = fake_opener([('ok', {'model': 'jev-1.13.0', 'answers': answers})])
+        opener = fake_opener([('ok', {'model': 'jev-1.13.0', 'usage': {'input_tokens': 12, 'output_tokens': 4}, 'answers': answers})])
         code, out = self.run_cli(['run', 'decision', '--state-json', json.dumps(zh, ensure_ascii=False)], opener)
         self.assertEqual((code, out['status']), (0, 'ok'))
         self.assertIn('language_warning', out)
         self.assertIn('[lang: CJK state, prefer English]', out['line'])
         en = {'requirement': 'No frontend developer; it just needs to run; a few dozen users', 'question': 'React or server-rendered templates', 'options': {'A': 'React SPA', 'B': 'server templates'}}
         self.assertEqual(typesafe_ask.cjk_ratio(en), 0.0)
-        opener = fake_opener([('ok', {'model': 'jev-1.13.0', 'answers': answers})])
+        opener = fake_opener([('ok', {'model': 'jev-1.13.0', 'usage': {'input_tokens': 12, 'output_tokens': 4}, 'answers': answers})])
         code, out = self.run_cli(['run', 'decision', '--state-json', json.dumps(en)], opener)
         self.assertNotIn('language_warning', out)
         self.assertNotIn('[lang:', out['line'])
@@ -397,27 +353,19 @@ class TypeSafeAskTests(unittest.TestCase):
 
 class TypeSafeSecondOpinionPromptTests(unittest.TestCase):
     @classmethod
-    def setUpClass(cls):
-        routing.PromptRoutingTests.setUpClass.__func__(cls)
+    def setUpClass(cls): routing.PromptRoutingTests.setUpClass.__func__(cls)
+    browser=routing.PromptRoutingTests.browser
+    run_node=routing.PromptRoutingTests.run_node
+    def test_disabled_calibration_preserves_final_adjudication(self):
+        p=routing.payload_for('M1-T1');result=self.browser(p)
+        self.assertIn('流程校准：disabled',result['tasks']['M1-T1']['review'])
+        self.assertIn('run adjudicate --state',result['tasks']['M1-T1']['implementation'])
+    def test_enabled_calibration_has_explicit_flags_state_and_log(self):
+        p=routing.payload_for('M1-T1');p['pres']['handoff']['calibration']['enabled']=True
+        result=self.browser(p)
+        for text,template in [(result['tasks']['M1-T1']['review'],'review'),(result['pure0'],'coverage')]:
+            self.assertIn('--enabled true',text);self.assertIn('--config-source',text);self.assertIn('--log',text);self.assertIn('run '+template+' --state',text)
 
-    browser = routing.PromptRoutingTests.browser
-    run_node = routing.PromptRoutingTests.run_node
-
-    def test_review_and_wrapup_carry_optional_typesafe_check_for_every_project(self):
-        payload = routing.payload_for('M1-T1', 'M1-T2', deps={'M1-T2': ['M1-T1']})
-        result = self.browser(payload)
-        review = result['tasks']['M1-T2']['compiled']['review']
-        self.assertIn('TypeSafe 复核（可选，第二意见不替代上面任何一步）', review)
-        self.assertIn('_run/typesafe_ask.py', review)
-        self.assertIn('run review --state', review)
-        self.assertIn('TS_CHECK 行写 skipped', review)
-        self.assertLess(review.index('反造假扫描'), review.index('TypeSafe 复核'))
-        self.assertLess(review.index('TypeSafe 复核'), review.index('## 分级'))
-        wrapup = result['pure0']
-        self.assertIn('run coverage --state', wrapup)
-        self.assertLess(wrapup.index('查五类接缝'), wrapup.index('run coverage'))
-        self.assertLess(wrapup.index('run coverage'), wrapup.index('4. 找到 bug'))
-        self.assertNotIn('TypeSafe 复核', result['tasks']['M1-T2']['compiled']['implementation'])
 
 
 

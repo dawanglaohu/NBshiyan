@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "4c2acc8fd5cd78126f8db95417219ee9ff7db76b483c37862f265469b51b98e6",
+  "evidence": [
+    "让内容导入用例使用实际Python并执行全部保护断言（R3-T21757567）：核对共享源差异 01、05、07、11、12、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 ca662a96851b，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 tests/sanity-import.test.ts:13。"
+  ],
+  "recordId": "5585cc034bcbd3a21d10b6b37059094dcefda2c52f41af3561e1d01ce1f5da5c",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "R3-T21757567",
+  "verdict": "pass"
+}

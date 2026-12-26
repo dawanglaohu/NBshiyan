@@ -1,3 +1,4 @@
+import { desktopD1 } from './density-expectations';
 import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { loadRunAuth } from './run-auth';
@@ -64,7 +65,7 @@ async function openAs(browser: Browser, role: Role, opts?: { viewport?: { width:
   return { context, page };
 }
 
-/** density_probe.js 的真实 verdict 判定：桌面 D1–D6 必须全 pass；
+/** density_probe.js 的真实 verdict 判定：桌面 D1–D6 按探针适用性逐项验收；
  *  手机按 probe 自己标明的适用项判（n/a 不计、pass 通过、fail 即失败），
  *  任何非 pass/fail/n/a 的字符串都不算通过；overflow 与 verdict.pass 同时核。 */
 type DensityVerdict = Record<string, string | boolean>;
@@ -77,7 +78,8 @@ function judgeDensity(d: DensityRaw | null, desktop: boolean): { ok: boolean; re
   for (const k of ['D1', 'D2', 'D3', 'D4', 'D5', 'D6']) {
     const val = v[k];
     if (desktop) {
-      if (val !== 'pass') reasons.push(`${k}=${String(val)}（桌面须 pass）`);
+      const expected = k === 'D1' ? desktopD1(v) : 'pass';
+      if (val !== expected) reasons.push(`${k}=${String(val)}（桌面须 ${expected}）`);
     } else if (val === 'fail') reasons.push(`${k}=fail`);
     else if (val === 'pass' || val === 'n/a') { /* probe 判定的适用 / 不适用 */ }
     else reasons.push(`${k}=${String(val)}（非 pass/fail/n/a）`);
@@ -224,6 +226,11 @@ test('纯负控：D2/D5 为 fail 时实际验收函数必须抛错（不只判�
   const good: DensityRaw = { contentFound: true, verdict: { D1: 'pass', D2: 'pass', D3: 'pass', D4: 'pass', D5: 'pass', D6: 'pass', overflow: 'pass', pass: true } };
   // 正控：全 pass 的验收函数不抛错（确实调用过）
   expect(() => assertDensityPass(good, true, 'good')).not.toThrow();
+  const noUtilities = { ...good.verdict, D1: 'n/a', tailwindDetected: false, d1Reason: 'non-tailwind-na' };
+  expect(() => assertDensityPass({ ...good, verdict: noUtilities }, true, 'css')).not.toThrow();
+  for (const bad of [{ D1: 'fail' }, { tailwindDetected: true }, { d1Reason: 'mobile-na' }]) {
+    expect(() => assertDensityPass({ ...good, verdict: { ...noUtilities, ...bad } }, true, 'badD1')).toThrow(/D1=/);
+  }
   // D2 / D5 = fail：实际验收函数必须明确抛错
   expect(() => assertDensityPass({ contentFound: true, verdict: { ...good.verdict, D2: 'fail' } }, true, 'D2fail')).toThrow(/D2=fail/);
   expect(() => assertDensityPass({ contentFound: true, verdict: { ...good.verdict, D5: 'fail' } }, true, 'D5fail')).toThrow(/D5=fail/);
@@ -537,7 +544,7 @@ test.describe('规格列表与编辑器视觉迁移（真实会话）', () => {
         expect(focus!.outlineOffset, 'focus-visible offset 2px').toBe('2px');
         expect(focus!.outlineColor, 'focus-visible 色 rgb(180,87,0)').toBe('rgb(180, 87, 0)');
 
-        // density_probe 真判：桌面 work/form 的 D1–D6 全 pass + overflow pass + verdict.pass true；
+        // density_probe 真判：桌面 work/form 的 D1–D6 适用项全 pass + overflow pass + verdict.pass true；
         // 手机按 probe 适用项（n/a 不计、fail 即失败）。保留原始 metric 在报告里，不只一布尔。
         // 调用与纯负控同一个 assertDensityPass（失败即抛错），不是只判字段存在。
         const desktop = !touch;

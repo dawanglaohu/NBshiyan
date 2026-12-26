@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "08ed16947178a24bed4cd7a52b76cc026feec27613df86eb0bb77bf48f137c70",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:61 核对 M4-T9 集成聊天轮询、断网重试与失权停止 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "图谱/任务/M4-T9.md 核对共享章节 07、11、12、17 更新。浮窗入口和测试路径有变，本任务定义、依赖和有效文件范围未变。"
+  ],
+  "recordId": "e29388895333e6eab85c68bd4b7d8530ba40a6604881a106e4cd196ac8f9d0dd",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M4-T9",
+  "verdict": "pass"
+}

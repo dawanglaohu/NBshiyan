@@ -284,6 +284,9 @@ ul.spec-list li .spec-meta{font-size:var(--pj-ui-size);line-height:var(--pj-ui-l
   font-weight:var(--pj-weight-control);
 }
 .spec .spec-radio,.spec .spec-terms{display:flex;flex-wrap:wrap;gap:var(--pj-admin-block-gap);margin:0 0 var(--pj-space-unit)}
+@media (max-width:767px){
+  .spec .spec-terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,4.5rem),1fr))}
+}
 .spec .spec-radio label,.spec .spec-terms label{
   display:inline-flex;
   align-items:center;

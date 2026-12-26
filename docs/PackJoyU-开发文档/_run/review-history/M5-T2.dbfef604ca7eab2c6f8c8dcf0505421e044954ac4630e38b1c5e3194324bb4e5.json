@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "a5f17cc49da9e7d222192bf81cfde8fc50c367f8034806c6309d08f2e52ac8f4",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:69 M5-T2 接通服务端分析同意签名cookie。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "图谱/任务/M5-T2.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+    "_run/task-bindings/M5-T2.json 的仓库、分支和 PR #464 已核对合并记录。原契约复核 48105ffd1f70 的证据保存在 review-history。"
+  ],
+  "recordId": "dbfef604ca7eab2c6f8c8dcf0505421e044954ac4630e38b1c5e3194324bb4e5",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M5-T2",
+  "verdict": "pass"
+}

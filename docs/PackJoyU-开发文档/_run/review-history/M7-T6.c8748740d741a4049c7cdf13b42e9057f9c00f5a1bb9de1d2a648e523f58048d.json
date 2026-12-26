@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "3e656869fe885ac66354095da4920de360ea7a8f65a1258af5bf671229298871",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:92 M7-T6 终验新鲜本人授权与忘密码隔离。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "图谱/任务/M7-T6.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+    "_run/task-bindings/M7-T6.json 的仓库、分支和 PR #607 已核对合并记录。原契约复核 8a6f08fa7c71 的证据保存在 review-history。"
+  ],
+  "recordId": "c8748740d741a4049c7cdf13b42e9057f9c00f5a1bb9de1d2a648e523f58048d",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M7-T6",
+  "verdict": "pass"
+}

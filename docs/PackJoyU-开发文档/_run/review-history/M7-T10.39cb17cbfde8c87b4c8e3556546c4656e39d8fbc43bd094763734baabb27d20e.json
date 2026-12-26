@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "41950fb8c2d9ff9fb2ac9006d2d1a1001276b0155e34856df5b75b94ba9a2d30",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:96 M7-T10 zod 3→4 迁移并删除扫描豁免。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "图谱/任务/M7-T10.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+    "_run/task-bindings/M7-T10.json 的仓库、分支和 PR #589 已核对合并记录。原契约复核 f7c6ad0e371f 的证据保存在 review-history。"
+  ],
+  "recordId": "39cb17cbfde8c87b4c8e3556546c4656e39d8fbc43bd094763734baabb27d20e",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M7-T10",
+  "verdict": "pass"
+}

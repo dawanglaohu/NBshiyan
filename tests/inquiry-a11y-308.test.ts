@@ -90,14 +90,16 @@ test('#308 RU: no bare "email" in RU copy (use «e-mail»)', () => {
   assert.deepEqual(bad, []);
 });
 
-test('#308 CSS: touch-sized chips and left-aligned wizard on desktop, chat followed by quote on mobile', () => {
+test('#308 CSS: touch-sized chips and the email form remain available independently of chat', () => {
   assert.match(css, /\.chips label\{display:inline-flex;align-items:center;gap:6px;min-height:44px;/);
   assert.match(css, /\.chips label:has\(input:checked\)::before\{content:"✓";content:"✓" \/ "";/);
   assert.match(css, /\.chips label:has\(input:checked\)\{[^}]*box-shadow:0 0 0 1px var\(--ink\)/);
   assert.match(css, /@media \(max-width:767px\)\{\.chips\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\)\}\.chips label\{[^}]*hyphens:auto;overflow-wrap:break-word\}/);
   assert.match(css, /\.wizard\{[^}]*max-width:800px;margin-inline:0\}/);
-  assert.match(css, /\.contact-body\{[^}]*grid-template-areas:"quote chat"/);
-  assert.match(css, /@media \(max-width:767px\)\{\.contact-body\{[^}]*grid-template-areas:"chat" "quote"/);
+  const contact = read('../src/app/[locale]/contact/page.tsx');
+  assert.match(contact, /<ContactChatEntry\b/);
+  assert.match(contact, /<InquiryWizard/);
+  assert.doesNotMatch(contact, /<ChatContainer|<details/);
 });
 
 test('#308 UX review: scroll-margin on summary + every field = measured nav height (73px) + 16px (16px when nav is static ≤767)', () => {

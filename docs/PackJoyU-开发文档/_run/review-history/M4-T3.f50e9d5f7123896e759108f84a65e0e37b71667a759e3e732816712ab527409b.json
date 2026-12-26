@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "054ee22b30f54ef12350624651ec1569477f15a3046b4bb7f391c84f14d412ed",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:55 M4-T3 查询当前授权运营的收件箱及读状态。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "图谱/任务/M4-T3.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+    "_run/task-bindings/M4-T3.json 的仓库、分支和 PR #567 已核对合并记录。原契约复核 86ed0ecbbca6 的证据保存在 review-history。"
+  ],
+  "recordId": "f50e9d5f7123896e759108f84a65e0e37b71667a759e3e732816712ab527409b",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M4-T3",
+  "verdict": "pass"
+}

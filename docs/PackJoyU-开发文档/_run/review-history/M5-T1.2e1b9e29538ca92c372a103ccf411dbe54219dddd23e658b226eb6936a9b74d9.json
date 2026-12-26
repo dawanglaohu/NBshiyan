@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "3b2bee79376ff00f0c2888dd1341f46d5cdd37dba581c395536e2fd4a9886467",
+  "evidence": [
+    "建立JobState租约与代次仓储原语（M5-T1）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 66c67c252590，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 prisma/schema.prisma:415。"
+  ],
+  "recordId": "2e1b9e29538ca92c372a103ccf411dbe54219dddd23e658b226eb6936a9b74d9",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M5-T1",
+  "verdict": "pass"
+}

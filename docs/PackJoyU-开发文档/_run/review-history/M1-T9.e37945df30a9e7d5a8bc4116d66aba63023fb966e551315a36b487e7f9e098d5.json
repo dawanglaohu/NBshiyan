@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "b61bdb182b47d00f4f1e5acbec7d225be3f7349fede4ffe6f94e4e3115ec6d71",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:19 核对 M1-T9 复用已确认素材交付公司图稿工程 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "图谱/任务/M1-T9.md 核对共享章节 11、17 更新。浮窗入口和测试路径有变，本任务定义、依赖和有效文件范围未变。"
+  ],
+  "recordId": "e37945df30a9e7d5a8bc4116d66aba63023fb966e551315a36b487e7f9e098d5",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M1-T9",
+  "verdict": "pass"
+}

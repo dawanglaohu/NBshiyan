@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "37df59404ab9698fa9bcd50f1185c09ecdef95231d772d32e21424400ed97ab9",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:88 核对 M7-T2 终验真实会话跨路径持久与撤销 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "图谱/任务/M7-T2.md 核对共享章节 07、11、12、17 更新。浮窗入口和测试路径有变，本任务定义、依赖和有效文件范围未变。"
+  ],
+  "recordId": "0677026a6b4aadf860eb6ed7bf32a4814ce25a47ac1e83f76067342b7a87a213",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M7-T2",
+  "verdict": "pass"
+}

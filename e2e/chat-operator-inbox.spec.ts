@@ -74,10 +74,9 @@ async function openHome(page: Page) {
 
 async function submitConsultation(page: Page, bodyText: string) {
   await openHome(page);
-  await page.locator('.hero a[href*="/contact"]').first().click();
-  await expect(page).toHaveURL(/\/en\/contact(?:\?.*)?$/);
-  await page.getByTestId('contact-human-chat').click();
-  await page.getByLabel('Message').fill(bodyText);
+  await page.locator('.hero').getByRole('button', { name: 'Chat with us' }).click();
+  await expect(page).toHaveURL('/en');
+  await page.getByRole('textbox', { name: 'Message', exact: true }).fill(bodyText);
   const posted = page.waitForResponse((response) =>
     new URL(response.url()).pathname === VISITOR_API && response.request().method() === 'POST');
   await page.getByTestId('chat-send').click();
@@ -206,7 +205,7 @@ test('M4-T6 footer login, persisted inbox paging, unseen sequence and revocation
   const synced = watchThread(operator, id, 0);
   const readFirst = readPOST(operator, id);
   await operator.getByTestId('chat-thread-link-' + id).click();
-  await expect(operator).toHaveURL('/admin/chat/' + id);
+  await expect(operator).toHaveURL('/admin/inquiries?conversation=' + id);
   const thread = AdminChatSyncDTOSchema.parse(await readResponseJson(await synced, operator.context()));
   expect(thread.messages[0].bodyText).toBe(body);
   await expect(operator.getByText(body, { exact: true })).toBeVisible();
@@ -294,7 +293,7 @@ test('M4-T6 mobile drawer and sticky header cannot acknowledge occluded bodies',
   }, { times: 1 });
   try {
     await operator.getByTestId('chat-thread-link-' + id).tap();
-    await expect(operator).toHaveURL('/admin/chat/' + id);
+    await expect(operator).toHaveURL('/admin/inquiries?conversation=' + id);
     await fetched;
     await menu.tap();
     await expect(shell).toHaveAttribute('data-nav', 'open');

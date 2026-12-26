@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "c8b5db3fb4dd55d604bf1c4e4e7de15be118e36d61aeae62f90d15ef4da390a2",
+  "evidence": [
+    "补齐Linux独立产物与适用后台密度实证（R3-T22883505）：核对共享源差异 01、05、07、11、12、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 a1453a4eee17，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 .github/workflows/ci.yml:30。"
+  ],
+  "recordId": "467df97940e21d98d5f8fd54ac6cdf904963196949d1493dd1f29594526054aa",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "R3-T22883505",
+  "verdict": "pass"
+}

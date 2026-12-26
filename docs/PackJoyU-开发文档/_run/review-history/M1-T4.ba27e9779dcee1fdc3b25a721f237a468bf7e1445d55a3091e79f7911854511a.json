@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "014190df50825fffab83349a05c35529be538c36de8060a8fa79760f74b99077",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:14 M1-T4 接入首页城市与生产视频轮播。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "图谱/任务/M1-T4.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+    "_run/task-bindings/M1-T4.json 的仓库、分支和 PR #406 已核对合并记录。原契约复核 dd8417c33ee6 的证据保存在 review-history。"
+  ],
+  "recordId": "ba27e9779dcee1fdc3b25a721f237a468bf7e1445d55a3091e79f7911854511a",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M1-T4",
+  "verdict": "pass"
+}

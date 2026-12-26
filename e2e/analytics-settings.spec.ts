@@ -1,3 +1,4 @@
+import { desktopD1 } from './density-expectations';
 import { readFileSync } from 'node:fs';
 import { test, expect } from './fixtures';
 import { useSharedAdmin } from './shared-admin';
@@ -367,7 +368,7 @@ test.describe('已登录的 ADMIN', () => {
         expect(probe.overflowX, `${vp.width} raw overflowX`).toBe(0);
         expect(probe.verdict.D3, `${vp.width} D3`).toBe('pass');
         if (vp.width >= 1024) {
-          for (const k of ['D1', 'D2', 'D4', 'D5', 'D6']) expect(probe.verdict[k], `${vp.width} ${k}`).toBe('pass');
+          for (const k of ['D1', 'D2', 'D4', 'D5', 'D6']) expect(probe.verdict[k], `${vp.width} ${k}`).toBe(k === 'D1' ? desktopD1(probe.verdict) : 'pass');
           expect(probe.verdict.pass, `${vp.width} verdict.pass`).toBe(true);
           expect(probe.fill ?? 0, `${vp.width} fill`).toBeGreaterThanOrEqual(0.55);
           expect(probe.leftGap ?? 999, `${vp.width} leftGap`).toBeLessThanOrEqual(16 + 24);

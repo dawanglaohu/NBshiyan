@@ -1,4 +1,5 @@
 'use client';
+import { ChatButton } from '@/components/chat/ContactChatEntry';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
@@ -53,7 +54,7 @@ export default function SiteHeader({ aboutVisible = false }: { aboutVisible?: bo
       <nav className="nav-desktop" aria-label={t('main')}>
         {links}
         <LangMenu />
-        <Link href={PUBLIC_ROUTES.contact.path} className="btn sm">{t('quote')}</Link>
+        <ChatButton className="btn sm">{t('quote')}</ChatButton>
       </nav>
       <div className="nav-mobile">
         <LangMenu />
@@ -70,7 +71,7 @@ export default function SiteHeader({ aboutVisible = false }: { aboutVisible?: bo
               <button type="button" className="linkbtn close" aria-label={t('closeMenu')} onClick={() => setOpen(false)}>✕</button>
             </div>
             <nav aria-label={t('main')}>{links}</nav>
-            <Link href={PUBLIC_ROUTES.contact.path} className="btn">{t('quote')}</Link>
+            <ChatButton className="btn" returnFocus={btnRef} onOpen={() => setOpen(false)}>{t('quote')}</ChatButton>
           </div>
         </>
       )}

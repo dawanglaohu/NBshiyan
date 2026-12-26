@@ -1,0 +1,33 @@
+{
+  "batch": 21,
+  "date": "2026-12-05",
+  "id": "batch-21-20261205",
+  "note": "M7-T9 使用逐候选证据清单，继续保留 #388、#390、#391、#392 的未满足项。",
+  "pr": "https://github.com/dawanglaohu/NBshiyan/pull/612",
+  "repairSchema": 1,
+  "repairTasks": [],
+  "required_checks": [
+    "tests"
+  ],
+  "round": 1,
+  "schemaVersion": 2,
+  "skip_reason": "",
+  "skip_source": "",
+  "sourceFrontmatter": {
+    "batch": "21",
+    "date": "2026-12-05",
+    "note": "M7-T9 使用逐候选证据清单，继续保留 #388、#390、#391、#392 的未满足项。",
+    "pr": "https://github.com/dawanglaohu/NBshiyan/pull/612",
+    "repair_schema": "1",
+    "tasks": "M7-T8",
+    "tests": "pass",
+    "verdict": "fixed"
+  },
+  "sourceHash": "3b8366cc2ef28532e65ffd6dc947477e724b47e47d5407450716760c6a674ee2",
+  "sourcePath": "_run/batches/batch-21-20261205.md",
+  "tasks": [
+    "M7-T8"
+  ],
+  "tests": "pass",
+  "verdict": "fixed"
+}

@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "813f1a015cd20cffadac85e887d2b6179fd4c1449851de1215c1bb1623f9f148",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:90 M7-T4 终验询盘聊天闭环与容量降级。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "e2e/visitor-consultation-integration.spec.ts:59 产品入口默认提供聊天，显式切换邮件或停用聊天时走原询盘写入。 验收路径见 e2e/visitor-consultation-integration.spec.ts。",
+    "_run/task-bindings/M7-T4.json 的仓库、分支和 PR #602 已核对合并记录。原契约复核 0ede0ee7fdb9 的证据保存在 review-history。"
+  ],
+  "recordId": "d5221977a120200c5ba9ea76a82d8e76ce6f752d24f5d72295697ea08dcaff79",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M7-T4",
+  "verdict": "pass"
+}

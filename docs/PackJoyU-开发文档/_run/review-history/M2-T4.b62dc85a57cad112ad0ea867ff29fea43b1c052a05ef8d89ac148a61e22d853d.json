@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "ac26c2d3ab5e5281b5c21d674c221ea16418d6273e65a64a99a908da274da4cb",
+  "evidence": [
+    "定义模型分析事件生命周期纯规则（M2-T4）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 8e2d6eec8bad，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 src/lib/analytics/model-events.ts:77。"
+  ],
+  "recordId": "b62dc85a57cad112ad0ea867ff29fea43b1c052a05ef8d89ac148a61e22d853d",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M2-T4",
+  "verdict": "pass"
+}

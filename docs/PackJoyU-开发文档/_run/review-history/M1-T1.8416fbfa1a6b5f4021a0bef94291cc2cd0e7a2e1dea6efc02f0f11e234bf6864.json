@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "b716db96fd4c42e9f0f3f09bc6c190f4784fafd662d86b6e19708abdccb459a8",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:11 核对 M1-T1 接入8个核心品牌变量及既有路径真实冒烟 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "图谱/任务/M1-T1.md 核对共享章节 07、11、12、17 更新。浮窗入口和测试路径有变，本任务定义、依赖和有效文件范围未变。"
+  ],
+  "recordId": "8416fbfa1a6b5f4021a0bef94291cc2cd0e7a2e1dea6efc02f0f11e234bf6864",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M1-T1",
+  "verdict": "pass"
+}

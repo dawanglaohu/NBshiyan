@@ -1,3 +1,4 @@
+import { ChatButton } from '@/components/chat/ContactChatEntry';
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo/pageMeta';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -35,7 +36,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <h1 id="home-headline">{t('headline')}</h1>
           <p>{t('sub')}</p>
           <div className="actions">
-            <Link className="btn" href="/contact">{t('ctaQuote')}</Link>
+            <ChatButton className="btn">{t('ctaQuote')}</ChatButton>
             <Link className="btn ghost" href="/products">{t('cta')}</Link>
           </div>
         </div>
@@ -74,7 +75,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <section className="block container">
         <div className="cta-band">
           <div><h2>{t('ctaBandTitle')}</h2><p style={{ margin: '8px 0 0' }}>{t('ctaBandText')}</p></div>
-          <Link className="btn" href="/contact">{t('ctaQuote')}</Link>
+          <ChatButton className="btn">{t('ctaQuote')}</ChatButton>
         </div>
       </section>
     </main>

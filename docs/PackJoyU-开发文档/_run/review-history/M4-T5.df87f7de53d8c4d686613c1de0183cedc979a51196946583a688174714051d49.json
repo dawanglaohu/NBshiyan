@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "cbb881a7cda97a579ed4701656461c8b326721a2abebb18628187ab3ba7f9b28",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:57 核对 M4-T5 接通访客聊天打开与消息编辑器 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "src/components/chat/ContactChatEntry.tsx:50 ChatButton 打开来源页的单个浮窗，保留 URL、滚动位置与未发送草稿。关闭恢复按钮焦点。 验收路径见 e2e/contact-chat-switch.spec.ts。"
+  ],
+  "recordId": "df87f7de53d8c4d686613c1de0183cedc979a51196946583a688174714051d49",
+  "reviewed": "2026-12-26T11:11:26.985680+00:00",
+  "scope": "task-contract",
+  "taskId": "M4-T5",
+  "verdict": "pass"
+}

@@ -1,0 +1,38 @@
+{
+  "batch": 8,
+  "date": "2026-11-08",
+  "id": "batch-8-20261108",
+  "note": "合入后状态（2026-11-08）：PR #542 已 MERGED（merge `12ba8989…`，tree `350698eb…`），主目录与批次工作树已同步；两项复验标记已由工具在**本登记分支**清除（合入 main 后生效）。main 已含 D1–D3；生产未核验；第 9 批未放行。原“候审/未合并”措辞为记录写出时历史（见文末「合并与同步确认」）。v7 保全按真实范围收：上传清单逐路径 bytes 一致、下载件 1,402 条 SHA 齐全，不冒称上传时已有逐路径 SHA 清单。",
+  "pr": "https://github.com/dawanglaohu/NBShiyan/pull/542",
+  "repairSchema": 1,
+  "repairTasks": [],
+  "required_checks": [
+    "tests"
+  ],
+  "round": 1,
+  "schemaVersion": 2,
+  "skip_reason": "",
+  "skip_source": "",
+  "sourceFrontmatter": {
+    "batch": "8",
+    "date": "2026-11-08",
+    "note": "合入后状态（2026-11-08）：PR #542 已 MERGED（merge `12ba8989…`，tree `350698eb…`），主目录与批次工作树已同步；两项复验标记已由工具在**本登记分支**清除（合入 main 后生效）。main 已含 D1–D3；生产未核验；第 9 批未放行。原“候审/未合并”措辞为记录写出时历史（见文末「合并与同步确认」）。v7 保全按真实范围收：上传清单逐路径 bytes 一致、下载件 1,402 条 SHA 齐全，不冒称上传时已有逐路径 SHA 清单。",
+    "pr": "https://github.com/dawanglaohu/NBShiyan/pull/542",
+    "repair_schema": "1",
+    "tasks": "M2-T6, M3-T18, M3-T19, M3-T22, M5-T5, M5-T8",
+    "tests": "pass",
+    "verdict": "fixed"
+  },
+  "sourceHash": "e9d39d182f9020fadb8520c455f7a0fcd40fa49e11a4cd6065fe79ebe8aed92d",
+  "sourcePath": "_run/batches/batch-8-20261108.md",
+  "tasks": [
+    "M2-T6",
+    "M3-T18",
+    "M3-T19",
+    "M3-T22",
+    "M5-T5",
+    "M5-T8"
+  ],
+  "tests": "pass",
+  "verdict": "fixed"
+}

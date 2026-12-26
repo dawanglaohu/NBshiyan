@@ -15,7 +15,7 @@ import {
   type ChatTerminalReason,
 } from '@/lib/client/chat';
 import { CHAT_POLL_INTERVAL_MS, createChatPoller } from '@/lib/client/chat-poller';
-import { ADMIN_ROUTES } from '@/lib/navigation/routes';
+import { INQUIRY_INBOX } from '@/lib/navigation/routes';
 import CloseConversation from './CloseConversation';
 import { formatChatTime, useOperatorInbox } from './InboxContainer';
 import OperatorReplyComposer from './OperatorReplyComposer';
@@ -35,7 +35,7 @@ export default function ThreadContainer({ id }: { id: string }) {
     <section className="operator-chat" aria-labelledby="chat-thread-title" lang="en">
       <header className="operator-chat-heading">
         <h1 id="chat-thread-title">Conversation</h1>
-        <Link className="operator-chat-button" href={ADMIN_ROUTES.chat.path} prefetch={false}>Back to inbox</Link>
+        <Link className="operator-chat-button" href={INQUIRY_INBOX} prefetch={false}>Back to inbox</Link>
       </header>
       {allowed ? <ThreadMessages key={id} id={id} deny={deny} refreshInbox={refresh} />
         : <p className="operator-chat-panel" role="status">Conversation access is unavailable.</p>}
@@ -322,7 +322,7 @@ function ThreadMessages({ id, deny, refreshInbox }: { id: string; deny: () => vo
                 const author = authors.get(message.id);
                 const notice = notifications.get(message.id);
                 return (
-                  <li className="operator-chat-panel" key={message.id} data-chat-seq={message.seq}>
+                  <li className="operator-chat-panel" key={message.id} data-chat-seq={message.seq} data-sender={message.sender}>
                     <header>
                       <strong>{message.sender === 'VISITOR' ? 'Visitor' : author ? 'Operator · ' + author : 'Operator'}</strong>
                       <time dateTime={message.createdAt}>{formatChatTime(message.createdAt)}</time>

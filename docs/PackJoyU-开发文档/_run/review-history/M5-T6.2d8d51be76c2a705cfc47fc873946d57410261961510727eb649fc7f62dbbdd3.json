@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "8144a37c7e9bb185a8d582201920afcd3a1ed045b6fe906f0cdac9bfb88ac7c7",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:73 M5-T6 持久化严格白名单分析事件。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "图谱/任务/M5-T6.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+    "_run/task-bindings/M5-T6.json 的仓库、分支和 PR #467 已核对合并记录。原契约复核 154a1456c619 的证据保存在 review-history。"
+  ],
+  "recordId": "2d8d51be76c2a705cfc47fc873946d57410261961510727eb649fc7f62dbbdd3",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M5-T6",
+  "verdict": "pass"
+}

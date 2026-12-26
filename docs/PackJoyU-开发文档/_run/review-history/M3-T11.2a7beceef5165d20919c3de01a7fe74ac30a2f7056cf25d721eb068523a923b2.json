@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "96f44509d87f494e17d92b18d3044fb2e6f48287568c8aeb5d3e2d8f20dff2bf",
+  "evidence": [
+    "接通独立恢复及受限重绑向导（M3-T11）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 57b88c74403f，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 src/components/admin/auth/LoginForm.tsx:485。"
+  ],
+  "recordId": "2a7beceef5165d20919c3de01a7fe74ac30a2f7056cf25d721eb068523a923b2",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M3-T11",
+  "verdict": "pass"
+}

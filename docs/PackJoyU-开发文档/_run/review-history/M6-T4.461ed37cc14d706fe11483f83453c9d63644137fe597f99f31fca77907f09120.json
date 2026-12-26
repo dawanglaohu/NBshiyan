@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "2c31cd1afe61cd3f2a5a26ed91fcc608265ca5b1947efca2ba5ceae9e4b5e5aa",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:83 核对 M6-T4 交付可导航的核心数据看板页面 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "图谱/任务/M6-T4.md 核对共享章节 07、11、12、17 更新。浮窗入口和测试路径有变，本任务定义、依赖和有效文件范围未变。"
+  ],
+  "recordId": "461ed37cc14d706fe11483f83453c9d63644137fe597f99f31fca77907f09120",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M6-T4",
+  "verdict": "pass"
+}

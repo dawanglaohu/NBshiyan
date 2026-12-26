@@ -110,9 +110,9 @@ async function loginOperator(page: Page) {
 async function inbox(page: Page, id: string) {
   if (page.viewportSize()?.width === 390) await page.locator('.adm-menu').tap();
   const [response] = await Promise.all([
-    responseFor(page, 'GET', INBOX_API), page.getByRole('link', { name: /Human conversations/ }).click(),
+    responseFor(page, 'GET', INBOX_API), page.getByRole('link', { name: /在线客服/ }).click(),
   ]);
-  await expect(page).toHaveURL('/admin/chat');
+  await expect(page).toHaveURL('/admin/inquiries');
   const summaries = ChatSummaryPageDTOSchema.parse(await readResponseJson(response, page.context()));
   expect(summaries.items.filter((item) => item.id === id)).toEqual([expect.objectContaining({ productSlug: SLUG })]);
   const row = page.getByTestId('chat-thread-link-' + id);

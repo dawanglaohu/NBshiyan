@@ -10,6 +10,7 @@ import { localeDir, ogLocales } from '@/i18n/locale-meta';
 import SiteHeader from '@/components/layout/SiteHeader';
 import OrganizationJsonLd from '@/components/seo/OrganizationJsonLd';
 import { SITE_URL } from '@/lib/site';
+import { ChatProvider } from '@/components/chat/ContactChatEntry';
 import { QuoteProvider } from '@/components/quote/QuoteProvider';
 import SiteFooter from '@/components/layout/SiteFooter';
 import FloatingActions from '@/components/quote/FloatingActions';
@@ -65,11 +66,13 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <NextIntlClientProvider messages={messages as Parameters<typeof NextIntlClientProvider>[0]['messages']}>
           <PageEvents />
           <QuoteProvider>
-            <SiteHeader aboutVisible={aboutVisible} />
-            {children}
-            <SiteFooter aboutVisible={aboutVisible} />
-            <FloatingActions />
-            <CookieConsent />
+            <ChatProvider>
+              <SiteHeader aboutVisible={aboutVisible} />
+              {children}
+              <SiteFooter aboutVisible={aboutVisible} />
+              <FloatingActions />
+              <CookieConsent />
+            </ChatProvider>
           </QuoteProvider>
         </NextIntlClientProvider>
       </body>

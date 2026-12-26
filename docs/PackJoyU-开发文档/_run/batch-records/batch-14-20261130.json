@@ -1,0 +1,36 @@
+{
+  "batch": 14,
+  "date": "2026-11-30",
+  "id": "batch-14-20261130",
+  "note": "收件箱按当前筛选替换快照，详情只确认实际可见的连续正文。引用投递状态时使用该页消息所属的数据库快照。",
+  "pr": "https://github.com/dawanglaohu/NBshiyan/pull/585",
+  "repairSchema": 1,
+  "repairTasks": [],
+  "required_checks": [
+    "tests"
+  ],
+  "round": 1,
+  "schemaVersion": 2,
+  "skip_reason": "",
+  "skip_source": "",
+  "sourceFrontmatter": {
+    "batch": "14",
+    "date": "2026-11-30",
+    "note": "收件箱按当前筛选替换快照，详情只确认实际可见的连续正文。引用投递状态时使用该页消息所属的数据库快照。",
+    "pr": "https://github.com/dawanglaohu/NBshiyan/pull/585",
+    "repair_schema": "1",
+    "tasks": "M3-T6, M4-T13, M4-T6, M6-T7",
+    "tests": "pass",
+    "verdict": "fixed"
+  },
+  "sourceHash": "0b1b634f50d7175c050a5c9d02e7fdf23c5a70df00b4955bac818474a28cb99f",
+  "sourcePath": "_run/batches/batch-14-20261130.md",
+  "tasks": [
+    "M3-T6",
+    "M4-T13",
+    "M4-T6",
+    "M6-T7"
+  ],
+  "tests": "pass",
+  "verdict": "fixed"
+}

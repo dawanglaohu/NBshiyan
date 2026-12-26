@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "eff4cefba0697b042c30f45acb6a4060ec68f702e908f59cbb9ff85a0e3cd6a1",
+  "evidence": [
+    "_run/batches/batch-9-20261111.md 核对返工 R9-T71605271 的原始 stable-key b9-contact-layout-11ui217、批次集合与先后顺序，历史记录内容和状态保留。",
+    "_run/batch-records/batch-9-20261111.json 已按 3.11.3 补齐该围栏的能力、规则和阶段，R9-T71605271 未加入第 19 节的原任务集合。",
+    "_run/task-bindings/R9-T71605271.json 的仓库、分支和 PR #554 已核对合并记录。原契约复核 2f70e4df8296 的证据保存在 review-history。"
+  ],
+  "recordId": "0895acebd3fd647ee5e1805dd680825c5673d002d32cb9c05ada94298eaf08f7",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "R9-T71605271",
+  "verdict": "pass"
+}

@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "fc7e61d3753005f90cb1dceed4c19b5321f23d9d53d0ab09bcd309f7bfa2b199",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:49 核对 M3-T22 迁移未归类邮件样式并保持关闭门禁 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "图谱/任务/M3-T22.md 核对共享章节 07、11、12、17 更新。浮窗入口和测试路径有变，本任务定义、依赖和有效文件范围未变。"
+  ],
+  "recordId": "a4e1a302226f5148eb9ee3d0ada5d5d187748e332b9647095d4f1f712d9506a0",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M3-T22",
+  "verdict": "pass"
+}

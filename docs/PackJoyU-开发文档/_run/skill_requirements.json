@@ -1,0 +1,367 @@
+{
+  "schemaVersion": 2,
+  "skills": [
+    {
+      "id": "gh-stack:code",
+      "name": "gh-stack",
+      "roles": [
+        "impl",
+        "resume",
+        "review",
+        "bug",
+        "batch"
+      ],
+      "condition": "code",
+      "when": "建立或恢复绑定分支、推送与栈操作时",
+      "input": "任务、仓库、工作树、PR与已核验栈成员",
+      "evidence": "工作树与分支绑定、远端head、官方栈成员",
+      "stages": [],
+      "required": true,
+      "actions": "先区分新任务、原任务恢复和开放链接入；使用已核验CLI的非交互接口",
+      "forbidden": "不重建已有栈；不把PR编号当stack number；不裸force",
+      "why": "code",
+      "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+      "readWhen": "新建栈或往已有栈加层、退出码非0且不是3、出现Sync aborted、需要unstack或checkout、基线分支走合并队列时",
+      "routine": "一律用非交互写法：gh stack view --json、gh stack submit --auto、gh stack merge <目标> --yes；有多个remote时加--remote <名>；同步用gh stack sync，退出码3是rebase冲突，解决后gh stack rebase --continue；栈严格线性；不用gh pr merge合并栈，不用只有交互界面的gh stack modify"
+    },
+    {
+      "id": "dsh-prose-standard:always",
+      "name": "dsh-prose-standard",
+      "roles": [
+        "impl",
+        "resume",
+        "review",
+        "bug",
+        "batch"
+      ],
+      "condition": "always",
+      "when": "修改或核对回填文字时",
+      "input": "授权区块及原有命题",
+      "evidence": "code/notes/verification变更及核验结果",
+      "stages": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "required": true,
+      "actions": "完整保存行为方、条件、时序、边界和失败后果",
+      "forbidden": "不删除仍有效的命题",
+      "why": "always",
+      "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+      "readWhen": "回填里出现卡片没有覆盖的文体（长文档、提示词、诊断文案）时"
+    },
+    {
+      "id": "dsh-trim-cot-leakage:always",
+      "name": "dsh-trim-cot-leakage",
+      "roles": [
+        "impl",
+        "resume",
+        "review",
+        "bug",
+        "batch"
+      ],
+      "condition": "always",
+      "when": "回填写完或审查回填时",
+      "input": "本轮修改的回填文字",
+      "evidence": "已核验的回填区块",
+      "stages": [
+        "S6"
+      ],
+      "required": true,
+      "actions": "清理会话过程叙述，保留代码事实与长期约束",
+      "forbidden": "不改写未授权正文",
+      "why": "always",
+      "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+      "readWhen": "回填里有成段的过程叙述、拿不准某句是否属于会话残留时"
+    },
+    {
+      "id": "dsh-pre-push-checks:code",
+      "name": "dsh-pre-push-checks",
+      "roles": [
+        "impl",
+        "resume",
+        "review",
+        "bug",
+        "batch"
+      ],
+      "condition": "code",
+      "when": "普通push之前、stack sync重写后、合并之前",
+      "input": "明确base/head与本次diff",
+      "evidence": "实际命令、检出head、退出码",
+      "stages": [],
+      "required": true,
+      "actions": "执行仓库规定的最小充分检查；测试检出与待审head一致",
+      "forbidden": "不使用passWithNoTests；不把缺环境称通过",
+      "why": "code",
+      "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+      "readWhen": "检查因环境失败需要论证、需要整套本地预演或想绕过hook时",
+      "routine": "git status --short --branch核检出与分支；核PR的实时base或栈父分支并fetch；按diff实际触及的面选最窄的检查各跑一次，失败先修再推；重写历史的推送先记下远端分支的OID并用--force-with-lease=<分支>:<OID>；gh stack sync之后重查各层head与栈顺序，对被重写的层重跑所选检查"
+    },
+    {
+      "id": "dsh-code-review:always",
+      "name": "dsh-code-review",
+      "roles": [
+        "review",
+        "bug",
+        "batch"
+      ],
+      "condition": "always",
+      "when": "对照验收后核跨模块行为时",
+      "input": "当前任务、代码diff、接口双方及证据",
+      "evidence": "pass/rework/doc-issue及具体证据",
+      "stages": [],
+      "required": true,
+      "actions": "核生命周期、并发、供需、绕过路径和测试强度",
+      "forbidden": "不只核字段是否出现",
+      "why": "always",
+      "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+      "readWhen": "改动涉及注册与清理、不变量、模型可见输出或双语内容时",
+      "routine": "改过的接口两侧都追到；核生命周期与并发（取消、竞争、清理）；核每个消费者与绕过路径，拒绝要拦在执行点；核测试强度（断言在预期回归下会失败，验证外部状态）与真实入口；核文档与代码一致；发现项写缺陷、位置、影响、证据，阻断与建议分开"
+    },
+    {
+      "id": "dsh-merging-stacked-prs:code",
+      "name": "dsh-merging-stacked-prs",
+      "roles": [
+        "review",
+        "batch"
+      ],
+      "condition": "code",
+      "when": "检查通过且授权合并时",
+      "input": "实时PR/base/head/官方栈成员/CI",
+      "evidence": "合并commit、GitHub状态、依赖查询结果",
+      "stages": [],
+      "required": true,
+      "actions": "区分单PR和官方栈；核精确目标；确认MERGED与零开放依赖后清理",
+      "forbidden": "不把QUEUED称MERGED；目标同号歧义停止",
+      "why": "code",
+      "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+      "readWhen": "合并目标不唯一、官方栈与本机记录不一致、走合并队列或合并被拒时"
+    },
+    {
+      "id": "stylekit:frontend",
+      "name": "stylekit",
+      "roles": [
+        "impl",
+        "resume",
+        "review",
+        "bug",
+        "batch"
+      ],
+      "condition": "frontend",
+      "when": "实施消费规格；审查与审计只读核规格",
+      "input": "已选slug、stylekit-spec.json、页面及状态",
+      "evidence": "规格版本、类名核验、状态与焦点证据",
+      "stages": [
+        "S3"
+      ],
+      "required": true,
+      "actions": "仅取皮肤token覆盖四态（S3存并净化spec），布局服从density.md与layoutBlueprint；审查跑eval-check",
+      "forbidden": "禁用spec营销容器限宽/大间距；不重新搜索或更换slug；不生成预览页",
+      "why": "frontend",
+      "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+      "readWhen": "规格没有覆盖要做的组件形态或状态时",
+      "fullText": "frontendBase"
+    },
+    {
+      "id": "record-browser-gif:frontendIntegration",
+      "name": "record-browser-gif",
+      "roles": [
+        "impl",
+        "resume",
+        "review",
+        "bug",
+        "batch"
+      ],
+      "condition": "frontendIntegration",
+      "when": "本任务承担真实界面入口验收时",
+      "input": "真实服务、声明入口及目标视口",
+      "evidence": "GIF路径、服务地址、实际入口和视口",
+      "stages": [],
+      "required": true,
+      "actions": "录制真实服务与真实模型流程；按DOM状态等待",
+      "forbidden": "不使用mock/fixture录像冒充；不口述替代",
+      "why": "frontendIntegration",
+      "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+      "readWhen": "本任务要录制GIF时（录制与编码步骤以全文为准）"
+    },
+    {
+      "id": "vibehub:vibehub",
+      "name": "vibehub",
+      "roles": [
+        "impl",
+        "resume",
+        "review",
+        "bug",
+        "batch"
+      ],
+      "condition": "vibehub",
+      "when": "S1固化需求或S3在stylekit定调后将视觉风格特征、布局与关键交互校准为规范UI/前端术语写入styleTerms时（S7默认不启用）",
+      "input": "1–3个脱敏视觉/布局/交互短词",
+      "evidence": "校准后的术语名与简短定义（缺失、超时或离线时静默降级，不阻断关卡）",
+      "stages": [
+        "S1",
+        "S3"
+      ],
+      "required": false,
+      "actions": "运行vibehub.mjs resolve --query <术语> --compact仅提取简练术语名与短定义写入_run/style-ledger.json的styleTerms；超时/离线/缺失静默降级",
+      "forbidden": "禁止在S7或交付正文输出术语科普段落与VibeHub外部教学链接；不声称拉取风格库或输出设计token；不发送源码/内部地址",
+      "why": "vibehub",
+      "dependencyCheck": "可选技能：确认SKILL.md与scripts/vibehub.mjs可读；缺失或离线时静默降级，不返回blocked",
+      "readWhen": "解析命令参数有疑问或需核对返回结构时"
+    },
+    {
+      "id": "typesafe-ai:finiteFork",
+      "name": "typesafe-ai",
+      "roles": [
+        "impl",
+        "resume",
+        "review",
+        "bug",
+        "batch"
+      ],
+      "condition": "finiteFork",
+      "when": "出现实施、审查或UI/UX有限岔路口时",
+      "input": "原始状态、来源、2–5个真实候选",
+      "evidence": "line/model/option、状态hash、动作与用量",
+      "stages": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "required": true,
+      "actions": "通过typesafe_ask adjudicate/design取得有效take后执行；低置信有效take记录风险",
+      "forbidden": "不自行替代Jev裁决；不把缺响应当成功",
+      "why": "finiteFork",
+      "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+      "readWhen": "裁决命令报错、返回无效或需要本卡片之外的模板时"
+    },
+    {
+      "id": "typesafe-ai:productJudgment",
+      "name": "typesafe-ai",
+      "roles": [
+        "impl",
+        "resume",
+        "review",
+        "bug",
+        "batch"
+      ],
+      "condition": "productJudgment",
+      "when": "实现或验证产品判断层时",
+      "input": "语义问题ID、原语、criteria、阈值及判断层注册点",
+      "evidence": "真实model、问题/阈值注册位置及调用记录",
+      "stages": [],
+      "required": true,
+      "actions": "按live docs实现并真实调用；核响应model和服务端密钥来源",
+      "forbidden": "不使用录制应答冒充生产调用；不把普通流程裁决当产品判断层",
+      "why": "productJudgment",
+      "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+      "readWhen": "裁决命令报错、返回无效或需要本卡片之外的模板时"
+    },
+    {
+      "id": "dsh-find-simplifications:duplicates",
+      "name": "dsh-find-simplifications",
+      "roles": [
+        "review"
+      ],
+      "condition": "duplicates",
+      "when": "发现重复且影响当前任务时",
+      "input": "生产消费者及重复行为证据",
+      "evidence": "具体重复位置与处理结论",
+      "stages": [],
+      "required": true,
+      "actions": "核实际消费者并提出本任务范围内的简化",
+      "forbidden": "不扩大改动范围",
+      "why": "duplicates",
+      "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+      "readWhen": "确认存在影响本任务的重复、要写简化建议时"
+    },
+    {
+      "id": "diagram-generator:stage",
+      "name": "diagram-generator",
+      "roles": [],
+      "condition": "stage",
+      "when": "需要结构、时序或流程图时",
+      "input": "已有模块/任务/边界ID与已确认流程",
+      "evidence": "图源、渲染与引用校验",
+      "stages": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "required": true,
+      "actions": "生成并校验使用已声明ID的图",
+      "forbidden": "不发明参与方ID",
+      "why": "stage",
+      "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+      "readWhen": "执行该技能的动作时"
+    },
+    {
+      "id": "obsidian-vault:stage",
+      "name": "obsidian-vault",
+      "roles": [],
+      "condition": "stage",
+      "when": "生成或同步项目知识库时",
+      "input": "已验证章节和任务契约",
+      "evidence": "笔记完整性与来源版本",
+      "stages": [
+        "S6"
+      ],
+      "required": true,
+      "actions": "生成笔记与索引，保存受保护回填并核引用",
+      "forbidden": "不重置已有代码位置/历史",
+      "why": "stage",
+      "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+      "readWhen": "执行该技能的动作时"
+    },
+    {
+      "id": "dsh-doc-site-sync:stage",
+      "name": "dsh-doc-site-sync",
+      "roles": [],
+      "condition": "stage",
+      "when": "源文档更新后生成阅读器时",
+      "input": "已确认的文档源与投影清单",
+      "evidence": "生成输出和链接核验",
+      "stages": [
+        "S6"
+      ],
+      "required": true,
+      "actions": "从源重建并核导航及片段",
+      "forbidden": "不手改派生正文",
+      "why": "stage",
+      "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+      "readWhen": "执行该技能的动作时"
+    },
+    {
+      "id": "dsh-doc-standards:stage",
+      "name": "dsh-doc-standards",
+      "roles": [],
+      "condition": "stage",
+      "when": "组织、审阅文档时",
+      "input": "当前阶段的已确认内容",
+      "evidence": "文档结构核验",
+      "stages": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "required": true,
+      "actions": "保持章节职责、必要细节与双语含义一致",
+      "forbidden": "不扩展需求",
+      "why": "stage",
+      "dependencyCheck": "执行该技能的动作前确认其SKILL.md与所需脚本可读；缺失返回blocked并记录实际路径",
+      "readWhen": "执行该技能的动作时"
+    }
+  ]
+}

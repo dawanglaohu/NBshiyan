@@ -127,7 +127,10 @@ async function measurement(page: Page, source: string, phase: string, phone: boo
       }),
     };
   }, { probeSource: source, state: phase });
-  expect(report.density.verdict.pass).toBe(true);
+  expect(report.density.verdict.pass, JSON.stringify({
+    phase, verdict: report.density.verdict, counts: report.density.counts,
+    problems: report.density.layoutIssues?.map((item: { selector: string }) => item.selector),
+  })).toBe(true);
   expect(report.density.overflowX).toBe(0);
   expect(report).toMatchObject({
     padding: '16px', gutter: '16px', gap: '16px', border: '2px', borderColor: 'rgb(0, 0, 0)', radius: '0px', shadow: 'none',

@@ -1,232 +1,69 @@
-"""1.3.0 新增行为的回归：批次收口记录的解析与 --batches 就地改写、收口提示词随 dispatch 导出、
---landed 报告已全部落地尚未收口的批、Python 3.8 兼容、交接台批次按钮渲染。"""
-import argparse
+"""Explicit immutable batch import, strict schema, numeric rounds and shared UI."""
 import contextlib
 import io
 import json
 from pathlib import Path
-import re
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
-SCRIPTS = Path(__file__).resolve().parents[1]
-if (SCRIPTS / 'scripts').is_dir():
-    SCRIPTS = SCRIPTS / 'scripts'
-sys.path.insert(0, str(SCRIPTS))
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import handoff_contract as hc
+SCRIPTS=Path(__file__).resolve().parents[1]
+if (SCRIPTS/'scripts').is_dir():SCRIPTS/='scripts'
+sys.path.insert(0,str(SCRIPTS));sys.path.insert(0,str(Path(__file__).resolve().parent))
 import build_docs
+import handoff_contract as hc
 import maintain_docs as maintenance
+import test_prompt_routing as routing
 from test_maintenance import fixture
 
+# Historical input is used only by explicit migration scenarios.
+RECORD='---\nbatch: {batch}\ntasks: {tasks}\ndate: {date}\nverdict: {verdict}\ntests: pass\npr: none\nnote: 历史收口\n---\n\n## 交付了什么\n任务结果。\n'
 
-RECORD = """---
-batch: {batch}
-tasks: {tasks}
-date: {date}
-verdict: {verdict}
-tests: pass
-pr: none
-note: 给下一批的一句
----
+def record_text(name,round=1,batch=1,tasks='M1-T1, M1-T2, M1-T3',verdict='clean',tests='pass',required_checks='["acceptance"]',extra='',body='',date='2026-11-10'):
+    return ('---\nid: '+name+'\nround: '+str(round)+'\nbatch: '+str(batch)+'\ntasks: '+tasks+'\ndate: '+date+'\nverdict: '+verdict+'\ntests: '+tests+'\nrequired_checks: '+required_checks+'\npr: none\nnote: 已核验本轮结果\n'+extra+'\n---\n\n'+body+'\n')
 
-## 交付了什么
-三个任务。
-"""
-
+def write_record(root,name,**kwargs):
+    path=Path(root)/'_run/batches'/(name+'.md');path.parent.mkdir(parents=True,exist_ok=True);path.write_text(record_text(name,**kwargs),encoding='utf-8');return path
 
 class BatchWrapupTests(unittest.TestCase):
     def setUp(self):
-        self.temp = tempfile.TemporaryDirectory(prefix='skill-1-3-')
-        self.base = Path(self.temp.name) / 'proj'
-        self.base.mkdir()
-        self.doc = fixture(self.base)
-        self.addCleanup(self.temp.cleanup)
+        self.temp=tempfile.TemporaryDirectory(prefix='batch-v2-');self.addCleanup(self.temp.cleanup);self.base=Path(self.temp.name);self.doc=fixture(self.base)
+    def test_read_does_not_implicitly_import_or_write(self):
+        path=write_record(self.doc,'round-1');before=path.read_bytes()
+        self.assertEqual(build_docs.read_batch_records(self.doc),{});self.assertFalse((self.doc/'_run/batch-records').exists());self.assertEqual(path.read_bytes(),before)
+    def test_explicit_import_preserves_source_and_numeric_rounds(self):
+        first=write_record(self.doc,'round-2',round=2);before=(first.read_bytes(),first.stat().st_mtime_ns)
+        build_docs.import_batch_records(self.doc);write_record(self.doc,'round-10',round=10)
+        records=build_docs.import_batch_records(self.doc);self.assertEqual(sorted(r['round'] for r in records.values()),[2,10]);self.assertEqual((first.read_bytes(),first.stat().st_mtime_ns),before)
+    def test_invalid_enum_is_rejected_before_publication(self):
+        write_record(self.doc,'round-1',verdict='typo')
+        with self.assertRaisesRegex(ValueError,'BATCH_ENUM_INVALID'):build_docs.import_batch_records(self.doc)
+        self.assertFalse((self.doc/'_run/batch-records/round-1.json').exists())
+    def test_same_round_and_changed_source_are_rejected(self):
+        p=write_record(self.doc,'first');build_docs.import_batch_records(self.doc);write_record(self.doc,'second')
+        with self.assertRaisesRegex(ValueError,'BATCH_ROUND_DUPLICATE'):build_docs.import_batch_records(self.doc)
+        p.write_text(p.read_text(encoding='utf-8')+'changed',encoding='utf-8')
+        with self.assertRaisesRegex(ValueError,'BATCH_SOURCE_CHANGED'):build_docs.read_batch_records(self.doc)
+    def test_batch_output_is_conditional_and_matches_export(self):
+        routing.PromptRoutingTests.setUpClass.__func__(routing.PromptRoutingTests);helper=routing.PromptRoutingTests();p=routing.payload_for('M1-T1');p['handoff']['contracts']['M1-T1']['context']['capabilities']=['cli']
+        export=helper.compiled(p)['batches']['0'];self.assertIn('本批任务全部MERGED',export['wrapup']);self.assertIn('--batches',export['wrapup']);self.assertIn('退出码',export['wrapup']);self.assertEqual(helper.browser(p)['pure0'],export['wrapup'])
+    def test_immutable_import_is_idempotent(self):
+        write_record(self.doc,'round-1');build_docs.import_batch_records(self.doc);record=self.doc/'_run/batch-records/round-1.json';before=(record.read_bytes(),record.stat().st_mtime_ns)
+        build_docs.import_batch_records(self.doc);self.assertEqual((record.read_bytes(),record.stat().st_mtime_ns),before)
+    def test_skipped_requires_no_mandatory_checks_and_evidence_source(self):
+        write_record(self.doc,'bad',tests='skipped',extra='skip_reason: 环境缺失\nskip_source: config')
+        with self.assertRaisesRegex(ValueError,'BATCH_REQUIRED_CHECK_BLOCKED'):build_docs.import_batch_records(self.doc)
+    def test_valid_no_required_checks_can_be_skipped(self):
+        write_record(self.doc,'none-required',tests='skipped',required_checks='[]',extra='skip_reason: 本轮所有执行检查显式关闭且无必需项\nskip_source: confirmed-checklist')
+        self.assertEqual(build_docs.import_batch_records(self.doc)['none-required']['tests'],'skipped')
+    def test_missing_round_demands_explicit_migration(self):
+        p=write_record(self.doc,'old');p.write_text(RECORD.format(batch=1,tasks='M1-T1',date='2026-01-01',verdict='clean'),encoding='utf-8')
+        with self.assertRaisesRegex(ValueError,'BATCH_MIGRATION_REQUIRED'):build_docs.import_batch_records(self.doc)
+    def test_round_10_does_not_sort_before_2_in_js(self):
+        routing.PromptRoutingTests.setUpClass.__func__(routing.PromptRoutingTests);helper=routing.PromptRoutingTests();p=routing.payload_for('M1-T1');p['batchRecords']={'r10':dict(round=10,tasks=['M1-T1'],verdict='clean',tests='pass'),'r2':dict(round=2,tasks=['M1-T1'],verdict='open',tests='fail')}
+        script="const fs=require('fs'),vm=require('vm'),i=JSON.parse(fs.readFileSync(0,'utf8')),c={D:i.payload,DT:i.payload.data,PR:i.payload.pres,window:{},localStorage:{getItem:()=>null}};vm.createContext(c);vm.runInContext(i.core,c);console.log(JSON.stringify(c.batchRecord(0).round));"
+        self.assertEqual(helper.run_node(['node','-e',script],{'payload':p,'core':helper.core}),10)
 
-    # ---- helpers ----
-    def run_build(self):
-        with contextlib.redirect_stdout(io.StringIO()):
-            return maintenance.build(self.doc)
-
-    def state(self):
-        return maintenance.state(self.doc)[1]
-
-    def verify_task(self, task):
-        item = {'scope': 'task-contract', 'tasks': {task: {'contractHash': self.state()['contracts'][task]['hash'],
-                'verdict': 'pass', 'evidence': ['19 节任务条款与输入/范围/测试阶段已逐项核对；回归样例。']}}}
-        path = self.doc / '_run/real-evidence.json'
-        hc.write_json(path, item)
-        with contextlib.redirect_stdout(io.StringIO()):
-            return maintenance.verify(self.doc, argparse.Namespace(task=task, evidence=str(path), patch=None))
-
-    def land(self, *ids):
-        buf = io.StringIO()
-        with contextlib.redirect_stdout(buf):
-            code = build_docs.mark_landed(str(self.doc), list(ids))
-        self.assertEqual(code, 0, buf.getvalue())
-        return buf.getvalue()
-
-    def payload(self):
-        src = (self.doc / 'docs-data.js').read_text(encoding='utf-8')
-        return json.loads(src[len('window.DOCS = '):].strip().rstrip(';'))
-
-    def write_record(self, name='batch-1-20260901', batch=1, tasks='M1-T1, M1-T2, M1-T3', date='2026-09-01', verdict='clean'):
-        d = self.doc / '_run/batches'
-        d.mkdir(exist_ok=True)
-        (d / (name + '.md')).write_text(RECORD.format(batch=batch, tasks=tasks, date=date, verdict=verdict), encoding='utf-8')
-
-    def batches_cli(self):
-        return subprocess.run([sys.executable, '-B', str(SCRIPTS / 'build_docs.py'), str(self.doc), '--batches'],
-                              capture_output=True, text=True, encoding='utf-8', timeout=120)
-
-    # ---- 记录解析 ----
-    def test_read_batch_records_parses_front_matter_and_skips_invalid(self):
-        self.assertEqual(build_docs.read_batch_records(str(self.doc)), {})       # 目录不存在
-        self.write_record('batch-1-20260901', tasks='M1-T3、M1-T1, M1-T2, M1-T1')  # 乱序、重复、中文顿号
-        self.write_record('batch-x-20260902', batch='two')                        # batch 不是整数 → 跳过
-        (self.doc / '_run/batches/notes.txt').write_text('不是 md', encoding='utf-8')
-        (self.doc / '_run/batches/no-front-matter.md').write_text('# 没有头\n', encoding='utf-8')
-        records = build_docs.read_batch_records(str(self.doc))
-        self.assertEqual(list(records), ['batch-1-20260901'])
-        rec = records['batch-1-20260901']
-        self.assertEqual(rec, {'batch': 1, 'tasks': ['M1-T1', 'M1-T2', 'M1-T3'], 'date': '2026-09-01',
-                               'verdict': 'clean', 'tests': 'pass', 'pr': 'none', 'note': '给下一批的一句'})
-        self.assertIsInstance(rec['batch'], int)
-
-    # ---- --batches 就地改写 ----
-    def test_batches_cli_rewrites_payload_and_keeps_manifest_current(self):
-        self.run_build()
-        self.assertEqual(self.payload()['batchRecords'], {})
-        self.write_record()
-        run = self.batches_cli()
-        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
-        self.assertIn('已写 docs-data.js 的 batchRecords：1 条记录', run.stdout)
-        self.assertIn('batch-1-20260901：batch 1 / 2026-09-01 / clean', run.stdout)
-        payload = self.payload()
-        self.assertEqual(list(payload['batchRecords']), ['batch-1-20260901'])
-        self.assertEqual(payload['batchRecords']['batch-1-20260901']['tasks'], ['M1-T1', 'M1-T2', 'M1-T3'])
-        self.assertEqual(hc.stale_reasons(self.doc), [])                        # 清单指纹同步了
-        self.verify_task('M1-T1')
-        self.land('M1-T1')                                                       # 不被当成产物过期拒绝
-        self.assertEqual(self.payload()['progress'], {'M1-T1': 'done'})
-        self.assertEqual(list(self.payload()['batchRecords']), ['batch-1-20260901'])   # --landed 不吞掉记录
-        # 重复跑不改内容也不报错；docs-data.js 不存在时提示先 build 并返回 1
-        run = self.batches_cli()
-        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
-        (self.doc / 'docs-data.js').unlink()
-        run = self.batches_cli()
-        self.assertEqual(run.returncode, 1)
-        self.assertIn('先跑', run.stdout)
-
-    # ---- 导出 ----
-    def test_full_build_exports_dispatch_batches(self):
-        self.run_build()
-        payload = self.payload()
-        self.assertEqual(list(payload['dispatchBatches']), ['0'])
-        b = payload['dispatchBatches']['0']
-        self.assertEqual(set(b), {'batchNo', 'tasks', 'contractHash', 'wrapup'})
-        self.assertEqual(b['batchNo'], 1)
-        self.assertEqual(b['tasks'], ['M1-T1', 'M1-T2', 'M1-T3'])
-        self.assertIn('# 第 1 批收口', b['wrapup'])
-        self.assertIn('regression-batch-1', b['wrapup'])
-        contracts = payload['handoff']['contracts']
-        self.assertEqual(b['contractHash'], hc.digest(sorted([[i, contracts[i]['hash']] for i in b['tasks']])))
-        dispatch = hc.read_json(self.doc / '_run/dispatch.json')
-        self.assertEqual(set(dispatch), {'schemaVersion', 'sourceVersion', 'tasks', 'batches'})
-        self.assertEqual(dispatch['batches'], payload['dispatchBatches'])
-        self.assertEqual(set(dispatch['tasks']), {'M1-T1', 'M1-T2', 'M1-T3'})
-        self.assertEqual(set(dispatch['tasks']['M1-T1']),
-                         {'contractHash', 'implementation', 'review', 'resume', 'bug', 'sections'})
-        # 收口提示词是纯函数：落地前后、有没有记录，导出的 wrapup 都一样
-        self.verify_task('M1-T1'); self.land('M1-T1')
-        self.write_record()
-        self.run_build()
-        self.assertEqual(self.payload()['dispatchBatches']['0']['wrapup'], b['wrapup'])
-        self.assertEqual(list(self.payload()['batchRecords']), ['batch-1-20260901'])
-
-    # ---- --landed 报未收口 ----
-    def test_mark_landed_reports_unwrapped_complete_batches(self):
-        self.run_build()
-        for tid in ('M1-T1', 'M1-T2', 'M1-T3'):
-            self.verify_task(tid)
-        out = self.land('M1-T1', 'M1-T2')
-        self.assertNotIn('尚未收口', out)
-        out = self.land('M1-T3')
-        self.assertIn('第 1 批已全部落地、尚未收口', out)
-        self.assertIn('M1-T1、M1-T2、M1-T3', out)
-        self.write_record()
-        self.batches_cli()
-        out = self.land('M1-T3')                                                  # 重复落地不报错
-        self.assertNotIn('尚未收口', out)
-        # Python 端分层与 JS 相同：链式依赖分成三批
-        layers = build_docs.task_layers([{'id': 'A', 'deps': []}, {'id': 'B', 'deps': ['A']},
-                                         {'id': 'C', 'deps': ['B', 'X']}, {'id': 'D', 'deps': ['A']}])
-        self.assertEqual(layers, {'A': 0, 'B': 1, 'C': 2, 'D': 1})
-        cyc = build_docs.task_layers([{'id': 'A', 'deps': ['B']}, {'id': 'B', 'deps': ['A']}])
-        self.assertEqual(set(cyc), {'A', 'B'})
-
-    # ---- 3.8 兼容 ----
-    def test_no_python39_only_idioms_in_build_docs(self):
-        src = (SCRIPTS / 'build_docs.py').read_text(encoding='utf-8-sig')
-        self.assertNotIn('removesuffix', src)
-        self.assertNotIn('removeprefix', src)
-        self.assertNotIn('is_relative_to', src)
-        self.assertEqual(build_docs.js_payload('window.DOCS = {"a": 1};\n', 'window.DOCS = '), '{"a": 1}')
-        self.assertEqual(build_docs.js_payload(' {"a": 1} ', ''), '{"a": 1}')
-
-    # ---- 交接台渲染 ----
-    def test_handbody_renders_batch_button(self):
-        self.run_build()
-        payload = self.payload()
-        payload['pres']['handoff']['wrapupGate'] = False  # Explicit 1.3 compatibility.
-        # 让 M1-T3 依赖 M1-T1、M1-T2，分成两批；第 1 批全落地，第 2 批没有
-        for t in payload['data']['tasks']:
-            if t['id'] == 'M1-T3':
-                t['deps'] = ['M1-T1', 'M1-T2']
-        html = build_docs.HTML
-        core = html[html.index('var HO = PR.handoff || {};'):html.index('C.metrics = function(){')]
-        hand = html[html.index('function handBody(){'):html.index('/* ── 并行窗口调度的渲染 ── */')]
-        js = """const vm=require('node:vm'),fs=require('node:fs');const x=JSON.parse(fs.readFileSync(0,'utf8'));
-const c={D:x.payload,DT:x.payload.data,PR:x.payload.pres,window:{PROGRESS:x.progress,MAINTENANCE:{pendingTasks:[],needsReview:[]}},
-localStorage:{getItem:()=>null,setItem:()=>{}},esc:String};
-vm.createContext(c);vm.runInContext(x.core,c);vm.runInContext(x.hand,c);console.log(JSON.stringify({html:c.handBody()}));"""
-        def render(progress, records=None):
-            payload['batchRecords'] = records or {}
-            run = subprocess.run(['node', '-e', js], input=json.dumps({'payload': payload, 'core': core, 'hand': hand, 'progress': progress}),
-                                 text=True, encoding='utf-8', capture_output=True, check=True)
-            return json.loads(run.stdout)['html']
-        out = render({'M1-T1': 'done', 'M1-T2': 'done'})
-        buttons = re.findall(r'<button class="cp batch"[^>]*>[^<]*</button>', out)
-        self.assertEqual(len(buttons), 2)
-        self.assertNotIn('disabled', buttons[0])
-        self.assertIn('>批次收口<', buttons[0])
-        self.assertIn('disabled', buttons[1])
-        self.assertIn('还有 1 个未落地：M1-T3', buttons[1])
-        incomplete_heading = re.search(r'data-batch="1"><h5>(.*?)</h5>', out).group(1)
-        self.assertIn(' · 未收口</span>', incomplete_heading)
-        self.assertNotIn('已收口', incomplete_heading)
-        self.assertIn('可收口', out)
-        self.assertIn('<b>1</b> 批已全部落地、尚未收口：第 1 批', out)
-        self.assertIn('data-act="batchtoggle"', out)
-        self.assertEqual(out.count('<div class="hbody"'), 2)
-        # 默认开合：全落地的第 1 批折叠，含可派任务的第 2 批展开
-        self.assertIn('<div class="hbatch" data-batch="0">', out)
-        self.assertIn('<div class="hbatch open" data-batch="1">', out)
-        self.assertIn('已落地 2/2', out)
-        # 有记录：按钮变「再收口一次」，标题带日期与裁定；提示句不再提这一批
-        out = render({'M1-T1': 'done', 'M1-T2': 'done'},
-                     {'batch-1-20260901': {'batch': 1, 'tasks': ['M1-T1', 'M1-T2'], 'date': '2026-09-01', 'verdict': 'fixed'}})
-        self.assertIn('>再收口一次<', out)
-        self.assertIn('已收口 2026-09-01 · 已修', out)
-        self.assertNotIn('尚未收口', out)
-        # 在跑的批展开并计数
-        out = render({'M1-T1': 'done', 'M1-T2': 'doing'})
-        self.assertIn('<div class="hbatch open" data-batch="0">', out)
-        self.assertIn('进行中 1', out)
-        self.assertIn('还有 1 个未落地：M1-T2', out)
-
-
-if __name__ == '__main__':
-    unittest.main()
+if __name__=='__main__':unittest.main()

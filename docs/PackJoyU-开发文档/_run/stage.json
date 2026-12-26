@@ -1,6 +1,6 @@
 {
   "next": "done",
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "stages": {
     "S1": {
       "done": "2026-10-20T07:11:21+00:00",

@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "406a2e91adc3cbe01bf545c94bfaa615819dc60b9b5054cc74a973daa8100755",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:71 核对 M5-T4 接通时区设置HTTP与重算范围查询 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "图谱/任务/M5-T4.md 核对共享章节 17 更新。浮窗入口和测试路径有变，本任务定义、依赖和有效文件范围未变。"
+  ],
+  "recordId": "76902d00995987e16ad01918fb2d5b220ea2ebfe143687cb752d3c6f788eebc0",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M5-T4",
+  "verdict": "pass"
+}

@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "e960b521ddf2c2e85f2fe67f13019097574176d526a8dd2b38f79c9a09b345fb",
+  "evidence": [
+    "接通统一fetch取消与错误适配（M1-T8）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 a5b20e178344，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 src/lib/client/api.ts:24。"
+  ],
+  "recordId": "73ef6ca8b507ca0fe651920e836374dce48f865b51bfbae5fc95664b77449293",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M1-T8",
+  "verdict": "pass"
+}

@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "15a1a13eca08a079b414c2436a24cc34aae22f88a7f44166359dfa97a8871b82",
+  "evidence": [
+    "_run/batches/batch-4-20261026.md 核对返工 R4-T78812657 的原始 stable-key ordinary-session-absolute、批次集合与先后顺序，历史记录内容和状态保留。",
+    "_run/batch-records/batch-4-20261026.json 已按 3.11.3 补齐该围栏的能力、规则和阶段，R4-T78812657 未加入第 19 节的原任务集合。",
+    "_run/task-bindings/R4-T78812657.json 的仓库、分支和 PR #509 已核对合并记录。原契约复核 f5ec64a027e8 的证据保存在 review-history。"
+  ],
+  "recordId": "bff98de773ecc1d6662a835f5384f19569e3d78e6ff5fb79dcea629c79f2171c",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "R4-T78812657",
+  "verdict": "pass"
+}

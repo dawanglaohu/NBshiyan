@@ -72,27 +72,22 @@ test.describe('M4-T5 visitor first-party chat composer & UX boundaries', () => {
     await banner.getByRole('button', { name: 'Reject all', exact: true }).click();
     await expect(banner).toBeHidden();
 
-    // Home visible entry control -> /en/contact
-    const homeQuote = page.locator('.hero a[href*="/contact"]').first();
-    await expect(homeQuote).toBeVisible();
-    await homeQuote.click();
-    await expect(page).toHaveURL(/\/en\/contact(?:\?.*)?$/);
-
-    // No session call on contact page mount
+    // Loading the homepage must not create a chat session.
     await page.waitForLoadState('networkidle');
     expect(sessionRequests).toEqual([]);
     expect(analyticsRequests).toEqual([]);
     expect(external.urls).toEqual([]);
     expect(await page.content()).not.toMatch(/tawk\.to/i);
 
-    const entryBtn = page.getByTestId('contact-human-chat');
+    const entryBtn = page.locator('.hero').getByRole('button', { name: 'Chat with us' });
     await expect(entryBtn).toBeVisible();
-    await expect(entryBtn).toHaveAccessibleName('Contact a person');
+    await expect(entryBtn).toHaveAccessibleName('Chat with us');
 
     const sessionResponsePromise = page.waitForResponse(
       (res) => res.url().includes('/api/chat/session') && res.request().method() === 'POST',
     );
     await entryBtn.click();
+    await expect(page).toHaveURL('/en');
     const sessionResponse = await sessionResponsePromise;
     expect(sessionResponse.status()).toBe(200);
     expect(sessionRequests).toEqual(['POST']);
@@ -106,7 +101,7 @@ test.describe('M4-T5 visitor first-party chat composer & UX boundaries', () => {
 
     // Email left empty is valid; also test plain-text characters (<, > without HTML tag)
     const body1 = `Need corrugated sample quote > 200mm & print [${marker}-1]`;
-    await page.getByLabel('Message').fill(body1);
+    await page.getByRole('textbox', { name: 'Message', exact: true }).fill(body1);
 
     const createResPromise = page.waitForResponse(
       (res) => res.url().endsWith('/api/chat/conversations') && res.request().method() === 'POST',
@@ -143,7 +138,7 @@ test.describe('M4-T5 visitor first-party chat composer & UX boundaries', () => {
 
     // Second message append uses /messages
     const body2 = `Follow-up question [${marker}-2]`;
-    await page.getByLabel('Message').fill(body2);
+    await page.getByRole('textbox', { name: 'Message', exact: true }).fill(body2);
     const appendResPromise = page.waitForResponse(
       (res) =>
         res.url().includes(`/api/chat/conversations/${convId1}/messages`) &&
@@ -224,7 +219,7 @@ test.describe('M4-T5 visitor first-party chat composer & UX boundaries', () => {
     await expect(page.getByTestId('chat-availability-status')).toHaveText('Chat available');
 
     const draftText = 'Keep this exact draft message intact across validation errors and network failure';
-    const messageInput = page.getByLabel('Message');
+    const messageInput = page.getByRole('textbox', { name: 'Message', exact: true });
     const emailInput = page.getByLabel('Email (optional)');
 
     await messageInput.fill(draftText);
@@ -316,7 +311,7 @@ test.describe('M4-T5 visitor first-party chat composer & UX boundaries', () => {
     await page.goto('/en/contact');
     await page.getByTestId('contact-human-chat').click();
     await expect(page.getByTestId('chat-availability-status')).toHaveText('Chat available');
-    await page.getByLabel('Message').fill('Unsent ephemeral draft');
+    await page.getByRole('textbox', { name: 'Message', exact: true }).fill('Unsent ephemeral draft');
     await page.getByTestId('chat-close').click();
     await expect(page.getByTestId('chat-panel')).toBeHidden();
 
@@ -328,9 +323,11 @@ test.describe('M4-T5 visitor first-party chat composer & UX boundaries', () => {
     expect(postCloseStorage.ss).not.toContain('Unsent ephemeral draft');
 
     await page.getByTestId('contact-human-chat').click();
-    await expect(page.getByLabel('Message')).toHaveValue('Unsent ephemeral draft');
+    await expect(page.getByRole('textbox', { name: 'Message', exact: true })).toHaveValue('Unsent ephemeral draft');
     await page.reload();
-    await expect(page.getByLabel('Message')).toHaveValue('');
+    await expect(page.getByTestId('chat-panel')).toBeHidden();
+    await page.getByTestId('contact-human-chat').click();
+    await expect(page.getByRole('textbox', { name: 'Message', exact: true })).toHaveValue('');
   });
 
   test('401/404 and CLOSED threads stop old submits and show Start a new conversation without auto-sending old drafts', async ({
@@ -385,7 +382,7 @@ test.describe('M4-T5 visitor first-party chat composer & UX boundaries', () => {
       await route.continue();
     });
 
-    await page.getByLabel('Message').fill('Draft hit 404');
+    await page.getByRole('textbox', { name: 'Message', exact: true }).fill('Draft hit 404');
     await page.getByTestId('chat-send').click();
     await expect(page.getByTestId('chat-terminal-banner')).toBeVisible();
     await expect(page.getByTestId('chat-send')).toBeDisabled();
@@ -400,7 +397,7 @@ test.describe('M4-T5 visitor first-party chat composer & UX boundaries', () => {
 
     // 3) Create real conversation C1, close it in DB, attempt append -> CLOSED stops old submit + E-85 same email does not reopen C1
     await page.getByLabel('Email (optional)').fill('same-email@example.com');
-    await page.getByLabel('Message').fill('Initial message C1');
+    await page.getByRole('textbox', { name: 'Message', exact: true }).fill('Initial message C1');
     const c1Promise = page.waitForResponse(
       (res) => res.url().endsWith('/api/chat/conversations') && res.request().method() === 'POST',
     );
@@ -416,7 +413,7 @@ test.describe('M4-T5 visitor first-party chat composer & UX boundaries', () => {
       data: { status: 'CLOSED' },
     });
 
-    await page.getByLabel('Message').fill('Should not submit to closed C1');
+    await page.getByRole('textbox', { name: 'Message', exact: true }).fill('Should not submit to closed C1');
     await page.getByTestId('chat-send').click();
     await expect(page.getByTestId('chat-terminal-banner')).toBeVisible();
     await expect(page.getByTestId('chat-send')).toBeDisabled();
@@ -430,7 +427,7 @@ test.describe('M4-T5 visitor first-party chat composer & UX boundaries', () => {
 
     // Sending manually with same email starts brand new C2 (does not recover C1)
     await page.getByLabel('Email (optional)').fill('same-email@example.com');
-    await page.getByLabel('Message').fill('Fresh message C2');
+    await page.getByRole('textbox', { name: 'Message', exact: true }).fill('Fresh message C2');
     const c2Promise = page.waitForResponse(
       (res) => res.url().endsWith('/api/chat/conversations') && res.request().method() === 'POST',
     );
@@ -536,13 +533,11 @@ test.describe('M4-T5 visitor first-party chat composer & UX boundaries', () => {
 
       if (!vp.isMobile) {
         expect(Math.abs(panelBox!.width - 400)).toBeLessThanOrEqual(1);
-        const wizardAction = page.locator('.contact-form button:visible').first();
         const entryAfterBox = await entryBtn.boundingBox();
-        const wizardBox = await wizardAction.boundingBox();
         expect(rectsOverlap(panelBox!, entryAfterBox!)).toBe(false);
-        if (wizardBox) expect(rectsOverlap(panelBox!, wizardBox)).toBe(false);
+        expect(panelBox!.x + panelBox!.width).toBeLessThanOrEqual(vp.width - 16);
       } else {
-        expect(Math.abs(panelBox!.width - (vp.width - 40))).toBeLessThanOrEqual(1);
+        expect(Math.abs(panelBox!.width - (vp.width - 32))).toBeLessThanOrEqual(1);
         expect(panelBox!.height).toBeLessThanOrEqual(vp.height - 32);
 
         for (const testId of ['chat-close', 'chat-email', 'chat-message', 'chat-send']) {
@@ -599,7 +594,7 @@ test.describe('M4-T5 visitor first-party chat composer & UX boundaries', () => {
     await expect(page.getByTestId('chat-availability-status')).toHaveText('Chat available');
 
     const body1 = `R1 msg1 [${marker}]`;
-    await page.getByLabel('Message').fill(body1);
+    await page.getByRole('textbox', { name: 'Message', exact: true }).fill(body1);
     const cResPromise = page.waitForResponse(
       (res) => res.url().endsWith('/api/chat/conversations') && res.request().method() === 'POST',
     );
@@ -648,7 +643,7 @@ test.describe('M4-T5 visitor first-party chat composer & UX boundaries', () => {
 
     // Visitor appends seq=3 before refreshing; contiguous cursor must stay at 1 (never jump to 3)
     const body3 = `R1 msg3 [${marker}]`;
-    await page.getByLabel('Message').fill(body3);
+    await page.getByRole('textbox', { name: 'Message', exact: true }).fill(body3);
     const aResPromise = page.waitForResponse(
       (res) =>
         res.url().includes(`/api/chat/conversations/${conversationId}/messages`) &&
@@ -718,7 +713,7 @@ test.describe('M4-T5 visitor first-party chat composer & UX boundaries', () => {
       await page.getByTestId('contact-human-chat').click();
       await expect(page.getByTestId('chat-availability-status')).toHaveText('Chat available');
 
-      await page.getByLabel('Message').fill(`R2A msg1 [${marker}]`);
+      await page.getByRole('textbox', { name: 'Message', exact: true }).fill(`R2A msg1 [${marker}]`);
       const cResPromise = page.waitForResponse(
         (res) => res.url().endsWith('/api/chat/conversations') && res.request().method() === 'POST',
       );
@@ -773,7 +768,7 @@ test.describe('M4-T5 visitor first-party chat composer & UX boundaries', () => {
           res.url().endsWith(`/api/chat/conversations/${conversationId}/messages`) &&
           res.request().method() === 'POST',
       );
-      await page.getByLabel('Message').fill(`R2A msg3 [${marker}]`);
+      await page.getByRole('textbox', { name: 'Message', exact: true }).fill(`R2A msg3 [${marker}]`);
       await page.getByTestId('chat-send').click();
       await appendStarted;
 
@@ -817,7 +812,7 @@ test.describe('M4-T5 visitor first-party chat composer & UX boundaries', () => {
       await page.getByTestId('contact-human-chat').click();
       await expect(page.getByTestId('chat-availability-status')).toHaveText('Chat available');
 
-      await page.getByLabel('Message').fill(`R2B msg1 [${marker}]`);
+      await page.getByRole('textbox', { name: 'Message', exact: true }).fill(`R2B msg1 [${marker}]`);
       const cResPromise = page.waitForResponse(
         (res) => res.url().endsWith('/api/chat/conversations') && res.request().method() === 'POST',
       );
@@ -875,7 +870,7 @@ test.describe('M4-T5 visitor first-party chat composer & UX boundaries', () => {
       await refreshStarted;
 
       // Send append and let it succeed first -> sets receipt seq=3 and cursor=1
-      await page.getByLabel('Message').fill(`R2B msg3 [${marker}]`);
+      await page.getByRole('textbox', { name: 'Message', exact: true }).fill(`R2B msg3 [${marker}]`);
       await page.getByTestId('chat-send').click();
       const items = page.getByTestId('chat-message-item');
       await expect(items).toHaveCount(2);
@@ -930,7 +925,7 @@ test.describe('M4-T5 visitor first-party chat composer & UX boundaries', () => {
     await expect(page.getByTestId('chat-availability-status')).toHaveText('Chat available');
 
     const draft = 'R4 preserved message draft';
-    const messageInput = page.getByLabel('Message');
+    const messageInput = page.getByRole('textbox', { name: 'Message', exact: true });
     const emailInput = page.getByLabel('Email (optional)');
 
     // Display name rejected client-side with zero network submit

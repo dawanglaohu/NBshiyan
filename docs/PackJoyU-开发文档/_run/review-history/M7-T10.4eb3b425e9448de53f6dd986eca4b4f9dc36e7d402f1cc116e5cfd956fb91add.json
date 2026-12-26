@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "0cb21332932bf6fd63676ce617cedccf40e3c6650240662fd9a31c84bd22cf6b",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:96 核对 M7-T10 zod 3→4 迁移并删除扫描豁免 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "图谱/任务/M7-T10.md 核对共享章节 17 更新。浮窗入口和测试路径有变，本任务定义、依赖和有效文件范围未变。"
+  ],
+  "recordId": "4eb3b425e9448de53f6dd986eca4b4f9dc36e7d402f1cc116e5cfd956fb91add",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M7-T10",
+  "verdict": "pass"
+}

@@ -1,0 +1,12 @@
+{
+  "baseBranch": "main",
+  "branch": "codex/batch-3-status",
+  "contractHash": "ad9e6055df9e2052aef8e3c76e315aa391e50f3675757ed3f4303cd1885ce5db",
+  "pr": 410,
+  "prState": "created",
+  "repository": "dawanglaohu/NBshiyan",
+  "schemaVersion": 2,
+  "setupState": "ready",
+  "taskId": "M1-T6",
+  "worktree": "../NBshiyan-m1-t6"
+}

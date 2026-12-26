@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "e891f3650f503e371f6e5515c1b08ef50297a97ad63a80648d607a418d1cc65f",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:86 M6-T7 完成看板逐源状态与故障呈现。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "图谱/任务/M6-T7.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+    "_run/task-bindings/M6-T7.json 的仓库、分支和 PR #581 已核对合并记录。原契约复核 311856ed40dc 的证据保存在 review-history。"
+  ],
+  "recordId": "18dd1c043211e4c0044e11455c6445b7c84d57b620043483021d4bd3262df8db",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M6-T7",
+  "verdict": "pass"
+}

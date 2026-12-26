@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "55e16fad4984bd19b2aded37a539610acb9f2d8d055d24dbba6ede918bd4c4f7",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:44 核对 M3-T17 提供本人设备列表及目标撤销API 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "图谱/任务/M3-T17.md 核对共享章节 17 更新。浮窗入口和测试路径有变，本任务定义、依赖和有效文件范围未变。"
+  ],
+  "recordId": "142f59092f1c37f5d2938d0a23091e45f9ea5c414260fd74a7ad2df20c585957",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M3-T17",
+  "verdict": "pass"
+}

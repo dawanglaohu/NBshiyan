@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "e72beaf0c6aaced347f699198c7ada8913e9fa440ee284d78467f925531f1d1c",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:13 核对 M1-T3 制作JPG换标及视频海报发布副本 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "图谱/任务/M1-T3.md 核对共享章节 17 更新。浮窗入口和测试路径有变，本任务定义、依赖和有效文件范围未变。"
+  ],
+  "recordId": "a91d4f41c444c326a9749c190a6e3433148937776e7370cfc58387f7c5cfc753",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M1-T3",
+  "verdict": "pass"
+}

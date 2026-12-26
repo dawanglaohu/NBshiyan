@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "e42b8317868f09adbb0717666b7ffdf221f4c3e424d149f709b664c141e4719a",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:74 M5-T7 接通同意UI、页面事件与隐私说明。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "图谱/任务/M5-T7.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+    "_run/task-bindings/M5-T7.json 的仓库、分支和 PR #473 已核对合并记录。原契约复核 f9220aee8d65 的证据保存在 review-history。"
+  ],
+  "recordId": "0a0b4a396e080582a5279a96c02ea628410cfc3dd04a3d7da39daf1c51c0d2fd",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M5-T7",
+  "verdict": "pass"
+}

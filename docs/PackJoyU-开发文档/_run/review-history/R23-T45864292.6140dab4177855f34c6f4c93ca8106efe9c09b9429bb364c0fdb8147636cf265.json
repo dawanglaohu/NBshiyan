@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "36a50b732b532c07ce3023504e57945deb8d4b2c786020ae2838734bbab6c4e6",
+  "evidence": [
+    "跨请求拒绝已判重事件 ID 的载荷冲突（R23-T45864292）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 0f7671afe77a，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 prisma/schema.prisma:610。"
+  ],
+  "recordId": "6140dab4177855f34c6f4c93ca8106efe9c09b9429bb364c0fdb8147636cf265",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "R23-T45864292",
+  "verdict": "pass"
+}

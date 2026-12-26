@@ -1,0 +1,132 @@
+{
+  "batch": 23,
+  "date": "2026-12-06",
+  "id": "batch-23-20261206",
+  "note": "跨请求的事件 ID 冲突保护及产品白名单笔记仍待返工。第 22 批单独收口。",
+  "pr": "https://github.com/dawanglaohu/NBshiyan/pull/616",
+  "repairSchema": 1,
+  "repairTasks": [
+    {
+      "accept": "1) 真实 HTTP 首次入账回 acceptedIds，换 ID 的语义重试回 duplicateIds，共一行。2) 跨请求重用已确认 ID，同内容 200，异内容 409，冲突整批及日标记无新增；并发认领一致。3) PG17 覆盖旧主事件升级、关联随原始事件到期清理及限流回归，注明历史未记录别名无法回填。",
+      "batch": 23,
+      "capabilities": [
+        "backend"
+      ],
+      "deps": [
+        "M5-T11",
+        "M5-T6",
+        "M7-T10"
+      ],
+      "edges": [
+        "E-47",
+        "E-48"
+      ],
+      "est": 1.5,
+      "id": "R23-T45864292",
+      "input": "B2 实测：重复回执中的 ID 后续换载荷得 200，事件 1→2；09 节要求 409。",
+      "integrationTask": null,
+      "jev": "judgments.jsonl:1258 model=jev-1.14.0 pick=A(low 0.34) adopt=take(A)",
+      "module": "M5",
+      "output": "事件 ID 持久关联、原子判重、到期清理及 HTTP/DB 回归。",
+      "paths": [
+        "prisma/schema.prisma",
+        "src/lib/server/analytics/event-repo.ts",
+        "src/lib/server/analytics/ingest.ts",
+        "tests/analytics-ingest.http.db.test.ts",
+        "tests/analytics-retention.db.test.ts",
+        "src/lib/server/composition.ts",
+        "tests/analytics-ingest.test.ts"
+      ],
+      "record": "batch-23-20261206",
+      "ruleIds": [
+        "arch-shared-errors",
+        "arch-shared-env",
+        "arch-shared-types",
+        "arch-shared-naming",
+        "arch-backend-layout",
+        "arch-backend-layers",
+        "arch-backend-data",
+        "arch-backend-middleware",
+        "arch-backend-tx",
+        "arch-backend-utils",
+        "arch-backend-errors",
+        "arch-backend-config",
+        "arch-backend-di",
+        "arch-backend-jobs",
+        "project-conventions"
+      ],
+      "severity": "S1",
+      "sourceTasks": [
+        "M7-T10"
+      ],
+      "stableKey": "analytics-receipt-id-ownership",
+      "stage": "integration",
+      "title": "跨请求拒绝已判重事件 ID 的载荷冲突",
+      "wiring": []
+    },
+    {
+      "accept": "1) 旧说法明确标为历史，当前规则准确描述目录内部 key 和已发布 READY 的白名单 Model3D.category。2) 核对实际 HTTP 中无模型行的目录产品与不合格产品的相反结果，附测试位置。3) 重建知识库后相关说明可见，产品实现和任务验收标准保持原值。",
+      "batch": 23,
+      "capabilities": [
+        "docs"
+      ],
+      "deps": [
+        "M5-T6",
+        "M7-T10"
+      ],
+      "edges": [
+        "E-47"
+      ],
+      "est": 0.5,
+      "id": "R23-T81694951",
+      "input": "B3；M5-T6 笔记第 67 行排除静态目录；第 6 批更正记录与现有产品 HTTP 用例确认相反结果。",
+      "integrationTask": null,
+      "jev": "judgments.jsonl:1259 model=jev-1.14.0 pick=B(medium 0.58) adopt=take(B)",
+      "module": "M5",
+      "output": "M5-T6 任务笔记中带日期的历史说明、当前目录规则及可追溯的实现和测试位置。",
+      "paths": [
+        "docs/PackJoyU-开发文档/图谱/任务/M5-T6.md"
+      ],
+      "record": "batch-23-20261206",
+      "ruleIds": [
+        "arch-shared-errors",
+        "arch-shared-env",
+        "arch-shared-types",
+        "arch-shared-naming",
+        "project-conventions"
+      ],
+      "severity": "S3",
+      "sourceTasks": [
+        "M7-T10"
+      ],
+      "stableKey": "analytics-catalog-note-history",
+      "stage": "integration",
+      "title": "在 M5-T6 笔记中标出历史产品准入规则并链接当前实测依据",
+      "wiring": []
+    }
+  ],
+  "required_checks": [
+    "tests"
+  ],
+  "round": 1,
+  "schemaVersion": 2,
+  "skip_reason": "",
+  "skip_source": "",
+  "sourceFrontmatter": {
+    "batch": "23",
+    "date": "2026-12-06",
+    "note": "跨请求的事件 ID 冲突保护及产品白名单笔记仍待返工。第 22 批单独收口。",
+    "pr": "https://github.com/dawanglaohu/NBshiyan/pull/616",
+    "repair_schema": "1",
+    "tasks": "M7-T10",
+    "tests": "fail",
+    "verdict": "open"
+  },
+  "sourceHash": "d25f971e9bd3667583d1a92b0d562867fff803b88b867de917cf15ae81a760e9",
+  "sourcePath": "_run/batches/batch-23-20261206.md",
+  "tasks": [
+    "M7-T10"
+  ],
+  "tests": "fail",
+  "verdict": "open"
+}

@@ -97,18 +97,32 @@ section.block h2{font-size:var(--fs-h2);margin:0 0 24px}
 .wizard .iq-product-context{border:2px solid var(--pj-border);border-radius:var(--pj-radius);background:var(--pj-bg);color:var(--pj-fg);padding:12px 16px}
 .wizard .iq-product-context-name{margin:0;font-size:16px;line-height:24px;font-weight:600}
 .wizard .iq-product-context-specs{margin:0;padding-left:20px;font-size:14px;line-height:20px;color:var(--ink-2)}
-.contact-intro{max-width:640px;color:var(--ink-2)}
-.contact-surface{max-width:1240px;margin-left:0;margin-right:auto;padding:48px 20px 96px}
-.contact-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,400px);grid-template-areas:"quote chat";gap:24px;align-items:start}
-.contact-body>*{min-width:0}
-.contact-form{grid-area:quote}
-.contact-rail{grid-area:chat}
-@media (max-width:767px){.contact-body{grid-template-columns:minmax(0,1fr);grid-template-areas:"chat" "quote";gap:24px}}
+.contact-surface{max-width:1240px;padding:36px 20px 80px}
+.contact-body{max-width:800px;margin-inline:auto}
+.contact-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.contact-heading .btn{min-height:44px}
+.contact-body h1{font-size:var(--fs-h2);line-height:1.15;margin:0;text-wrap:balance}
+.drawer footer .btn{width:100%}
+.contact-intro{margin:0 0 20px;color:var(--ink-2)}
+.contact-form{margin-top:16px;scroll-margin-top:calc(var(--header-h) + 16px)}
+
+
+
+@media (max-width:767px){
+  .contact-surface{padding:20px 16px calc(88px + var(--consent-h,0px))}
+  .contact-body h1{font-size:24px}
+  .contact-intro{font-size:14px;line-height:1.45;margin-bottom:14px}
+
+}
 /* #307 成功卡片滚进可视区时不被吸顶页头挡住（手机端页头不吸顶） */
 /* 滚动落点 = 吸顶导航实际高度（全局 --header-h，实测 73px）+ 16px；
    ≤767px 导航不吸顶（position:static），只留 16px */
 .wizard-done,.iq-step,.wizard .alert.err,.wizard .field,.wizard .field :is(input,select,textarea),.iq-consent,.iq-consent input{scroll-margin-top:calc(var(--header-h) + 16px)}
 @media (max-width:767px){.wizard-done,.iq-step,.wizard .alert.err,.wizard .field,.wizard .field :is(input,select,textarea),.iq-consent,.iq-consent input{scroll-margin-top:16px}}
+/* Tab 直接定位到控件时，同时留出上方一行标签和 .field 的 6px 间距。 */
+@media (min-width:768px){
+  .wizard .field > label + :is(input,select,textarea){scroll-margin-top:calc(var(--header-h) + 16px + 1lh + 6px)}
+}
 /* #308 P2-1/P2-2：步骤行、成功标题、错误框是脚本移焦点的落点（tabIndex=-1），不是可操作控件，不画焦点框 */
 .iq-step{color:var(--ink-2);margin-top:0}
 .iq-step:focus,.wizard-done h2:focus,.wizard .alert.err:focus{outline:none}

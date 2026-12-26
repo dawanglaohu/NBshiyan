@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "6ac18b82ff3d3a692e5bf4a60b02f484c6b34da85e29b353602f14ea4f2d9eec",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:85 核对 M6-T6 接通受角色限制的真实统计HTTP入口 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "图谱/任务/M6-T6.md 核对共享章节 17 更新。浮窗入口和测试路径有变，本任务定义、依赖和有效文件范围未变。"
+  ],
+  "recordId": "43b74e6fb7def6e89629dd7287c0aa462a2455aff813723853c4014b994748bd",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M6-T6",
+  "verdict": "pass"
+}

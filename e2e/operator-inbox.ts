@@ -23,7 +23,7 @@ export async function openInbox(page: Page, mobile = false) {
   if (mobile) await page.locator('.adm-menu').tap();
   const link = page.getByTestId('admin-chat-link');
   await (mobile ? link.tap() : link.click());
-  await page.waitForURL((url) => url.pathname === '/admin/chat');
+  await page.waitForURL((url) => url.pathname === '/admin/inquiries');
   // Read a completed poll after the initial snapshot has reached the DOM.
   await page.locator('.operator-chat-list')
     .or(page.getByText('No conversations match these filters.', { exact: true }))

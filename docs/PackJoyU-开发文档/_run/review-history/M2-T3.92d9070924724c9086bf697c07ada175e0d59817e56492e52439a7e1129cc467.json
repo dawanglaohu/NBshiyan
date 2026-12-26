@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "a4ac3b2fa9eb7958296e8275bff75c17a34d55555ab3e89dbaac0772b520bd22",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:22 核对 M2-T3 接通模型键盘触屏与复位控件 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "图谱/任务/M2-T3.md 核对共享章节 07、11、12、17 更新。浮窗入口和测试路径有变，本任务定义、依赖和有效文件范围未变。"
+  ],
+  "recordId": "92d9070924724c9086bf697c07ada175e0d59817e56492e52439a7e1129cc467",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M2-T3",
+  "verdict": "pass"
+}

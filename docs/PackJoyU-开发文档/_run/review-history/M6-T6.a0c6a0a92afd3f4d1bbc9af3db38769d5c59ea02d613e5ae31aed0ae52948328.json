@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "841c996c3322faefcaefb4748d9225c38b45930928adeede7afc968946e643e1",
+  "evidence": [
+    "接通受角色限制的真实统计HTTP入口（M6-T6）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 6618fd5109cc，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 src/app/api/admin/stats/route.ts:9。"
+  ],
+  "recordId": "a0c6a0a92afd3f4d1bbc9af3db38769d5c59ea02d613e5ae31aed0ae52948328",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M6-T6",
+  "verdict": "pass"
+}

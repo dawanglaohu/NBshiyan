@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "f25ee796e0ede58faa7c3593171f419757ac7c4fe183af730a0f882798312ec4",
+  "evidence": [
+    "通过真实活动写回会话期限并验证四条Auth.js路径（M3-T15）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 102242231db3，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 src/app/api/admin/account/session/activity/route.ts:6。"
+  ],
+  "recordId": "0f8deaadf865d90244c7a8b3b1d620100693a7ac74352e44c5221d9905e7b670",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M3-T15",
+  "verdict": "pass"
+}

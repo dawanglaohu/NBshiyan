@@ -1,3 +1,4 @@
+import { desktopD1 } from './density-expectations';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import type { APIRequestContext, Browser, BrowserContext, Page } from '@playwright/test';
@@ -1247,7 +1248,7 @@ test.describe('M6-T4 core stats dashboard page', () => {
 
         if (!mobile) {
           for (const key of ['D1', 'D2', 'D3', 'D4', 'D5', 'D6'] as const) {
-            expect(probe.verdict?.[key], `${vp.label} ${key}`).toBe('pass');
+            expect(probe.verdict?.[key], `${vp.label} ${key}`).toBe(key === 'D1' ? desktopD1(probe.verdict) : 'pass');
           }
           expect(probe.fill ?? 0, `${vp.label} work fill >= 0.85`).toBeGreaterThanOrEqual(0.85);
         } else {

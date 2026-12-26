@@ -1,33 +1,46 @@
-"""P5: adjacent-batch gate, truthful prompt evidence, reader and landing entrypoints."""
+"""Adjacent batch gates and the shipped UI share current-state admission."""
+import contextlib
+import copy
 from html.parser import HTMLParser
+import io
+import json
 from pathlib import Path
+import subprocess
 import sys
+import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import test_prompt_routing as routing
-import test_release_1_3 as release13
+from test_workflow_prompts import fixture, run, ENGINE
+from test_maintenance import build_docs
 
 
-GATE_VIEW = r"""
-const fs = require('node:fs'), vm = require('node:vm');
-const x = JSON.parse(fs.readFileSync(0, 'utf8'));
-x.payload.index = {tasks: Object.fromEntries(x.payload.data.tasks.map(t => [t.id, t])), edges: {}, modules: {}};
-const c = {D:x.payload, DT:x.payload.data, PR:x.payload.pres, C:{},
-  window:{PROGRESS:x.progress || {}, MAINTENANCE:x.maintenance || {pendingTasks:[], needsReview:[]}, innerWidth:1000},
-  localStorage:{getItem:() => null, setItem:() => {}},
-  card:{dataset:{}, style:{}, innerHTML:'', hidden:true}};
-vm.createContext(c, {codeGeneration:{strings:false, wasm:false}});
-for (const source of [x.esc, x.core, x.hand, x.entry, x.card]) vm.runInContext(source, c, {timeout:5000});
-const tasks = {};
-for (const t of x.payload.data.tasks) {
-  c.showCardAt(0, 0, t.id);
-  tasks[t.id] = {locked:c.implLocked(t.id), block:c.wrapupBlocked(t.id), waiting:c.waitingOn(t),
-    title:c.implLockTitle(t.id), popup:c.card.innerHTML};
-}
-process.stdout.write(JSON.stringify({tasks, hand:c.handBody(), entry:c.C.handoff(),
-  dispatchable:c.dispatchable().map(t => t.id), bugAll:c.buildBugAll(), kickoff:c.buildKickoff()}));
-"""
+def payload_for(*ids, deps=None, landed=()):
+    data = fixture()
+    original_task = data['data']['tasks'][0]
+    original_contract = data['handoff']['contracts']['M1-T1']
+    original_runtime = copy.deepcopy(data['runtime']['tasks']['M1-T1'])
+    data['data']['tasks'] = []
+    for key in ('contracts', 'readiness', 'effectivePaths'):
+        data['handoff'][key] = {}
+    data['runtime']['tasks'] = {}
+    for task_id in ids:
+        task = copy.deepcopy(original_task)
+        task.update(id=task_id, deps=list((deps or {}).get(task_id, [])))
+        data['data']['tasks'].append(task)
+        data['handoff']['contracts'][task_id] = copy.deepcopy(original_contract)
+        data['handoff']['readiness'][task_id] = {'ready': False, 'blockers': [], 'reasons': ['pending']}
+        data['handoff']['effectivePaths'][task_id] = ['src/' + task_id + '.ts']
+        runtime = copy.deepcopy(original_runtime)
+        runtime.update(status='done' if task_id in landed else 'todo',
+                       githubState='MERGED' if task_id in landed else 'uncreated',
+                       dispatchable=True, head='a' * 40, mergeCommit='b' * 40)
+        runtime['binding'].update(branch='task/' + task_id, worktree='D:/fixture/' + task_id)
+        data['runtime']['tasks'][task_id] = runtime
+        data['contextFiles']['图谱/任务/' + task_id + '.md'] = {
+            'path': 'D:/fixture/' + task_id + '/docs/图谱/任务/' + task_id + '.md', 'version': 'fixture-note'}
+    return data
 
 
 class Buttons(HTMLParser):
@@ -36,287 +49,191 @@ class Buttons(HTMLParser):
         self.impl = {}
         self.feed(text)
 
-    def handle_starttag(self, tag, attrs):
-        attrs = dict(attrs)
-        if tag == 'button' and attrs.get('data-kind') == 'impl':
-            self.impl[attrs['data-task']] = attrs
+    def handle_starttag(self, tag, attributes):
+        attributes = dict(attributes)
+        if tag == 'button' and attributes.get('data-kind') == 'impl':
+            self.impl[attributes['data-task']] = attributes
+
+
+def surfaces(data):
+    html = build_docs.HTML
+    fragments = [html[html.index('function showCardAt('):html.index('function showCard(el, id)')],
+                 html[html.index('function handBody(){'):html.index('/* ── 并行窗口调度的渲染 ── */')],
+                 html[html.index('C.handoff = function(){'):html.index('/* 交接台整页：')]]
+    code = r"""
+const fs=require('fs'),vm=require('vm'),x=JSON.parse(fs.readFileSync(0,'utf8'));
+x.data.index={tasks:Object.fromEntries(x.data.data.tasks.map(t=>[t.id,t])),edges:{},modules:{}};
+const c={D:x.data,DT:x.data.data,PR:x.data.pres,C:{},window:{innerWidth:1000},
+ localStorage:{getItem:()=>null,setItem:()=>{}},card:{dataset:{},style:{},innerHTML:'',hidden:true},
+ esc:v=>String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')};
+vm.createContext(c);vm.runInContext(fs.readFileSync(x.engine,'utf8'),c);
+x.fragments.forEach(f=>vm.runInContext(f,c));
+const tasks={};x.data.data.tasks.forEach(t=>{c.showCardAt(0,0,t.id);tasks[t.id]={popup:c.card.innerHTML,title:c.implLockTitle(t.id)};});
+console.log(JSON.stringify({tasks,hand:c.handBody(),entry:c.C.handoff()}));
+"""
+    result = subprocess.run(['node', '-e', code], input=json.dumps({'data': data, 'engine': str(ENGINE), 'fragments': fragments}, ensure_ascii=False), capture_output=True, text=True, encoding='utf-8', timeout=30)
+    if result.returncode:
+        raise AssertionError(result.stderr)
+    return json.loads(result.stdout)
 
 
 class WrapupGateTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        routing.PromptRoutingTests.setUpClass.__func__(cls)
+    def payload(self, landed=('M1-T1',)):
+        # 这一组核的是 wrapupGate="strict"：上一批落齐而没有收口记录就锁下一批。默认的分级门禁见 test_release_3_0.py。
+        data = payload_for('M1-T1', 'M1-T2', deps={'M1-T2': ['M1-T1']}, landed=landed)
+        data['pres']['handoff']['wrapupGate'] = 'strict'
+        return data
 
-    run_node = routing.PromptRoutingTests.run_node
-    browser = routing.PromptRoutingTests.browser
-
-    def payload(self):
-        return routing.payload_for('M1-T1', 'M1-T2', deps={'M1-T2': ['M1-T1']})
-
-    def record(self, verdict='clean', tasks=None, date='2026-09-18', batch=1):
-        return {'tasks': tasks or ['M1-T1'], 'verdict': verdict, 'date': date, 'batch': batch}
+    def record(self, verdict='clean', tasks=None, round_number=1, batch=1):
+        return {'tasks': tasks or ['M1-T1'], 'verdict': verdict, 'round': round_number,
+                'tests': 'fail' if verdict == 'open' else 'pass', 'batch': batch}
 
     def view(self, payload=None, progress=None, maintenance=None):
-        html = self.html
-        return self.run_node(['node', '-e', GATE_VIEW], {
-            'payload': payload if payload is not None else self.payload(), 'core': self.core,
-            'progress': progress if progress is not None else {'M1-T1': 'done'},
-            'maintenance': maintenance,
-            'esc': html[html.index('var esc = function'):html.index('\n', html.index('var esc = function'))],
-            'card': html[html.index('function showCardAt('):html.index('function showCard(el, id)')],
-            'hand': html[html.index('function handBody(){'):html.index('/* ── 并行窗口调度的渲染 ── */')],
-            'entry': html[html.index('C.handoff = function(){'):html.index('/* 交接台整页：')],
-        })
+        """Shared test helper: explicit progress fixtures represent verified runtime facts."""
+        data = copy.deepcopy(payload if payload is not None else self.payload())
+        if progress is not None:
+            for task in data['data']['tasks']:
+                state = progress.get(task['id'], 'todo')
+                data['runtime']['tasks'][task['id']].update(status=state,
+                    githubState='MERGED' if state == 'done' else 'PR_OPEN' if state == 'review' else 'uncreated')
+        view = surfaces(data)
+        prefix = 'MAINT=' + json.dumps(maintenance) + ';' if maintenance is not None else ''
+        current = run(data, prefix + "({tasks:Object.fromEntries(DT.tasks.map(t=>[t.id,{locked:implLocked(t.id),block:wrapupBlocked(t.id),waiting:waitingOn(t),title:implLockTitle(t.id)}])),dispatchable:dispatchable().map(t=>t.id),bugAll:buildBugAll(),kickoff:buildKickoff()})")
+        for task_id, fields in current['tasks'].items():
+            view['tasks'][task_id].update(fields)
+        view.update({key: value for key, value in current.items() if key != 'tasks'})
+        return view
 
-    def test_default_on_blocks_dispatch_and_copy_without_changing_progress(self):
-        result = self.view()
-        task = result['tasks']['M1-T2']
-        self.assertTrue(task['locked'])
-        self.assertEqual(task['block'], {'batch': 1, 'verdict': None})
-        self.assertEqual(task['waiting'], [])
-        self.assertEqual(result['dispatchable'], [])
-        copied = self.browser(self.payload(), progress={'M1-T1': 'done'},
-                              actions=[{'kind': 'impl', 'id': 'M1-T2'}])
-        self.assertEqual(copied['copied'], [])
-        self.assertEqual(copied['local'], {})
-        self.assertEqual(copied['writes'], 0)
-        self.assertEqual(copied['tasks']['M1-T2']['implementation'], '')
+    def test_default_gate_blocks_recommendation_copy_and_keeps_intent(self):
+        result = run(self.payload(), "({admit:admission('M1-T2'),copy:promptFor('impl','M1-T2'),ids:dispatchable().map(t=>t.id),state:PG})")
+        self.assertFalse(result['admit']['allowed'])
+        self.assertTrue(any(reason['code'] == 'BATCH_OPEN' for reason in result['admit']['reasons']))
+        self.assertEqual(result['copy'], '')
+        self.assertEqual(result['ids'], [])
+        self.assertEqual(result['state'], {})
 
-    def test_clean_and_fixed_unlock_but_open_stays_locked(self):
+    def test_clean_and_fixed_unlock_open_blocks(self):
         for verdict in ('clean', 'fixed', 'open'):
-            with self.subTest(verdict=verdict):
-                payload = self.payload()
-                payload['batchRecords'] = {'record': self.record(verdict)}
-                result = self.view(payload)
-                self.assertEqual(result['tasks']['M1-T2']['locked'], verdict == 'open')
-                self.assertEqual(result['dispatchable'], [] if verdict == 'open' else ['M1-T2'])
-                if verdict == 'open':
-                    self.assertEqual(result['tasks']['M1-T2']['block'], {'batch': 1, 'verdict': 'open'})
-                    self.assertIn('收口有遗留', result['tasks']['M1-T2']['title'])
-                else:
-                    self.assertIsNone(result['tasks']['M1-T2']['block'])
-                    self.assertNotIn('下一批的实施因此上锁', result['hand'])
+            data = self.payload()
+            data['batchRecords'] = {'record': self.record(verdict)}
+            self.assertEqual(run(data, "admission('M1-T2').allowed"), verdict != 'open')
 
     def test_only_explicit_false_disables_gate(self):
-        for value in (False, True, None, 0, 'false'):
-            with self.subTest(value=value):
-                payload = self.payload()
-                payload['pres']['handoff']['wrapupGate'] = value
-                result = self.view(payload)
-                self.assertEqual(result['tasks']['M1-T2']['locked'], value is not False)
-                if value is False:
-                    self.assertIsNone(result['tasks']['M1-T2']['block'])
-                    self.assertNotIn('下一批的实施因此上锁', result['hand'])
-                    self.assertIn('尚未收口', result['hand'])
+        # 没有收口记录时：strict 锁下一批；false 关闭；其余取值都是分级门禁，只提醒。
+        for setting in (False, True, None, 0, 'false', 'strict'):
+            data = self.payload()
+            data['pres']['handoff']['wrapupGate'] = setting
+            self.assertEqual(run(data, "admission('M1-T2').allowed"), setting != 'strict', setting)
 
-    def test_record_bound_skip_unlocks_only_one_open_batch_and_expires(self):
-        payload = routing.payload_for('M1-T1', 'M1-T2', 'M1-T4',
-                                      deps={'M1-T2': ['M1-T1'], 'M1-T4': ['M1-T2']})
-        payload['batchRecords'] = {'first-open': self.record('open')}
-        payload['pres']['handoff']['wrapupGateSkipRecords'] = {'1': 'first-open'}
+    def test_skip_is_bound_to_exact_open_record_and_expires_on_new_round(self):
+        data = self.payload()
+        data['batchRecords'] = {'first': self.record('open', round_number=2)}
+        data['pres']['handoff']['wrapupGateSkipRecords'] = {'1': 'first'}
+        self.assertTrue(run(data, "admission('M1-T2').allowed"))
+        data['batchRecords']['second'] = self.record('open', round_number=10)
+        self.assertFalse(run(data, "admission('M1-T2').allowed"))
+        data['pres']['handoff']['wrapupGateSkipRecords'] = {'1': 'wrong-record'}
+        self.assertFalse(run(data, "admission('M1-T2').allowed"))
 
-        first = self.view(payload, {'M1-T1': 'done'})
-        self.assertFalse(first['tasks']['M1-T2']['locked'])
-        self.assertIsNone(first['tasks']['M1-T2']['block'])
-        self.assertEqual(first['dispatchable'], ['M1-T2'])
-        self.assertIn('闸门已跳过', first['hand'])
-        self.assertNotIn('下一批的实施因此上锁', first['hand'])
+    def test_unlanded_prerequisite_blocks_but_first_batch_is_free(self):
+        data = self.payload(landed=())
+        result = run(data, "({first:admission('M1-T1').allowed,second:admission('M1-T2'),gate:wrapupBlocked('M1-T2')})")
+        self.assertTrue(result['first'])
+        self.assertFalse(result['second']['allowed'])
+        self.assertTrue(any(reason['code'] == 'DEPENDENCY_UNLANDED' for reason in result['second']['reasons']))
+        self.assertIsNone(result['gate'])
 
-        second = self.view(payload, {'M1-T1': 'done', 'M1-T2': 'done'})
-        self.assertEqual(second['tasks']['M1-T4']['block'], {'batch': 2, 'verdict': None})
+    def test_rolling_dependency_rule_ignores_unlanded_sibling(self):
+        data = payload_for('M1-T1', 'M1-T2', 'M1-T3', 'M1-T4',
+            deps={'M1-T2': ['M1-T1'], 'M1-T3': ['M1-T1'], 'M1-T4': ['M1-T2']}, landed=('M1-T1', 'M1-T2'))
+        data['pres']['handoff']['wrapupGate'] = 'strict'
+        self.assertTrue(run(data, "admission('M1-T4').allowed"))
+        data['runtime']['tasks']['M1-T3'].update(status='done', githubState='MERGED')
+        self.assertFalse(run(data, "admission('M1-T4').allowed"))
+        data['batchRecords'] = {'prior': self.record(tasks=['M1-T3', 'M1-T2'], batch=99)}
+        self.assertTrue(run(data, "admission('M1-T4').allowed"))
 
-        payload['batchRecords']['second-open'] = self.record('open', tasks=['M1-T2'], batch=2)
-        payload['pres']['handoff']['wrapupGateSkipRecords']['2'] = 'second-open'
-        del payload['pres']['handoff']['wrapupGateSkipRecords']['1']
-        scoped = self.view(payload, {'M1-T1': 'done', 'M1-T2': 'done'})
-        self.assertFalse(scoped['tasks']['M1-T4']['locked'])
-        self.assertNotIn('下一批的实施因此上锁', scoped['hand'])
-        del payload['batchRecords']['second-open']
-        del payload['pres']['handoff']['wrapupGateSkipRecords']['2']
-        payload['pres']['handoff']['wrapupGateSkipRecords']['1'] = 'first-open'
+    def test_matching_task_set_and_numeric_round_control_gate(self):
+        data = self.payload()
+        data['batchRecords'] = {'r2': self.record('open', round_number=2, batch=77),
+                                'r10': self.record('fixed', round_number=10, batch=88),
+                                'unrelated': self.record('open', tasks=['M1-T2'], round_number=11)}
+        self.assertTrue(run(data, "admission('M1-T2').allowed"))
+        self.assertEqual(run(data, 'batchRecord(0).round'), 10)
 
-        payload['batchRecords']['later-open'] = self.record('open', date='2026-09-19')
-        expired = self.view(payload, {'M1-T1': 'done'})
-        self.assertEqual(expired['tasks']['M1-T2']['block'], {'batch': 1, 'verdict': 'open'})
+    def test_current_revise_and_sync_lock_block_while_pending_can_start(self):
+        data = self.payload()
+        data['pres']['handoff']['wrapupGate'] = False
+        self.assertTrue(run(data, "admission('M1-T2').allowed"))
+        data['handoff']['readiness']['M1-T2']['blockers'] = ['revise: acceptance not implemented']
+        self.assertFalse(run(data, "admission('M1-T2').allowed"))
+        data['handoff']['readiness']['M1-T2']['blockers'] = []
+        self.assertFalse(run(data, "MAINT.pendingTasks=['M1-T2'];admission('M1-T2').allowed"))
+        self.assertTrue(run(data, "MAINT.needsReview=['M1-T1'];admission('M1-T2').allowed"))
 
-        del payload['batchRecords']['later-open']
-        payload['pres']['handoff']['wrapupGateSkipRecords'] = {'1': 'wrong-record'}
-        invalid = self.view(payload, {'M1-T1': 'done'})
-        self.assertTrue(invalid['tasks']['M1-T2']['locked'])
+    def test_actual_row_and_popup_share_disabled_state_and_escaped_reason(self):
+        data = self.payload()
+        data['handoff']['readiness']['M1-T2']['blockers'] = ['missing "permission" <contract>']
+        result = surfaces(data)
+        for markup in (result['hand'], result['tasks']['M1-T2']['popup']):
+            button = Buttons(markup).impl['M1-T2']
+            self.assertIn('disabled', button)
+            self.assertEqual(button['title'], result['tasks']['M1-T2']['title'])
+        self.assertIn('收口', result['entry'])
 
-    def test_unlanded_predecessor_is_dependency_block_and_first_batch_is_free(self):
-        result = self.view(progress={})
-        self.assertFalse(result['tasks']['M1-T1']['locked'])
-        self.assertIsNone(result['tasks']['M1-T1']['block'])
-        self.assertTrue(result['tasks']['M1-T2']['locked'])
-        self.assertEqual(result['tasks']['M1-T2']['waiting'], ['M1-T1'])
-        self.assertIsNone(result['tasks']['M1-T2']['block'])
-        self.assertNotIn('尚未收口', result['tasks']['M1-T2']['title'])
+    def test_lifecycle_prompts_preserve_contract_and_evidence_without_false_completion(self):
+        data = self.payload(landed=())
+        data['pres']['handoff']['wrapupGate'] = False
+        text = run(data, 'buildReview(DT.tasks[1])')
+        self.assertIn('契约预审', text)
+        self.assertIn('pending/pass/revise', text)
+        data['runtime']['tasks']['M1-T2'].update(status='review', githubState='PR_OPEN')
+        text = run(data, 'buildReview(DT.tasks[1])')
+        self.assertIn('base/head', text)
+        self.assertIn('完成证据', text)
+        self.assertIn('revise', run(data, 'buildBugAll()+buildKickoff()+buildReview(DT.tasks[0])'))
 
-    def test_gate_checks_only_adjacent_batch_and_only_when_whole_batch_lands(self):
-        payload = routing.payload_for('M1-T1', 'M1-T2', 'M1-T3', 'M1-T4',
-                                     deps={'M1-T2': ['M1-T1'], 'M1-T3': ['M1-T1'], 'M1-T4': ['M1-T2']})
-        # An unlanded sibling keeps the prior layer incomplete; it is not a task prerequisite.
-        result = self.view(payload, {'M1-T1': 'done', 'M1-T2': 'done'})
-        self.assertFalse(result['tasks']['M1-T4']['locked'])
-        self.assertIsNone(result['tasks']['M1-T4']['block'])
-        payload['batchRecords'] = {'second': self.record(tasks=['M1-T2', 'M1-T3'], batch=99)}
-        result = self.view(payload, {'M1-T1': 'done', 'M1-T2': 'done', 'M1-T3': 'done'})
-        self.assertFalse(result['tasks']['M1-T4']['locked'])
-        self.assertIsNone(result['tasks']['M1-T4']['block'])
-        del payload['batchRecords']
-        result = self.view(payload, {'M1-T1': 'done', 'M1-T2': 'done', 'M1-T3': 'done'})
-        self.assertEqual(result['tasks']['M1-T4']['block'], {'batch': 2, 'verdict': None})
+    def test_cli_batch_selects_actual_cli_evidence(self):
+        data = self.payload(landed=())
+        data['handoff']['contracts']['M1-T1']['context']['capabilities'] = ['cli']
+        data['handoff']['contracts']['M1-T1']['context']['definition']['capabilities'] = ['cli']
+        text = run(data, 'batchPrompt(0)')
+        self.assertIn('CLI', text)
+        self.assertNotIn('真浏览器打开首页', text)
+        self.assertIn('本批任务全部MERGED', text)
+        self.assertIn('--batches', text)
+        self.assertIn('退出码', text)
 
-    def test_latest_matching_task_set_controls_gate_not_batch_number(self):
-        payload = self.payload()
-        payload['batchRecords'] = {
-            'old': self.record(date='2026-09-16', batch=77),
-            'new': self.record('open', date='2026-09-17', batch=88),
-            'wrong-set': self.record(tasks=['M1-T2']),
-        }
-        self.assertTrue(self.view(payload)['tasks']['M1-T2']['locked'])
-        payload['batchRecords']['last'] = self.record('fixed', batch=999)
-        self.assertFalse(self.view(payload)['tasks']['M1-T2']['locked'])
+    def test_local_done_and_stale_snapshots_cannot_unlock(self):
+        data = self.payload(landed=())
+        self.assertFalse(run(data, "setSt('M1-T1','done');admission('M1-T2').allowed"))
+        data = self.payload()
+        data['batchRecords'] = {'record': self.record()}
+        data['runtime']['status'] = 'stale'
+        self.assertFalse(run(data, "admission('M1-T2').allowed"))
 
-    def test_revalidation_remains_landed_and_maintenance_lock_is_preserved(self):
-        payload = self.payload()
-        payload['batchRecords'] = {'record': self.record()}
-        result = self.view(payload, maintenance={'pendingTasks': [], 'needsReview': ['M1-T1']})
-        self.assertFalse(result['tasks']['M1-T2']['locked'])
-        self.assertEqual(result['tasks']['M1-T2']['waiting'], [])
-        result = self.view(payload, maintenance={'pendingTasks': ['M1-T2'], 'needsReview': []})
-        self.assertTrue(result['tasks']['M1-T2']['locked'])
-        self.assertIsNone(result['tasks']['M1-T2']['block'])
-
-    def test_row_and_popup_titles_preserve_quoted_config_and_notice_on_both_surfaces(self):
-        for verdict in (None, 'open'):
-            payload = self.payload()
-            if verdict:
-                payload['batchRecords'] = {'record': self.record(verdict)}
-            result = self.view(payload)
-            title = result['tasks']['M1-T2']['title']
-            for html in (result['hand'], result['tasks']['M1-T2']['popup']):
-                button = Buttons(html).impl['M1-T2']
-                self.assertIn('disabled', button)
-                self.assertEqual(button['title'], title)
-                self.assertIn('"wrapupGate": false', button['title'])
-                self.assertNotIn('wrapupgate":', button)
-            for html in (result['hand'], result['entry']):
-                self.assertIn('<b>下一批的实施因此上锁</b>', html)
-            self.assertIn('紧邻上一批落齐时须收口', result['hand'])
-
-    def test_review_contains_six_blockers_before_appendix_and_names_scan_locations(self):
-        for frontend in (False, True):
-            payload = self.payload()
-            payload['pres']['handoff'].update(frontendModules=['M1'] if frontend else [],
-                                               architecture={'shared': {'types': 'keep appendix'}})
-            text = self.browser(payload)['tasks']['M1-T2']['compiled']['review']
-            self.assertIn(('9' if frontend else '8') + '. 反造假扫描', text)
-            scan = text.split('反造假扫描：', 1)[1].split('\n', 1)[0]
-            for needle in ('①', '②', '③', '④', '⑤', '⑥',
-                           'not implemented|placeholder|stub|TODO|待接入|后续接入',
-                           '硬编码 `true`/固定值', '注册表', '前置代码位置', '类型 / 枚举 / 工具',
-                           'computed style', '默认控件外观', 'window.__x', 'globalThis.__x'):
-                self.assertIn(needle, scan)
-            grading = text.split('## 分级', 1)[1].split('## 结论', 1)[0]
-            for needle in ('占位/桩', '硬编码', '注册表', '前置已有', 'GIF 样式未加载', '测试钩子'):
-                self.assertIn(needle, grading)
-            self.assertIn('造假类阻断写明扫描命中位置', text)
-            self.assertLess(text.index('反造假扫描'), text.index('## 分级'))
-            self.assertLess(text.index('## 输出格式'), text.index('## 附录'))
-
-    def test_bug_batch_and_kickoff_prompts_include_new_evidence_requirements(self):
-        payload = self.payload()
-        view = self.view(payload)
-        browser = self.browser(payload)
-        for text in (browser['tasks']['M1-T2']['compiled']['bug'], view['bugAll']):
-            self.assertIn('占位与桩扫描', text)
-            for needle in ('not implemented|placeholder|stub|TODO|待接入|后续接入',
-                           '硬编码 `true`/固定值', '注册表', 'window.__x', 'globalThis.__x'):
-                self.assertIn(needle, text)
-        wrapup = browser['pure0']
-        for needle in ('端到端冒烟', '真起服务', '真浏览器打开首页', '断言样式已加载',
-                       'computed style', '主流程', '没有这条冒烟就记 NOT_FIXED 标 doc-issue'):
-            self.assertIn(needle, wrapup)
-        self.assertLess(wrapup.index('跑现有全部测试'), wrapup.index('端到端冒烟'))
-        self.assertLess(wrapup.index('端到端冒烟'), wrapup.index('2. 逐任务'))
-        self.assertIn('一批全部落地后先收口再派下一批；交接台默认上锁', view['kickoff'])
-
-    def test_pure_export_remains_available_and_independent_of_gate_progress_and_records(self):
-        payload = self.payload()
-        baseline = self.run_node(['node', str(routing.RUN / 'compile_prompts.js')],
-                                 {'payload': payload, 'core': self.compiler_core({}, {})})
-        payload['progress'] = {'M1-T1': 'done'}
-        payload['batchRecords'] = {'record': self.record('open')}
-        payload['pres']['handoff']['wrapupGate'] = False
-        exported = self.run_node(['node', str(routing.RUN / 'compile_prompts.js')],
-                                 {'payload': payload, 'core': self.compiler_core({}, {})})
-        self.assertEqual(baseline, exported)
-        self.assertIn('# 实现任务 M1-T2', exported['tasks']['M1-T2']['implementation'])
+    def test_window_count_changes_prediction_without_batch_identity(self):
+        data = self.payload(landed=())
+        before = run(data, "JSON.stringify(batchLayers().by)")
+        after = run(data, "planLanes(4);JSON.stringify(batchLayers().by)")
+        self.assertEqual(before, after)
 
 
 class LandingGateTests(unittest.TestCase):
-    setUp = release13.BatchWrapupTests.setUp
-    run_build = release13.BatchWrapupTests.run_build
-    state = release13.BatchWrapupTests.state
-    verify_task = release13.BatchWrapupTests.verify_task
-    land = release13.BatchWrapupTests.land
-    write_record = release13.BatchWrapupTests.write_record
-    batches_cli = release13.BatchWrapupTests.batches_cli
+    def test_landing_requires_current_verified_merged_fact(self):
+        for status, github_state, expected in (('current', 'MERGED', 0), ('current', 'QUEUED', 1), ('current', 'PR_OPEN', 1), ('stale', 'MERGED', 1)):
+            runtime = {'status': status, 'tasks': {'M1-T1': {'githubState': github_state}}}
+            with tempfile.TemporaryDirectory() as temp, patch.object(build_docs, 'read_runtime', return_value=runtime), contextlib.redirect_stdout(io.StringIO()) as output:
+                root = Path(temp)
+                code = build_docs.mark_landed(root, ['M1-T1'])
+                self.assertEqual(code, expected)
+                self.assertEqual(list(root.rglob('*')), [])
+            self.assertIn('MERGED' if expected == 0 else 'MERGE_UNVERIFIED', output.getvalue())
 
-    def prepare(self, gate=True):
-        path = self.doc / '_run/presentation.json'
-        if gate is False:
-            pres = release13.hc.read_json(path)
-            pres['handoff']['wrapupGate'] = False
-            release13.hc.write_json(path, pres)
-        source = release13.hc.source_file(self.doc, 19)[0]
-        text = source.read_text(encoding='utf-8').replace(
-            '| M1-T3 | 校验第3组字符串长度 | M1 | 无 |',
-            '| M1-T3 | 校验第3组字符串长度 | M1 | M1-T1、M1-T2 |')
-        source.write_text(text, encoding='utf-8')
-        self.run_build()
-        for tid in ('M1-T1', 'M1-T2'):
-            self.verify_task(tid)
-
-    def test_mark_landed_reads_gate_and_latest_record_from_fixture(self):
-        self.prepare()
-        self.assertNotIn('上锁', self.land('M1-T1'))
-        self.assertIn('wrapupGate 开启时下一批的实施已上锁', self.land('M1-T2'))
-        self.write_record(tasks='M1-T1, M1-T2', verdict='open')
-        result = self.batches_cli()
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        out = self.land('M1-T2')
-        self.assertIn('收口有遗留', out)
-        self.assertIn('上锁', out)
-        self.write_record('later', tasks='M1-T2, M1-T1', date='2026-09-02', verdict='fixed')
-        result = self.batches_cli()
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertNotIn('上锁', self.land('M1-T2'))
-
-    def test_mark_landed_opt_out_preserves_reminder_without_lock_claim(self):
-        self.prepare(gate=False)
-        out = self.land('M1-T1', 'M1-T2')
-        self.assertIn('尚未收口', out)
-        self.assertNotIn('上锁', out)
-        self.write_record(tasks='M1-T1, M1-T2', verdict='open')
-        self.assertNotIn('尚未收口', self.land('M1-T2'))
-
-    def test_mark_landed_reports_record_bound_skip_without_claiming_fix(self):
-        self.prepare()
-        self.land('M1-T1', 'M1-T2')
-        self.write_record(tasks='M1-T1, M1-T2', verdict='open')
-        pres_path = self.doc / '_run/presentation.json'
-        pres = release13.hc.read_json(pres_path)
-        pres['handoff']['wrapupGateSkipRecords'] = {'1': 'batch-1-20260901'}
-        release13.hc.write_json(pres_path, pres)
-        result = self.batches_cli()
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.run_build()
-        out = self.land('M1-T2')
-        self.assertIn('当前 open 记录已定点跳过闸门；返工仍待处理', out)
-        self.assertNotIn('下一批的实施已上锁', out)
+    def test_missing_bound_task_does_not_announce_landing(self):
+        with patch.object(build_docs, 'read_runtime', return_value={'status': 'current', 'tasks': {}}), contextlib.redirect_stdout(io.StringIO()) as output:
+            self.assertEqual(build_docs.mark_landed(Path('.'), ['M1-T1']), 1)
+        self.assertIn('M1-T1', output.getvalue())
 
 
 if __name__ == '__main__':

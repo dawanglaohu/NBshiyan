@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "f9220aee8d650681bb11d8d2e621ae543327190630ae9cf6e6b389f76111a412",
+  "evidence": [
+    "接通同意UI、页面事件与隐私说明（M5-T7）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 a9db96afd1de，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 src/lib/client/analytics.ts:47。"
+  ],
+  "recordId": "2bf117babd9f32295a6dfda0cc1962857e83e5093d8fae8026317f6ce8000c6e",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M5-T7",
+  "verdict": "pass"
+}

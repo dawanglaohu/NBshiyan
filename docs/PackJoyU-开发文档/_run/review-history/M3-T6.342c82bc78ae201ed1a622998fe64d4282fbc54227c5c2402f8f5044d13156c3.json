@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "ea694b691b7c4a40e909062810ba35623ec4e96c44a16846e52d530df89acb82",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:33 M3-T6 接通唯一登录页和明确方式字段。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "图谱/任务/M3-T6.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+    "_run/task-bindings/M3-T6.json 的仓库、分支和 PR #582 已核对合并记录。原契约复核 d15992bf0f40 的证据保存在 review-history。"
+  ],
+  "recordId": "342c82bc78ae201ed1a622998fe64d4282fbc54227c5c2402f8f5044d13156c3",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M3-T6",
+  "verdict": "pass"
+}

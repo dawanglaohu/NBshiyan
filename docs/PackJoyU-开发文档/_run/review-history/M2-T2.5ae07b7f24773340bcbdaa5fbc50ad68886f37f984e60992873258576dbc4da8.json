@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "55f33f3faefafab9762b27bde586b8f46d6d14f386008f0781fab42b6939a63c",
+  "evidence": [
+    "修正模型直接拖动与滚轮焦点（M2-T2）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 8d5988628f10，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 src/lib/three/model-pointer.ts:43。"
+  ],
+  "recordId": "5ae07b7f24773340bcbdaa5fbc50ad68886f37f984e60992873258576dbc4da8",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M2-T2",
+  "verdict": "pass"
+}

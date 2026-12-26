@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "68b18b0a66beb48a0c17095020f7c46b4dfd03536bcfb44c0eca6f418f36c509",
+  "evidence": [
+    "核对恢复候选的当前来源与安全批准（M7-T8）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 0dc47fcd73fd，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 docs/acceptance/provenance/README.md:5。"
+  ],
+  "recordId": "c37e99f9cd2db3a797b71b98c5ff0be018d951ebb18d187c7086c68f0df068ed",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M7-T8",
+  "verdict": "pass"
+}

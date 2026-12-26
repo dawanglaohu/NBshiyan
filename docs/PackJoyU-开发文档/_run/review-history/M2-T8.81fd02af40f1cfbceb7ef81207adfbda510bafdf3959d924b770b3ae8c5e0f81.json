@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "501e72052a1ba1005b2e2ef92efaefa7098c21ebbd4f142cbe725b6f4340fb2f",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:27 M2-T8 贯通产品咨询与人工收件回复。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "src/components/chat/ProductChatEntry.tsx:65 产品浮窗保留所选产品与当前草稿，人工回复和丢回执重试均指向原会话。 验收路径见 e2e/product-contact.spec.ts。",
+    "_run/task-bindings/M2-T8.json 的仓库、分支和 PR #594 已核对合并记录。原契约复核 0e35c424d6ef 的证据保存在 review-history。"
+  ],
+  "recordId": "81fd02af40f1cfbceb7ef81207adfbda510bafdf3959d924b770b3ae8c5e0f81",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M2-T8",
+  "verdict": "pass"
+}

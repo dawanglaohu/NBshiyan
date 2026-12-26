@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "92b528cf75cb9de99434a5611283c725d9413649e27dbb5e61ae62a610fce89d",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:40 M3-T13 接通退出全部设备确认与结果核实。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "图谱/任务/M3-T13.md 对照补丁 inquiry-chat-20261226，引用的 01、07、11、12、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+    "_run/task-bindings/M3-T13.json 的仓库、分支和 PR #601 已核对合并记录。原契约复核 e5638410bfe9 的证据保存在 review-history。"
+  ],
+  "recordId": "f022c0f8936b00c278f1b06beb55bdd669ddcbd46f250ef167da05a6741c466c",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M3-T13",
+  "verdict": "pass"
+}

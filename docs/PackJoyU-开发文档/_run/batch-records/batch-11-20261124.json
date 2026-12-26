@@ -1,0 +1,35 @@
+{
+  "batch": 11,
+  "date": "2026-11-24",
+  "id": "batch-11-20261124",
+  "note": "M4 后续界面可消费消息回执、seq 和逐消息通知状态。M6-T6 负责将受角色限制的统计 HTTP 入口接到 readCoreStats。",
+  "pr": "https://github.com/dawanglaohu/NBshiyan/pull/569",
+  "repairSchema": 1,
+  "repairTasks": [],
+  "required_checks": [
+    "tests"
+  ],
+  "round": 1,
+  "schemaVersion": 2,
+  "skip_reason": "",
+  "skip_source": "",
+  "sourceFrontmatter": {
+    "batch": "11",
+    "date": "2026-11-24",
+    "note": "M4 后续界面可消费消息回执、seq 和逐消息通知状态。M6-T6 负责将受角色限制的统计 HTTP 入口接到 readCoreStats。",
+    "pr": "https://github.com/dawanglaohu/NBshiyan/pull/569",
+    "repair_schema": "1",
+    "tasks": "M4-T10, M4-T3, M6-T1",
+    "tests": "pass",
+    "verdict": "fixed"
+  },
+  "sourceHash": "8b1c9e4b1bf088dff07a1ee29e1abfb75454f6fa1c1a478efc3acde5642015a8",
+  "sourcePath": "_run/batches/batch-11-20261124.md",
+  "tasks": [
+    "M4-T10",
+    "M4-T3",
+    "M6-T1"
+  ],
+  "tests": "pass",
+  "verdict": "fixed"
+}

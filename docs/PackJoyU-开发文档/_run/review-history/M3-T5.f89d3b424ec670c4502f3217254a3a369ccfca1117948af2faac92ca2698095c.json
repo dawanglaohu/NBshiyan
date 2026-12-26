@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "c577f679f268b4f884466b3e921064d1f54f0d7aad3f4f1066ce3c1473444f86",
+  "evidence": [
+    "接通受限重入绑定与最终一次确认（M3-T5）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 5491580a60de，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 src/lib/server/admin/recovery-enrollment.ts:63。"
+  ],
+  "recordId": "f89d3b424ec670c4502f3217254a3a369ccfca1117948af2faac92ca2698095c",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M3-T5",
+  "verdict": "pass"
+}

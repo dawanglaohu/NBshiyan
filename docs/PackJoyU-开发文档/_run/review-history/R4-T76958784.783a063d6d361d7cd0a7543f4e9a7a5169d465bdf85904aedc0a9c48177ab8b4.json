@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "cba4c65950b8a41522c4f0a99223d33852496cf5520d4e5bbd5b0903662de14e",
+  "evidence": [
+    "在隐私页写明聊天 cookie 的 7 天、30 天与 90 天设计默认（R4-T76958784）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 7390c718321e，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 e2e/chat-consent-migration.spec.ts:88。"
+  ],
+  "recordId": "783a063d6d361d7cd0a7543f4e9a7a5169d465bdf85904aedc0a9c48177ab8b4",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "R4-T76958784",
+  "verdict": "pass"
+}

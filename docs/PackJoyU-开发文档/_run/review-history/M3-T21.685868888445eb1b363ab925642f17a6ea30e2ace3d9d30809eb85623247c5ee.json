@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "a8ea8793862b63fa49d4f252826d88e5bce2d37638555e106faaf15a80caa5e7",
+  "evidence": [
+    "迁移原询盘列表、详情与往来邮件视觉（M3-T21）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 6005bdfa1fdd，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 src/components/admin/InquiryDetail.tsx:83。"
+  ],
+  "recordId": "685868888445eb1b363ab925642f17a6ea30e2ace3d9d30809eb85623247c5ee",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M3-T21",
+  "verdict": "pass"
+}

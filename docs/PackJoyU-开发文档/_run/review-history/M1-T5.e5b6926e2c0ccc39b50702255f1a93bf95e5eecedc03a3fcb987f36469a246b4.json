@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "6146fa285f903f0baf239aec9048c94acb734456bb9f458156bc45bc92c7901b",
+  "evidence": [
+    "集成己方公司内容与选定图稿（M1-T5）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 c3b352c8d84c，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 scripts/export-company-plate.mjs:17。"
+  ],
+  "recordId": "e5b6926e2c0ccc39b50702255f1a93bf95e5eecedc03a3fcb987f36469a246b4",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M1-T5",
+  "verdict": "pass"
+}

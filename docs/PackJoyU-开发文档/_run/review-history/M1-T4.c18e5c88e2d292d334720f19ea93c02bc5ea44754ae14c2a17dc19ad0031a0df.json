@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "761195422c05dace84796cf036663aeb4af0e1be34393fc6ab8f5e757b6758be",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:14 核对 M1-T4 接入首页城市与生产视频轮播 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "图谱/任务/M1-T4.md 核对共享章节 07、11、12、17 更新。浮窗入口和测试路径有变，本任务定义、依赖和有效文件范围未变。"
+  ],
+  "recordId": "c18e5c88e2d292d334720f19ea93c02bc5ea44754ae14c2a17dc19ad0031a0df",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M1-T4",
+  "verdict": "pass"
+}

@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "f2ff460f9b50134d0d02607bdad2c3e3886ecb8798671c7df85fd43297260ec5",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:72 核对 M5-T5 实现分析保留候选与覆盖边界计划器 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "图谱/任务/M5-T5.md 核对共享章节 17 更新。浮窗入口和测试路径有变，本任务定义、依赖和有效文件范围未变。"
+  ],
+  "recordId": "176dba280d8200f323abce89cce388d9085ed14ef4f90f2f2fefb179db1f13e0",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M5-T5",
+  "verdict": "pass"
+}

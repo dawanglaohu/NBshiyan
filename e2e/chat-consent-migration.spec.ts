@@ -24,9 +24,14 @@ for (const viewport of VIEWPORTS) {
     await expect(page.getByRole('region', { name: 'Live chat' })).toBeVisible();
     await expect(page.getByTestId('chat-message')).toBeEditable();
     await expect(page).toHaveURL(/\/en$/);
+    await page.getByTestId('chat-close').click();
     await page.goto('/en/contact');
+    await expect(page.getByTestId('chat-panel')).toBeHidden();
+    await page.getByTestId('contact-human-chat').click();
     await expect(page.getByRole('region', { name: 'Live chat' })).toBeVisible();
     await expect(page.getByTestId('chat-message')).toBeEditable();
+    await page.getByTestId('chat-close').click();
+    await expect(page.locator('.iq-step')).toBeVisible();
     await expect(page.locator('.iq-step')).toContainText('Step 1 of 3');
 
     const watched = [...external.urls, ...app];

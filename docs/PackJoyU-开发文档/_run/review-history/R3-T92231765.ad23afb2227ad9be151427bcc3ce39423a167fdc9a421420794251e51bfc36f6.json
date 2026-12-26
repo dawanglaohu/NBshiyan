@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "d2c508cd4f858da00805c3dea9f9a12514db22a3f3def7bdb55bf99e215f5c76",
+  "evidence": [
+    "使源码断言与Shell验证在实际检出换行下可靠执行（R3-T92231765）：核对共享源差异 01、05、07、11、12、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 030c8b6a4388，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 tests/admin-enroll-hardening-347-348.test.ts:265。"
+  ],
+  "recordId": "ad23afb2227ad9be151427bcc3ce39423a167fdc9a421420794251e51bfc36f6",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "R3-T92231765",
+  "verdict": "pass"
+}

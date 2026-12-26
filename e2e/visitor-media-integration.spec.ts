@@ -273,6 +273,8 @@ for (const { locale, width, height, touch, size } of cases) {
       if (touch) await inquiry.tap();
       else await inquiry.click();
       await expect(page).toHaveURL(new RegExp('/' + locale + '/contact\\?product=' + SLUG + '$'));
+      await expect(page.getByTestId('chat-panel')).toBeHidden();
+      await expect(page.locator('form.wizard')).toBeVisible();
       const context = page.getByTestId('inquiry-product-context');
       await expect(context.getByText(name, { exact: true })).toBeVisible();
       await expect(context.locator('li')).toHaveCount(3);
@@ -307,7 +309,8 @@ test('M7-T1 city pauses outside the viewport and respects reduced motion after r
   await hero.scrollIntoViewIfNeeded();
   await expect(gif).toBeVisible();
   await expect(hero.locator('.hero-production')).toHaveCSS('transition-duration', '0s');
-  await expect(hero.getByRole('button')).toHaveCount(0);
+  await expect(hero.getByRole('button')).toHaveCount(1);
+  await expect(hero.getByRole('button', { name: 'Chat with us', exact: true })).toBeVisible();
   await info.attach('city-lifecycle', {
     body: Buffer.from(JSON.stringify({ requests: network.requests, reducedMotion: await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches) })),
     contentType: 'application/json',

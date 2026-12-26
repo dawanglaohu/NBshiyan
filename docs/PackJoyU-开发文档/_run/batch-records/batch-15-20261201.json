@@ -1,0 +1,37 @@
+{
+  "batch": 15,
+  "date": "2026-12-01",
+  "id": "batch-15-20261201",
+  "note": "首次绑定确认回执中断时用下一枚验证码登录核实。统计作业和通知作业各自使用部署表中的真实周期。",
+  "pr": "https://github.com/dawanglaohu/NBshiyan/pull/593",
+  "repairSchema": 1,
+  "repairTasks": [],
+  "required_checks": [
+    "tests"
+  ],
+  "round": 1,
+  "schemaVersion": 2,
+  "skip_reason": "",
+  "skip_source": "",
+  "sourceFrontmatter": {
+    "batch": "15",
+    "date": "2026-12-01",
+    "note": "首次绑定确认回执中断时用下一枚验证码登录核实。统计作业和通知作业各自使用部署表中的真实周期。",
+    "pr": "https://github.com/dawanglaohu/NBshiyan/pull/593",
+    "repair_schema": "1",
+    "tasks": "M3-T10, M3-T11, M4-T14, M7-T3, M7-T7",
+    "tests": "pass",
+    "verdict": "fixed"
+  },
+  "sourceHash": "47b0b19b6844663adbcb1511a48485a3ecfffa7d5285f4235a15f0cd7658240f",
+  "sourcePath": "_run/batches/batch-15-20261201.md",
+  "tasks": [
+    "M3-T10",
+    "M3-T11",
+    "M4-T14",
+    "M7-T3",
+    "M7-T7"
+  ],
+  "tests": "pass",
+  "verdict": "fixed"
+}

@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "d00dee883c2b8a1af4cb7000da25c4ef20df004cce4c27db6a26faad4a0e3526",
+  "evidence": [
+    "_run/batches/batch-5-20261026.md 核对返工 R5-T59021355 的原始 stable-key credentials-recovery-not-session、批次集合与先后顺序，历史记录内容和状态保留。",
+    "_run/batch-records/batch-5-20261026.json 已按 3.11.3 补齐该围栏的能力、规则和阶段，R5-T59021355 未加入第 19 节的原任务集合。",
+    "_run/task-bindings/R5-T59021355.json 的仓库、分支和 PR #519 已核对合并记录。原契约复核 504c6a15ec2e 的证据保存在 review-history。"
+  ],
+  "recordId": "0666d3ae35e6f3cbb29dbe3a270b1f9e7c5dff30fb47a49b6c14ede8c5a08c1d",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "R5-T59021355",
+  "verdict": "pass"
+}

@@ -96,8 +96,8 @@ type ChatContainerProps = {
   entryButtonRef: RefObject<HTMLButtonElement | null>;
   draftRef?: RefObject<ChatDraft | null>;
   productName?: string;
+  quoteProducts?: string;
   onInquiryFallback?: () => void;
-  inline?: boolean;
   visible?: boolean;
   deferSession?: boolean;
   focusRequest?: number;
@@ -170,8 +170,8 @@ export default function ChatContainer({
   entryButtonRef,
   draftRef,
   productName,
+  quoteProducts,
   onInquiryFallback,
-  inline = false,
   visible = true,
   deferSession = false,
   focusRequest = 0,
@@ -209,6 +209,7 @@ export default function ChatContainer({
   sessionPhaseRef.current = sessionPhase;
   const visibleRef = useRef(visible);
   visibleRef.current = visible;
+  const ignoredResumeId = useRef<string | null>(null);
   const resumeIdRef = useRef(resumeConversationId);
   resumeIdRef.current = resumeConversationId;
   const localeRef = useRef<ClientLocale>(locale);
@@ -509,7 +510,8 @@ export default function ChatContainer({
         commitThread((prev) => ({ ...prev, terminalReason: null }));
       }
 
-      const resumeId = options?.resetTerminal || threadRef.current.conversation ? null : resumeIdRef.current;
+      const resumeId = options?.resetTerminal || threadRef.current.conversation || resumeIdRef.current === ignoredResumeId.current
+        ? null : resumeIdRef.current;
       const result = await (resumeId
         ? fetchChatConversationUpdates(resumeId, 0, locale, { signal: controller.signal })
         : openChatSession(locale, { signal: controller.signal }));
@@ -528,6 +530,13 @@ export default function ChatContainer({
       }
 
       if ('conversation' in result.data) {
+        // A product link must never append to an unrelated conversation restored from this browser.
+        if (productSlug && result.data.conversation.productSlug !== productSlug) {
+          ignoredResumeId.current = resumeId;
+          sessionPhaseRef.current = 'idle';
+          setSessionPhase('idle');
+          return false;
+        }
         applyUpdatesRef.current(result.data.conversation.id, result.data);
       } else if (!result.data.available) {
         setSessionPhase('unavailable');
@@ -540,7 +549,7 @@ export default function ChatContainer({
       setSessionError(null);
       return true;
     },
-    [commitThread, locale, t],
+    [commitThread, locale, productSlug, t],
   );
 
   useEffect(() => {
@@ -623,8 +632,17 @@ export default function ChatContainer({
   }, [deferSession, focusRequest, resumeConversationId, runSessionCheck]);
 
   useEffect(() => {
-    if (visible && (!deferSession || focusRequest > 0)) panelRef.current?.focus();
+    if (visible && (!deferSession || focusRequest > 0)) panelRef.current?.focus({ preventScroll: true });
   }, [deferSession, focusRequest, visible]);
+
+  const lastFocusedRequest = useRef(0);
+  useEffect(() => {
+    if (!visible || focusRequest <= lastFocusedRequest.current || sessionPhase !== 'ready') return;
+    lastFocusedRequest.current = focusRequest;
+    if (panelRef.current === document.activeElement && window.matchMedia('(pointer: fine)').matches) {
+      bodyInputRef.current?.focus({ preventScroll: true });
+    }
+  }, [focusRequest, sessionPhase, visible]);
 
   useEffect(() => {
     pollerRef.current?.syncTarget();
@@ -681,14 +699,14 @@ export default function ChatContainer({
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape' || !visible || (inline && !panelRef.current?.contains(document.activeElement))) return;
+      if (event.key !== 'Escape' || event.defaultPrevented || !visible) return;
       event.preventDefault();
       onClose();
-      entryButtonRef.current?.focus();
+      entryButtonRef.current?.focus({ preventScroll: true });
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [entryButtonRef, inline, onClose, visible]);
+  }, [entryButtonRef, onClose, visible]);
 
   useEffect(() => {
     const vv = window.visualViewport;
@@ -714,7 +732,7 @@ export default function ChatContainer({
 
   const handleCloseClick = () => {
     onClose();
-    entryButtonRef.current?.focus();
+    entryButtonRef.current?.focus({ preventScroll: true });
   };
 
   const handleFallbackEmail = () => {
@@ -1097,14 +1115,14 @@ export default function ChatContainer({
     <section
       ref={panelRef}
       id={panelId}
-      className={`pj-chat-panel${inline ? ' pj-chat-panel-inline' : ''}`}
+      className="pj-chat-panel"
       hidden={!visible}
       style={panelStyle}
       tabIndex={-1}
       role="region"
       aria-labelledby={titleId}
       data-testid="chat-panel"
-      data-live-chat={deferSession || undefined}
+      data-live-chat
       data-conversation-id={conversation?.id ?? ''}
       data-last-seq={lastSeq}
       data-status={terminalReason ?? sessionPhase}
@@ -1112,12 +1130,12 @@ export default function ChatContainer({
       <header className="pj-chat-header">
         <div className="pj-chat-header-title-group">
           <h2 id={titleId} className="pj-chat-title">
-            {t(deferSession ? 'liveTitle' : 'panelTitle')}
+            {t('liveTitle')}
             {productName && <> · {productName}</>}
           </h2>
           {sessionPhase === 'ready' && terminalReason === null && (
             <span className="pj-chat-badge" data-testid="chat-availability-status">
-              {t(deferSession ? 'liveStatus' : 'offlineMessage')}
+              {t('liveStatus')}
             </span>
           )}
         </div>
@@ -1129,11 +1147,16 @@ export default function ChatContainer({
               context="public"
               id="chat-refresh"
               data-testid="chat-refresh"
+              aria-label={t('refreshMessages')}
+              title={t('refreshMessages')}
               busy={refreshing}
               busyLabel={t('refreshing')}
               onClick={handleRefreshMessages}
             >
-              {t('refreshMessages')}
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M20 11a8 8 0 1 0-2.3 6.7M20 4v7h-7" />
+              </svg>
             </Button>
           )}
           <Button
@@ -1143,9 +1166,13 @@ export default function ChatContainer({
             id="chat-close"
             data-testid="chat-close"
             aria-label={t('closeChatAria')}
+            title={t('closeChat')}
             onClick={handleCloseClick}
           >
-            {t('closeChat')}
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <path d="m6 6 12 12M6 18 18 6" />
+            </svg>
           </Button>
         </div>
       </header>
@@ -1157,9 +1184,9 @@ export default function ChatContainer({
           </Status>
         )}
 
-        {(sessionPhase === 'ready' || sessionPhase === 'idle') && terminalReason === null && (
+        {messages.length === 0 && (sessionPhase === 'ready' || sessionPhase === 'idle') && terminalReason === null && (
           <p className="pj-chat-note" data-testid="chat-offline-note">
-            {t(deferSession ? 'liveNote' : 'offlineNote')}
+            {t('liveNote')}
           </p>
         )}
 
@@ -1299,8 +1326,17 @@ export default function ChatContainer({
         </div>
       )}
 
+      {quoteProducts && terminalReason === null && (
+        <button type="button" className="pj-chat-quote" disabled={composerDisabled || submitting || !!pendingRetry}
+          onClick={() => {
+            setBodyText((text) => text ? text + '\n' + quoteProducts : quoteProducts);
+            bodyInputRef.current?.focus();
+          }}>
+          {t('addProducts', { products: quoteProducts })}
+        </button>
+      )}
       <Composer
-        sendOnEnter={deferSession}
+        sendOnEnter
         showEmailField={conversation === null}
         email={email}
         bodyText={bodyText}

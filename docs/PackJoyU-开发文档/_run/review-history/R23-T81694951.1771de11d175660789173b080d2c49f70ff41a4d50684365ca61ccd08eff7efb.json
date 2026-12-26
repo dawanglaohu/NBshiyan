@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "b03a6b422ddc662734ed46b337305a0e132d518a6a3e1b15963cb672d3b7109e",
+  "evidence": [
+    "_run/batches/batch-23-20261206.md 核对返工 R23-T81694951 的原始 stable-key analytics-catalog-note-history、批次集合与先后顺序，历史记录内容和状态保留。",
+    "_run/batch-records/batch-23-20261206.json 已按 3.11.3 补齐该围栏的能力、规则和阶段，R23-T81694951 未加入第 19 节的原任务集合。",
+    "_run/task-bindings/R23-T81694951.json 的仓库、分支和 PR #618 已核对合并记录。原契约复核 f29e5fd5c1a1 的证据保存在 review-history。"
+  ],
+  "recordId": "1771de11d175660789173b080d2c49f70ff41a4d50684365ca61ccd08eff7efb",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "R23-T81694951",
+  "verdict": "pass"
+}

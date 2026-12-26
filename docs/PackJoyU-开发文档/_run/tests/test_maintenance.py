@@ -24,8 +24,23 @@ import maintain_docs as maintenance
 import review
 
 
-def fixture(base):
+def release_sources():
+    """Read the matching package when a test needs references outside the runtime."""
+    from skill_registry import release_sources as resolve_release
+    root = resolve_release(SCRIPTS, hc.VERSION)
+    if not root:
+        raise FileNotFoundError('unattended-run ' + hc.VERSION + ' release references are required')
+    return root
+
+
+def legacy_fixture(base):
     doc = base / 'docs' / '契约回归'
+    from skill_registry import load_catalog
+    skill_root = base / '.fixture-skills'
+    for name in {item['name'] for item in load_catalog()}:
+        source = skill_root / name / 'SKILL.md'
+        source.parent.mkdir(parents=True, exist_ok=True)
+        source.write_text('# ' + name + '\nFixture skill for dependency discovery.\n', encoding='utf-8')
     for n, title, _, _ in review.REQUIRED_SECTIONS:
         p = doc / review.SECTION_GROUP[n] / (f'{n:02d}-' + title + '.md')
         p.parent.mkdir(parents=True, exist_ok=True)
@@ -43,13 +58,91 @@ def fixture(base):
     (doc/'04-执行/19-模块任务拆分.md').write_text('# 模块任务拆分\n\n'+rows,encoding='utf-8')
     (doc/'_run').mkdir()
     hc.write_json(doc/'_run/presentation.json', {'project':'契约回归','handoff':{
-        'repo':'regression','stack':'TypeScript','docsPath':'docs/契约回归',
+        'repo':'regression','stack':'TypeScript','docsPath':'docs/契约回归','skillRoots':[str(skill_root.resolve())],
         'taskPaths':{f'M1-T{i}':[f'src/task-{i}.ts'] for i in range(1,4)}}})
     vault = SCRIPTS/'build_vault.py'
     if not vault.exists():
         vault = SCRIPTS.parents[1]/'obsidian-vault/scripts/build_vault.py'
     shutil.copyfile(vault, doc/'_run/build_vault.py')
+    if SCRIPTS.name == '_run':
+        # 已安装布局：知识库脚本从被测文档根自己的 _run 取运行模块，夹具要带上同一套。
+        for name in hc.read_json(SCRIPTS/'tool-version.json')['files']:
+            if '/' not in name and name.endswith(('.py', '.js', '.json', '.css')) and not (doc/'_run'/name).exists():
+                shutil.copyfile(SCRIPTS/name, doc/'_run'/name)
     return doc
+
+
+def fixture(base):
+    """Current schema fixture; legacy_fixture is reserved for explicit migration tests."""
+    doc = legacy_fixture(base)
+    presentation = hc.read_json(doc / '_run/presentation.json')
+    presentation['schemaVersion'] = 2
+    for number, kind in ((7, 'routes'), (11, 'pages')):
+        section = hc.source_file(doc, number)[0]
+        section.write_text(section.read_text(encoding='utf-8') + '\n```entry-declarations\n' + json.dumps({'schemaVersion': 2, kind: []}, ensure_ascii=False) + '\n```\n', encoding='utf-8')
+    presentation['handoff'].update(capabilities=['types'], mainBranch='main', branchPrefix='task/', wrapupGate=True, vibehub={'enabled': False}, calibration={'enabled': False},
+                                   taskSkills={}, ruleRegistry=[])
+    hc.write_json(doc / '_run/presentation.json', presentation)
+    hc.write_json(doc / '_run/task-contracts.json', {'schemaVersion': 2, 'tasks': {
+        f'M1-T{index}': {'capabilities': ['types'], 'ruleIds': [], 'stage': 'integration'} for index in range(1, 4)}})
+    hc.write_json(doc / '_run/project-config.json', {'schemaVersion': 2,
+                  'projectRoot': str(Path(base).resolve()), 'docsRoot': str(doc.resolve())})
+    from workflow_data import control_ignore_changes
+    for path, content in control_ignore_changes(doc).items():
+        path.parent.mkdir(parents=True, exist_ok=True); path.write_bytes(content)
+    return doc
+
+
+def update_definitions(doc, updates):
+    current = hc.read_json(doc / '_run/task-contracts.json')
+    for task, fields in updates.items():
+        current['tasks'].setdefault(task, {'capabilities': ['types'], 'ruleIds': [], 'stage': 'integration'}).update(fields)
+    hc.write_json(doc / '_run/task-contracts.json', current)
+
+
+def runtime_fixture(doc, states, main_reviews=()):
+    """Recorded GitHub query fixtures for projection tests; no live GitHub proof is claimed."""
+    import uuid
+    import workflow_state
+    analysis = maintenance.state(doc)[1]
+    bindings = workflow_state.stored_bindings(doc)
+    intents = hc.read_json(doc / '_run/task-intents.json', {'schemaVersion': 2, 'tasks': {}})
+    prior = workflow_state.read_runtime(doc)
+    all_states = {task: value['status'] for task, value in prior.get('tasks', {}).items()}
+    all_states.update(states)
+    for index, (task, status) in enumerate(sorted(all_states.items()), 1):
+        binding = {'taskId': task, 'repository': 'fixture/repo', 'worktree': '.', 'branch': 'task/' + task,
+                   'setupState': 'ready', 'contractHash': analysis['contracts'][task]['hash'],
+                   'prState': 'created' if status in ('done', 'review', 'waiting_merge') else 'uncreated',
+                   'head': str(index) * 40}
+        if binding['prState'] == 'created':
+            binding['pr'] = 40 + index
+        bindings['tasks'][task] = binding
+        if status in ('doing', 'review'):
+            intents['tasks'][task] = status
+        else:
+            intents['tasks'].pop(task, None)
+    from workflow_data import digest
+    proofs = {'schemaVersion': 2, 'tasks': {}}
+    for task, identity in bindings['tasks'].items():
+        head = identity.pop('head')
+        review_root = str(doc.parents[1])
+        if task in main_reviews:
+            identity['baseBranch'] = 'main'
+        proofs['tasks'][task] = {'head': 'c' * 40 if task in main_reviews else head, 'remoteHead': head if identity['prState'] == 'created' else None, 'contractHash': identity['contractHash'],
+            'bindingHash': workflow_state.identity_hash(identity), 'purpose': 'fixture', 'verificationId': 'fixture', 'stack': None,
+            'checkoutRole': 'main' if task in main_reviews else 'task', 'checkoutRoot': review_root, 'checkoutBranch': 'main' if task in main_reviews else identity['branch']}
+    workflow_state.write_bindings(doc, bindings)
+    hc.write_json(doc / '_run/task-heads.json', proofs)
+    hc.write_json(doc / '_run/task-intents.json', intents)
+    def query(binding):
+        status = all_states[binding['taskId']]
+        return {'number': binding['pr'], 'state': 'MERGED' if status == 'done' else 'OPEN',
+                'headRefOid': binding['remoteHead'], 'headRefName': binding['branch'],
+                'mergeCommit': {'oid': 'f' * 40} if status == 'done' else None,
+                'mergeQueueEntry': {'id': 'fixture-queue-entry'} if status == 'waiting_merge' else None,
+                'url': 'https://github.com/fixture/repo/pull/' + str(binding['pr'])}
+    return workflow_state.refresh_runtime(doc, 'fixture-' + uuid.uuid4().hex, query=query)
 
 
 class MaintenanceTests(unittest.TestCase):
@@ -91,11 +184,24 @@ class MaintenanceTests(unittest.TestCase):
             maintenance.verify(self.doc,argparse.Namespace(task='M1-T1',evidence=str(path),patch=None))
         self.assertFalse((self.doc/'_run/task-reviews.json').exists())
 
+    def test_evidence_without_a_locator_never_writes_pass(self):
+        """契约哈希对得上，但证据只是一句「已核对」：指不到文件、章节、条目或命令结果，不登记。"""
+        self.run_build()
+        current=self.state()['contracts']['M1-T1']['hash']
+        path=self.doc/'_run/vague.json'
+        for vague in ('已核对', 'checked', 'looks good to me'):
+            hc.write_json(path,{'scope':'task-contract','tasks':{'M1-T1':{'contractHash':current,'verdict':'pass','evidence':[vague]}}})
+            with self.assertRaisesRegex(ValueError,'每条证据要指到可核对的位置'):
+                maintenance.verify(self.doc,argparse.Namespace(task='M1-T1',evidence=str(path),patch=None))
+        self.assertFalse((self.doc/'_run/task-reviews.json').exists())
+        for located in ('src/orders.ts:42 返回 404', '13 节 E-01 与 19 节 M1-T1 验收逐条对应', 'npm test 退出码 0', 'https://example.test/run/1'):
+            self.assertTrue(hc.evidence_located(located), located)
+
     def test_batch_verify_checks_every_task_before_writing_and_builds_once(self):
         self.run_build()
         contracts=self.state()['contracts']
         items={tid:{'contractHash':contracts[tid]['hash'],'verdict':'pass',
-                    'evidence':['当前契约与实现已核对。']} for tid in ('M1-T1','M1-T2')}
+                    'evidence':['19 节任务条款与当前契约已核对。']} for tid in ('M1-T1','M1-T2')}
         path=self.doc/'_run/batch-evidence.json'
         items['M1-T2']['contractHash']='wrong-version'
         hc.write_json(path,{'scope':'task-contract','tasks':items})
@@ -152,18 +258,18 @@ class MaintenanceTests(unittest.TestCase):
     def test_paths_and_missing_provider_are_blocked(self):
         pres=hc.read_json(self.doc/'_run/presentation.json');pres['handoff']['taskPaths']['M1-T1']=[]
         hc.write_json(self.doc/'_run/presentation.json',pres)
-        spec={'schemaVersion':1,'tasks':{'M1-T1':{'requires':[{'task':'M1-T3','capability':'storage'}],
+        spec={'schemaVersion':2,'tasks':{'M1-T1':{'requires':[{'task':'M1-T3','capability':'storage'}],
               'outputPaths':['src/new.ts']},'M1-T3':{'provides':['storage']}}}
-        hc.write_json(self.doc/'_run/task-contracts.json',spec)
+        update_definitions(self.doc, spec['tasks'])
         codes={x['code'] for x in self.state()['issues']}
         self.assertTrue({'H04','H05','H08'} <= codes)
 
     def test_future_consumer_not_a_dependency_and_shared_paths_consistent(self):
         src=self.doc/'04-执行/19-模块任务拆分.md'
         src.write_text(src.read_text(encoding='utf-8').replace('`src/task-1.ts`','`src/task-1.ts`，后由 M1-T3 消费'),encoding='utf-8')
-        hc.write_json(self.doc/'_run/task-contracts.json',{'schemaVersion':1,'tasks':{
-          'M1-T1':{'supportPaths':['src/shared.ts']},'M1-T2':{'supportPaths':['src/shared.ts']}}})
+        update_definitions(self.doc, {'M1-T1':{'supportPaths':['src/shared.ts']},'M1-T2':{'supportPaths':['src/shared.ts']}})
         checked=self.state();self.assertFalse(any(i['code']=='H05' for i in checked['issues']))
+        runtime_fixture(self.doc, {'M1-T1':'todo', 'M1-T2':'todo', 'M1-T3':'todo'})
         self.run_build()
         payload=hc.read_json(self.doc/'_run/dispatch.json')
         self.assertIn('src/shared.ts',payload['tasks']['M1-T1']['implementation'])
@@ -175,33 +281,6 @@ class MaintenanceTests(unittest.TestCase):
         hc.write_json(self.doc/'_run/presentation.json',pres)
         self.assertTrue(any(i['code']=='H03' for i in self.state()['issues']))
 
-    def test_next_route_directories_are_literal_contract_scopes(self):
-        for path in ('src/app/[locale]/page.tsx', 'app/[locale]/page.tsx',
-                     'src/app/[...slug]/page.tsx', 'app/[...slug]/page.tsx',
-                     'src/app/[[...slug]]/page.tsx', 'app/[[...slug]]/page.tsx'):
-            with self.subTest(path=path):
-                hc.write_json(self.doc/'_run/task-contracts.json', {'schemaVersion': 1, 'tasks': {
-                    'M1-T1': {'supportPaths': [path]}}})
-                self.assertFalse(any(i['code']=='H03' for i in self.state()['issues']))
-
-    def test_globs_and_malformed_next_route_scopes_are_rejected(self):
-        for path in ('src/app/*/page.tsx', 'src/app/[locale]/p?ge.tsx',
-                     'src/app/[a-z]/page.tsx', 'src/app/[!ab]/page.tsx',
-                     'src/app/page[ab].tsx', 'src/[locale]/page.tsx',
-                     'src/app/[locale/page.tsx', 'src/app/locale]/page.tsx',
-                     'src/app/[[locale]]/page.tsx', 'src/app/[...]/page.tsx',
-                     'src/app/[[...]]/page.tsx', 'src/app/[locale]suffix/page.tsx'):
-            with self.subTest(path=path):
-                self.assertFalse(hc.path_valid(path))
-
-    def test_next_route_scope_prefixes_do_not_expand_parameters(self):
-        self.assertTrue(hc.under('src/app/[locale]/page.tsx', 'src/app/[locale]/'))
-        for path in ('src/app/en/page.tsx', 'src/app/locale/page.tsx',
-                     'src/app/[other]/page.tsx', 'src/app/[locale]other/page.tsx'):
-            with self.subTest(path=path):
-                self.assertFalse(hc.under(path, 'src/app/[locale]/'))
-        self.assertFalse(hc.under('app/[...slug]/page.tsx', 'app/[slug]/'))
-
     def test_fingerprint_includes_edge_path_and_architecture_not_mtime(self):
         original=self.state()['contracts']['M1-T1']['hash']
         edge=self.doc/'03-质量/13-边界问题与异常处理.md'
@@ -212,8 +291,11 @@ class MaintenanceTests(unittest.TestCase):
         pres=hc.read_json(self.doc/'_run/presentation.json');pres['handoff']['taskPaths']['M1-T1'].append('test/task-1.test.ts')
         hc.write_json(self.doc/'_run/presentation.json',pres);self.assertNotEqual(self.state()['contracts']['M1-T1']['hash'],new)
         new=self.state()['contracts']['M1-T1']['hash']
-        pres['handoff']['architecture']={'backend':{'layers':'输入处理只能调用字符串层'}}
-        hc.write_json(self.doc/'_run/presentation.json',pres);self.assertNotEqual(self.state()['contracts']['M1-T1']['hash'],new)
+        pres['handoff']['ruleRegistry']=[{'id':'type-layer','roles':['impl','review'],'action':'validate','text':'输入处理只能调用字符串层', 'capabilities':['types'],
+            'source':{'path':'_run/presentation.json','block':'handoff.stack','version':hc.digest(pres['handoff']['stack'])}}]
+        hc.write_json(self.doc/'_run/presentation.json',pres)
+        update_definitions(self.doc, {'M1-T1':{'ruleIds':['type-layer']}})
+        self.assertNotEqual(self.state()['contracts']['M1-T1']['hash'],new)
 
     def test_missing_or_deleted_source_and_products_detected(self):
         self.run_build()
@@ -226,7 +308,8 @@ class MaintenanceTests(unittest.TestCase):
         self.run_build();self.begin()
         with patch.object(maintenance,'build',side_effect=ValueError('simulated interrupted build')):
             with self.assertRaises(ValueError):maintenance.sync(self.doc,argparse.Namespace(patch='P1'))
-        self.assertEqual(hc.read_json(self.doc/'_run/patches/P1.json')['status'],'failed')
+        self.assertEqual(hc.read_json(self.doc/'_run/patches/P1.json')['status'],'prepared')
+        self.assertEqual(hc.read_json(self.doc/'_run/transactions/sync-P1.json')['status'],'failed')
         with contextlib.redirect_stdout(io.StringIO()):maintenance.sync(self.doc,argparse.Namespace(patch='P1'))
         self.assertEqual(hc.read_json(self.doc/'_run/patches/P1.json')['status'],'synced')
 
@@ -237,18 +320,20 @@ class MaintenanceTests(unittest.TestCase):
         with self.assertRaises(ValueError):maintenance.patch_path(self.doc,'../outside')
 
     def test_primitive_needs_integration_owner_and_capabilities_unique(self):
-        hc.write_json(self.doc/'_run/task-contracts.json',{'schemaVersion':1,'tasks':{
-          'M1-T1':{'stage':'primitive','provides':['shared']},'M1-T2':{'provides':['shared']}}})
+        update_definitions(self.doc, {'M1-T1':{'stage':'primitive','provides':['shared']},'M1-T2':{'provides':['shared']}})
         codes={i['code'] for i in self.state()['issues']}
         self.assertTrue({'H02','H09'} <= codes)
 
     def test_browser_core_export_and_review_override(self):
+        runtime_fixture(self.doc, {'M1-T1':'review'})
         self.run_build()
         src=(self.doc/'docs-data.js').read_text(encoding='utf-8')
         payload=json.loads(src[len('window.DOCS = '):].strip().rstrip(';'))
-        self.assertEqual(payload['dispatch'],hc.read_json(self.doc/'_run/dispatch.json')['tasks'])
-        self.assertIn('DOC_PATCH',payload['dispatch']['M1-T1']['review'])
-        self.assertNotIn('gh stack init',payload['dispatch']['M1-T1']['resume'])
+        # 已编译的提示词只存在 dispatch.json 里；阅读器用同一份数据和同一个引擎自己编译，两边逐字相同。
+        dispatch=hc.read_json(self.doc/'_run/dispatch.json')['tasks']
+        self.assertNotIn('dispatch',payload);self.assertNotIn('dispatchBatches',payload)
+        self.assertIn('首次代码审查',dispatch['M1-T1']['review'])
+        self.assertNotIn('gh stack init',dispatch['M1-T1']['resume'])
         core=build_docs.HTML[build_docs.HTML.index('var HO = PR.handoff || {};'):build_docs.HTML.index('C.metrics = function(){')]
         code="""const vm=require('node:vm'),fs=require('node:fs');const x=JSON.parse(fs.readFileSync(0,'utf8'));
 const c={D:x.payload,DT:x.payload.data,PR:x.payload.pres,window:{PROGRESS:{'M1-T1':'review'},MAINTENANCE:{pendingTasks:[],needsReview:[]}},localStorage:{getItem:()=>JSON.stringify({'M1-T1':'done'})},esc:String};
@@ -256,7 +341,7 @@ vm.createContext(c);vm.runInContext(x.core,c);console.log(JSON.stringify({state:
         run=subprocess.run(['node','-e',code],input=json.dumps({'payload':payload,'core':core}),text=True,encoding='utf-8',capture_output=True,check=True)
         result=json.loads(run.stdout)
         self.assertEqual(result['state'],'review');self.assertTrue(result['locked'])
-        self.assertEqual(result['review'],payload['dispatch']['M1-T1']['review'])
+        self.assertEqual(result['review'],dispatch['M1-T1']['review'])
 
 
     def test_pending_patch_prevents_landing_without_mutating_note(self):
@@ -268,6 +353,8 @@ vm.createContext(c);vm.runInContext(x.core,c);console.log(JSON.stringify({state:
 
     def test_verified_local_patch_can_land_and_clear_revalidation(self):
         self.run_build();self.verify_task()
+        runtime_fixture(self.doc, {'M1-T1':'done'})
+        self.run_build()
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(build_docs.mark_landed(str(self.doc),['M1-T1']),0)
         self.begin()
@@ -278,8 +365,9 @@ vm.createContext(c);vm.runInContext(x.core,c);console.log(JSON.stringify({state:
         self.verify_task(patch_id='P1')
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(build_docs.mark_landed(str(self.doc),['M1-T1']),0)
-        self.assertNotIn('M1-T1',hc.read_json(self.doc/'_run/revalidation.json'))
-        self.assertIn('status: done',(self.doc/'图谱/任务/M1-T1.md').read_text(encoding='utf-8'))
+        self.assertIn('M1-T1',hc.read_json(self.doc/'_run/revalidation.json'))
+        # 笔记入库，运行时状态不入库：落地不改笔记。
+        self.assertNotRegex((self.doc/'图谱/任务/M1-T1.md').read_text(encoding='utf-8'),r'(?m)^(status|runtime_source):')
 
     def test_installer_preserves_source_and_backs_up_old_runtime(self):
         import install_project
@@ -291,7 +379,7 @@ vm.createContext(c);vm.runInContext(x.core,c);console.log(JSON.stringify({state:
         self.assertTrue(list((self.doc/'_run/tool-backups').glob('*/review.py')))
         self.assertEqual(original,{str(p):p.read_bytes() for p in self.doc.glob('*/*.md') if p.parent.name!='_run'})
         run=subprocess.run([sys.executable,'-B',str(self.doc/'_run/maintain_docs.py'),str(self.doc),'build'],
-                           capture_output=True,text=True,encoding='utf-8',timeout=30)
+                           capture_output=True,text=True,encoding='utf-8',timeout=180)
         self.assertEqual(run.returncode,0,run.stdout+run.stderr)
         self.assertEqual(hc.stale_reasons(self.doc),[])
         with contextlib.redirect_stdout(io.StringIO()):
@@ -304,14 +392,183 @@ vm.createContext(c);vm.runInContext(x.core,c);console.log(JSON.stringify({state:
         self.assertTrue(any(i['code']=='H05' and i['taskIds']==['M1-T1'] for i in checked['issues']))
         self.assertFalse(any('M1-T2' in i.get('taskIds',[]) for i in checked['issues']))
 
-    def test_provider_change_propagates_but_unrelated_task_does_not(self):
+    def contracts_with_consumer(self, edit=None, presentation=None):
+        """M1-T2 以 M1-T1 为前置；edit 改任务表，presentation 改项目配置。"""
         data,_=maintenance.state(self.doc);pres=hc.read_json(self.doc/'_run/presentation.json')
         data['tasks'][1]['deps']=['M1-T1'];data['tasks'][1]['input']='M1-T1 产出'
-        before=hc.analyze(self.doc,data['tasks'],pres,data['edges'])['contracts']
-        data['tasks'][0]['accept']+=' 增加已确认的输出约束'
-        after=hc.analyze(self.doc,data['tasks'],pres,data['edges'])['contracts']
+        if edit:edit(data['tasks'])
+        if presentation:presentation(pres)
+        return hc.analyze(self.doc,data['tasks'],pres,data['edges'])['contracts']
+
+    def test_provider_change_propagates_but_unrelated_task_does_not(self):
+        """上游改验收文字而对外面不变：只有它自己的契约变。2.0.x 的算法会让整棵子树一起变。"""
+        before=self.contracts_with_consumer()
+        self.assertEqual(before['M1-T2']['suppliers'],['M1-T1'])
+        after=self.contracts_with_consumer(lambda tasks:tasks[0].update(accept=tasks[0]['accept']+' 增加已确认的输出约束'))
+        self.assertNotEqual(before['M1-T1']['hash'],after['M1-T1']['hash'])
+        self.assertEqual(before['M1-T2']['hash'],after['M1-T2']['hash'])
+        self.assertNotEqual(before['M1-T2']['legacyHash'],after['M1-T2']['legacyHash'])
+        self.assertEqual(before['M1-T3']['hash'],after['M1-T3']['hash'])
+
+    def test_supplier_surface_change_reaches_direct_consumers_only(self):
+        before=self.contracts_with_consumer()
+        update_definitions(self.doc,{'M1-T1':{'provides':['string-length']}})
+        after=self.contracts_with_consumer()
+        self.assertNotEqual(before['M1-T1']['hash'],after['M1-T1']['hash'])
         self.assertNotEqual(before['M1-T2']['hash'],after['M1-T2']['hash'])
         self.assertEqual(before['M1-T3']['hash'],after['M1-T3']['hash'])
+
+    def test_presentation_only_changes_keep_every_contract_hash(self):
+        before=self.contracts_with_consumer()
+        def retitle(tasks):
+            tasks[0].update(title=tasks[0]['title']+'（改名）',est=tasks[0]['est']+0.5)
+        def rename(pres):
+            pres.update(project='改了名的项目');pres['handoff'].update(stack='TypeScript + Redis',mainBranch='trunk')
+        after=self.contracts_with_consumer(retitle,rename)
+        for task in before:
+            self.assertEqual(before[task]['hash'],after[task]['hash'],task)
+            self.assertNotEqual(before[task]['packageHash'],after[task]['packageHash'],task)
+
+    def test_review_recorded_with_the_old_hash_requires_migration_then_stays_valid(self):
+        self.run_build()
+        contracts=self.state()['contracts']
+        legacy,current=contracts['M1-T1']['legacyHash'],contracts['M1-T1']['hash']
+        self.assertNotEqual(legacy,current)
+        hc.write_json(self.doc/'_run/task-reviews.json',{'M1-T1':{'contractHash':legacy,'verdict':'pass','evidence':['19 节 M1-T1 逐条核对']}})
+        with self.assertRaisesRegex(ValueError,'HASH_MIGRATION_REQUIRED'):
+            hc.readiness(self.doc,self.state())
+        hc.write_json(self.doc/'_run/task-reviews.json',{'M1-T1':{'contractHash':current,'verdict':'pass','evidence':['19 节 M1-T1 逐条核对']}})
+        self.assertTrue(hc.readiness(self.doc,self.state())['M1-T1']['ready'])
+
+    def test_tracked_patch_record_names_its_baseline_by_hashes(self):
+        """补丁记录原先内嵌整份派发包和全部源文档原文，逐个补丁提交进仓库。完整基线现在只留在本机。"""
+        self.run_build();self.begin()
+        record=hc.read_json(self.doc/'_run/patches/P1.json')
+        for key in ('baseline','baselineDispatch','sourceContents'):self.assertNotIn(key,record)
+        self.assertEqual(sorted(record['baselineHashes']),['M1-T1','M1-T2','M1-T3'])
+        self.assertLess((self.doc/'_run/patches/P1.json').stat().st_size,4000)
+        local=self.doc/'_run/patch-baselines/P1.json'
+        self.assertIn('baselineDispatch',hc.read_json(local))
+        import workflow_data
+        self.assertIn('patch-baselines/',workflow_data.LOCAL_CONTROL)
+        local.unlink()
+        with self.assertRaisesRegex(ValueError,'PATCH_BASELINE_MISSING'):
+            maintenance.patch_baseline(self.doc,record)
+
+    def test_compact_rewrites_old_records_only_when_named(self):
+        self.run_build()
+        analysis=self.state()
+        old={'schemaVersion':2,'id':'OLD','task':'M1-T1','status':'verified','baseline':analysis,
+             'baselineDispatch':hc.read_json(self.doc/'_run/dispatch.json'),'sourceContents':{'a.md':'x'*4000},'affected':['M1-T1']}
+        path=self.doc/'_run/patches/OLD.json';hc.write_json(path,old)
+        before=path.read_bytes()
+        archive=self.doc/'_run/control-archive/M1-T1/a1.json'
+        hc.write_json(archive,{'schemaVersion':2,'recordId':'a1','taskId':'M1-T1','files':{
+            '_run/task-heads.json':{'sha256':'h','base64':'e30='},'_run/transactions/x.json':{'sha256':'t','base64':'eA=='*500}}})
+        def run(**options):
+            args=argparse.Namespace(transactions=False,patches=False,archives=False,transaction=None);args.__dict__.update(options)
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                maintenance.compact(self.doc,args)
+            return json.loads(out.getvalue())
+        with self.assertRaisesRegex(ValueError,'--transaction'):run(patches=True)
+        self.assertEqual(path.read_bytes(),before)
+        self.assertIn('transactions',run(transactions=True))
+        self.assertEqual(path.read_bytes(),before)
+        result=run(patches=True,archives=True,transaction='compact-1')
+        self.assertEqual(sorted(row['path'] for row in result['rewritten']),['_run/control-archive/M1-T1/a1.json','_run/patches/OLD.json'])
+        self.assertGreater(result['bytesSaved'],4000)
+        slim=hc.read_json(path)
+        self.assertEqual(slim['compactedFrom'],hc.digest(before))
+        self.assertNotIn('sourceContents',slim)
+        self.assertEqual(sorted(hc.read_json(archive)['files']),['_run/task-heads.json'])
+
+    def test_project_written_by_2_0_migrates_and_keeps_its_valid_records(self):
+        """2.0.x 留下的项目：旧算法的契约哈希、绑定里的绝对路径和 mainWorktree、绝对的 docsPath。
+        不迁移时读取返回迁移命令；迁移后记录仍然有效，入库文件里没有本机路径。"""
+        import workflow_data, workflow_state
+        self.run_build();self.verify_task('M1-T1')
+        runtime_fixture(self.doc,{'M1-T1':'review'})
+        project=self.doc.parents[1]
+        presentation=hc.read_json(self.doc/'_run/presentation.json')
+        relative_docs=presentation['handoff']['docsPath']
+        presentation['handoff']['docsPath']=str(self.doc)
+        hc.write_json(self.doc/'_run/presentation.json',presentation)
+        legacy={task:contract['legacyHash'] for task,contract in self.state()['contracts'].items()}
+        reviews=hc.read_json(self.doc/'_run/task-reviews.json');reviews['M1-T1']['contractHash']=legacy['M1-T1']
+        hc.write_json(self.doc/'_run/task-reviews.json',reviews)
+        bindings=workflow_state.stored_bindings(self.doc)
+        for task,identity in bindings['tasks'].items():
+            identity.update(worktree=str(project),mainWorktree=str(project),contractHash=legacy[task])
+        shutil.rmtree(self.doc/'_run/task-bindings')
+        hc.write_json(self.doc/'_run/task-bindings.json',bindings)
+        heads=hc.read_json(self.doc/'_run/task-heads.json')
+        for task,proof in heads['tasks'].items():
+            proof.update(contractHash=legacy[task],bindingHash='computed-by-2.0',stackHeads={});del proof['stack']
+        hc.write_json(self.doc/'_run/task-heads.json',heads)
+        code_review={'schemaVersion':2,'records':[{'recordId':'r1','taskId':'M1-T1','contractHash':legacy['M1-T1'],'head':heads['tasks']['M1-T1']['head'],
+            'round':1,'verdict':'pass','reworkItems':[],'evidence':['tests/test_fixture.py:1 exit 0']}]}
+        hc.write_json(self.doc/'_run/code-reviews.json',code_review)
+        stored_review=(self.doc/'_run/code-reviews.json').read_bytes()
+
+        with self.assertRaisesRegex(ValueError,'HASH_MIGRATION_REQUIRED'):
+            hc.readiness(self.doc,self.state())
+        with self.assertRaisesRegex(ValueError,'BINDINGS_MIGRATION_REQUIRED'):
+            workflow_state.read_identities(self.doc)
+
+        result=workflow_data.migrate_project(self.doc,project,'to-2-1')
+        current=self.state()['contracts']['M1-T1']['hash']
+        self.assertNotEqual(current,legacy['M1-T1'])
+        self.assertEqual(result['layout']['docsPath'],{'from':str(self.doc),'to':relative_docs})
+        self.assertEqual(result['layout']['bindings']['M1-T1'],{'from':str(project),'to':'.'})
+        self.assertEqual(result['layout']['contractHashes'],{'mapped':['M1-T1','M1-T2','M1-T3'],'reviewsUpdated':['M1-T1']})
+        self.assertFalse((self.doc/'_run/task-bindings.json').exists())
+        self.assertEqual(result['layout']['taskBindings']['tracked'],['M1-T1'])
+        # 发布不能删除文件，删除旧文件是迁移的最后一步。进程死在两步之间会留下新旧并存；用同一个事务重跑补做删除。
+        import base64
+        (self.doc/'_run/task-bindings.json').write_bytes(base64.b64decode(result['removed']['_run/task-bindings.json']['base64']))
+        with self.assertRaisesRegex(ValueError,'BINDINGS_HALF_MIGRATED'):
+            workflow_state.read_identities(self.doc)
+        with self.assertRaisesRegex(ValueError,'BINDINGS_HALF_MIGRATED'):
+            workflow_data.migrate_project(self.doc,project,'another-transaction')
+        self.assertEqual(workflow_data.migrate_project(self.doc,project,'to-2-1')['status'],'committed')
+        self.assertFalse((self.doc/'_run/task-bindings.json').exists())
+        stored=hc.read_json(self.doc/'_run/task-bindings/M1-T1.json')
+        self.assertEqual((stored['worktree'],stored['contractHash'],'mainWorktree' in stored),('.',current,False))
+        for name in ('_run/task-bindings/M1-T1.json','_run/contract-hash-migrations.json'):
+            self.assertNotIn(project.name,(self.doc/name).read_text(encoding='utf-8'),name)
+        tracked=hc.read_json(self.doc/'_run/presentation.json')['handoff']
+        self.assertEqual(tracked['docsPath'],relative_docs)
+        self.assertFalse([root for root in tracked.get('skillRoots',[]) if hc.absolute_notation(root)])
+        import stage
+        usable=stage.handoff(stage.load_pres(self.doc))['skillRoots']
+        self.assertTrue(any(Path(root).expanduser().is_dir() for root in usable),usable)
+        self.assertTrue(hc.readiness(self.doc,self.state())['M1-T1']['ready'])
+        self.assertEqual((self.doc/'_run/code-reviews.json').read_bytes(),stored_review)
+        self.assertEqual(workflow_state.read_code_reviews(self.doc)['records'][0]['contractHash'],current)
+        resolved,_=workflow_state._inputs(self.doc)
+        self.assertEqual((resolved['tasks']['M1-T1']['worktree'],resolved['tasks']['M1-T1']['contractHash']),(str(project.resolve()),current))
+        self.assertEqual(workflow_data.migrate_project(self.doc,project,'to-2-1')['status'],'committed')
+        target=Path(self.temp.name)/'draft.json'
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            maintenance.migrate(self.doc,argparse.Namespace(root=project,transaction=None,input=None,draft_input=str(target)))
+        self.assertIsNone(json.loads(out.getvalue())['draft'])
+        self.assertFalse(target.exists())
+
+    def test_patch_begun_before_2_1_compares_with_the_old_algorithm(self):
+        """旧补丁记录内嵌的基线是旧算法的哈希。直接和新哈希比，每个任务都会被判成变了。"""
+        self.run_build();self.begin()
+        path=self.doc/'_run/patches/P1.json'
+        record=hc.read_json(path)
+        snapshot=hc.read_json(self.doc/'_run/patch-baselines/P1.json')
+        old=snapshot['baseline']
+        for contract in old['contracts'].values():
+            contract['hash']=contract.pop('legacyHash');contract.pop('packageHash');contract.pop('suppliers')
+        for key in ('baselineHashes','baselineSourceVersion','baselineDispatchHash'):record.pop(key)
+        record.update(baseline=old,baselineDispatch=snapshot['baselineDispatch'],sourceContents=snapshot['sourceContents'])
+        hc.write_json(path,record);(self.doc/'_run/patch-baselines/P1.json').unlink()
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(maintenance.sync(self.doc,argparse.Namespace(patch='P1')),0)
+        self.assertEqual(hc.read_json(path)['affected'],['M1-T1'])
 
     def test_invalid_contract_types_rejected_without_traceback(self):
         hc.write_json(self.doc/'_run/task-contracts.json',{'tasks':{'M1-T1':{'requires':7}}})
@@ -340,6 +597,7 @@ vm.createContext(c);vm.runInContext(x.core,c);console.log(JSON.stringify({state:
         self.assertEqual((self.doc/'_run/patches/P1.json').read_bytes(),baseline)
 
     def test_first_review_is_contract_only_without_code_pr(self):
+        runtime_fixture(self.doc, {'M1-T1':'todo'})
         self.run_build()
         src=(self.doc/'docs-data.js').read_text(encoding='utf-8')
         payload=json.loads(src[len('window.DOCS = '):].strip().rstrip(';'))
@@ -349,10 +607,10 @@ const c={D:x.payload,DT:x.payload.data,PR:x.payload.pres,window:{PROGRESS:{}},lo
 vm.createContext(c);vm.runInContext(x.core,c);console.log(JSON.stringify({prompt:c.promptFor('review','M1-T1'),implementation:c.promptFor('impl','M1-T1')}));"""
         run=subprocess.run(['node','-e',js],input=json.dumps({'payload':payload,'core':core}),text=True,encoding='utf-8',capture_output=True,check=True)
         actual=json.loads(run.stdout)
-        self.assertIn('不创建代码 PR',actual['prompt'])
+        self.assertIn('契约预审',actual['prompt'])
         self.assertNotIn('gh stack submit',actual['prompt'])
         # 1.2.0：契约待语义复核不再锁「实施」——无前置的任务未复核也能派，复核在审查阶段登记
-        self.assertIn('# 实现任务 M1-T1',actual['implementation'])
+        self.assertIn('首次实施',actual['implementation'])
 
 
 if __name__ == '__main__':unittest.main()

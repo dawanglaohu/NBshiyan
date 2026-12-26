@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "60790bce1183c027ada1847d7ff0fee5d0151d9f246ab6c9bd3a50242379114d",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:85 M6-T6 接通受角色限制的真实统计HTTP入口。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "图谱/任务/M6-T6.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+    "_run/task-bindings/M6-T6.json 的仓库、分支和 PR #573 已核对合并记录。原契约复核 841c996c3322 的证据保存在 review-history。"
+  ],
+  "recordId": "406b4c0d58ea25ed7e9f2595bad7230e9fc8b6a32394688aaeedefd286f9cfb8",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M6-T6",
+  "verdict": "pass"
+}

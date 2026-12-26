@@ -1,0 +1,13 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "a0c8b02013ceacf39a9369134ffbf0f1f965f5f499ecf2a4474dba670dfdf9e5",
+  "evidence": [
+    "跳过本地午夜的自然日仍能算出左闭右开边界（R5-T10248697）：核对共享源差异 01、05、15、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 a9cd2fb9a58f，任务行、输入输出、有效路径、边界行及注册点逐项一致。"
+  ],
+  "recordId": "3eb6143bdfe87aa101eba30441e2b8528ee77e8b0eb24b95bedba644dd3d25bd",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "R5-T10248697",
+  "verdict": "pass"
+}

@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "4dab3a532fbe8ab8cf69018273e592f060d0799b2b6318c1d92e8c8b6a2cf76f",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:67 M4-T15 移除Tawk接线并说明必要人工咨询。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "src/components/chat/ContactChatEntry.tsx:122 全站悬浮入口和联系页共用第一方聊天，拒绝分析仍可联系。 验收路径见 e2e/chat-consent-migration.spec.ts。",
+    "_run/task-bindings/M4-T15.json 的仓库、分支和 PR #460 已核对合并记录。原契约复核 d30d7c69268b 的证据保存在 review-history。"
+  ],
+  "recordId": "30779e4891b18ece09c77b6d47f6aa4895bf15a879214d9957e3f44189c42fe6",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M4-T15",
+  "verdict": "pass"
+}

@@ -106,13 +106,16 @@ test('hover and CTA focus leave the seven-second city timer running', async ({ p
   expect(dwell).toBeLessThan(12000);
 });
 
-test('both slides expose only the two business links', async ({page}) => {
+test('both slides expose only the chat action and product link', async ({page}) => {
   await openHome(page);
   const region = hero(page);
   for (const checkFilm of [false, true]) {
     if (checkFilm) await expectFilmPlaying(page);
-    await expect(region.locator('button,dialog,video[controls],input,[role="button"]')).toHaveCount(0);
-    await expect(region.getByRole('link')).toHaveCount(2);
+    await expect(region.locator('dialog,video[controls],input')).toHaveCount(0);
+    await expect(region.locator('button,[role="button"]')).toHaveCount(1);
+    await expect(region.getByRole('button', { name: 'Chat with us', exact: true })).toBeVisible();
+    await expect(region.getByRole('link')).toHaveCount(1);
+    await expect(region.getByRole('link', { name: 'Explore products in 3D', exact: true })).toBeVisible();
   }
 });
 
@@ -211,13 +214,15 @@ test('changing reduced motion while the film plays keeps the current slide', asy
   await expectFilmPlaying(page);
 });
 
-test('both overlay links navigate to the localized destinations', async ({page}) => {
-  for (const [label, target] of [['Get a quote', '/en/contact'], ['Explore products in 3D', '/en/products']]) {
-    await openHome(page);
-    await hero(page).getByRole('link', {name: label, exact:true}).click();
-    await expect(page).toHaveURL(new RegExp(target+'$'));
-    await expect(page.locator('main h1')).toBeVisible();
-  }
+test('hero opens chat in place and the product link navigates to the catalog', async ({page}) => {
+  await openHome(page);
+  await hero(page).getByRole('button', { name: 'Chat with us', exact: true }).click();
+  await expect(page).toHaveURL('/en');
+  await expect(page.getByTestId('chat-message')).toBeEditable();
+  await page.getByTestId('chat-close').click();
+  await hero(page).getByRole('link', { name: 'Explore products in 3D', exact: true }).click();
+  await expect(page).toHaveURL('/en/products');
+  await expect(page.locator('main h1')).toBeVisible();
 });
 
 for (const viewport of [{width:1920,height:1080}, {width:1440,height:900}, {width:390,height:844}]) {

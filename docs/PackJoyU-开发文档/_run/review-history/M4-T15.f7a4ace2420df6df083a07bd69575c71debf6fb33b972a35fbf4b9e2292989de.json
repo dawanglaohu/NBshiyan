@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "cbadb8b34e264b85d94597f4812e492a4c6ffc12a700d2048f5047abb5da4c1c",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:67 核对 M4-T15 移除Tawk接线并说明必要人工咨询 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "src/app/[locale]/layout.tsx:69 全站布局托管浮窗。仅浏览时不申请聊天凭据，拒绝分析仍可发送。联系页提供邮件报价。 验收路径见 e2e/chat-consent-migration.spec.ts。"
+  ],
+  "recordId": "f7a4ace2420df6df083a07bd69575c71debf6fb33b972a35fbf4b9e2292989de",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M4-T15",
+  "verdict": "pass"
+}

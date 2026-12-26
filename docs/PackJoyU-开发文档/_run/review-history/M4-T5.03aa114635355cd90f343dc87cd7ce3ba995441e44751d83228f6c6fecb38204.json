@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "9c5edc524f0d5e076368e0b97ea3be6291633040028f2a8762bfcd4d7f0f73b4",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:57 M4-T5 接通访客聊天打开与消息编辑器。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "src/app/[locale]/contact/page.tsx:31 联系页无需填写联系方式即可发送，聊天不可用时邮件报价表单自动展开。 验收路径见 e2e/contact-chat-switch.spec.ts。",
+    "_run/task-bindings/M4-T5.json 的仓库、分支和 PR #571 已核对合并记录。原契约复核 c57b8579804f 的证据保存在 review-history。"
+  ],
+  "recordId": "03aa114635355cd90f343dc87cd7ce3ba995441e44751d83228f6c6fecb38204",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M4-T5",
+  "verdict": "pass"
+}

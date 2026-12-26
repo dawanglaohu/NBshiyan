@@ -1,0 +1,35 @@
+{
+  "batch": 2,
+  "date": "2026-10-21",
+  "id": "batch-2-20261021",
+  "note": "共享 schema 要到 M3 才进 Auth.js；Button/Input/Dialog/Status 要到 M1-T4 才挂上页面。字标文本来源哈希按 LF 重读。",
+  "pr": "https://github.com/dawanglaohu/NBshiyan/pull/398",
+  "repairSchema": 1,
+  "repairTasks": [],
+  "required_checks": [
+    "tests"
+  ],
+  "round": 1,
+  "schemaVersion": 2,
+  "skip_reason": "",
+  "skip_source": "",
+  "sourceFrontmatter": {
+    "batch": "2",
+    "date": "2026-10-21",
+    "note": "共享 schema 要到 M3 才进 Auth.js；Button/Input/Dialog/Status 要到 M1-T4 才挂上页面。字标文本来源哈希按 LF 重读。",
+    "pr": "https://github.com/dawanglaohu/NBshiyan/pull/398",
+    "repair_schema": "1",
+    "tasks": "M1-T2, M1-T3, M1-T7",
+    "tests": "pass",
+    "verdict": "fixed"
+  },
+  "sourceHash": "111c9dd1440cf3de7024eaca4f7459f9e5e9b16e77dde13d63895c3a84132408",
+  "sourcePath": "_run/batches/batch-2-20261021.md",
+  "tasks": [
+    "M1-T2",
+    "M1-T3",
+    "M1-T7"
+  ],
+  "tests": "pass",
+  "verdict": "fixed"
+}

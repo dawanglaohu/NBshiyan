@@ -58,7 +58,9 @@ export default function MessageList({
           data-seq={receipt.seq}
           data-received-at={receipt.receivedAt}
         >
-          <span>{t('receivedAwaitingHandling')}</span>{' '}
+          {!messages.some((message) => message.sender === 'OPERATOR' && message.seq > receipt.seq) && (
+            <span>{t('receivedAwaitingHandling')} </span>
+          )}
           <span className="pj-chat-receipt-meta">
             #{receipt.seq} · {formatMessageTime(receipt.receivedAt, locale)}
           </span>

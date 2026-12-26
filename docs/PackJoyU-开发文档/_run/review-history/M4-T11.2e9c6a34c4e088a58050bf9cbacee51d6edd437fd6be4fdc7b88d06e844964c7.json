@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "b80994584fd521e6256d3547d292b49fb24c19451d2339cca428fe2ef8a2f8a8",
+  "evidence": [
+    "保存真实人工回复并关闭咨询（M4-T11）：核对共享源差异 01、04、05、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 388fd8b5f9a3，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 src/app/api/admin/chat/conversations/[id]/messages/route.ts:8。"
+  ],
+  "recordId": "2e9c6a34c4e088a58050bf9cbacee51d6edd437fd6be4fdc7b88d06e844964c7",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M4-T11",
+  "verdict": "pass"
+}

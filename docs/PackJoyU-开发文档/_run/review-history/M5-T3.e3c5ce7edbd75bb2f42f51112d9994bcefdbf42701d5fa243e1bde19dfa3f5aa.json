@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "eff056e03fe53add3fb16e871c59d96c56c17fffcfaef1d1bd4553966f2a5c8b",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:70 核对 M5-T3 以一致快照重算并原子替换日聚合 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "图谱/任务/M5-T3.md 核对共享章节 17 更新。浮窗入口和测试路径有变，本任务定义、依赖和有效文件范围未变。"
+  ],
+  "recordId": "e3c5ce7edbd75bb2f42f51112d9994bcefdbf42701d5fa243e1bde19dfa3f5aa",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M5-T3",
+  "verdict": "pass"
+}

@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "bb9c63d88fcf2f18587625274fc40f6899468a9dea90ed6326607ca6041f8fdd",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:20 核对 M2-T1 扩展产品卡视口与精简信息区 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "图谱/任务/M2-T1.md 核对共享章节 07、11、12、17 更新。浮窗入口和测试路径有变，本任务定义、依赖和有效文件范围未变。"
+  ],
+  "recordId": "57f34f63dedea1bd60a171bb8a825a71f70c6d56cd6c699a5310752caca0b7cf",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M2-T1",
+  "verdict": "pass"
+}

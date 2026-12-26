@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
 import { useQuote } from './QuoteProvider';
-import { FloatingChatEntry } from '@/components/chat/ContactChatEntry';
+import { ChatButton } from '@/components/chat/ContactChatEntry';
 
 // 询价清单和回到顶部按钮在手机上收成一个菜单。
 export default function FloatingActions() {
@@ -15,7 +15,7 @@ export default function FloatingActions() {
   // 收起规则只在 ≤767px 生效。桌面端没有折叠，expanded 初始为 false，不能据此把按钮标成 inert。
   const [narrow, setNarrow] = useState(false);
   const fabRef = useRef<HTMLDivElement>(null);
-  // #116 询价流程（/contact 里的 InquiryWizard）中手机端隐藏悬浮按钮组，避免挡住选项
+  // 联系页已有聊天入口，手机上隐藏附加按钮组，给聊天和邮件表单留出空间。
   const inQuote = usePathname() === '/contact';
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 767px)');
@@ -62,7 +62,6 @@ export default function FloatingActions() {
           {expanded ? '×' : '☰'}{!expanded && items.length > 0 && <span className="badge">{items.length}</span>}
         </button>
       </div>
-      <div hidden={open}><FloatingChatEntry /></div>
       {open && (
         <>
           <div className="drawer-mask" onClick={() => setOpen(false)} />
@@ -85,7 +84,10 @@ export default function FloatingActions() {
             )}
             <footer>
               {items.length > 0 ? (
-                <Link className="btn" style={{ width: '100%' }} href="/contact?from=quote" onClick={() => setOpen(false)}>{q('continue')}</Link>
+                <ChatButton className="btn" fromQuote fallback="/contact?from=quote" onOpen={() => {
+                  setExpanded(false);
+                  setOpen(false);
+                }}>{q('continue')}</ChatButton>
               ) : (
                 <Link className="btn ghost" style={{ width: '100%' }} href="/products" onClick={() => setOpen(false)}>{q('browse')}</Link>
               )}

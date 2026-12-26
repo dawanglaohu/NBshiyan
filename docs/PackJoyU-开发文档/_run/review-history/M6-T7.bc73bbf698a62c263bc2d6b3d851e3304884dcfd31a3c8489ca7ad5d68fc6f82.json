@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "3edc5649d02a46fae3bf3fb10dae4f286014071bc349d327889d2882de611540",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:86 核对 M6-T7 完成看板逐源状态与故障呈现 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "图谱/任务/M6-T7.md 核对共享章节 07、11、12、17 更新。浮窗入口和测试路径有变，本任务定义、依赖和有效文件范围未变。"
+  ],
+  "recordId": "bc73bbf698a62c263bc2d6b3d851e3304884dcfd31a3c8489ca7ad5d68fc6f82",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M6-T7",
+  "verdict": "pass"
+}

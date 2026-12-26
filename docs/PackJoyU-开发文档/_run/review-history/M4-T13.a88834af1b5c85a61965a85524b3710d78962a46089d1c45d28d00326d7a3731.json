@@ -1,0 +1,14 @@
+{
+  "compiler": "4bed6c0801341ee6f82251f5cabc5524f263402312f195cbf691d6b042909396",
+  "contractHash": "9216637babf0196384ba41cd09acf1624ed30c2d735fdb236c7ce5727051ba2b",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:65 M4-T13 在隔离授权策略下原子匿名化过期咨询。核对模块、依赖与边界编号，原供应和消费关系保持一致。",
+    "图谱/任务/M4-T13.md 对照补丁 inquiry-chat-20261226，引用的 01、17 节更新了咨询入口或验收说明。本任务的输入、产出、验收条款和有效路径未变。",
+    "_run/task-bindings/M4-T13.json 的仓库、分支和 PR #583 已核对合并记录。原契约复核 048e81037060 的证据保存在 review-history。"
+  ],
+  "recordId": "a88834af1b5c85a61965a85524b3710d78962a46089d1c45d28d00326d7a3731",
+  "reviewed": "2026-12-26T09:54:33.890720+00:00",
+  "scope": "task-contract",
+  "taskId": "M4-T13",
+  "verdict": "pass"
+}

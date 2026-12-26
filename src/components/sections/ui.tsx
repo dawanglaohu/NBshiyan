@@ -1,3 +1,4 @@
+import { ChatButton } from '@/components/chat/ContactChatEntry';
 import type { ReactNode } from 'react';
 import Image from 'next/image';
 import { Link } from '@/i18n/navigation';
@@ -67,6 +68,9 @@ export function CertBadge({ children }: { children: ReactNode }) {
 type BtnProps = { children: ReactNode; variant?: 'primary' | 'ghost'; href?: string; disabled?: boolean; loading?: boolean; onClick?: () => void };
 export function Button({ children, variant = 'primary', href, disabled, loading, onClick }: BtnProps) {
   const cls = `sx-btn sx-btn-${variant}`;
+  if (!disabled && (href === '/contact' || href?.startsWith('/contact?'))) {
+    return <ChatButton className={cls} fallback={href}>{children}</ChatButton>;
+  }
   if (href && !disabled) return <Link href={href} className={cls}>{children}</Link>;
   return (
     <button type="button" className={cls} aria-disabled={disabled || undefined} aria-busy={loading || undefined}

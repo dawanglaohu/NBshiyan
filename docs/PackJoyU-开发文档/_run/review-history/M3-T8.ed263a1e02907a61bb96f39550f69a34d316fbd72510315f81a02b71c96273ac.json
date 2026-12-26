@@ -1,0 +1,13 @@
+{
+  "compiler": "a45a2fd4019521f131b3bf4163c505492db9fceb89849d1095ecefbcfb2f452f",
+  "contractHash": "bbc1fe38afdc4a97acb83036f6f4fddcfa448c335c858a7d3c49164f0765f4ee",
+  "evidence": [
+    "04-执行/19-模块任务拆分.md:35 核对 M3-T8 显示本人设备并退出指定设备 的输入、产出、验收和边界。前置依赖及接口关系保持一致。",
+    "图谱/任务/M3-T8.md 核对共享章节 07、11、12、17 更新。浮窗入口和测试路径有变，本任务定义、依赖和有效文件范围未变。"
+  ],
+  "recordId": "ed263a1e02907a61bb96f39550f69a34d316fbd72510315f81a02b71c96273ac",
+  "reviewed": "2026-12-26T11:13:02.937314+00:00",
+  "scope": "task-contract",
+  "taskId": "M3-T8",
+  "verdict": "pass"
+}

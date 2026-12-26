@@ -1,1 +1,2877 @@
-{}
+{
+  "M1-T1": {
+    "contractHash": "b716db96fd4c42e9f0f3f09bc6c190f4784fafd662d86b6e19708abdccb459a8",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M1-T2": {
+    "contractHash": "aa9f13922e83fb8732fbb7c9a72f9e69656e70e9f018fba4318d2ea57e8b6a4c",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M1-T3": {
+    "contractHash": "e72beaf0c6aaced347f699198c7ada8913e9fa440ee284d78467f925531f1d1c",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M1-T4": {
+    "contractHash": "761195422c05dace84796cf036663aeb4af0e1be34393fc6ab8f5e757b6758be",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M1-T5": {
+    "contractHash": "93ad208324a1b3fdadfaf60231654fc304be92a42eaece169f3387634798ffe3",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M1-T6": {
+    "contractHash": "ad9e6055df9e2052aef8e3c76e315aa391e50f3675757ed3f4303cd1885ce5db",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M1-T7": {
+    "contractHash": "385f659cca59e2f409646cbe259f3f16095c646b2b529711d30a87fef56b0674",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M1-T8": {
+    "contractHash": "35d99013ebdb4db355cdae9b72a45c3e00c950a8b3afd09a424088c7b65f8644",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M1-T9": {
+    "contractHash": "b61bdb182b47d00f4f1e5acbec7d225be3f7349fede4ffe6f94e4e3115ec6d71",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M2-T1": {
+    "contractHash": "bb9c63d88fcf2f18587625274fc40f6899468a9dea90ed6326607ca6041f8fdd",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M2-T2": {
+    "contractHash": "41d6d088252c36bf69d3a7275bf98e1dfd761eb4906113fdf1a7b50747e2b452",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M2-T3": {
+    "contractHash": "a4ac3b2fa9eb7958296e8275bff75c17a34d55555ab3e89dbaac0772b520bd22",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M2-T4": {
+    "contractHash": "2f3e54ce2b50d3ca7440b4a605f29e4fd8670a2fba6e321b0ad49120e19d4288",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M2-T5": {
+    "contractHash": "b400097c7cce7b53e336e29180ad4ae3694306e92ec8a423062447c58ef9d23f",
+    "patches": [
+      {
+        "changedFields": [
+          "definition",
+          "effectivePaths",
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion",
+          "task"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "definition",
+          "effectivePaths",
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion",
+          "task"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion",
+          "task"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M2-T6": {
+    "contractHash": "a6998e723af74fc0ac71aaf74f306e390b0ba2bf891b29674cfe72cf919b4c2a",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M2-T7": {
+    "contractHash": "87bafee4ec2ac07f4bd6673a28a3f5c98906703e3a76fded6cc5c0cfc7c12e88",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M2-T8": {
+    "contractHash": "eefb83e87be6a5e2c20543d931067b38fd8056721a27be156b65c1311718ab32",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M3-T1": {
+    "contractHash": "a06b03eded1914a2981f3ea9e3d4ee9b0815d5bd66c641c36253d272962706cb",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M3-T10": {
+    "contractHash": "08d3a03fa4b62676a27881ed4d8c1b8aa2f6ef762d9861e9ae304db8a3900dbd",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M3-T11": {
+    "contractHash": "3cf6cfbd2348d51491bbef397a6ac8efbbb9397b0df2adc38e2906fe141a917e",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M3-T12": {
+    "contractHash": "7c32380e07d3ad61f3d804579d2846f73acf8cf568932f4bfe59845ee8a887ac",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M3-T13": {
+    "contractHash": "49cb24bb95cd51ac87b142199404076592ab027f915240d6a8bc96c705578fa6",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M3-T14": {
+    "contractHash": "294d253af9239348c2baa370619a94ddc1169b8093af1fb644d9276286dc6845",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M3-T15": {
+    "contractHash": "e068b4b628e2ce41d57bb9431119c7a482850b531e5b138b7a0e564aa2951222",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M3-T16": {
+    "contractHash": "0b3d2b9076293da62d51f4cd6bb631dc51f6ff441d62f70e47253f281b44a406",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M3-T17": {
+    "contractHash": "55e16fad4984bd19b2aded37a539610acb9f2d8d055d24dbba6ede918bd4c4f7",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M3-T18": {
+    "contractHash": "193099821f40fa872b133f0fe058cab392de8f3b2de0e45b589eadbac0045807",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M3-T19": {
+    "contractHash": "4a257ab4f1f7065703744775678cd4235037ee63a9f020ee989c0e09dbafbbe0",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M3-T2": {
+    "contractHash": "96195f881be4556af21fd764c4488d31f58523ec509281650ec0ac930aebdcc0",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M3-T20": {
+    "contractHash": "e24361277fcebfe3bfdba442c397a2ee1afd53b11f358fedfc9377bac6201e5d",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M3-T21": {
+    "contractHash": "df96d6570d8e6e1d77c531e54c3682619b91de2eff096ed12130852121521d86",
+    "patches": [
+      {
+        "changedFields": [
+          "definition",
+          "effectivePaths",
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion",
+          "task"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "definition",
+          "effectivePaths",
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion",
+          "task"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M3-T22": {
+    "contractHash": "fc7e61d3753005f90cb1dceed4c19b5321f23d9d53d0ab09bcd309f7bfa2b199",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M3-T23": {
+    "contractHash": "04936df7ba3f19171c9e50a204275d795be8fd05bc9cfdbeb3e3818978b15589",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M3-T24": {
+    "contractHash": "906935821d9d40fc5a30c113bd3a475b9305b5d38a5dc3d8e0c2fe16e7ee17b2",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M3-T25": {
+    "contractHash": "f5fe778699cbc7eea4baa1615473656414f6c09bb985a69809af7e9252a58623",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M3-T3": {
+    "contractHash": "02053c098afa704f98a0dc64154738515833cf27d7f0811c1b71c9363061a84c",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M3-T4": {
+    "contractHash": "482a72995fb84cbd83352233f171a5cdd8b25c757a8ecba913f72636386b97fb",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M3-T5": {
+    "contractHash": "e62a58ab4eeed07d02a2ecc468262cb5567a6155b79cef1d7eb2ac8363fd7d60",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M3-T6": {
+    "contractHash": "d09f713b51d02cde4ac5cad03bbe6e953ec77342439fd97b4d1d9a57062967f6",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M3-T7": {
+    "contractHash": "5dd34c26855e48603fb5e2edaf07b992f80c64584965ebe608e2ce5aa9f3bb7b",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M3-T8": {
+    "contractHash": "bbc1fe38afdc4a97acb83036f6f4fddcfa448c335c858a7d3c49164f0765f4ee",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M3-T9": {
+    "contractHash": "c47ccdee101ea5bbcb4827b5189881bda34d991a76ad315f11d336d8e30d0393",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M4-T1": {
+    "contractHash": "3d89e5aa60670fcd013fea07adb1a02d07aba2eda3df15f0b2400e14dadbcd87",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M4-T10": {
+    "contractHash": "9bca89a010c14d4c6dcb2379dc91421ab150626112d8600947b856e52e1b6f80",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M4-T11": {
+    "contractHash": "a147730cdda51bd65e288d0981c581fc9536018654fc562f365d22e9d9daa7c5",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M4-T12": {
+    "contractHash": "c6bf9d65a9da54d2e4c978d7fe1d8b5cd6860899bf520725ad3c1d611dcfed27",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M4-T13": {
+    "contractHash": "ea291455bbe9067087c108148f646b7e05f79ba7ac7f37d6d86e467f4d76ae3a",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M4-T14": {
+    "contractHash": "a3d12d2c878fe6e8d44492fde34e3f130dcf1032a50bba8df87f393fe88b01a6",
+    "patches": [
+      {
+        "changedFields": [
+          "definition",
+          "effectivePaths",
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion",
+          "task"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "definition",
+          "effectivePaths",
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion",
+          "task"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M4-T15": {
+    "contractHash": "cbadb8b34e264b85d94597f4812e492a4c6ffc12a700d2048f5047abb5da4c1c",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion",
+          "task"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion",
+          "task"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion",
+          "task"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M4-T2": {
+    "contractHash": "f6c917515ec30dd6310eba667b1079c3ff42bfa9a015399ea88dffe378b476ff",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M4-T3": {
+    "contractHash": "a1a87a99ead5a5df8fae4da0df243e72b672e7d0919db63ed47a329f42ff582d",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M4-T4": {
+    "contractHash": "a97e67981ba253d5f1f7ac0ae8976dbd2878202be5518e2a0b312b0187058a2a",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M4-T5": {
+    "contractHash": "cbb881a7cda97a579ed4701656461c8b326721a2abebb18628187ab3ba7f9b28",
+    "patches": [
+      {
+        "changedFields": [
+          "definition",
+          "effectivePaths",
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion",
+          "task"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "definition",
+          "effectivePaths",
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion",
+          "task"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "definition",
+          "effectivePaths",
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion",
+          "task"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M4-T6": {
+    "contractHash": "7fcf2d1fa1a55bd441a6646c4c0cf0e5b91107b3752462b73b707057f6c7683d",
+    "patches": [
+      {
+        "changedFields": [
+          "definition",
+          "effectivePaths",
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion",
+          "task"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "definition",
+          "effectivePaths",
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion",
+          "task"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M4-T7": {
+    "contractHash": "7f33cfb54c47eca2e18704faad96dbcef4b6df4656c0de5cb2023fc72b3b5595",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M4-T8": {
+    "contractHash": "8663cc84751d83daf0d1040ef28f89335ef25c287c3529729a2e20c621000ba1",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M4-T9": {
+    "contractHash": "08ed16947178a24bed4cd7a52b76cc026feec27613df86eb0bb77bf48f137c70",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M5-T1": {
+    "contractHash": "a47c723259bf81f3cc1b3a7a0400c6c00842125968d5d74155c02fcb7c7de2cd",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M5-T10": {
+    "contractHash": "0b923ebca04136869072132486fdcafbc6ebf10da948c9b7932d910b84707faf",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M5-T11": {
+    "contractHash": "cabf761d529e624e9450fd895c1d43c7309474d0696b8ac977c1b09de6c890b0",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M5-T12": {
+    "contractHash": "d7a9ef4225b26bf9c4dce085b16b16162480fa307523ee3cf8e21a5adf5cbf9e",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M5-T2": {
+    "contractHash": "410b7100b9b8d3c8251b59493d1592fffbceb2a5584446ebedbc720736c8e12d",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M5-T3": {
+    "contractHash": "eff056e03fe53add3fb16e871c59d96c56c17fffcfaef1d1bd4553966f2a5c8b",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M5-T4": {
+    "contractHash": "406a2e91adc3cbe01bf545c94bfaa615819dc60b9b5054cc74a973daa8100755",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M5-T5": {
+    "contractHash": "f2ff460f9b50134d0d02607bdad2c3e3886ecb8798671c7df85fd43297260ec5",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M5-T6": {
+    "contractHash": "2a6ce67f7c2c2daa176f60d41df58d1b8d72fc2afd66e2f5800166ad95312f86",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M5-T7": {
+    "contractHash": "0f36f0a4e281b8f6a225ba2b42ce43cc7f0a277e9f79266cd6e8437290b5bf42",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M5-T8": {
+    "contractHash": "05c9948f5a239c805370af77030505bb9c40042adffff3ed1e85d59d0e8a522e",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M5-T9": {
+    "contractHash": "9089d52101bc973668dc1552527e2a814cb86eed195c48a4a75e21e3e31898a0",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M6-T1": {
+    "contractHash": "771b57cff31e2e526ccfb3bf3eeb0e67d28019b4bffeb0f063a1dbe17c91b5bc",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M6-T2": {
+    "contractHash": "7f2eb04a9ca780ee16d182cd1965372c28b2259626367c6a12d463ffed5104a7",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M6-T3": {
+    "contractHash": "f19f83cf9ee51aee125ef156890a43cebe088a6f0e1c66bb225c3b71dadecf45",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M6-T4": {
+    "contractHash": "2c31cd1afe61cd3f2a5a26ed91fcc608265ca5b1947efca2ba5ceae9e4b5e5aa",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M6-T5": {
+    "contractHash": "e25f97954a7dddef2c5169fe19b324f1a60a397ff30c6baf044eb10a23ffd63e",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M6-T6": {
+    "contractHash": "6ac18b82ff3d3a692e5bf4a60b02f484c6b34da85e29b353602f14ea4f2d9eec",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M6-T7": {
+    "contractHash": "3edc5649d02a46fae3bf3fb10dae4f286014071bc349d327889d2882de611540",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M7-T1": {
+    "contractHash": "7f5468a14728afbe98009f1a6797b009ae21c01c1f61ef0a63e69d095b4451d1",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M7-T10": {
+    "contractHash": "0cb21332932bf6fd63676ce617cedccf40e3c6650240662fd9a31c84bd22cf6b",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M7-T2": {
+    "contractHash": "37df59404ab9698fa9bcd50f1185c09ecdef95231d772d32e21424400ed97ab9",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M7-T3": {
+    "contractHash": "3faadc159197436040ac60334e64871295bac9c75463d715c64b2c5eca0d06cb",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M7-T4": {
+    "contractHash": "b6e10235000f157e22f6a2e6cbea1b4b9ac753b4723512b3268359790d9e6935",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M7-T5": {
+    "contractHash": "473fb72c46660624453659d2319c10573e20d0282944bed713dccea72ae1a4eb",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M7-T6": {
+    "contractHash": "9e3fcce8f8530ed122c7c5f78200e669b2107867bacef13cf34fca61edd380b8",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:02-设计/07-前端架构.md#route,02-设计/07-前端架构.md#state,02-设计/11-UI.md#响应断点与目标设备,02-设计/11-UI.md#间距与容器契约,02-设计/11-UI.md#页面清单,02-设计/12-UX.md#UX,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M7-T7": {
+    "contractHash": "074f338d15de023db6e472208a15933d53f9dd27c46f6e25dfac6b72bf28dcad",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M7-T8": {
+    "contractHash": "9ba0c8ef8956ea631089bb371d4b5d4ae862f74fb1dd0110b51acb66c7adc7b9",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  },
+  "M7-T9": {
+    "contractHash": "3050fba7ed04928b2aae36540e04c5bd9f4b2bffc4c9d9fb508a9b91233ae240",
+    "patches": [
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "082457c1559c11fa4acdf957f17194255865996e356dbfc097fc54a3d3f23194"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:00-概览/01-概述与目标.md#概述与目标,03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "inquiry-chat-20261226",
+        "sourceVersion": "5f783001edbca0dbbfca72ecef912a4ed349a2621ce63f1645206c3362c91c06"
+      },
+      {
+        "changedFields": [
+          "sectionRefs",
+          "sections:03-质量/17-测试策略.md#测试策略",
+          "sourceVersion"
+        ],
+        "patch": "chat-popup-20261226",
+        "sourceVersion": "401235a6212a11f02fb58a48085e24b420ade3588d8a2b198a5d2906bac56ebf"
+      }
+    ],
+    "previousStatus": "done"
+  }
+}

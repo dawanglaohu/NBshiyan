@@ -1,0 +1,14 @@
+{
+  "compiler": "419c163bd28527e4f408fd50d61d29b1fed5b09fd830d12f7ea0407887f2da68",
+  "contractHash": "5779f05eb9bb7353eb0a69f584b8bf935c80caff229a49d92864c9db5802d94f",
+  "evidence": [
+    "接通运营收件箱和只读会话页（M4-T6）：核对共享源差异 01、04、05、07、11、12、17 节，修改范围为首页素材、画幅、播放与前台验收。",
+    "对照原已验收契约 8478c3e65e93，任务行、输入输出、有效路径、边界行及注册点逐项一致。",
+    "对应实现或验收位置 src/lib/server/admin/layout-gate.ts:22。"
+  ],
+  "recordId": "b714fe2bc7731342198921f11c84c7f846a7914652ccd7da4588cb42d6dc6842",
+  "reviewed": "2026-12-08T07:42:34.801521+00:00",
+  "scope": "task-contract",
+  "taskId": "M4-T6",
+  "verdict": "pass"
+}
