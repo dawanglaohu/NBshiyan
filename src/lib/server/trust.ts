@@ -2,9 +2,13 @@ const FREE_MAIL = ['gmail.com','yahoo.com','hotmail.com','outlook.com','mail.ru'
 const SPAM_HINTS = [/seo service/i, /backlink/i, /crypto/i, /bitcoin/i, /loan/i, /casino/i];
 // 任何链接：http(s)://、www.、或裸域名（example.com/x）
 const LINK = /(https?:\/\/|\bwww\.|\b[a-z0-9-]+(\.[a-z0-9-]+)*\.(com|net|org|info|biz|ru|cn|xyz|top|io|co|me|site|online|link|ly|de|uk|us|shop|app|cc|tk|ml|ga|gq|cf|pw|ws|tv|club|store|live|click|icu|vip|fun|space|website|tech|su|pro|biz|eu|in|to|gg|xxx|zip|mov)\b)/i;
+// 带 userinfo(@) 的钓鱼/欺骗链接（如 https://packjoyu.com@evil.com/phish、http://user:pass@evil.com/x、//user@evil.com）
+const URL_WITH_USERINFO_RE = /(?:https?:\/\/|\/\/)[^\s/?#"'<>()[\]]*@[^\s"'<>()[\]]*/i;
+const URL_WITH_USERINFO_GLOBAL = /(?:https?:\/\/|\/\/)[^\s/?#"'<>()[\]]*@[^\s"'<>()[\]]*/gi;
 // 正常单条 HTTPS 参考链接（如公司官网、Google Drive / Yandex Disk 图纸链接），不允许 userinfo(@) 或异常控制字符
 const SAFE_HTTPS_URL = /\bhttps:\/\/[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+(?::\d{1,5})?(?:\/[^\s<>()[\]"']*)?/gi;
-const EMAIL_IN_TEXT = /[^\s@]+@[^\s@]+\.[a-z]{2,}/gi;
+// 只匹配独立的纯邮箱 token，严禁吞并包含协议、冒号或路径斜杠的 URL（防止 userinfo 链接被当邮箱剥离绕过）
+const EMAIL_IN_TEXT = /(?<![:/\\?\w.-])[a-z0-9._%+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}(?![:/\\?\w-])/gi;
 export const REVIEW_THRESHOLD = 40;
 
 export type InquiryTrustInput = {
@@ -28,17 +32,31 @@ function stripEmails(text: string): string {
   return text.replace(EMAIL_IN_TEXT, ' ');
 }
 
+function isSafeHttpsUrl(raw: string): boolean {
+  if (raw.includes('@')) return false;
+  try {
+    const parsed = new URL(raw);
+    return parsed.protocol === 'https:' && !parsed.username && !parsed.password;
+  } catch {
+    return false;
+  }
+}
+
 function analyzeMessageLinks(message: string | undefined): {
   httpsCount: number;
   hasOtherLink: boolean;
 } {
   if (!message) return { httpsCount: 0, hasOtherLink: false };
-  const withoutEmails = stripEmails(message);
+  let hasUnsafeUrl = false;
+  const withoutUserinfoUrls = message.replace(URL_WITH_USERINFO_GLOBAL, () => {
+    hasUnsafeUrl = true;
+    return ' ';
+  });
+  const withoutEmails = stripEmails(withoutUserinfoUrls);
   let httpsCount = 0;
-  let hasUnsafeHttps = false;
   const remaining = withoutEmails.replace(SAFE_HTTPS_URL, (match) => {
-    if (match.includes('@')) {
-      hasUnsafeHttps = true;
+    if (!isSafeHttpsUrl(match)) {
+      hasUnsafeUrl = true;
       return match;
     }
     httpsCount += 1;
@@ -46,7 +64,7 @@ function analyzeMessageLinks(message: string | undefined): {
   });
   return {
     httpsCount,
-    hasOtherLink: hasUnsafeHttps || LINK.test(remaining),
+    hasOtherLink: hasUnsafeUrl || LINK.test(remaining),
   };
 }
 
@@ -73,8 +91,8 @@ export function scoreInquiry(i: InquiryTrustInput): InquiryTrustResult {
   if ((i.message ?? '').length > 40) { score += 5; reasons.push('detailed_message'); }
   score = Math.max(0, Math.min(100, score));
 
-  const contactText = stripEmails([i.name, i.company, i.phone].filter(Boolean).join(' '));
-  const contactHasLink = LINK.test(contactText);
+  const rawContactText = [i.name, i.company, i.phone].filter(Boolean).join(' ');
+  const contactHasLink = URL_WITH_USERINFO_RE.test(rawContactText) || LINK.test(stripEmails(rawContactText));
   const { httpsCount, hasOtherLink } = analyzeMessageLinks(i.message);
   const hasAnyLink = contactHasLink || httpsCount > 0 || hasOtherLink;
 
