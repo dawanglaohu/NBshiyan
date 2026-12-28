@@ -304,13 +304,13 @@ test('trust.ts：免费邮箱+VPN跨区 IP 或正文 1 个正常 HTTPS 链接保
   assert.ok(singleLinkBuyer.score < REVIEW_THRESHOLD);
   assert.equal(singleLinkBuyer.allowAutoReceipt, true);
 
-  // 场景 C：正文里写了自己的邮箱地址不被误判为链接
+  // 场景 C：正文里写了自己的邮箱地址（含句尾标点）不被误判为链接
   const withEmail = scoreInquiry({
     email: 'buyer@brand.de',
     company: 'Brand GmbH',
     region: 'DE',
     ipCountry: 'DE',
-    message: 'Please CC procurement@brand.de when replying.',
+    message: 'Please CC procurement@brand.de or sales.team+rfq@sub.brand.co.uk.',
   });
   assert.equal(withEmail.reasons.includes('has_link'), false);
   assert.equal(withEmail.allowAutoReceipt, true);
@@ -362,6 +362,44 @@ test('trust.ts：多链接、非 HTTPS 链接、联系字段含链接、垃圾�
   assert.ok(spam.reasons.includes('spam_hints'));
   assert.equal(spam.allowAutoReceipt, false);
   assert.equal(shouldSendAutoReceipt(['spam_hints']), false);
+
+  // 安全回归：带 userinfo(@) 的钓鱼链接绝不能被 stripEmails 当成普通邮箱剥离绕过
+  const httpsUserinfo = scoreInquiry({
+    email: 'buyer@brand.com',
+    company: 'Brand GmbH',
+    region: 'DE',
+    ipCountry: 'DE',
+    message: 'See https://packjoyu.com@evil.com/phish',
+  });
+  assert.ok(httpsUserinfo.reasons.includes('has_link'));
+  assert.ok(httpsUserinfo.reasons.includes('non_https_link'));
+  assert.ok(httpsUserinfo.score < REVIEW_THRESHOLD);
+  assert.equal(httpsUserinfo.allowAutoReceipt, false);
+
+  const httpUserinfo = scoreInquiry({
+    email: 'buyer@brand.com',
+    company: 'Brand GmbH',
+    region: 'DE',
+    ipCountry: 'DE',
+    message: 'See http://user:pass@evil.com/phish',
+  });
+  assert.ok(httpUserinfo.reasons.includes('has_link'));
+  assert.ok(httpUserinfo.reasons.includes('non_https_link'));
+  assert.ok(httpUserinfo.score < REVIEW_THRESHOLD);
+  assert.equal(httpUserinfo.allowAutoReceipt, false);
+
+  const contactUserinfo = scoreInquiry({
+    email: 'buyer@brand.com',
+    company: 'Brand GmbH',
+    name: 'https://user@evil.com/x',
+    region: 'DE',
+    ipCountry: 'DE',
+    message: 'Hello',
+  });
+  assert.ok(contactUserinfo.reasons.includes('has_link'));
+  assert.ok(contactUserinfo.reasons.includes('contact_link'));
+  assert.ok(contactUserinfo.score < REVIEW_THRESHOLD);
+  assert.equal(contactUserinfo.allowAutoReceipt, false);
 });
 
 // ---------------------------------------------------------------------------
