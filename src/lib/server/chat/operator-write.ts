@@ -4,25 +4,17 @@ import { stableNotificationMessageId } from '../../chat/rules';
 import { decideAdminAccess, type BoundAccess } from '../admin/device-session';
 import { ADMIN_SESSION_POLICY } from '../config';
 import { AppError } from '../http/errors';
-import { parseMailbox } from '../mail/config';
 import { createInboxRepo } from './inbox-repo';
 import { assertConversationOpen, createChatWriteTransaction, createMessageAppender } from './message-service';
-import { CHAT_NOTIFICATION_COOLDOWN_MS } from './notification-policy';
+import { CHAT_NOTIFICATION_COOLDOWN_MS, validVisitorNotificationEmail } from './notification-policy';
 import { CHAT_OPERATOR_ROLES } from './operator-read';
 import { createChatRepo, type ChatTx, type ChatWriteDb, type OperatorConversationForWrite } from './repo';
 
+export { validVisitorNotificationEmail };
+
 type OperatorAccess = Pick<Extract<BoundAccess, { ok: true }>, 'user' | 'device'>;
 
-const DELETED_EMAIL = /@invalid\.invalid$/i;
 const VISITOR_NOTIFY_ENQUEUE_TIMEOUT_MS = 1_500;
-
-export function validVisitorNotificationEmail(email: string | null | undefined): string | null {
-  const trimmed = email?.trim();
-  if (!trimmed || trimmed === '[deleted]' || DELETED_EMAIL.test(trimmed)) return null;
-  const box = parseMailbox(trimmed);
-  if (!box || box.name || DELETED_EMAIL.test(box.address)) return null;
-  return box.address;
-}
 
 export type VisitorReplyNotifyInput = {
   conversationId: string;

@@ -9,6 +9,13 @@ import {
   resolveDesignProduct,
   resolveProductKey,
 } from '../src/lib/shared-design/resolve';
+import {
+  INQUIRY_DESIGN_ID_RE,
+  buildInquiryItems,
+  parseInquiryEntryParams,
+} from '../src/lib/inquiry/design';
+import { DESIGN_ID_RE } from '../src/lib/server/designs';
+import { categoryProducts } from '../src/data/categories';
 import type { PublishedModel } from '../src/lib/server/published-models';
 import { lintText } from '../scripts/lint-ru-yo.mjs';
 
@@ -137,4 +144,103 @@ test('分享着陆页源码安全契约：noindex/nofollow、不改 three 原文
   assert.match(rootPage, /lookupDesignForPage/);
   assert.match(rootPage, /redirect\(`\/\$\{r\.design\.locale\}\/s\/\$\{r\.design\.id\}`\)/);
   assert.match(rootPage, /notFound\(\)/);
+});
+
+test('InquiryWizard 透传 design 参数：校验规则与服务端 DESIGN_ID_RE 一致，仅绑到匹配产品', () => {
+  assert.equal(INQUIRY_DESIGN_ID_RE.source, DESIGN_ID_RE.source);
+  const known = new Set(categoryProducts.map((p) => p.slug));
+  const isKnown = (slug: string) => known.has(slug);
+
+  // 1) 从 /s/[id] 跳转生成的标准链接：/contact?product=wine-boxes&design=<id>
+  const href = buildDesignInquiryHref({ id: 'abcDEF1234567890', productSlug: 'wine-boxes', category: 'wine-boxes' });
+  const query = href.slice(href.indexOf('?'));
+  const entry = parseInquiryEntryParams(query, isKnown);
+  assert.deepEqual(entry, {
+    fromQuote: false,
+    hasProductParam: true,
+    entryProduct: 'wine-boxes',
+    designId: 'abcDEF1234567890',
+    fallbackProductSlug: null,
+  });
+
+  // 仅选原产品 → 附带 designId
+  assert.deepEqual(
+    buildInquiryItems({
+      selected: ['wine-boxes'],
+      entryProduct: entry.entryProduct,
+      designId: entry.designId,
+      quantity: 1000,
+      config: { material: 'kraft' },
+    }),
+    [{ productSlug: 'wine-boxes', quantity: 1000, config: { material: 'kraft' }, designId: 'abcDEF1234567890' }],
+  );
+
+  // 加选第二个产品 → 只挂在匹配产品 wine-boxes 上
+  assert.deepEqual(
+    buildInquiryItems({
+      selected: ['wine-boxes', 'gift-boxes'],
+      entryProduct: entry.entryProduct,
+      designId: entry.designId,
+    }),
+    [
+      { productSlug: 'wine-boxes', designId: 'abcDEF1234567890' },
+      { productSlug: 'gift-boxes' },
+    ],
+  );
+
+  // 用户主动取消原产品、改选无关产品 → 不把 designId 误挂到 gift-boxes
+  assert.deepEqual(
+    buildInquiryItems({
+      selected: ['gift-boxes'],
+      entryProduct: entry.entryProduct,
+      designId: entry.designId,
+    }),
+    [{ productSlug: 'gift-boxes' }],
+  );
+
+  // 2) 已退役/非展示静态品类（如 eco-paper-cups）仍可安全兜底提交 designId
+  const retired = parseInquiryEntryParams('?product=eco-paper-cups&design=abcDEF1234', isKnown);
+  assert.equal(retired.entryProduct, null);
+  assert.equal(retired.designId, 'abcDEF1234');
+  assert.equal(retired.fallbackProductSlug, 'eco-paper-cups');
+  assert.deepEqual(
+    buildInquiryItems({
+      selected: [],
+      entryProduct: retired.entryProduct,
+      designId: retired.designId,
+      fallbackProductSlug: retired.fallbackProductSlug,
+    }),
+    [{ productSlug: 'eco-paper-cups', designId: 'abcDEF1234' }],
+  );
+
+  // 3) 无 product 仅 ?design=<id> 时，用户勾选产品可正确绑定
+  const designOnly = parseInquiryEntryParams('?design=abcDEF1234567890', isKnown);
+  assert.equal(designOnly.entryProduct, null);
+  assert.equal(designOnly.designId, 'abcDEF1234567890');
+  assert.deepEqual(
+    buildInquiryItems({
+      selected: ['corrugated-boxes'],
+      entryProduct: designOnly.entryProduct,
+      designId: designOnly.designId,
+    }),
+    [{ productSlug: 'corrugated-boxes', designId: 'abcDEF1234567890' }],
+  );
+
+  // 4) 非法 design 参数与 from=quote 均静默忽略，绝不引发 400
+  for (const bad of ['short', 'bad!char1234', 'tooLongDesignId123456']) {
+    const parsed = parseInquiryEntryParams(`?product=wine-boxes&design=${encodeURIComponent(bad)}`, isKnown);
+    assert.equal(parsed.designId, null);
+    assert.deepEqual(
+      buildInquiryItems({ selected: ['wine-boxes'], entryProduct: parsed.entryProduct, designId: parsed.designId }),
+      [{ productSlug: 'wine-boxes' }],
+    );
+  }
+  const quoteEntry = parseInquiryEntryParams('?from=quote&product=wine-boxes&design=abcDEF1234567890', isKnown);
+  assert.equal(quoteEntry.fromQuote, true);
+  assert.equal(quoteEntry.designId, null);
+
+  // 5) 源码接线契约检查
+  const wizardSrc = readFileSync('src/components/inquiry/InquiryWizard.tsx', 'utf8');
+  assert.match(wizardSrc, /parseInquiryEntryParams/);
+  assert.match(wizardSrc, /buildInquiryItems/);
 });

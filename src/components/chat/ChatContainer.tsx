@@ -53,7 +53,7 @@ import { INQUIRY_EMAIL_EVENT } from '@/lib/inquiry/events';
 import { readPublicContactChannels } from '@/components/inquiry/contact-channels';
 import Composer from './Composer';
 import MessageList, { type ChatReceiptBanner } from './MessageList';
-import { isChatOfflineNow } from './chat-storage';
+import { isChatOfflineNow, shouldSyncResumeConversation } from './chat-storage';
 
 export type PersistedChatThreadState = {
   conversation: ChatConversationDTO;
@@ -214,6 +214,7 @@ export default function ChatContainer({
   const visibleRef = useRef(visible);
   visibleRef.current = visible;
   const ignoredResumeId = useRef<string | null>(null);
+  const inFlightResumeIdRef = useRef<string | null>(null);
   const resumeIdRef = useRef(resumeConversationId);
   resumeIdRef.current = resumeConversationId;
   const localeRef = useRef<ClientLocale>(locale);
@@ -456,27 +457,34 @@ export default function ChatContainer({
   scheduleVisibleReadRef.current = scheduleVisibleReadSync;
 
   const applyUpdatesSnapshot = useCallback(
-    (targetConversationId: string, snapshot: ChatUpdatesSnapshot) => {
-      const prevMaxSeq = threadRef.current.messages.reduce((max, item) => Math.max(max, item.seq), 0);
+    (targetConversationId: string, snapshot: ChatUpdatesSnapshot, options?: { replace?: boolean }) => {
+      const replace = options?.replace === true;
+      const prevMaxSeq = replace ? 0 : threadRef.current.messages.reduce((max, item) => Math.max(max, item.seq), 0);
       const container = bodyScrollRef.current;
-      const wasScrolledUp = container ? !isContainerNearBottom(container) : scrolledUpRef.current;
+      const wasScrolledUp = replace ? false : (container ? !isContainerNearBottom(container) : scrolledUpRef.current);
       scrolledUpRef.current = wasScrolledUp;
 
-      const nextConfirmedRead = Math.max(confirmedReadSeqRef.current, snapshot.read.lastReadSeq);
+      const nextConfirmedRead = replace
+        ? snapshot.read.lastReadSeq
+        : Math.max(confirmedReadSeqRef.current, snapshot.read.lastReadSeq);
       confirmedReadSeqRef.current = nextConfirmedRead;
       if (
-        pendingReadTargetRef.current?.conversationId === targetConversationId &&
-        nextConfirmedRead >= pendingReadTargetRef.current.seq
+        replace ||
+        (pendingReadTargetRef.current?.conversationId === targetConversationId &&
+          nextConfirmedRead >= pendingReadTargetRef.current.seq)
       ) {
         pendingReadTargetRef.current = null;
       }
 
       const nextSnapshot = commitThread((prev) => {
-        if (prev.conversation && prev.conversation.id !== targetConversationId) return prev;
-        const nextConversation = mergeConversationSnapshot(prev.conversation, snapshot.conversation);
-        const nextMessages = mergeChatMessages(prev.messages, snapshot.messages);
-        const nextAuthors = mergeChatAuthors(prev.authors, snapshot.authors);
-        const nextMap = new Map(prev.receivedAtByMessageId);
+        if (!replace && prev.conversation && prev.conversation.id !== targetConversationId) return prev;
+        const baseConversation = replace ? null : prev.conversation;
+        const baseMessages = replace ? [] : prev.messages;
+        const baseAuthors = replace ? [] : prev.authors;
+        const nextConversation = mergeConversationSnapshot(baseConversation, snapshot.conversation);
+        const nextMessages = mergeChatMessages(baseMessages, snapshot.messages);
+        const nextAuthors = mergeChatAuthors(baseAuthors, snapshot.authors);
+        const nextMap = replace ? new Map<string, string>() : new Map(prev.receivedAtByMessageId);
         for (const msg of snapshot.messages) {
           if (!nextMap.has(msg.id)) {
             nextMap.set(msg.id, msg.createdAt);
@@ -484,21 +492,21 @@ export default function ChatContainer({
         }
         const nextTerminal: ChatTerminalReason | null = isConversationTerminalStatus(nextConversation)
           ? (nextConversation.anonymizedAt !== null ? 'anonymized' : 'closed')
-          : prev.terminalReason;
+          : (replace ? null : prev.terminalReason);
         return {
           conversation: nextConversation,
           messages: nextMessages,
           authors: nextAuthors,
           lastSeq: contiguousMessageSeq(nextMessages),
-          lastReadSeq: Math.max(prev.lastReadSeq, nextConfirmedRead),
-          receipt: prev.receipt,
+          lastReadSeq: replace ? nextConfirmedRead : Math.max(prev.lastReadSeq, nextConfirmedRead),
+          receipt: replace ? null : prev.receipt,
           receivedAtByMessageId: nextMap,
           terminalReason: nextTerminal,
         };
       });
 
       const nextMaxSeq = nextSnapshot.messages.reduce((max, item) => Math.max(max, item.seq), 0);
-      if (nextMaxSeq > prevMaxSeq) {
+      if (replace || nextMaxSeq > prevMaxSeq) {
         if (wasScrolledUp) {
           setHasNewMessages(true);
         } else {
@@ -521,7 +529,28 @@ export default function ChatContainer({
       sessionAbortRef.current?.abort();
       const controller = new AbortController();
       sessionAbortRef.current = controller;
+
+      const currentConversationId = threadRef.current.conversation?.id ?? null;
+      const candidateResumeId = resumeIdRef.current;
+      const resumeId =
+        options?.resetTerminal ||
+        !candidateResumeId ||
+        candidateResumeId === ignoredResumeId.current ||
+        candidateResumeId === currentConversationId
+          ? null
+          : candidateResumeId;
+      const isSwitchingConversation = Boolean(resumeId && currentConversationId && currentConversationId !== resumeId);
+
+      // 切换至外部同步的新会话 B 时，立刻递增 epoch 并中止旧会话 A 的轮询与已读同步，防止 A 的异步回调覆盖 B。
+      if (isSwitchingConversation) {
+        epochRef.current += 1;
+        readSyncAbortRef.current?.abort();
+        readSyncAbortRef.current = null;
+        readSyncInFlightRef.current = 0;
+        pollerRef.current?.reset();
+      }
       const attemptEpoch = epochRef.current;
+      inFlightResumeIdRef.current = resumeId;
 
       sessionPhaseRef.current = 'checking';
       setSessionPhase('checking');
@@ -530,20 +559,35 @@ export default function ChatContainer({
         commitThread((prev) => ({ ...prev, terminalReason: null }));
       }
 
-      const resumeId = options?.resetTerminal || threadRef.current.conversation || resumeIdRef.current === ignoredResumeId.current
-        ? null : resumeIdRef.current;
       const result = await (resumeId
         ? fetchChatConversationUpdates(resumeId, 0, locale, { signal: controller.signal })
         : openChatSession(locale, { signal: controller.signal }));
+      if (sessionAbortRef.current === controller) {
+        inFlightResumeIdRef.current = null;
+      }
       if (!mountedRef.current || controller.signal.aborted || attemptEpoch !== epochRef.current) return false;
 
       if (!result.ok) {
         const terminal = classifyChatFailureTerminal(result, { audience: 'visitor' });
         if (terminal) {
+          if (isSwitchingConversation) {
+            // 切换目标会话不可恢复时，静默清空本地旧会话状态（不调用 onThreadChange，绝不把旧会话 A 反向写回覆盖共享存储）。
+            ignoredResumeId.current = resumeId;
+            const emptyThread = createInitialThread(null);
+            threadRef.current = emptyThread;
+            setThread(emptyThread);
+            confirmedReadSeqRef.current = 0;
+            pendingReadTargetRef.current = null;
+            sessionPhaseRef.current = 'unavailable';
+            setSessionPhase('unavailable');
+            setSessionError(result.text || t('sessionUnavailable'));
+            return false;
+          }
           handleTerminalStopRef.current(terminal);
           setSessionPhase('unavailable');
           return false;
         }
+        sessionPhaseRef.current = 'unavailable';
         setSessionPhase('unavailable');
         setSessionError(result.text || t('sessionUnavailable'));
         return false;
@@ -553,12 +597,35 @@ export default function ChatContainer({
         // A product link must never append to an unrelated conversation restored from this browser.
         if (productSlug && result.data.conversation.productSlug !== productSlug) {
           ignoredResumeId.current = resumeId;
+          if (isSwitchingConversation) {
+            sessionPhaseRef.current = 'ready';
+            setSessionPhase('ready');
+            return false;
+          }
           sessionPhaseRef.current = 'idle';
           setSessionPhase('idle');
           return false;
         }
-        applyUpdatesRef.current(result.data.conversation.id, result.data);
+        if (isSwitchingConversation) {
+          sendAbortRef.current?.abort();
+          inFlightSubmissionRef.current = null;
+          submittingRef.current = false;
+          refreshingRef.current = false;
+          pendingReadTargetRef.current = null;
+          setSubmitting(false);
+          setRefreshing(false);
+          setPendingRetry(null);
+          setRetryNotice(null);
+          setSubmitError(null);
+          setRefreshError(null);
+          setSyncNotice(null);
+          setSyncFailures(0);
+          setHasNewMessages(false);
+          pollerRef.current?.reset();
+        }
+        applyUpdatesRef.current(result.data.conversation.id, result.data, { replace: isSwitchingConversation });
       } else if (!result.data.available) {
+        sessionPhaseRef.current = 'unavailable';
         setSessionPhase('unavailable');
         setSessionError(t('sessionUnavailable'));
         return false;
@@ -646,13 +713,14 @@ export default function ChatContainer({
     const phase = sessionPhaseRef.current;
     const request = sessionAbortRef.current;
     const needsCheck = phase === 'idle' || (phase === 'checking' && (!request || request.signal.aborted));
-    // 产品卡创建了新会话并同步回全局悬浮球时，如果当前尚未加载任何对话，立即拉取该会话以实现跨入口无缝续接。
-    const needsSyncResume = Boolean(
-      resumeConversationId
-      && resumeConversationId !== ignoredResumeId.current
-      && !threadRef.current.conversation
-      && phase === 'ready',
-    );
+    // 产品卡创建了新会话并同步回全局悬浮球时，即使悬浮容器已持有旧会话 A，也要安全切换加载至新会话 B。
+    const needsSyncResume = shouldSyncResumeConversation({
+      resumeConversationId,
+      ignoredResumeId: ignoredResumeId.current,
+      currentConversationId: threadRef.current.conversation?.id ?? null,
+      inFlightResumeId: inFlightResumeIdRef.current,
+      phase,
+    });
     if (((!deferSession || resumeConversationId || focusRequest > 0) && needsCheck) || needsSyncResume) {
       void runSessionCheck();
     }

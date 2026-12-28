@@ -5,10 +5,9 @@ import { classifySmtpError, headerInjection } from '../mail/adapter';
 import { smtpBaseConfig, parseMailbox, type SmtpBaseConfig } from '../mail/config';
 import { smtpTransportOptions } from '../mail/smtp';
 import {
-  CHAT_SMTP_DEADLINE_MS, CHAT_SMTP_SOCKET_IDLE_MS,
+  CHAT_SMTP_DEADLINE_MS, CHAT_SMTP_SOCKET_IDLE_MS, validVisitorNotificationEmail,
   type NotificationEnv, type NotificationOutcome,
 } from './notification-policy';
-import { validVisitorNotificationEmail } from './operator-write';
 import type { NotificationContent, NotificationRow } from './notification-repo';
 
 export type NotificationMailConfig = { smtp: SmtpBaseConfig; to: string; site: string; replyTo?: string };

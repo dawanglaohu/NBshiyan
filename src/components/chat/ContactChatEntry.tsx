@@ -12,10 +12,13 @@ import ChatContainer, { type PersistedChatThreadState } from './ChatContainer';
 import { ChatControlsContext, useChatControls } from './chat-context';
 import {
   CHAT_THREAD_SYNC_EVENT,
+  IDLE_EXTERNAL_THREAD_SYNC,
   dispatchChatThreadSync,
   readStoredConversationId,
+  resolveFloatingThreadChange,
   writeStoredConversationId,
   type ChatThreadSyncDetail,
+  type PendingExternalThreadSync,
 } from './chat-storage';
 
 export { useChatControls };
@@ -59,6 +62,8 @@ export function ChatProvider({ children }: { children: ReactNode }) {
   const launcher = useRef<HTMLButtonElement | null>(null);
   const returnFocusRef = useRef<HTMLButtonElement | null>(null);
   const storedIdRef = useRef<string | null>(null);
+  const floatingThreadIdRef = useRef<string | null>(null);
+  const externalSyncRef = useRef<PendingExternalThreadSync>(IDLE_EXTERNAL_THREAD_SYNC);
   const resumeHandledRef = useRef(false);
   const [available, setAvailable] = useState<boolean | null>(null);
   const [open, setOpen] = useState(false);
@@ -115,8 +120,15 @@ export function ChatProvider({ children }: { children: ReactNode }) {
       if (!detail || detail.source === 'floating') return;
       setUnread(detail.unread);
       if (detail.conversationId !== storedIdRef.current) {
+        externalSyncRef.current = {
+          active: true,
+          expectedId: detail.conversationId,
+          staleId: floatingThreadIdRef.current,
+        };
         storedIdRef.current = detail.conversationId;
         setResumeId(detail.conversationId);
+        // 外部产品卡开启新会话时清除悬浮球上陈旧的 productSlug 绑定，避免被产品不匹配守卫拦截。
+        if (detail.conversationId) setTopic((prev) => (prev.productSlug ? {} : prev));
       }
     };
     window.addEventListener(CHAT_THREAD_SYNC_EVENT, onThreadSync);
@@ -125,6 +137,14 @@ export function ChatProvider({ children }: { children: ReactNode }) {
 
   const onThreadChange = useCallback((thread: PersistedChatThreadState | null) => {
     const id = thread?.conversation.id ?? null;
+    const syncDecision = resolveFloatingThreadChange({
+      incomingId: id,
+      pendingSync: externalSyncRef.current,
+    });
+    if (syncDecision.ignore) return;
+    externalSyncRef.current = syncDecision.nextPendingSync;
+    floatingThreadIdRef.current = id;
+
     const hasUnread = thread?.messages.some((message) => message.sender === 'OPERATOR' && message.seq > (thread.lastReadSeq ?? 0)) ?? false;
     setUnread(hasUnread);
     const previous = storedIdRef.current;

@@ -46,6 +46,63 @@ export function dispatchChatThreadSync(detail: ChatThreadSyncDetail): void {
   window.dispatchEvent(new CustomEvent<ChatThreadSyncDetail>(CHAT_THREAD_SYNC_EVENT, { detail }));
 }
 
+export type ChatSessionSyncPhase = 'idle' | 'checking' | 'ready' | 'unavailable';
+
+export type ResumeSyncCheckInput = {
+  resumeConversationId: string | null | undefined;
+  ignoredResumeId: string | null;
+  currentConversationId: string | null;
+  inFlightResumeId: string | null;
+  phase: ChatSessionSyncPhase;
+};
+
+/**
+ * 判断已挂载的 ChatContainer 是否需要因外部同步而加载或切换到新的 resumeConversationId：
+ * - 空值、已显式忽略的会话、当前已加载的同一会话以及正在飞行中的同一目标拉取均不重复触发；
+ * - 当外部同步传入与当前会话不同的新会话 B（即使容器已持有旧会话 A）时返回 true。
+ */
+export function shouldSyncResumeConversation(input: ResumeSyncCheckInput): boolean {
+  const target = input.resumeConversationId ?? null;
+  if (!target) return false;
+  if (target === input.ignoredResumeId) return false;
+  if (target === input.currentConversationId) return false;
+  if (input.phase === 'checking' && input.inFlightResumeId === target) return false;
+  return input.phase !== 'idle';
+}
+
+export type PendingExternalThreadSync = {
+  active: boolean;
+  expectedId: string | null;
+  staleId: string | null;
+};
+
+export const IDLE_EXTERNAL_THREAD_SYNC: PendingExternalThreadSync = {
+  active: false,
+  expectedId: null,
+  staleId: null,
+};
+
+/**
+ * 防止全局悬浮容器在切换到外部同步的新会话 B 完成之前，由旧会话 A 的残留轮询/已读回调
+ * 把 A 反向写回共享存储并覆盖 B。
+ */
+export function resolveFloatingThreadChange(input: {
+  incomingId: string | null;
+  pendingSync: PendingExternalThreadSync;
+}): { ignore: boolean; nextPendingSync: PendingExternalThreadSync } {
+  const { incomingId, pendingSync } = input;
+  if (!pendingSync.active) {
+    return { ignore: false, nextPendingSync: IDLE_EXTERNAL_THREAD_SYNC };
+  }
+  if (incomingId === pendingSync.expectedId) {
+    return { ignore: false, nextPendingSync: IDLE_EXTERNAL_THREAD_SYNC };
+  }
+  if (incomingId !== null && incomingId === pendingSync.staleId) {
+    return { ignore: true, nextPendingSync: pendingSync };
+  }
+  return { ignore: false, nextPendingSync: IDLE_EXTERNAL_THREAD_SYNC };
+}
+
 const DAY_INDEX: Record<string, number> = {
   sun: 0, mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6,
 };

@@ -1,7 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createHmac, randomUUID } from 'node:crypto';
+import { createRequire } from 'node:module';
+import os from 'node:os';
+import path from 'node:path';
+import ts from 'typescript';
 import { scoreInquiry, shouldSendAutoReceipt, REVIEW_THRESHOLD } from '../src/lib/server/trust';
 import { createOperatorWriteService, validVisitorNotificationEmail } from '../src/lib/server/chat/operator-write';
 import {
@@ -12,9 +16,12 @@ import {
 } from '../src/lib/server/chat/notification-mailer';
 import {
   CHAT_THREAD_STORAGE_KEY,
+  IDLE_EXTERNAL_THREAD_SYNC,
   isChatOfflineNow,
   parseChatBusinessHours,
   readStoredConversationId,
+  resolveFloatingThreadChange,
+  shouldSyncResumeConversation,
   writeStoredConversationId,
 } from '../src/components/chat/chat-storage';
 import { readPublicContactChannels } from '../src/components/inquiry/contact-channels';
@@ -473,4 +480,142 @@ test('双语 CRO 文案：contact meta description 长度 70–160，俄语定�
   assert.equal(ru.Meta.description.includes('подбирает и поставляет'), false);
   assert.equal(ru.Products.names['color-boxes'], 'Картонные коробки с печатью');
   assert.ok(ru.Products.specs['paper-cups'][0].includes('4–22 oz (120–650 мл)'));
+});
+
+// ---------------------------------------------------------------------------
+// 6. 回归测试：notification-repo 变异测试孤立转译加载 + 悬浮球会话切换与防覆盖
+// ---------------------------------------------------------------------------
+test('notification-repo 孤立转译到临时目录加载无 MODULE_NOT_FOUND（与 chat-notification-worker.db.test 一致）', () => {
+  const req = createRequire(import.meta.url);
+  const source = readFileSync(path.resolve('src/lib/server/chat/notification-repo.ts'), 'utf8');
+  const rewritten = source
+    .replace("'@prisma/client'", JSON.stringify(req.resolve('@prisma/client')))
+    .replace("'../jobs/registry'", JSON.stringify(path.resolve('src/lib/server/jobs/registry.ts')))
+    .replace("'./notification-policy'", JSON.stringify(path.resolve('src/lib/server/chat/notification-policy.ts')));
+  const root = mkdtempSync(path.join(os.tmpdir(), 'nbshiyan-repo-iso-'));
+  try {
+    const out = ts.transpileModule(rewritten, {
+      compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+    }).outputText;
+    const cjsFile = path.join(root, 'notification-repo.cjs');
+    writeFileSync(cjsFile, out);
+    const mod = req(cjsFile) as { createNotificationRepo?: unknown };
+    assert.equal(typeof mod.createNotificationRepo, 'function');
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('chat-storage：悬浮容器已持有对话 A 时可安全切换至外部同步的新会话 B，且防止旧会话 A 覆盖 B', () => {
+  const convA = randomUUID();
+  const convB = randomUUID();
+  const convC = randomUUID();
+
+  // 1) 已持有对话 A 且 phase=ready，外部同步新对话 B → 必须触发切换
+  assert.equal(
+    shouldSyncResumeConversation({
+      resumeConversationId: convB,
+      ignoredResumeId: null,
+      currentConversationId: convA,
+      inFlightResumeId: null,
+      phase: 'ready',
+    }),
+    true,
+  );
+
+  // 2) 已经在对话 B 或正在拉取对话 B → 不重复触发（避免死循环与重复请求）
+  assert.equal(
+    shouldSyncResumeConversation({
+      resumeConversationId: convB,
+      ignoredResumeId: null,
+      currentConversationId: convB,
+      inFlightResumeId: null,
+      phase: 'ready',
+    }),
+    false,
+  );
+  assert.equal(
+    shouldSyncResumeConversation({
+      resumeConversationId: convB,
+      ignoredResumeId: null,
+      currentConversationId: convA,
+      inFlightResumeId: convB,
+      phase: 'checking',
+    }),
+    false,
+  );
+
+  // 3) 正在拉取 B 时又切到 C → 立即触发切换以中止旧请求防竞态
+  assert.equal(
+    shouldSyncResumeConversation({
+      resumeConversationId: convC,
+      ignoredResumeId: null,
+      currentConversationId: convA,
+      inFlightResumeId: convB,
+      phase: 'checking',
+    }),
+    true,
+  );
+
+  // 4) 已忽略的目标会话、空目标或 idle（由常规 check 接管）→ false
+  assert.equal(
+    shouldSyncResumeConversation({
+      resumeConversationId: convB,
+      ignoredResumeId: convB,
+      currentConversationId: convA,
+      inFlightResumeId: null,
+      phase: 'ready',
+    }),
+    false,
+  );
+  assert.equal(
+    shouldSyncResumeConversation({
+      resumeConversationId: null,
+      ignoredResumeId: null,
+      currentConversationId: convA,
+      inFlightResumeId: null,
+      phase: 'ready',
+    }),
+    false,
+  );
+  assert.equal(
+    shouldSyncResumeConversation({
+      resumeConversationId: convB,
+      ignoredResumeId: null,
+      currentConversationId: null,
+      inFlightResumeId: null,
+      phase: 'idle',
+    }),
+    false,
+  );
+
+  // 5) 防止切换完成前旧会话 A 反向覆盖共享存储中的 B
+  const pendingToB = { active: true, expectedId: convB, staleId: convA };
+  const staleReport = resolveFloatingThreadChange({ incomingId: convA, pendingSync: pendingToB });
+  assert.equal(staleReport.ignore, true);
+  assert.deepEqual(staleReport.nextPendingSync, pendingToB);
+
+  // 新会话 B 接管后放行并清理 pending 状态
+  const syncedB = resolveFloatingThreadChange({ incomingId: convB, pendingSync: pendingToB });
+  assert.equal(syncedB.ignore, false);
+  assert.deepEqual(syncedB.nextPendingSync, IDLE_EXTERNAL_THREAD_SYNC);
+
+  // 外部清空为 null 期间，旧会话 A 的陈旧上报同样被忽略
+  const pendingToNull = { active: true, expectedId: null, staleId: convA };
+  assert.equal(resolveFloatingThreadChange({ incomingId: convA, pendingSync: pendingToNull }).ignore, true);
+  assert.equal(resolveFloatingThreadChange({ incomingId: null, pendingSync: pendingToNull }).ignore, false);
+
+  // 用户在悬浮球新建全新会话 C 时放行
+  const freshC = resolveFloatingThreadChange({ incomingId: convC, pendingSync: pendingToB });
+  assert.equal(freshC.ignore, false);
+  assert.deepEqual(freshC.nextPendingSync, IDLE_EXTERNAL_THREAD_SYNC);
+
+  // 6) 组件源码接线校验
+  const chatContainer = readFileSync('src/components/chat/ChatContainer.tsx', 'utf8');
+  assert.match(chatContainer, /shouldSyncResumeConversation/);
+  assert.match(chatContainer, /replace:\s*isSwitchingConversation/);
+  assert.doesNotMatch(chatContainer, /&& !threadRef\.current\.conversation\s*\n\s*&& phase === 'ready'/);
+
+  const contactChat = readFileSync('src/components/chat/ContactChatEntry.tsx', 'utf8');
+  assert.match(contactChat, /resolveFloatingThreadChange/);
 });

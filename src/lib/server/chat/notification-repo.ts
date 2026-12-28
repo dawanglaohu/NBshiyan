@@ -1,11 +1,11 @@
 import { Prisma, type PrismaClient } from '@prisma/client';
 import { runWithinBudget, type JobBudget } from '../jobs/registry';
-import { validVisitorNotificationEmail } from './operator-write';
 import {
   CHAT_NOTIFICATION_LEASE_MS, CHAT_NOTIFICATION_MAINTENANCE_LIMIT,
   CHAT_NOTIFICATION_MAX_ATTEMPTS, CHAT_ROW_CLAIM_MAX_MS, CHAT_ROW_START_MAX_MS,
   CHAT_ROW_FINISH_MAX_MS, NotificationBudgetExceeded, notificationBackoffMs,
-  notificationErrorCode, type NotificationEnv, type NotificationOutcome,
+  notificationErrorCode, validVisitorNotificationEmail,
+  type NotificationEnv, type NotificationOutcome,
 } from './notification-policy';
 
 type Status = 'QUEUED' | 'SENDING' | 'SENT' | 'FAILED' | 'UNKNOWN' | 'DISABLED';

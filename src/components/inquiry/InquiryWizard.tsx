@@ -12,6 +12,7 @@ import { LOGO_TTL_MS, type LogoUpload } from '@/lib/client/logoUpload';
 import { prefersReducedMotion, scrollBehaviorFor } from '@/lib/a11y/focus';
 import { Link } from '@/i18n/navigation';
 import { CONTACT_FIELDS, errorId, FIELD_ID, firstError, revalidate, validateContact, type ContactErrors, type ContactField } from '@/lib/inquiry/validate';
+import { buildInquiryItems, parseInquiryEntryParams } from '@/lib/inquiry/design';
 import { INQUIRY_EMAIL_EVENT } from '@/lib/inquiry/events';
 
 const QTY = [{ k: '500', v: 500 }, { k: '1k', v: 1000 }, { k: '5k', v: 5000 }, { k: '10k', v: 10000 }, { k: '50k', v: 50000 }, { k: 'unsure', v: undefined }] as const;
@@ -62,6 +63,8 @@ export default function InquiryWizard() {
   const [fromQuote, setFromQuote] = useState(false);
   const [selected, setSelected] = useState<string[]>([]);
   const [entryProduct, setEntryProduct] = useState<string | null>(null);
+  const [entryDesignId, setEntryDesignId] = useState<string | null>(null);
+  const [fallbackDesignProduct, setFallbackDesignProduct] = useState<string | null>(null);
   const overLimit = isOverQuoteLimit(selected.length);
   const [qty, setQty] = useState<string>('unsure');
   const [size, setSize] = useState('');
@@ -144,19 +147,25 @@ export default function InquiryWizard() {
   const productEntryChecked = useRef(false);
   const prevQuote = useRef<string[]>([]);
 
-  // 产品卡入口带 product=<slug>。from=quote 仍走原清单流程；
-  // 否则有效 product 优先于陈旧本地清单；非法 product 不替换成别的产品。
+  // 产品卡与 /s/[id] 设计分享入口带 product=<slug> / design=<id>。from=quote 仍走原清单流程；
+  // 否则有效 product 或 design 优先于陈旧本地清单；非法 product/design 静默忽略不报错。
   useEffect(() => {
     if (productEntryChecked.current) return;
     productEntryChecked.current = true;
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('from') === 'quote') return;
-    if (!params.has('product')) return;
+    const entry = parseInquiryEntryParams(
+      window.location.search,
+      (slug) => categoryProducts.some((p) => p.slug === slug) && names.has(slug),
+    );
+    if (entry.fromQuote) return;
+    if (!entry.hasProductParam && !entry.designId) return;
     entryPrefilled.current = true;
-    const slug = params.get('product');
-    if (!slug || !categoryProducts.some((p) => p.slug === slug) || !names.has(slug)) return;
-    setEntryProduct(slug);
-    setSelected([slug]);
+    if (entry.designId) {
+      setEntryDesignId(entry.designId);
+      setFallbackDesignProduct(entry.fallbackProductSlug);
+    }
+    if (!entry.entryProduct) return;
+    setEntryProduct(entry.entryProduct);
+    setSelected([entry.entryProduct]);
   }, [names]);
 
   // 从询价清单进来时预填产品
@@ -285,7 +294,14 @@ export default function InquiryWizard() {
       locale: (isPublishedLocale(locale) ? locale : DEFAULT_PUBLISHED_LOCALE) satisfies PublishedLocale,
       contact: { name: c(contact.name), email: c(contact.email), company: c(contact.company), phone: c(contact.phone), region: c(contact.region) },
       message: message.trim() || undefined,
-      items: selected.map((productSlug) => ({ productSlug, ...(quantity ? { quantity } : {}), ...(Object.keys(config).length ? { config } : {}) })),
+      items: buildInquiryItems({
+        selected,
+        entryProduct,
+        designId: fromQuote ? null : entryDesignId,
+        fallbackProductSlug: fromQuote ? null : fallbackDesignProduct,
+        quantity,
+        config,
+      }),
       attribution: { page: window.location.pathname },
       website: String(fd.get('website') ?? ''),
       turnstileToken: turnstileToken || opt('cf-turnstile-response'),
