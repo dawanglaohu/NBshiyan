@@ -4,6 +4,7 @@ import { PRIVACY_PAGE_COMPLETE, PRIVACY_PATH } from '../legal/privacy';
 import { listLanguages, withXDefault } from './hreflang';
 export { CATEGORY_PAGES_LIVE } from './categoryPages';
 import { isCategoryLocaleLive } from './categoryPages';
+import { getLocalArticleSitemapEntries } from '@/lib/content/localArticles';
 import type { PublishedLocale } from '@/i18n/published-locales';
 
 type Locale = PublishedLocale;
@@ -119,4 +120,34 @@ export function buildCmsEntries(opts: {
     };
   });
   return [...lists, ...out];
+}
+
+/**
+ * 文章区（/articles）sitemap 条目：
+ * - 当外部 Sanity 存在可索引文章时，优先使用 Sanity 文章与列表页；
+ * - 当外部 Sanity 未配置或文章列表为空（或全部 noindex）时，合并本地 Markdown 文章引擎（2 列表页 + 12 详情页）。
+ */
+export function buildArticleSitemapEntries(opts: {
+  siteUrl: string;
+  locales: readonly Locale[];
+  defaultLocale: Locale;
+  base?: string;
+  docs: CmsDoc[] | null;
+  now?: Date;
+}): MetadataRoute.Sitemap {
+  const cmsEntries = buildCmsEntries({
+    siteUrl: opts.siteUrl,
+    locales: opts.locales,
+    defaultLocale: opts.defaultLocale,
+    base: opts.base ?? '/articles',
+    docs: opts.docs,
+    now: opts.now
+  });
+  if (cmsEntries.length > 0) return cmsEntries;
+  return getLocalArticleSitemapEntries({
+    siteUrl: opts.siteUrl,
+    locales: opts.locales,
+    defaultLocale: opts.defaultLocale,
+    ...(opts.now ? { lastModified: opts.now } : {})
+  });
 }

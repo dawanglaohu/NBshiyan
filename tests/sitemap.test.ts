@@ -39,7 +39,7 @@ test('noindex / placeholder paths never appear', () => {
   for (const e of s) assert.doesNotMatch(new URL(e.url).pathname, /\/(privacy|s|solutions|industries|factory|cases|case-studies|admin|api)(\/|$)/);
 });
 
-import { buildCmsEntries } from '../src/lib/seo/sitemapEntries';
+import { buildCmsEntries, buildArticleSitemapEntries } from '../src/lib/seo/sitemapEntries';
 const cms = { ...opts, base: '/articles' };
 
 test('cms: Sanity not configured (null) → no entries', () => {
@@ -128,4 +128,41 @@ test('sitemap omits synthetic new Date() lastModified when no real timestamp is 
   for (const e of undatedCms) {
     assert.equal('lastModified' in e, false, `${e.url} should omit synthetic lastModified`);
   }
+});
+
+test('articles sitemap falls back to local Markdown articles (2 list + 12 detail) when Sanity docs are empty', () => {
+  const fromNull = buildArticleSitemapEntries({ ...cms, docs: null });
+  const fromEmpty = buildArticleSitemapEntries({ ...cms, docs: [] });
+  assert.equal(fromNull.length, 14);
+  assert.deepEqual(fromEmpty, fromNull);
+
+  const combined = [...buildSitemap({ ...opts, includeCategories: true }), ...fromNull];
+  assert.equal(combined.length, 31);
+
+  const urls = fromNull.map((e) => e.url);
+  assert.ok(urls.includes('https://example.com/en/articles'));
+  assert.ok(urls.includes('https://example.com/ru/articles'));
+  assert.ok(urls.includes('https://example.com/en/articles/custom-mailer-boxes-ecommerce-buyers-guide'));
+  assert.ok(urls.includes('https://example.com/ru/articles/pochtovye-korobki-s-logotipom-dlya-internet-magazina'));
+
+  for (const e of fromNull) {
+    assert.equal('lastModified' in e, false, `${e.url} should omit synthetic lastModified`);
+    const langs = e.alternates!.languages as Record<string, string>;
+    assert.ok(langs.en && langs.ru && langs['x-default']);
+    assert.equal(langs['x-default'], langs.en);
+  }
+});
+
+test('articles sitemap prefers external Sanity docs over local fallback when Sanity returns indexable docs', () => {
+  const s = buildArticleSitemapEntries({
+    ...cms,
+    docs: [{ updatedAt: '2026-10-01T00:00:00Z', slug: { en: 'sanity-post', ru: 'sanity-statya' } }]
+  });
+  const urls = s.map((e) => e.url);
+  assert.deepEqual(urls, [
+    'https://example.com/en/articles',
+    'https://example.com/ru/articles',
+    'https://example.com/en/articles/sanity-post',
+    'https://example.com/ru/articles/sanity-statya'
+  ]);
 });

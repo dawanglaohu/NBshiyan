@@ -192,6 +192,174 @@
           "x-default": "http://localhost:3000/en/products/custom-christmas-packaging"
         }
       }
+    },
+    {
+      "url": "http://localhost:3000/en/articles",
+      "changeFrequency": "weekly",
+      "priority": 0.7,
+      "alternates": {
+        "languages": {
+          "en": "http://localhost:3000/en/articles",
+          "ru": "http://localhost:3000/ru/articles",
+          "x-default": "http://localhost:3000/en/articles"
+        }
+      }
+    },
+    {
+      "url": "http://localhost:3000/ru/articles",
+      "changeFrequency": "weekly",
+      "priority": 0.7,
+      "alternates": {
+        "languages": {
+          "en": "http://localhost:3000/en/articles",
+          "ru": "http://localhost:3000/ru/articles",
+          "x-default": "http://localhost:3000/en/articles"
+        }
+      }
+    },
+    {
+      "url": "http://localhost:3000/en/articles/cmyk-vs-pantone-packaging",
+      "changeFrequency": "monthly",
+      "priority": 0.6,
+      "alternates": {
+        "languages": {
+          "en": "http://localhost:3000/en/articles/cmyk-vs-pantone-packaging",
+          "ru": "http://localhost:3000/ru/articles/cmyk-ili-pantone",
+          "x-default": "http://localhost:3000/en/articles/cmyk-vs-pantone-packaging"
+        }
+      }
+    },
+    {
+      "url": "http://localhost:3000/ru/articles/cmyk-ili-pantone",
+      "changeFrequency": "monthly",
+      "priority": 0.6,
+      "alternates": {
+        "languages": {
+          "en": "http://localhost:3000/en/articles/cmyk-vs-pantone-packaging",
+          "ru": "http://localhost:3000/ru/articles/cmyk-ili-pantone",
+          "x-default": "http://localhost:3000/en/articles/cmyk-vs-pantone-packaging"
+        }
+      }
+    },
+    {
+      "url": "http://localhost:3000/en/articles/corporate-gift-packaging-planning-guide",
+      "changeFrequency": "monthly",
+      "priority": 0.6,
+      "alternates": {
+        "languages": {
+          "en": "http://localhost:3000/en/articles/corporate-gift-packaging-planning-guide",
+          "ru": "http://localhost:3000/ru/articles/korporativnye-podarki-upakovka-s-logotipom",
+          "x-default": "http://localhost:3000/en/articles/corporate-gift-packaging-planning-guide"
+        }
+      }
+    },
+    {
+      "url": "http://localhost:3000/ru/articles/korporativnye-podarki-upakovka-s-logotipom",
+      "changeFrequency": "monthly",
+      "priority": 0.6,
+      "alternates": {
+        "languages": {
+          "en": "http://localhost:3000/en/articles/corporate-gift-packaging-planning-guide",
+          "ru": "http://localhost:3000/ru/articles/korporativnye-podarki-upakovka-s-logotipom",
+          "x-default": "http://localhost:3000/en/articles/corporate-gift-packaging-planning-guide"
+        }
+      }
+    },
+    {
+      "url": "http://localhost:3000/en/articles/custom-mailer-boxes-ecommerce-buyers-guide",
+      "changeFrequency": "monthly",
+      "priority": 0.6,
+      "alternates": {
+        "languages": {
+          "en": "http://localhost:3000/en/articles/custom-mailer-boxes-ecommerce-buyers-guide",
+          "ru": "http://localhost:3000/ru/articles/pochtovye-korobki-s-logotipom-dlya-internet-magazina",
+          "x-default": "http://localhost:3000/en/articles/custom-mailer-boxes-ecommerce-buyers-guide"
+        }
+      }
+    },
+    {
+      "url": "http://localhost:3000/ru/articles/pochtovye-korobki-s-logotipom-dlya-internet-magazina",
+      "changeFrequency": "monthly",
+      "priority": 0.6,
+      "alternates": {
+        "languages": {
+          "en": "http://localhost:3000/en/articles/custom-mailer-boxes-ecommerce-buyers-guide",
+          "ru": "http://localhost:3000/ru/articles/pochtovye-korobki-s-logotipom-dlya-internet-magazina",
+          "x-default": "http://localhost:3000/en/articles/custom-mailer-boxes-ecommerce-buyers-guide"
+        }
+      }
+    },
+    {
+      "url": "http://localhost:3000/en/articles/folding-carton-styles",
+      "changeFrequency": "monthly",
+      "priority": 0.6,
+      "alternates": {
+        "languages": {
+          "en": "http://localhost:3000/en/articles/folding-carton-styles",
+          "ru": "http://localhost:3000/ru/articles/vidy-kartonnykh-korobok",
+          "x-default": "http://localhost:3000/en/articles/folding-carton-styles"
+        }
+      }
+    },
+    {
+      "url": "http://localhost:3000/ru/articles/vidy-kartonnykh-korobok",
+      "changeFrequency": "monthly",
+      "priority": 0.6,
+      "alternates": {
+        "languages": {
+          "en": "http://localhost:3000/en/articles/folding-carton-styles",
+          "ru": "http://localhost:3000/ru/articles/vidy-kartonnykh-korobok",
+          "x-default": "http://localhost:3000/en/articles/folding-carton-styles"
+        }
+      }
+    },
+    {
+      "url": "http://localhost:3000/en/articles/holiday-packaging-timeline",
+      "changeFrequency": "monthly",
+      "priority": 0.6,
+      "alternates": {
+        "languages": {
+          "en": "http://localhost:3000/en/articles/holiday-packaging-timeline",
+          "ru": "http://localhost:3000/ru/articles/kogda-zakazyvat-novogodnyuyu-upakovku",
+          "x-default": "http://localhost:3000/en/articles/holiday-packaging-timeline"
+        }
+      }
+    },
+    {
+      "url": "http://localhost:3000/ru/articles/kogda-zakazyvat-novogodnyuyu-upakovku",
+      "changeFrequency": "monthly",
+      "priority": 0.6,
+      "alternates": {
+        "languages": {
+          "en": "http://localhost:3000/en/articles/holiday-packaging-timeline",
+          "ru": "http://localhost:3000/ru/articles/kogda-zakazyvat-novogodnyuyu-upakovku",
+          "x-default": "http://localhost:3000/en/articles/holiday-packaging-timeline"
+        }
+      }
+    },
+    {
+      "url": "http://localhost:3000/en/articles/paper-cup-sizes-wall-types",
+      "changeFrequency": "monthly",
+      "priority": 0.6,
+      "alternates": {
+        "languages": {
+          "en": "http://localhost:3000/en/articles/paper-cup-sizes-wall-types",
+          "ru": "http://localhost:3000/ru/articles/obyomy-bumazhnykh-stakanov",
+          "x-default": "http://localhost:3000/en/articles/paper-cup-sizes-wall-types"
+        }
+      }
+    },
+    {
+      "url": "http://localhost:3000/ru/articles/obyomy-bumazhnykh-stakanov",
+      "changeFrequency": "monthly",
+      "priority": 0.6,
+      "alternates": {
+        "languages": {
+          "en": "http://localhost:3000/en/articles/paper-cup-sizes-wall-types",
+          "ru": "http://localhost:3000/ru/articles/obyomy-bumazhnykh-stakanov",
+          "x-default": "http://localhost:3000/en/articles/paper-cup-sizes-wall-types"
+        }
+      }
     }
   ],
   "sitemapWithCategories": [
