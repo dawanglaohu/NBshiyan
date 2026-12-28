@@ -8,7 +8,7 @@
   background: #162025;
   color: white;
 }
-.hero-backdrop, .hero-backdrop img, .hero-production, .hero-film, .hero-backdrop::after {
+.hero-backdrop, .hero-backdrop img, .hero-city-motion, .hero-production, .hero-film, .hero-backdrop::after {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -16,7 +16,7 @@
   pointer-events: none;
 }
 .hero-backdrop { z-index: -1; overflow: hidden; }
-.hero-backdrop img { display: block; object-fit: contain; }
+.hero-backdrop img, .hero-city-motion { display: block; object-fit: contain; }
 .hero-production { opacity: 0; transition: opacity 650ms ease-in-out; }
 .hero-production[data-visible="true"] { opacity: 1; }
 .hero-production img, .hero-film { display: block; object-fit: cover; }

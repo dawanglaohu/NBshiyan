@@ -42,7 +42,8 @@ export function buildSitemap(opts: {
   lastModified?: Date;
 }): MetadataRoute.Sitemap {
   const base = opts.siteUrl.replace(/\/$/, '');
-  const lastModified = opts.lastModified ?? new Date();
+  // 不再用请求时刻的 new Date() 伪造 lastmod；仅在调用方传入真实、稳定的 lastModified 时输出。
+  const lastModified = opts.lastModified;
   const pages = [...STATIC_PAGES, ...(opts.includeCategories ? categoryPages() : [])];
   const url = (l: Locale, p: Page) => `${base}/${l}${p.paths[l]}`;
   return pages.flatMap((p) => {
@@ -57,7 +58,7 @@ export function buildSitemap(opts: {
     };
     return liveLocales.map((l) => ({
       url: url(l, p),
-      lastModified,
+      ...(lastModified ? { lastModified } : {}),
       changeFrequency: p.changeFrequency,
       priority: p.priority,
       alternates: { languages }
@@ -89,27 +90,33 @@ export function buildCmsEntries(opts: {
   if (!opts.docs) return [];
   const site = opts.siteUrl.replace(/\/$/, '');
   const out: MetadataRoute.Sitemap = [];
+  const indexableSet = new Set<Locale>();
   const listLatest = new Map<Locale, Date>();
   for (const d of opts.docs) {
     const lm = d.updatedAt && !Number.isNaN(Date.parse(d.updatedAt)) ? new Date(d.updatedAt) : undefined;
     const have = opts.locales.filter((l) => d.slug[l]);
     // 与 #207 一致：noindex 文档既不输出详情页，也不计入列表页是否有内容
     if (d.noindex || have.length === 0) continue;
-    for (const l of have) if (lm && (!listLatest.get(l) || listLatest.get(l)! < lm)) listLatest.set(l, lm);
-    for (const l of have) if (!listLatest.has(l)) listLatest.set(l, opts.now ?? new Date());
+    for (const l of have) {
+      indexableSet.add(l);
+      if (lm && (!listLatest.get(l) || listLatest.get(l)! < lm)) listLatest.set(l, lm);
+    }
     const url = (l: Locale) => `${site}/${l}${opts.base}/${d.slug[l]}`;
     const languages = withXDefault(Object.fromEntries(have.map((l) => [l, url(l)])), opts.defaultLocale);
     for (const l of have) out.push({ url: url(l), ...(lm ? { lastModified: lm } : {}), changeFrequency: 'monthly', priority: 0.6, alternates: { languages } });
   }
   // 列表页：只输出可索引的语言，alternates 也只互指这些语言（与 cmsPages 的 listMetadata 同一规则）
   const listUrl = (l: Locale) => `${site}/${l}${opts.base}`;
-  const indexable = opts.locales.filter((l) => listLatest.has(l));
-  const lists: MetadataRoute.Sitemap = indexable.map((l) => ({
-    url: listUrl(l),
-    lastModified: listLatest.get(l),
-    changeFrequency: 'weekly',
-    priority: 0.7,
-    alternates: { languages: listLanguages({ current: l, locales: opts.locales, indexable, defaultLocale: opts.defaultLocale, href: listUrl }) }
-  }));
+  const indexable = opts.locales.filter((l) => indexableSet.has(l));
+  const lists: MetadataRoute.Sitemap = indexable.map((l) => {
+    const lm = listLatest.get(l) ?? opts.now;
+    return {
+      url: listUrl(l),
+      ...(lm ? { lastModified: lm } : {}),
+      changeFrequency: 'weekly',
+      priority: 0.7,
+      alternates: { languages: listLanguages({ current: l, locales: opts.locales, indexable, defaultLocale: opts.defaultLocale, href: listUrl }) }
+    };
+  });
   return [...lists, ...out];
 }

@@ -36,3 +36,23 @@ test('home share-image renderer reads the selected website poster instead of a r
   });
   assert.equal(result, BRAND_MEDIA.video.poster);
 });
+
+test('hero city scene uses lightweight MP4 loops and delays the product film instead of loading the 13.5 MB GIF', () => {
+  const gifSize = statSync(`public${BRAND_MEDIA.scene.gif}`).size;
+  const mp4Size = statSync(`public${BRAND_MEDIA.scene.mp4}`).size;
+  const largeMp4Size = statSync(`public${BRAND_MEDIA.scene.largeMp4}`).size;
+  assert.equal(BRAND_MEDIA.scene.mp4, '/brand/packjoyu-industrial-city-v3-loop-1384.mp4');
+  assert.equal(BRAND_MEDIA.scene.largeMp4, '/brand/packjoyu-industrial-city-v3-loop-2000.mp4');
+  assert.ok(mp4Size > 0 && mp4Size < 1_200_000, `expected <1.2 MB 1384 MP4, got ${mp4Size}`);
+  assert.ok(largeMp4Size > mp4Size && largeMp4Size < 2_200_000, `expected <2.2 MB 2000 MP4, got ${largeMp4Size}`);
+  assert.ok(largeMp4Size * 5 < gifSize, 'MP4 loops must stay dramatically smaller than the original GIF');
+
+  const heroSrc = readFileSync('src/components/layout/HeroCarousel.tsx', 'utf8');
+  assert.doesNotMatch(heroSrc, /BRAND_MEDIA\.scene\.gif/, 'HeroCarousel must not render the 13.5 MB GIF');
+  assert.match(heroSrc, /<video[^>]*className="hero-city-motion"[^>]*src=\{BRAND_MEDIA\.scene\[profile\.city\]\}/);
+  assert.match(heroSrc, /className="hero-film"[\s\S]*?src=\{filmArmed && profile \? BRAND_MEDIA\.video\[profile\.video\] : undefined\}[\s\S]*?preload="none"/);
+  assert.doesNotMatch(heroSrc, /className="hero-film"[\s\S]*?preload="auto"/);
+
+  const heroCss = readFileSync('src/components/layout/HeroCarousel.css', 'utf8');
+  assert.match(heroCss, /\.hero-city-motion[\s\S]*object-fit:\s*contain/);
+});
