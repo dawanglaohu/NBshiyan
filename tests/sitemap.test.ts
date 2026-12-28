@@ -113,3 +113,19 @@ test('cms: list page alternates only cross-link indexable list pages', () => {
   assert.deepEqual(ruList.alternates!.languages, { ru: 'https://example.com/ru/articles' });
   assert.ok(!ruOnly.some((e) => e.url === 'https://example.com/en/articles'));
 });
+
+test('sitemap omits synthetic new Date() lastModified when no real timestamp is provided', () => {
+  const staticOnly = buildSitemap({ ...opts, includeCategories: true });
+  for (const e of staticOnly) {
+    assert.equal('lastModified' in e, false, `${e.url} should omit synthetic lastModified`);
+  }
+  const fixed = new Date('2026-05-01T00:00:00Z');
+  const withExplicit = buildSitemap({ ...opts, lastModified: fixed });
+  for (const e of withExplicit) {
+    assert.equal(e.lastModified, fixed);
+  }
+  const undatedCms = buildCmsEntries({ ...cms, docs: [{ slug: { en: 'undated' } }] });
+  for (const e of undatedCms) {
+    assert.equal('lastModified' in e, false, `${e.url} should omit synthetic lastModified`);
+  }
+});

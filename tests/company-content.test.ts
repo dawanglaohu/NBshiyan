@@ -198,7 +198,7 @@ test('home and about consume the plate, and the publish gate still owns the abou
   const route = read('../src/app/api/site-settings-revalidate/route.ts');
   const spec = read('../e2e/company-content.spec.ts');
   assert.match(home, /<CompanySummary aboutVisible=\{aboutVisible\} \/>/);
-  assert.match(home, /\{aboutVisible \? null : <AboutHomeBlock content=\{about\} aboutVisible=\{aboutVisible\} \/>\}/);
+  assert.match(home, /\{aboutVisible && about \? <AboutHomeBlock content=\{about\} aboutVisible=\{aboutVisible\} \/> : null\}/);
   assert.match(about, /<CompanySummary aboutVisible showMore=\{false\} placement="about" \/>/);
   assert.match(about, /if \(!c\) notFound\(\)/);
   assert.match(about, /dangerouslySetInnerHTML=\{\{ __html: c\.bodyHtml \}\}/);

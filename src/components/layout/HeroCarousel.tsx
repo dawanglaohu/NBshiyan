@@ -8,30 +8,51 @@ const CITY_DWELL_MS = 7000;
 const POSTER_DWELL_MS = 8000;
 type Phase = 'city' | 'starting' | 'playing' | 'poster';
 
+type MediaProfile = { city: 'mp4' | 'largeMp4'; video: 'compact' | 'full' };
+
 function AnimatedMedia() {
-  const cityImage = useRef<HTMLImageElement>(null);
+  const cityVideo = useRef<HTMLVideoElement>(null);
   const player = useRef<HTMLVideoElement>(null);
   const [phase, setPhase] = useState<Phase>('city');
-  const [gifFailed, setGifFailed] = useState(false);
-  const [file, setFile] = useState<'compact' | 'full' | null>(null);
+  const [cityFailed, setCityFailed] = useState(false);
+  const [filmArmed, setFilmArmed] = useState(false);
+  const [profile, setProfile] = useState<MediaProfile | null>(null);
 
   const returnToCity = useCallback(() => {
-    setGifFailed(false);
+    setCityFailed(false);
     setPhase('city');
   }, []);
 
   useEffect(() => {
-    // A cached image can finish with an error before React attaches onError.
-    const city = cityImage.current;
-    if (city?.complete && !city.naturalWidth) setGifFailed(true);
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    setFile(connection?.saveData || matchMedia('(max-width: 767px)').matches ? 'compact' : 'full');
+    const saveData = Boolean(connection?.saveData);
+    const compactViewport = matchMedia('(max-width: 767px)').matches;
+    const wideViewport = matchMedia('(min-width: 1489px)').matches;
+    setProfile({
+      city: !saveData && wideViewport ? 'largeMp4' : 'mp4',
+      video: saveData || compactViewport ? 'compact' : 'full',
+    });
   }, []);
+
+  const showProduction = phase === 'playing' || phase === 'poster';
+
+  useEffect(() => {
+    const city = cityVideo.current;
+    if (!city || cityFailed || !profile) return;
+    if (showProduction) {
+      city.pause();
+      return;
+    }
+    city.muted = true;
+    if (city.error) city.load();
+    city.play().catch(() => { /* Keep the pause still visible if autoplay is blocked. */ });
+  }, [cityFailed, profile, showProduction]);
 
   useEffect(() => {
     const video = player.current;
     if (!video) return;
     if (phase === 'starting') {
+      if (!filmArmed || !profile) return;
       let current = true;
       const fallback = () => { if (current) setPhase('poster'); };
       const deadline = window.setTimeout(fallback, POSTER_DWELL_MS);
@@ -62,23 +83,32 @@ function AnimatedMedia() {
 
     video.pause();
     const delay = phase === 'city' ? CITY_DWELL_MS : POSTER_DWELL_MS;
-    const timer = window.setTimeout(phase === 'city' ? () => setPhase('starting') : returnToCity, delay);
+    const timer = window.setTimeout(
+      phase === 'city'
+        ? () => {
+          setFilmArmed(true);
+          setPhase('starting');
+        }
+        : returnToCity,
+      delay,
+    );
     return () => window.clearTimeout(timer);
-  }, [phase, returnToCity]);
+  }, [filmArmed, phase, profile, returnToCity]);
 
-  const showProduction = phase === 'playing' || phase === 'poster';
+  const cityPoster = profile?.city === 'largeMp4' ? BRAND_MEDIA.scene.largeStill : BRAND_MEDIA.scene.pauseStill;
+
   return <>
-    {!gifFailed && (
-      // eslint-disable-next-line @next/next/no-img-element -- Serve the original animation directly.
-      <img ref={cityImage} className="hero-city-motion" src={BRAND_MEDIA.scene.gif} fetchPriority="low" width={1384} height={720}
-        alt="" onError={() => setGifFailed(true)} />
+    {!cityFailed && profile && (
+      <video ref={cityVideo} className="hero-city-motion" src={BRAND_MEDIA.scene[profile.city]} poster={cityPoster}
+        autoPlay loop muted playsInline preload="auto" disablePictureInPicture disableRemotePlayback
+        onError={() => setCityFailed(true)} />
     )}
     <div className="hero-production" data-visible={showProduction}>
       {/* eslint-disable-next-line @next/next/no-img-element -- Keep a decoded production still underneath the player. */}
-      <img src={BRAND_MEDIA.video.poster} alt="" fetchPriority="low" />
+      <img src={BRAND_MEDIA.video.poster} alt="" fetchPriority="low" decoding="async" />
       <video ref={player} className="hero-film" data-visible={phase === 'playing'}
-        src={file ? BRAND_MEDIA.video[file] : undefined} poster={BRAND_MEDIA.video.poster}
-        autoPlay={phase === 'starting' || phase === 'playing'} preload="auto" muted playsInline
+        src={filmArmed && profile ? BRAND_MEDIA.video[profile.video] : undefined} poster={BRAND_MEDIA.video.poster}
+        autoPlay={phase === 'starting' || phase === 'playing'} preload="none" muted playsInline
         disablePictureInPicture disableRemotePlayback
         onPlaying={event => {
           if (phase === 'starting' || phase === 'playing') setPhase('playing');
