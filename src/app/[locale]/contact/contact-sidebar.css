@@ -1,0 +1,137 @@
+/* 联系页双栏布局与 B2B 直连/信任侧栏（仅作用于 /contact，不修改 globals.css） */
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 800px) minmax(260px, 360px);
+  gap: 28px;
+  align-items: start;
+  justify-content: space-between;
+}
+
+.contact-layout .contact-body {
+  max-width: 800px;
+  margin-inline: 0;
+  width: 100%;
+}
+
+.contact-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-side-card {
+  border: var(--pj-border-width, 2px) solid var(--pj-border, #000000);
+  border-radius: var(--pj-radius, 0px);
+  background: var(--pj-bg, #ffffff);
+  color: var(--pj-fg, #000000);
+  padding: 20px;
+}
+
+.contact-side-card h2 {
+  font-size: 16px;
+  line-height: 1.3;
+  margin: 0 0 10px;
+}
+
+.contact-side-hint {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-2, #4a4a4a);
+}
+
+.contact-channel-list,
+.contact-claim-list,
+.contact-step-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact-channel-link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line, #d4d4d4);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.contact-channel-link:hover {
+  border-color: var(--pj-border, #000000);
+}
+
+.contact-channel-kind {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-2, #4a4a4a);
+}
+
+.contact-channel-value {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.contact-claim-list li {
+  position: relative;
+  padding-inline-start: 18px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.contact-claim-list li::before {
+  content: '✓';
+  position: absolute;
+  inset-inline-start: 0;
+  font-weight: 700;
+}
+
+.contact-step-list {
+  counter-reset: contact-step;
+}
+
+.contact-step-list li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.contact-step-num {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: var(--pj-border-width, 2px) solid var(--pj-border, #000000);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.contact-step-title {
+  display: block;
+  font-weight: 700;
+}
+
+.contact-step-desc {
+  display: block;
+  color: var(--ink-2, #4a4a4a);
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+@media (max-width: 1023px) {
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}

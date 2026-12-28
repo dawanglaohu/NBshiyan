@@ -1,0 +1,90 @@
+/* 3D 产品卡片工具条降噪与主转化突出（仅作用于 ProductGallery，不修改 globals.css 既有规则） */
+.product-grid .card .views {
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: var(--surface, #fafafa);
+}
+
+.product-grid .card .views .pj-ctrl-icon {
+  padding: 0;
+  width: 44px;
+  border-width: 1px;
+  border-color: color-mix(in srgb, var(--pj-border, #000) 24%, transparent);
+  background: transparent;
+  color: var(--ink-2, #4a4a4a);
+  font-size: 16px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-grid .card .views .pj-ctrl-icon:hover,
+.product-grid .card .views .pj-ctrl-icon:focus-visible {
+  border-color: var(--pj-border, #000);
+  color: var(--pj-fg, #000);
+  background: var(--pj-bg, #fff);
+}
+
+.product-grid .card .views .pj-ctrl-icon[aria-pressed="true"] {
+  border-color: var(--pj-border, #000);
+  background: var(--pj-inverse, #000);
+  color: var(--pj-on-inverse, #fff);
+}
+
+.product-grid .card .views .pj-view-pill {
+  padding: 0 10px;
+  font-size: 13px;
+}
+
+.product-grid .card .views .pj-view-pill:first-of-type {
+  margin-inline-start: auto;
+}
+
+/* 主次转化分层：突出邮件获取报价主 CTA，收纳次级操作 */
+.product-grid .card .body .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.product-grid .card .body .actions [data-testid="inquire-product"] {
+  order: -1;
+  background: var(--pj-fg, #000);
+  border-color: var(--pj-border, #000);
+  color: var(--pj-bg, #fff);
+}
+
+.product-grid .card .body .actions [data-testid="inquire-product"]:hover {
+  background: var(--pj-bg, #fff);
+  color: var(--pj-fg, #000);
+}
+
+.product-grid .card.theme-premium .body .actions [data-testid="inquire-product"] {
+  background: var(--pj-bg, #fff);
+  border-color: var(--pj-bg, #fff);
+  color: var(--pj-fg, #000);
+}
+
+.product-grid .card.theme-premium .body .actions [data-testid="inquire-product"]:hover {
+  background: var(--pj-fg, #000);
+  color: var(--pj-bg, #fff);
+}
+
+.product-grid .card .body .actions .category-link {
+  border-color: transparent;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding-inline: 6px;
+}
+
+.product-grid .card.theme-premium .body .actions .category-link {
+  color: var(--premium-ink, #f5f5f5);
+}
+
+.product-grid .card .body .pj-chat-entry-button {
+  width: fit-content;
+}

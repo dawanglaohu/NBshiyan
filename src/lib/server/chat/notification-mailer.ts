@@ -8,10 +8,18 @@ import {
   CHAT_SMTP_DEADLINE_MS, CHAT_SMTP_SOCKET_IDLE_MS,
   type NotificationEnv, type NotificationOutcome,
 } from './notification-policy';
+import { validVisitorNotificationEmail } from './operator-write';
 import type { NotificationContent, NotificationRow } from './notification-repo';
 
-export type NotificationMailConfig = { smtp: SmtpBaseConfig; to: string; site: string };
-export type NotificationMail = { stableMessageId: string; conversationId: string; locale: string; receivedAt: Date };
+export type NotificationMailConfig = { smtp: SmtpBaseConfig; to: string; site: string; replyTo?: string };
+export type NotificationMail = {
+  stableMessageId: string;
+  conversationId: string;
+  locale: string;
+  receivedAt: Date;
+  recipient?: 'operator' | 'visitor';
+  visitorEmail?: string;
+};
 export type NotificationMailer = { send(mail: NotificationMail, signal: AbortSignal): Promise<NotificationOutcome> };
 type Transport = { sendMail(mail: SendMailOptions): Promise<unknown>; close?: () => void };
 type SocketCallback = (error: Error | null, result?: { connection: Socket }) => void;
@@ -30,7 +38,9 @@ export function notificationMailConfig(env: NotificationEnv = process.env): Noti
     if (base.cfg.host.toLowerCase() === 'smtp.evidence.test' && !testSite) return null;
     if (site.username || site.password || site.search || site.hash || site.pathname !== '/') return null;
     if (site.protocol !== 'https:' && !(testSite && site.protocol === 'http:' && ['localhost', '127.0.0.1', '[::1]'].includes(site.hostname))) return null;
-    return { smtp: base.cfg, to: to.address, site: site.origin };
+    const replyBox = parseMailbox(env.CONTACT_EMAIL);
+    const replyTo = replyBox && !replyBox.name ? replyBox.address : undefined;
+    return { smtp: base.cfg, to: to.address, site: site.origin, ...(replyTo ? { replyTo } : {}) };
   } catch { return null; }
 }
 
@@ -62,6 +72,44 @@ export function classifyNotificationFailure(error: unknown, beforeHandoff: boole
   return { kind: 'unknown', code: 'CHAT_SMTP_UNKNOWN' };
 }
 
+export function buildVisitorResumeUrl(site: string, conversationId: string, locale: string): URL {
+  const loc = locale === 'ru' ? 'ru' : 'en';
+  const url = new URL(`/${loc}/contact`, site);
+  url.searchParams.set('chat', 'resume');
+  url.searchParams.set('conversation', conversationId);
+  return url;
+}
+
+/** 访客离线回复提醒：绝不包含对话正文、访客邮箱、cookie 或任何凭证。 */
+export function renderVisitorReplyNotification(mail: Pick<NotificationMail, 'conversationId' | 'locale' | 'receivedAt'>, site: string) {
+  const link = buildVisitorResumeUrl(site, mail.conversationId, mail.locale);
+  const iso = mail.receivedAt.toISOString();
+  if (mail.locale === 'ru') {
+    return {
+      subject: 'PackJoyU ответил на ваше сообщение в чате',
+      text: [
+        'Здравствуйте!',
+        '',
+        `Команда PackJoyU ответила на ваше сообщение в чате (${iso}).`,
+        `Вернуться к диалогу в том же браузере: ${link.href}`,
+        '',
+        'Если вы открываете письмо на другом устройстве, на этой же странице можно начать новый диалог или отправить запрос расчёта.',
+      ].join('\n'),
+    };
+  }
+  return {
+    subject: 'PackJoyU replied to your chat message',
+    text: [
+      'Hello,',
+      '',
+      `The PackJoyU team replied to your chat message at ${iso}.`,
+      `Return to your conversation in the same browser: ${link.href}`,
+      '',
+      'If you are opening this on another device, you can start a new chat or submit a quote request on the same page.',
+    ].join('\n'),
+  };
+}
+
 export function createNotificationMailer(cfg: NotificationMailConfig, deps: {
   createTransport?: (options: NotificationTransportOptions) => Transport;
   connect?: (options: { host: string; port: number; signal: AbortSignal }) => Socket;
@@ -75,9 +123,29 @@ export function createNotificationMailer(cfg: NotificationMailConfig, deps: {
   const clearTimer = deps.clearTimer ?? clearTimeout;
   return {
     async send(mail, signal) {
-      const link = new URL(`/admin/chat/${encodeURIComponent(mail.conversationId)}`, cfg.site);
-      const subject = 'New customer message';
-      if (!Number.isFinite(mail.receivedAt.getTime()) || headerInjection({ to: cfg.to, replyTo: cfg.smtp.from.address, subject, messageId: mail.stableMessageId })) {
+      if (!Number.isFinite(mail.receivedAt.getTime())) {
+        return { kind: 'failed', code: 'CHAT_LOCAL_INVALID' };
+      }
+      let to: string;
+      let replyTo: string;
+      let subject: string;
+      let text: string;
+      if (mail.recipient === 'visitor') {
+        const visitorTo = validVisitorNotificationEmail(mail.visitorEmail);
+        if (!visitorTo) return { kind: 'failed', code: 'CHAT_LOCAL_INVALID' };
+        const rendered = renderVisitorReplyNotification(mail, cfg.site);
+        to = visitorTo;
+        replyTo = cfg.replyTo ?? cfg.smtp.from.address;
+        subject = rendered.subject;
+        text = rendered.text;
+      } else {
+        const link = new URL(`/admin/chat/${encodeURIComponent(mail.conversationId)}`, cfg.site);
+        to = cfg.to;
+        replyTo = cfg.smtp.from.address;
+        subject = 'New customer message';
+        text = `A customer message was received at ${mail.receivedAt.toISOString()}.\nOpen the protected inbox: ${link.href}`;
+      }
+      if (headerInjection({ to, replyTo, subject, messageId: mail.stableMessageId })) {
         return { kind: 'failed', code: 'CHAT_LOCAL_INVALID' };
       }
       const transportOptions = smtpTransportOptions(cfg.smtp);
@@ -143,10 +211,9 @@ export function createNotificationMailer(cfg: NotificationMailConfig, deps: {
         };
         try {
           transport = (deps.createTransport ?? ((opts) => nodemailer.createTransport(opts)))(options);
-          const text = `A customer message was received at ${mail.receivedAt.toISOString()}.\nOpen the protected inbox: ${link.href}`;
-          // No conversation body, visitor email, auth token or SMTP response enters this message.
+          // No conversation body, auth token or SMTP response enters this message.
           const promise = transport.sendMail({
-            from: cfg.smtp.from, to: cfg.to, replyTo: cfg.smtp.from.address,
+            from: cfg.smtp.from, to, replyTo,
             subject, text, messageId: mail.stableMessageId,
             disableFileAccess: true, disableUrlAccess: true,
           });

@@ -4,7 +4,7 @@ import { prisma } from '@/lib/server/db';
 import { randomId, hitRateLimit, rateLimitKeyHash, verifyTurnstile, clientIp, rateLimitSubject, readBody, tooManyRequests } from '@/lib/server/security';
 import { trustedCountry } from '@/lib/edge/client-ip';
 import { chatAndInquiryRetentionDays } from '@/lib/server/retention';
-import { scoreInquiry, REVIEW_THRESHOLD } from '@/lib/server/trust';
+import { scoreInquiry } from '@/lib/server/trust';
 import { sendSafely, inquiryNotifyMail, customerAckMail, logNotification } from '@/lib/server/mail';
 import { summarizeItems } from '@/lib/server/email/render';
 import { LOGO_ID_RE } from '@/lib/server/uploads';
@@ -168,8 +168,8 @@ export async function POST(req: Request) {
       notify
         ? sendSafely('inquiry-notify', { to: notify, ...inquiryNotifyMail({ ...vars, adminId: inquiry.id, score: trust.score }) }, { ref, type: 'notify' })
         : logNotification({ ref, type: 'notify' }, { skipped: 'no_recipient' }),
-      // 自动回复只发给可信询盘；同一邮箱 24 小时 1 封（数据库）+ 按邮箱和 IP 限流，防止被当作发信跳板
-      trust.score >= REVIEW_THRESHOLD
+      // 自动回复只发给未命中高危垃圾规则的询盘（不含正文，且受单邮箱 24 小时 1 封 + IP 限流保护）
+      trust.allowAutoReceipt
         ? sendAutoReplyOnce(inquiry.id, ref, email, ip, b.source === 'SAMPLE' ? 'sample' : 'inquiry', { ...vars, ...summarizeItems(b.items, b.locale) })
         : logNotification({ ref, type: 'auto_receipt' }, { skipped: 'low_trust' }),
     ]);

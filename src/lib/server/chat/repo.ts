@@ -76,6 +76,7 @@ export type OperatorConversationForWrite = Pick<ChatConversationRow, 'status'> &
   version: number;
   anonymizedAt: Date | null;
   retainUntil: Date;
+  email: string | null;
 };
 
 export type ChatMessageRow = {
@@ -139,7 +140,7 @@ export function createChatRepo(db: ChatWriteDb) {
 
     async lockOperatorConversation(tx: ChatTx, id: string) {
       const [row] = await tx.$queryRaw<OperatorConversationForWrite[]>`
-        SELECT "status"::text AS "status", "version", "anonymizedAt", "retainUntil"
+        SELECT "status"::text AS "status", "version", "anonymizedAt", "retainUntil", "email"
         FROM "ChatConversation" WHERE "id" = ${id}
         FOR UPDATE
       `;
@@ -277,6 +278,7 @@ export function createChatRepo(db: ChatWriteDb) {
       availableAt: Date;
       now: Date;
       suppressAfter?: Date;
+      suppressSender?: 'VISITOR' | 'OPERATOR';
     }): Promise<void> {
       await tx.$executeRaw`
         INSERT INTO "ChatNotification" (
@@ -298,8 +300,10 @@ export function createChatRepo(db: ChatWriteDb) {
           FROM "ChatMessage" AS m
           JOIN "ChatNotification" AS n ON n."messageId" = m."id"
           WHERE m."conversationId" = ${row.conversationId}
+            ${row.suppressSender ? Prisma.sql`AND m."sender" = ${row.suppressSender}::"ChatSender"` : Prisma.empty}
             AND n."createdAt" > ${utc(row.suppressAfter)}
         )` : Prisma.empty}
+        ON CONFLICT ("messageId") DO NOTHING
       `;
     },
 

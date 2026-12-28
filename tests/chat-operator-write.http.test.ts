@@ -206,7 +206,8 @@ describe('M4-T11 operator write HTTP', { skip: !url && 'no dedicated M4T11_TEST_
     assert.equal(stored.find(({ id }) => id === a.message.id)?.authorId, admin.userId);
     assert.equal(stored.find(({ id }) => id === b.message.id)?.authorId, sales.userId);
     assert.equal(stored[0].authorId, null);
-    assert.equal(await db.chatNotification.count({ where: { conversationId: id } }), 1);
+    // 1 条访客首消息内部通知 + 1 条客服回复访客邮件提醒（并发两条回复受 5 分钟冷却仅入队 1 条，重放不新增）
+    assert.equal(await db.chatNotification.count({ where: { conversationId: id } }), 2);
     const updatedInbox = await inbox(request(inboxPath, admin.cookie));
     assert.equal(updatedInbox.status, 200);
     assert.equal(ChatSummaryPageDTOSchema.parse(await updatedInbox.json()).unreadTotal, 3);

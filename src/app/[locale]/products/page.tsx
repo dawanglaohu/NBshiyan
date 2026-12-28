@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo/pageMeta';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { products } from '@/data/products';
+import { categoryProducts } from '@/data/categories';
 import CategoryBar from '@/components/CategoryBar';
 import ProductGallery from '@/components/three/ProductGallery';
 import JsonLd from '@/components/seo/JsonLd';
@@ -11,6 +11,7 @@ import { catalogItemList, decorateCatalogProducts, loadCatalog, withPublishedRea
 import { categoryHref } from '@/lib/seo/categoryPages';
 import { categoryPagesLive, connectWhenSeoMock } from '@/lib/seo/mock';
 import '../contact/contact-chat.css';
+import '@/components/three/product-gallery.css';
 
 // 模型列表直接在服务端读数据库（与 /api/models 同一函数），60 秒重新生成
 export const revalidate = 60;
@@ -30,10 +31,10 @@ export default async function ProductsPage({ params }: { params: Promise<{ local
   const v = await getTranslations('Views');
   const nav = await getTranslations('Nav');
   const loc = (locale === 'ru' ? 'ru' : 'en') as Locale;
-  // 卡片文字和图片在服务端渲染，爬虫可读；3D 只在客户端增强
-  const catalog = await loadCatalog(async () => withPublishedReady(await listPublishedModels()), loc, products, { strictEmpty: process.env.CATALOG_STRICT_API === '1' });
+  // 卡片文字和图片在服务端渲染，爬虫可读；3D 只在客户端增强；统一使用 11 个活跃品类
+  const catalog = await loadCatalog(async () => withPublishedReady(await listPublishedModels()), loc, categoryProducts, { strictEmpty: process.env.CATALOG_STRICT_API === '1' });
   const categoryLive = categoryPagesLive();
-  const items = decorateCatalogProducts(catalog.products, loc, products, {
+  const items = decorateCatalogProducts(catalog.products, loc, categoryProducts, {
     hasName: (slug) => t.has(`names.${slug}`),
     name: (slug) => t(`names.${slug}`),
     desc: (slug) => t(`desc.${slug}`),

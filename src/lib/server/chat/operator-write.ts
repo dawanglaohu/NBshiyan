@@ -1,24 +1,67 @@
-import { createHmac } from 'node:crypto';
-import type { ChatMessageRequest, ChatStatusDTO, ChatStatusRequest } from '../../contracts/chat';
+import { createHmac, randomUUID } from 'node:crypto';
+import type { ChatMessageRequest, ChatStatusDTO, ChatStatusRequest, MessageReceivedDTO } from '../../contracts/chat';
+import { stableNotificationMessageId } from '../../chat/rules';
 import { decideAdminAccess, type BoundAccess } from '../admin/device-session';
 import { ADMIN_SESSION_POLICY } from '../config';
 import { AppError } from '../http/errors';
+import { parseMailbox } from '../mail/config';
 import { createInboxRepo } from './inbox-repo';
 import { assertConversationOpen, createChatWriteTransaction, createMessageAppender } from './message-service';
+import { CHAT_NOTIFICATION_COOLDOWN_MS } from './notification-policy';
 import { CHAT_OPERATOR_ROLES } from './operator-read';
 import { createChatRepo, type ChatTx, type ChatWriteDb, type OperatorConversationForWrite } from './repo';
 
 type OperatorAccess = Pick<Extract<BoundAccess, { ok: true }>, 'user' | 'device'>;
 
-export function createOperatorWriteService({ db, clock, replyHashSecret }: {
+const DELETED_EMAIL = /@invalid\.invalid$/i;
+const VISITOR_NOTIFY_ENQUEUE_TIMEOUT_MS = 1_500;
+
+export function validVisitorNotificationEmail(email: string | null | undefined): string | null {
+  const trimmed = email?.trim();
+  if (!trimmed || trimmed === '[deleted]' || DELETED_EMAIL.test(trimmed)) return null;
+  const box = parseMailbox(trimmed);
+  if (!box || box.name || DELETED_EMAIL.test(box.address)) return null;
+  return box.address;
+}
+
+export type VisitorReplyNotifyInput = {
+  conversationId: string;
+  messageId: string;
+  now: Date;
+};
+
+export function createOperatorWriteService({ db, clock, replyHashSecret, enqueueVisitorNotification }: {
   db: ChatWriteDb;
   clock: () => Date;
   replyHashSecret: Buffer | null;
+  enqueueVisitorNotification?: (input: VisitorReplyNotifyInput) => Promise<void>;
 }) {
   const repo = createChatRepo(db);
   const write = createChatWriteTransaction(db);
   const append = createMessageAppender(db, clock);
   const hashKey = replyHashSecret && createHmac('sha256', replyHashSecret).update('chat:operator-reply:v1').digest();
+
+  async function enqueueVisitorReply(input: VisitorReplyNotifyInput): Promise<void> {
+    if (enqueueVisitorNotification) {
+      await enqueueVisitorNotification(input);
+      return;
+    }
+    await db.$transaction(async (tx) => {
+      await repo.setWriteTimeouts(tx, VISITOR_NOTIFY_ENQUEUE_TIMEOUT_MS);
+      // 同一会话的并发客服回复串行进入频控检查，避免 5 分钟冷却窗内重复向访客入队两封提醒邮件。
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${'chat-op-notify:' + input.conversationId}))`;
+      await repo.insertNotification(tx, {
+        id: randomUUID(),
+        conversationId: input.conversationId,
+        messageId: input.messageId,
+        stableMessageId: stableNotificationMessageId(input.messageId),
+        availableAt: input.now,
+        now: input.now,
+        suppressAfter: new Date(input.now.getTime() - CHAT_NOTIFICATION_COOLDOWN_MS),
+        suppressSender: 'OPERATOR',
+      });
+    }, { isolationLevel: 'ReadCommitted', timeout: VISITOR_NOTIFY_ENQUEUE_TIMEOUT_MS, maxWait: 500 });
+  }
 
   function writeConversation<T>(
     operator: OperatorAccess,
@@ -64,15 +107,31 @@ export function createOperatorWriteService({ db, clock, replyHashSecret }: {
   }
 
   return {
-    reply(operator: OperatorAccess, conversationId: string, payload: ChatMessageRequest) {
-      return writeConversation(operator, conversationId, async ({ tx, arm, conversation, authorId }) => {
+    async reply(operator: OperatorAccess, conversationId: string, payload: ChatMessageRequest): Promise<MessageReceivedDTO> {
+      const outcome = await writeConversation(operator, conversationId, async ({ tx, arm, conversation, authorId, now }) => {
         assertConversationOpen(conversation);
         if (!hashKey) throw new AppError('service_unavailable');
         const payloadHash = createHmac('sha256', hashKey)
           .update(JSON.stringify([conversationId, authorId, payload.clientMessageId, payload.bodyText]))
           .digest('hex');
-        return append(tx, arm, { conversationId, payload, payloadHash, authorId });
+        const received = await append(tx, arm, { conversationId, payload, payloadHash, authorId });
+        const notifyVisitor = !received.duplicate && validVisitorNotificationEmail(conversation.email) !== null;
+        return { received, notifyVisitor, now };
       });
+
+      // 消息已原子提交：向访客出箱入队提醒邮件为尽力而为，任何异常绝不影响落库与接口返回，且日志不泄露邮箱或正文。
+      if (outcome.notifyVisitor) {
+        try {
+          await enqueueVisitorReply({
+            conversationId,
+            messageId: outcome.received.message.id,
+            now: outcome.now,
+          });
+        } catch {
+          console.error('[chat] visitor_reply_notification_enqueue_failed');
+        }
+      }
+      return outcome.received;
     },
 
     close(operator: OperatorAccess, id: string, { status, expectedVersion }: ChatStatusRequest): Promise<ChatStatusDTO> {
