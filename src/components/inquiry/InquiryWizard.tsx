@@ -2,21 +2,30 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { DEFAULT_PUBLISHED_LOCALE, isPublishedLocale, type PublishedLocale } from '@/i18n/published-locales';
-import { products } from '@/data/products';
+import { categoryProducts } from '@/data/categories';
+import { ChatButton } from '@/components/chat/ContactChatEntry';
 import { useQuote } from '@/components/quote/QuoteProvider';
 import { QUOTE_MAX_ITEMS, isOverQuoteLimit } from '@/lib/quote/list';
 import LogoUploadField from './LogoUploadField';
+import { readPublicContactChannels } from './contact-channels';
 import { LOGO_TTL_MS, type LogoUpload } from '@/lib/client/logoUpload';
 import { prefersReducedMotion, scrollBehaviorFor } from '@/lib/a11y/focus';
 import { Link } from '@/i18n/navigation';
 import { CONTACT_FIELDS, errorId, FIELD_ID, firstError, revalidate, validateContact, type ContactErrors, type ContactField } from '@/lib/inquiry/validate';
 import { INQUIRY_EMAIL_EVENT } from '@/lib/inquiry/events';
 
-const QTY = [{ k: '1k', v: 1000 }, { k: '5k', v: 5000 }, { k: '10k', v: 10000 }, { k: '50k', v: 50000 }, { k: 'unsure', v: undefined }] as const;
+const QTY = [{ k: '500', v: 500 }, { k: '1k', v: 1000 }, { k: '5k', v: 5000 }, { k: '10k', v: 10000 }, { k: '50k', v: 50000 }, { k: 'unsure', v: undefined }] as const;
 const MATERIALS = ['corrugated', 'paperboard', 'kraft', 'pulp', 'unsure'] as const;
 const TIMELINES = ['2w', '1m', '2m', 'unsure'] as const;
-const COUNTRIES = ['US', 'GB', 'DE', 'FR', 'IT', 'ES', 'NL', 'PL', 'RU', 'KZ', 'BY', 'UZ', 'AE', 'SA', 'AU', 'CA', 'ZZ'] as const;
+const COUNTRIES = [
+  'US', 'GB', 'DE', 'FR', 'IT', 'ES', 'NL', 'PL', 'SE', 'CH', 'BE', 'AT',
+  'RU', 'KZ', 'BY', 'UZ', 'AM', 'KG',
+  'AE', 'SA', 'TR',
+  'AU', 'NZ', 'CA', 'JP', 'KR', 'SG', 'MY', 'MX', 'BR',
+  'ZZ',
+] as const;
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+export const TURNSTILE_TIMEOUT_MS = 10_000;
 
 type TurnstileApi = {
   render: (el: HTMLElement, opts: Record<string, unknown>) => string;
@@ -145,7 +154,7 @@ export default function InquiryWizard() {
     if (!params.has('product')) return;
     entryPrefilled.current = true;
     const slug = params.get('product');
-    if (!slug || !products.some((p) => p.slug === slug) || !names.has(slug)) return;
+    if (!slug || !categoryProducts.some((p) => p.slug === slug) || !names.has(slug)) return;
     setEntryProduct(slug);
     setSelected([slug]);
   }, [names]);
@@ -169,12 +178,18 @@ export default function InquiryWizard() {
   // Turnstile 只在配置了站点密钥时加载（CSP 已放行 challenges.cloudflare.com）
   // 用显式渲染：隐式模式只在脚本首次加载时扫描一次 .cf-turnstile，
   // 第 3 步点 Back 再 Next 后容器重新挂载，控件不会再渲染，令牌为空 → 403（#181）。
+  // 同时设置 10 秒超时降级提示，避免受限网络（如俄区访问 Cloudflare 受阻）下提交按钮永久卡死。
   const turnstileRef = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | null>(null);
   const [turnstileToken, setTurnstileToken] = useState('');
+  const [turnstileStuck, setTurnstileStuck] = useState(false);
+  const [turnstileAttempt, setTurnstileAttempt] = useState(0);
+  const directChannels = readPublicContactChannels();
+
   useEffect(() => {
     if (!SITE_KEY || step !== 2) return;
     let cancelled = false;
+    setTurnstileStuck(false);
     const mount = () => {
       const ts = getTurnstile();
       const el = turnstileRef.current;
@@ -182,14 +197,24 @@ export default function InquiryWizard() {
       widgetId.current = ts.render(el, {
         sitekey: SITE_KEY,
         language: locale,
-        callback: (tok: string) => setTurnstileToken(tok),
+        callback: (tok: string) => {
+          setTurnstileToken(tok);
+          setTurnstileStuck(false);
+        },
         'expired-callback': () => { setTurnstileToken(''); if (widgetId.current) getTurnstile()?.reset(widgetId.current); },
-        'error-callback': () => { setTurnstileToken(''); }
+        'error-callback': () => { setTurnstileToken(''); setTurnstileStuck(true); }
       });
+    };
+    const onScriptError = () => {
+      if (!cancelled) setTurnstileStuck(true);
     };
     if (getTurnstile()) mount();
     else {
       let s = document.getElementById('cf-turnstile-js') as HTMLScriptElement | null;
+      if (s && turnstileAttempt > 0) {
+        s.remove();
+        s = null;
+      }
       if (!s) {
         s = document.createElement('script');
         s.id = 'cf-turnstile-js';
@@ -198,14 +223,36 @@ export default function InquiryWizard() {
         document.head.appendChild(s);
       }
       s.addEventListener('load', mount);
+      s.addEventListener('error', onScriptError);
     }
     return () => {
       cancelled = true;
-      document.getElementById('cf-turnstile-js')?.removeEventListener('load', mount);
+      const s = document.getElementById('cf-turnstile-js');
+      s?.removeEventListener('load', mount);
+      s?.removeEventListener('error', onScriptError);
       if (widgetId.current) { getTurnstile()?.remove(widgetId.current); widgetId.current = null; }
       setTurnstileToken('');
+      setTurnstileStuck(false);
     };
-  }, [step, locale]);
+  }, [step, locale, turnstileAttempt]);
+
+  useEffect(() => {
+    if (!SITE_KEY || step !== 2 || turnstileToken) {
+      setTurnstileStuck(false);
+      return;
+    }
+    const timer = window.setTimeout(() => setTurnstileStuck(true), TURNSTILE_TIMEOUT_MS);
+    return () => window.clearTimeout(timer);
+  }, [step, turnstileToken, turnstileAttempt]);
+
+  const retryTurnstile = () => {
+    setTurnstileStuck(false);
+    setTurnstileToken('');
+    if (widgetId.current && getTurnstile()) {
+      try { getTurnstile()?.reset(widgetId.current); } catch { /* remount via attempt bump */ }
+    }
+    setTurnstileAttempt((n) => n + 1);
+  };
 
   const toggle = (slug: string) => setSelected((p) => (p.includes(slug) ? p.filter((s) => s !== slug) : [...p, slug]));
 
@@ -313,7 +360,7 @@ export default function InquiryWizard() {
           <fieldset className="field">
             <legend>{t('products')}</legend>
             <div className="chips">
-              {products.map((p) => (
+              {categoryProducts.map((p) => (
                 <label key={p.slug}><input type="checkbox" checked={selected.includes(p.slug)} onChange={() => toggle(p.slug)} />{names(p.slug)}</label>
               ))}
             </div>
@@ -393,7 +440,44 @@ export default function InquiryWizard() {
         {step > 0 ? <button type="button" className="btn ghost" onClick={() => setStep(step - 1)}>{t('back')}</button> : <span />}
         <button ref={submitRef} type="submit" className="btn" disabled={awaitingCheck || (step === 2 && overLimit)} aria-disabled={busy || (step === 2 && wait > 0) || awaitingCheck || (step === 2 && overLimit) || undefined} aria-describedby={[overLimit ? 'iq-over' : '', awaitingCheck ? 'iq-check-hint' : ''].filter(Boolean).join(' ') || undefined}>{step < 2 ? t('next') : busy ? t('sending') : t('submit')}</button>
       </div>
-      {awaitingCheck && <p id="iq-check-hint" className="hint" role="status" style={{ fontSize: 13, opacity: 0.75, margin: '8px 0 0', textAlign: 'right' }}>{t('checking')}</p>}
+      {awaitingCheck && !turnstileStuck && <p id="iq-check-hint" className="hint" role="status" style={{ fontSize: 13, opacity: 0.75, margin: '8px 0 0', textAlign: 'right' }}>{t('checking')}</p>}
+      {awaitingCheck && turnstileStuck && (
+        <div
+          id="iq-check-hint"
+          className="alert warn"
+          role="status"
+          data-testid="turnstile-fallback"
+          style={{ marginTop: 12, border: 'var(--pj-border-width, 2px) solid var(--pj-border, #000)' }}
+        >
+          <p style={{ margin: '0 0 6px', fontWeight: 700 }}>{t('turnstileTimeout.title')}</p>
+          <p style={{ margin: '0 0 10px', fontSize: 14 }}>{t('turnstileTimeout.body')}</p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+            <ChatButton className="btn sm" fromQuote={fromQuote} testId="turnstile-fallback-chat">
+              {t('turnstileTimeout.chatCta')}
+            </ChatButton>
+            <button type="button" className="btn ghost sm" data-testid="turnstile-retry" onClick={retryTurnstile}>
+              {t('turnstileTimeout.retry')}
+            </button>
+          </div>
+          {directChannels.length > 0 && (
+            <p style={{ margin: '10px 0 0', fontSize: 13 }} data-testid="turnstile-fallback-channels">
+              {directChannels.map((ch, idx) => (
+                <span key={ch.kind}>
+                  {idx > 0 ? ' · ' : ''}
+                  <a
+                    href={ch.href}
+                    target={ch.kind === 'email' ? undefined : '_blank'}
+                    rel={ch.kind === 'email' ? undefined : 'noopener noreferrer'}
+                    style={{ textDecoration: 'underline', fontWeight: 600 }}
+                  >
+                    {ch.display}
+                  </a>
+                </span>
+              ))}
+            </p>
+          )}
+        </div>
+      )}
     </form>
   );
 }

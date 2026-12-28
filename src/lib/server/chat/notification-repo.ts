@@ -1,5 +1,6 @@
 import { Prisma, type PrismaClient } from '@prisma/client';
 import { runWithinBudget, type JobBudget } from '../jobs/registry';
+import { validVisitorNotificationEmail } from './operator-write';
 import {
   CHAT_NOTIFICATION_LEASE_MS, CHAT_NOTIFICATION_MAINTENANCE_LIMIT,
   CHAT_NOTIFICATION_MAX_ATTEMPTS, CHAT_ROW_CLAIM_MAX_MS, CHAT_ROW_START_MAX_MS,
@@ -17,7 +18,13 @@ export type NotificationRow = {
 };
 export type NotificationToken = { id: string; owner: string; leaseVersion: number };
 export type NotificationDb = Pick<PrismaClient, '$transaction' | 'chatMessage'>;
-export type NotificationContent = { conversationId: string; locale: string; receivedAt: Date };
+export type NotificationContent = {
+  conversationId: string;
+  locale: string;
+  receivedAt: Date;
+  recipient?: 'operator' | 'visitor';
+  visitorEmail?: string;
+};
 const view = Prisma.sql`"id", "conversationId", "messageId", "stableMessageId", "status"::text AS "status",
   "attempts", "availableAt", "leaseVersion", "leaseOwner", "lockedUntil", "requestStartedAt",
   "lastErrorCode", "providerMessageId", "sentAt", "createdAt", "updatedAt"`;
@@ -189,17 +196,28 @@ export function createNotificationRepo(deps: {
       });
     },
 
-    /** Unlocked projection after pre-send; notification content never includes visitor body/email/token. */
+    /** Unlocked projection after pre-send; operator alerts never include visitor body/email/token, visitor alerts only load recipient email. */
     async loadContent(row: NotificationRow, within?: JobBudget): Promise<NotificationContent | null> {
       return transaction(CHAT_ROW_START_MAX_MS, async (tx) => {
         await tx.$executeRaw`SET TRANSACTION READ ONLY`;
         const message = await tx.chatMessage.findUnique({
           where: { id: row.messageId },
-          select: { conversationId: true, redactedAt: true, createdAt: true,
-            conversation: { select: { id: true, locale: true, anonymizedAt: true } } },
+          select: { conversationId: true, sender: true, redactedAt: true, createdAt: true,
+            conversation: { select: { id: true, locale: true, email: true, anonymizedAt: true } } },
         });
         if (!message || message.redactedAt !== null || message.conversation.anonymizedAt !== null
           || message.conversationId !== row.conversationId) return null;
+        if (message.sender === 'OPERATOR') {
+          const visitorEmail = validVisitorNotificationEmail(message.conversation.email);
+          if (!visitorEmail) return null;
+          return {
+            conversationId: message.conversation.id,
+            locale: message.conversation.locale,
+            receivedAt: message.createdAt,
+            recipient: 'visitor',
+            visitorEmail,
+          };
+        }
         return { conversationId: message.conversation.id, locale: message.conversation.locale, receivedAt: message.createdAt };
       }, within);
     },

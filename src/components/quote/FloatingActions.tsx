@@ -82,12 +82,33 @@ export default function FloatingActions() {
                 ))}
               </ul>
             )}
-            <footer>
+            <footer style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               {items.length > 0 ? (
-                <ChatButton className="btn" fromQuote fallback="/contact?from=quote" onOpen={() => {
-                  setExpanded(false);
-                  setOpen(false);
-                }}>{q('continue')}</ChatButton>
+                <>
+                  <Link
+                    className="btn"
+                    href="/contact?from=quote"
+                    data-testid="quote-email-cta"
+                    onClick={() => {
+                      setExpanded(false);
+                      setOpen(false);
+                    }}
+                  >
+                    {q('requestByEmail')}
+                  </Link>
+                  <ChatButton
+                    className="btn ghost"
+                    fromQuote
+                    testId="quote-chat-cta"
+                    fallback="/contact?from=quote"
+                    onOpen={() => {
+                      setExpanded(false);
+                      setOpen(false);
+                    }}
+                  >
+                    {q('continue')}
+                  </ChatButton>
+                </>
               ) : (
                 <Link className="btn ghost" style={{ width: '100%' }} href="/products" onClick={() => setOpen(false)}>{q('browse')}</Link>
               )}

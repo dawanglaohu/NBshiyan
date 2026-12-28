@@ -461,17 +461,17 @@ export default function ProductGallery({ items, labels, enableProductChat = fals
             {/* 键盘操作说明：给屏幕阅读器读，视觉上不占位；内容与真实按键一致 */}
             <p id={`${p.slug}-model-keys`} className="sr-only">{keys.keyboardHint}</p>
             <div className="views" role="group" aria-label={VIEW_SLUGS.has(p.slug) ? `${copy.controls}, ${labels.viewsLabel}` : copy.controls} data-testid="model-controls">
-              <button type="button" data-testid="model-rotate-left" style={TOUCH_TARGET_STYLE} aria-label={`${keys.rotateLeft}: ${p.name}`} onClick={(e) => { e.stopPropagation(); setArmed(true); requestCamera(p.slug, { kind: 'rotate', azimuth: Math.PI / 12 }); }}>{keys.rotateLeft}</button>
-              <button type="button" data-testid="model-rotate-right" style={TOUCH_TARGET_STYLE} aria-label={`${keys.rotateRight}: ${p.name}`} onClick={(e) => { e.stopPropagation(); setArmed(true); requestCamera(p.slug, { kind: 'rotate', azimuth: -Math.PI / 12 }); }}>{keys.rotateRight}</button>
-              <button type="button" data-testid="model-zoom-in" style={TOUCH_TARGET_STYLE} onClick={() => { setArmed(true); requestZoom(p.slug, -100); }}>{copy.zoomIn}</button>
-              <button type="button" data-testid="model-zoom-out" style={TOUCH_TARGET_STYLE} onClick={() => { setArmed(true); requestZoom(p.slug, 100); }}>{copy.zoomOut}</button>
-              <button type="button" data-testid="model-reset" style={TOUCH_TARGET_STYLE} aria-label={`${keys.resetView}: ${p.name}`} onClick={(e) => { e.stopPropagation(); setArmed(true); requestCamera(p.slug, { kind: 'reset' }); }}>{keys.resetView}</button>
-              <button type="button" data-testid="model-pause-rotation" style={TOUCH_TARGET_STYLE} aria-pressed={paused}
+              <button type="button" className="pj-ctrl-icon" data-testid="model-rotate-left" style={TOUCH_TARGET_STYLE} aria-label={`${keys.rotateLeft}: ${p.name}`} title={keys.rotateLeft} onClick={(e) => { e.stopPropagation(); setArmed(true); requestCamera(p.slug, { kind: 'rotate', azimuth: Math.PI / 12 }); }}><span aria-hidden="true">↺</span><span className="sr-only">{keys.rotateLeft}</span></button>
+              <button type="button" className="pj-ctrl-icon" data-testid="model-rotate-right" style={TOUCH_TARGET_STYLE} aria-label={`${keys.rotateRight}: ${p.name}`} title={keys.rotateRight} onClick={(e) => { e.stopPropagation(); setArmed(true); requestCamera(p.slug, { kind: 'rotate', azimuth: -Math.PI / 12 }); }}><span aria-hidden="true">↻</span><span className="sr-only">{keys.rotateRight}</span></button>
+              <button type="button" className="pj-ctrl-icon" data-testid="model-zoom-in" style={TOUCH_TARGET_STYLE} aria-label={`${copy.zoomIn}: ${p.name}`} title={copy.zoomIn} onClick={() => { setArmed(true); requestZoom(p.slug, -100); }}><span aria-hidden="true">+</span><span className="sr-only">{copy.zoomIn}</span></button>
+              <button type="button" className="pj-ctrl-icon" data-testid="model-zoom-out" style={TOUCH_TARGET_STYLE} aria-label={`${copy.zoomOut}: ${p.name}`} title={copy.zoomOut} onClick={() => { setArmed(true); requestZoom(p.slug, 100); }}><span aria-hidden="true">−</span><span className="sr-only">{copy.zoomOut}</span></button>
+              <button type="button" className="pj-ctrl-icon" data-testid="model-reset" style={TOUCH_TARGET_STYLE} aria-label={`${keys.resetView}: ${p.name}`} title={keys.resetView} onClick={(e) => { e.stopPropagation(); setArmed(true); requestCamera(p.slug, { kind: 'reset' }); }}><span aria-hidden="true">⟲</span><span className="sr-only">{keys.resetView}</span></button>
+              <button type="button" className="pj-ctrl-icon" data-testid="model-pause-rotation" style={TOUCH_TARGET_STYLE} aria-pressed={paused} aria-label={`${paused ? copy.resume : copy.pause}: ${p.name}`} title={paused ? copy.resume : copy.pause}
                 onClick={() => dispatch({ type: 'user-pause', slug: p.slug, paused: !paused })}>
-                {paused ? copy.resume : copy.pause}
+                <span aria-hidden="true">{paused ? '▶' : '⏸'}</span><span className="sr-only">{paused ? copy.resume : copy.pause}</span>
               </button>
               {VIEW_SLUGS.has(p.slug) && VIEWS.map((v) => (
-                <button key={v} type="button" style={TOUCH_TARGET_STYLE} aria-pressed={(views[p.slug] ?? 'closed') === v}
+                <button key={v} type="button" className="pj-view-pill" style={TOUCH_TARGET_STYLE} aria-pressed={(views[p.slug] ?? 'closed') === v}
                   onClick={(e) => { e.stopPropagation(); setArmed(true); setViews((s) => ({ ...s, [p.slug]: v })); }}>
                   {labels.views[v]}
                 </button>

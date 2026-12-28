@@ -50,8 +50,10 @@ import type {
   ChatMessageDTO,
 } from '@/lib/contracts/chat';
 import { INQUIRY_EMAIL_EVENT } from '@/lib/inquiry/events';
+import { readPublicContactChannels } from '@/components/inquiry/contact-channels';
 import Composer from './Composer';
 import MessageList, { type ChatReceiptBanner } from './MessageList';
+import { isChatOfflineNow } from './chat-storage';
 
 export type PersistedChatThreadState = {
   conversation: ChatConversationDTO;
@@ -97,6 +99,7 @@ type ChatContainerProps = {
   draftRef?: RefObject<ChatDraft | null>;
   productName?: string;
   quoteProducts?: string;
+  prefillQuoteRequest?: number;
   onInquiryFallback?: () => void;
   visible?: boolean;
   deferSession?: boolean;
@@ -171,6 +174,7 @@ export default function ChatContainer({
   draftRef,
   productName,
   quoteProducts,
+  prefillQuoteRequest = 0,
   onInquiryFallback,
   visible = true,
   deferSession = false,
@@ -217,6 +221,22 @@ export default function ChatContainer({
 
   const [sessionError, setSessionError] = useState<string | null>(null);
   const [vvVars, setVvVars] = useState<{ height?: string; offsetBottom?: string }>({});
+  // 客户端计算非工作时段或离线状态（SSR 固定为 false，避免水合不一致）
+  const [offlineHours, setOfflineHours] = useState(false);
+  const directChannels = readPublicContactChannels();
+
+  useEffect(() => {
+    const syncOffline = () => setOfflineHours(isChatOfflineNow());
+    syncOffline();
+    const interval = window.setInterval(syncOffline, 60_000);
+    window.addEventListener('online', syncOffline);
+    window.addEventListener('offline', syncOffline);
+    return () => {
+      window.clearInterval(interval);
+      window.removeEventListener('online', syncOffline);
+      window.removeEventListener('offline', syncOffline);
+    };
+  }, []);
 
   const [email, setEmail] = useState(() => draftRef?.current?.email ?? '');
   const [bodyText, setBodyText] = useState(() => draftRef?.current?.bodyText ?? '');
@@ -626,10 +646,27 @@ export default function ChatContainer({
     const phase = sessionPhaseRef.current;
     const request = sessionAbortRef.current;
     const needsCheck = phase === 'idle' || (phase === 'checking' && (!request || request.signal.aborted));
-    if ((!deferSession || resumeConversationId || focusRequest > 0) && needsCheck) {
+    // 产品卡创建了新会话并同步回全局悬浮球时，如果当前尚未加载任何对话，立即拉取该会话以实现跨入口无缝续接。
+    const needsSyncResume = Boolean(
+      resumeConversationId
+      && resumeConversationId !== ignoredResumeId.current
+      && !threadRef.current.conversation
+      && phase === 'ready',
+    );
+    if (((!deferSession || resumeConversationId || focusRequest > 0) && needsCheck) || needsSyncResume) {
       void runSessionCheck();
     }
   }, [deferSession, focusRequest, resumeConversationId, runSessionCheck]);
+
+  const lastPrefillQuoteRef = useRef(0);
+  useEffect(() => {
+    if (!quoteProducts || prefillQuoteRequest <= lastPrefillQuoteRef.current || threadRef.current.terminalReason !== null) return;
+    lastPrefillQuoteRef.current = prefillQuoteRequest;
+    setBodyText((current) => {
+      if (current.trim().length > 0) return current;
+      return `${t('quotePrefillPrefix')}: ${quoteProducts}\n`;
+    });
+  }, [prefillQuoteRequest, quoteProducts, t]);
 
   useEffect(() => {
     if (visible && (!deferSession || focusRequest > 0)) panelRef.current?.focus({ preventScroll: true });
@@ -1134,8 +1171,12 @@ export default function ChatContainer({
             {productName && <> · {productName}</>}
           </h2>
           {sessionPhase === 'ready' && terminalReason === null && (
-            <span className="pj-chat-badge" data-testid="chat-availability-status">
-              {t('liveStatus')}
+            <span
+              className="pj-chat-badge"
+              data-testid="chat-availability-status"
+              data-offline={offlineHours ? '1' : '0'}
+            >
+              {offlineHours ? t('offlineMessage') : t('liveStatus')}
             </span>
           )}
         </div>
@@ -1185,9 +1226,29 @@ export default function ChatContainer({
         )}
 
         {messages.length === 0 && (sessionPhase === 'ready' || sessionPhase === 'idle') && terminalReason === null && (
-          <p className="pj-chat-note" data-testid="chat-offline-note">
-            {t('liveNote')}
-          </p>
+          <div className="pj-chat-note-group">
+            <p className="pj-chat-note" data-testid="chat-offline-note" data-offline={offlineHours ? '1' : '0'}>
+              {offlineHours ? t('offlineNote') : t('liveNote')}
+            </p>
+            {offlineHours && directChannels.length > 0 && (
+              <p className="pj-chat-note" style={{ marginTop: 6 }} data-testid="chat-offline-channels">
+                {t('offlineChannelsLabel')}{' '}
+                {directChannels.map((ch, index) => (
+                  <span key={ch.kind}>
+                    {index > 0 ? ' · ' : ''}
+                    <a
+                      href={ch.href}
+                      target={ch.kind === 'email' ? undefined : '_blank'}
+                      rel={ch.kind === 'email' ? undefined : 'noopener noreferrer'}
+                      style={{ textDecoration: 'underline', fontWeight: 600 }}
+                    >
+                      {ch.display}
+                    </a>
+                  </span>
+                ))}
+              </p>
+            )}
+          </div>
         )}
 
         {sessionPhase === 'unavailable' && terminalReason === null && (
@@ -1326,7 +1387,7 @@ export default function ChatContainer({
         </div>
       )}
 
-      {quoteProducts && terminalReason === null && (
+      {quoteProducts && terminalReason === null && !bodyText.includes(quoteProducts) && (
         <button type="button" className="pj-chat-quote" disabled={composerDisabled || submitting || !!pendingRetry}
           onClick={() => {
             setBodyText((text) => text ? text + '\n' + quoteProducts : quoteProducts);
