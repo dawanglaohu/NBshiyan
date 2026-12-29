@@ -14,6 +14,7 @@ import {
 } from '@/lib/seo/categoryPages';
 import { categoryMeta } from '@/lib/seo/categoryMeta';
 import { loadCategoryArticle } from '@/lib/seo/categoryMarkdown';
+import { getRelatedArticlesForCategory } from '@/lib/content/localArticles';
 import { categoryPagesLive, connectWhenSeoMock } from '@/lib/seo/mock';
 import { categoryOgImage } from '@/lib/seo/categoryOg';
 import { categorySeo } from '@/lib/seo/templates';
@@ -138,6 +139,8 @@ export default async function CategoryPage({ params }: P) {
   const productJsonLd = buildProductJsonLd(c.key, locale, productData);
   // fix1 口径：只有已上线语言给品类页路径，未上线语言回退到该语言的 3D 目录，不指向将来 404。
   const alts = categoryLocaleAlternates(c.key, live);
+  const relatedArticles = getRelatedArticlesForCategory(c.key, locale);
+  const calculatorHref = `/tools/box-calculator?product=${encodeURIComponent(c.key)}`;
   return (
     <main className="container category-prose">
       {alts && <LocaleAlternates pathname={`/products/${c[locale].slug}`} value={alts} />}
@@ -151,6 +154,8 @@ export default async function CategoryPage({ params }: P) {
         poster={poster}
         locale={locale}
         spec={spec}
+        relatedArticles={relatedArticles}
+        calculatorHref={calculatorHref}
       />
     </main>
   );

@@ -8,6 +8,7 @@ import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { NextIntlClientProvider } from 'next-intl';
 import CategoryArticleView, { type CategorySpecDisplay } from '../src/components/category/CategoryArticle';
+import { getRelatedArticlesForCategory, type LocalArticleSummary } from '../src/lib/content/localArticles';
 import { loadCategoryArticle } from '../src/lib/seo/categoryMarkdown';
 import { categoryMeta } from '../src/lib/seo/categoryMeta';
 import { isCategoryLocaleLive } from '../src/lib/seo/categoryPages';
@@ -18,6 +19,8 @@ function renderArticle(props: {
   locale?: 'en' | 'ru';
   poster?: { src: string; alt: string };
   spec?: CategorySpecDisplay | null;
+  relatedArticles?: LocalArticleSummary[];
+  calculatorHref?: string;
 }) {
   const locale = props.locale ?? 'en';
   const article = loadCategoryArticle(props.key, locale)!;
@@ -32,6 +35,8 @@ function renderArticle(props: {
       poster: props.poster,
       locale,
       spec: props.spec,
+      relatedArticles: props.relatedArticles,
+      calculatorHref: props.calculatorHref,
     }),
   }));
 }
@@ -96,6 +101,34 @@ test('CategoryArticle renders confirmed CategorySpec values and rejects non-http
   assert.match(html, /FOB, CIF/);
   assert.match(html, /href="https:\/\/issuer\.example\/cert-1" rel="noopener noreferrer"/);
   assert.doesNotMatch(html, /javascript:/i);
+});
+
+test('CategoryArticle renders Related Packaging Guides and Box Calculator link in EN and RU', () => {
+  const pageSrc = readFileSync('src/app/[locale]/products/[slug]/page.tsx', 'utf8');
+  assert.match(pageSrc, /getRelatedArticlesForCategory\(/);
+  assert.match(pageSrc, /\/tools\/box-calculator\?product=/);
+
+  const enHtml = renderArticle({
+    key: 'wine-boxes',
+    locale: 'en',
+    relatedArticles: getRelatedArticlesForCategory('wine-boxes', 'en'),
+    calculatorHref: '/tools/box-calculator?product=wine-boxes',
+  });
+  assert.match(enHtml, /data-testid="category-related-guides"/);
+  assert.match(enHtml, /<h2>Related Packaging Guides<\/h2>/);
+  assert.match(enHtml, /href="(?:\/en)?\/articles\/wine-box-sizes-and-inserts-guide"/);
+  assert.match(enHtml, /data-testid="category-calculator-link"/);
+  assert.match(enHtml, /href="(?:\/en)?\/tools\/box-calculator\?product=wine-boxes"/);
+
+  const ruHtml = renderArticle({
+    key: 'gift-cards',
+    locale: 'ru',
+    relatedArticles: getRelatedArticlesForCategory('gift-cards', 'ru'),
+    calculatorHref: '/tools/box-calculator?product=gift-cards',
+  });
+  assert.match(ruHtml, /<h2>Полезные руководства<\/h2>/);
+  assert.match(ruHtml, /href="(?:\/ru)?\/articles\/kak-podgotovit-maket-korobki-k-pechati"/);
+  assert.match(ruHtml, /href="(?:\/ru)?\/tools\/box-calculator\?product=gift-cards"/);
 });
 
 test('home page fixes AboutHomeBlock branch and provides non-empty descriptive alt on all entry thumbnails', () => {

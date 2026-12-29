@@ -12,6 +12,7 @@ import {
   getLocalArticle,
   getLocalArticleAlternates,
   getLocalArticleSitemapEntries,
+  getRelatedArticlesForCategory,
   hasPlaceholder,
   listLocalArticles,
   localArticlePlainText,
@@ -20,6 +21,7 @@ import {
 } from '../src/lib/content/localArticles';
 import { LOCAL_ARTICLE_BODIES, LOCAL_ARTICLE_FILES } from '../src/lib/content/localArticleBodies';
 import { resolveArticleInternalHref } from '../src/components/articles/LocalArticleView';
+import { categoryMeta } from '../src/lib/seo/categoryMeta';
 import { lintText } from '../scripts/lint-ru-yo.mjs';
 
 const ARTICLES_DIR = path.join(process.cwd(), 'docs', 'content', 'articles');
@@ -53,25 +55,63 @@ const FORBIDDEN_CLAIMS: RegExp[] = [
 ];
 const PLACEHOLDER_LEAK = /\{\{|待\s*Ryan\s*确认|待确认|\bTBD\b|<script/i;
 
-test('LOCAL_ARTICLE_BODIES 与 docs/content/articles/*.md 全部 12 篇逐字一致（防止 Docker 副本漂移）', () => {
+const BATCH15_PAIRS: ReadonlyArray<{
+  en: string;
+  ru: string;
+  categoryKey: string;
+  relatedKeys: string[];
+}> = [
+  {
+    en: 'rigid-gift-box-styles-guide',
+    ru: 'vidy-podarochnykh-korobok',
+    categoryKey: 'gift-boxes',
+    relatedKeys: ['gift-boxes'],
+  },
+  {
+    en: 'wet-press-vs-dry-press-molded-pulp',
+    ru: 'formovannaya-tsellyuloza-mokroe-i-suhoe-pressovanie',
+    categoryKey: 'pulp-molding',
+    relatedKeys: ['pulp-molding'],
+  },
+  {
+    en: 'offset-vs-digital-printing-packaging',
+    ru: 'ofsetnaya-ili-tsifrovaya-pechat-upakovki',
+    categoryKey: 'offset-printing',
+    relatedKeys: ['offset-printing'],
+  },
+  {
+    en: 'print-file-and-dieline-checklist',
+    ru: 'kak-podgotovit-maket-korobki-k-pechati',
+    categoryKey: 'color-printing',
+    relatedKeys: ['color-printing', 'color-boxes'],
+  },
+  {
+    en: 'wine-box-sizes-and-inserts-guide',
+    ru: 'razmery-korobok-dlya-vina',
+    categoryKey: 'wine-boxes',
+    relatedKeys: ['wine-boxes', 'gift-boxes', 'pulp-molding'],
+  },
+];
+
+test('LOCAL_ARTICLE_BODIES 与 docs/content/articles/*.md 全部 22 篇逐字一致（防止 Docker 副本漂移）', () => {
   const diskFiles = readdirSync(ARTICLES_DIR)
     .filter((f) => f.endsWith('.md'))
     .sort();
   assert.deepEqual([...LOCAL_ARTICLE_FILES], diskFiles);
-  assert.equal(diskFiles.length, 12);
+  assert.equal(diskFiles.length, 22);
   for (const file of diskFiles) {
     const disk = readFileSync(path.join(ARTICLES_DIR, file), 'utf8').replace(/\r\n?/g, '\n');
     assert.equal(LOCAL_ARTICLE_BODIES[file], disk, `${file} mismatch`);
   }
 });
 
-test('12 篇 EN/RU 本地文章全部解析成功，双语 6 对 slug 100% 双向互指', () => {
+test('22 篇 EN/RU 本地文章全部解析成功，双语 11 对 slug 100% 双向互指', () => {
   _resetLocalArticlesCache();
   const enList = listLocalArticles('en');
   const ruList = listLocalArticles('ru');
-  assert.equal(enList.length, 6);
-  assert.equal(ruList.length, 6);
-  assert.equal(getAllLocalArticleParams().length, 12);
+  assert.equal(enList.length, 11);
+  assert.equal(ruList.length, 11);
+  assert.equal(getAllLocalArticleParams().length, 22);
 
   const alts = getLocalArticleAlternates();
   for (const enDoc of enList) {
@@ -83,11 +123,38 @@ test('12 篇 EN/RU 本地文章全部解析成功，双语 6 对 slug 100% 双�
     assert.deepEqual(alts[`en:${enDoc.slug}`], { en: enDoc.slug, ru: ruDoc.slug });
     assert.deepEqual(alts[`ru:${ruDoc.slug}`], { en: enDoc.slug, ru: ruDoc.slug });
   }
+
+  for (const pair of BATCH15_PAIRS) {
+    const enDoc = getLocalArticle('en', pair.en);
+    const ruDoc = getLocalArticle('ru', pair.ru);
+    assert.ok(enDoc, `Missing EN article ${pair.en}`);
+    assert.ok(ruDoc, `Missing RU article ${pair.ru}`);
+    assert.equal(enDoc.alt.ru, pair.ru);
+    assert.equal(ruDoc.alt.en, pair.en);
+    assert.equal(enDoc.categoryKey, pair.categoryKey);
+    assert.equal(ruDoc.categoryKey, pair.categoryKey);
+    for (const relKey of pair.relatedKeys) {
+      assert.ok(enDoc.relatedCategoryKeys.includes(relKey), `EN ${pair.en} missing related ${relKey}`);
+      assert.ok(ruDoc.relatedCategoryKeys.includes(relKey), `RU ${pair.ru} missing related ${relKey}`);
+    }
+    for (const [loc, slug] of [
+      ['en', pair.en],
+      ['ru', pair.ru],
+    ] as const) {
+      const raw = readFileSync(path.join(ARTICLES_DIR, `${slug}.md`), 'utf8');
+      assert.equal(PLACEHOLDER_LEAK.test(raw), false, `${slug}.md raw file must have zero placeholders`);
+      assert.doesNotMatch(raw, /\b(FSC|ISO|BSCI|FDA)\b/, `${slug}.md must not contain unconfirmed certifications`);
+      assert.match(raw, /\/tools\/box-calculator/, `${slug}.md must link to /tools/box-calculator`);
+      assert.match(raw, /\/contact\?product=/, `${slug}.md must link to /contact?product=`);
+      const doc = loc === 'en' ? enDoc : ruDoc;
+      assert.ok(doc.wordCount >= 650 && doc.wordCount <= 1050, `${slug} wordCount out of range: ${doc.wordCount}`);
+    }
+  }
 });
 
-test('严格事实守卫：全部 12 篇本地文章解析文本 100% 不含占位符，且 0 命中未确认宣称红线', () => {
+test('严格事实守卫：全部 22 篇本地文章解析文本 100% 不含占位符，且 0 命中未确认宣称红线', () => {
   const all = getAllLocalArticles();
-  assert.equal(all.length, 12);
+  assert.equal(all.length, 22);
   for (const article of all) {
     assert.ok(article.wordCount > 250, `${article.slug} wordCount too low: ${article.wordCount}`);
     assert.ok(article.sections.length >= 4, `${article.slug} should retain core sections`);
@@ -204,13 +271,13 @@ Intro with [bad](javascript:alert(1)) and [proto](//evil.com/x) and <script>aler
   }
 });
 
-test('getLocalArticleSitemapEntries 输出 2 列表页 + 12 详情页，带完整双向 hreflang 与 x-default', () => {
+test('getLocalArticleSitemapEntries 输出 2 列表页 + 22 详情页，带完整双向 hreflang 与 x-default', () => {
   const fixed = new Date('2026-12-28T00:00:00.000Z');
   const entries = getLocalArticleSitemapEntries({
     siteUrl: 'https://geiom.com',
     lastModified: fixed,
   });
-  assert.equal(entries.length, 14);
+  assert.equal(entries.length, 24);
 
   const enList = entries.find((e) => e.url === 'https://geiom.com/en/articles');
   const ruList = entries.find((e) => e.url === 'https://geiom.com/ru/articles');
@@ -230,6 +297,48 @@ test('getLocalArticleSitemapEntries 输出 2 列表页 + 12 详情页，带完�
     'x-default': 'https://geiom.com/en/articles/cmyk-vs-pantone-packaging',
   });
   assert.deepEqual(cmykRu.alternates?.languages, cmykEn.alternates?.languages);
+
+  const wineEn = entries.find((e) => e.url === 'https://geiom.com/en/articles/wine-box-sizes-and-inserts-guide');
+  const wineRu = entries.find((e) => e.url === 'https://geiom.com/ru/articles/razmery-korobok-dlya-vina');
+  assert.ok(wineEn && wineRu);
+  assert.deepEqual(wineEn.alternates?.languages, {
+    en: 'https://geiom.com/en/articles/wine-box-sizes-and-inserts-guide',
+    ru: 'https://geiom.com/ru/articles/razmery-korobok-dlya-vina',
+    'x-default': 'https://geiom.com/en/articles/wine-box-sizes-and-inserts-guide',
+  });
+  assert.deepEqual(wineRu.alternates?.languages, wineEn.alternates?.languages);
+});
+
+test('getRelatedArticlesForCategory 按主品类与关联品类精准匹配，无直连时优雅回退通用指南', () => {
+  const wineEn = getRelatedArticlesForCategory('wine-boxes', 'en');
+  assert.ok(wineEn.some((a) => a.slug === 'wine-box-sizes-and-inserts-guide'));
+
+  const pulpRu = getRelatedArticlesForCategory('pulp-molding', 'ru');
+  assert.ok(pulpRu.some((a) => a.slug === 'formovannaya-tsellyuloza-mokroe-i-suhoe-pressovanie'));
+
+  const colorBoxesEn = getRelatedArticlesForCategory('color-boxes', 'en');
+  assert.ok(colorBoxesEn.some((a) => a.slug === 'folding-carton-styles'));
+  assert.ok(colorBoxesEn.some((a) => a.slug === 'print-file-and-dieline-checklist'));
+
+  // gift-cards 无直连文章，回退精选通用指南
+  const cardsEn = getRelatedArticlesForCategory('gift-cards', 'en');
+  assert.deepEqual(
+    cardsEn.map((a) => a.slug),
+    ['print-file-and-dieline-checklist', 'cmyk-vs-pantone-packaging'],
+  );
+  const cardsRu = getRelatedArticlesForCategory('gift-cards', 'ru');
+  assert.deepEqual(
+    cardsRu.map((a) => a.slug),
+    ['kak-podgotovit-maket-korobki-k-pechati', 'cmyk-ili-pantone'],
+  );
+
+  // 全部 11 个品类在 EN/RU 下都能拿到至少 1 篇非空指南
+  for (const cat of categoryMeta) {
+    for (const loc of ['en', 'ru'] as const) {
+      const list = getRelatedArticlesForCategory(cat.key, loc);
+      assert.ok(list.length >= 1 && list.length <= 3, `${cat.key}/${loc} related count=${list.length}`);
+    }
+  }
 });
 
 test('buildArticleJsonLd 输出合规 Article 结构化数据，无占位符与虚构日期', () => {
@@ -274,8 +383,11 @@ test('文章页路由源码契约与俄语 ё 规范检查', () => {
   for (const file of [
     'src/lib/content/localArticles.ts',
     'src/components/articles/LocalArticleView.tsx',
+    'src/components/category/CategoryArticle.tsx',
     'src/app/[locale]/articles/page.tsx',
     'src/app/[locale]/articles/[slug]/page.tsx',
+    'src/app/[locale]/products/[slug]/page.tsx',
+    ...listLocalArticles('ru').map((a) => `docs/content/articles/${a.slug}.md`),
   ]) {
     const hits = lintText(readFileSync(file, 'utf8'), file, []);
     assert.deepEqual(hits, [], `${file} failed lint:ru-yo: ${JSON.stringify(hits)}`);

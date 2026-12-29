@@ -30,3 +30,85 @@ main.category-prose .category-specs-table th {
   font-weight: 700;
   background: var(--surface);
 }
+main.category-prose .category-related {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+main.category-prose .category-related > h2 {
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+main.category-prose .category-related-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  display: grid;
+  gap: 12px;
+}
+main.category-prose .category-related-list > li {
+  margin: 0;
+}
+main.category-prose .category-related-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  text-decoration: none;
+  transition: border-color var(--dur) var(--ease);
+}
+main.category-prose .category-related-card:hover {
+  border-color: var(--accent);
+}
+main.category-prose .category-related-card h3 {
+  font-size: 17px;
+  line-height: 1.3;
+  margin: 0;
+}
+main.category-prose .category-related-card p {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-2);
+  margin: 0;
+}
+main.category-prose .category-related-meta {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-text);
+  margin-top: 2px;
+}
+main.category-prose .category-tool-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 16px;
+  border: 1px dashed var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+main.category-prose .category-tool-badge {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-text);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+main.category-prose .category-tool-card h3 {
+  font-size: 17px;
+  line-height: 1.3;
+  margin: 0;
+}
+main.category-prose .category-tool-card p {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-2);
+  margin: 0 0 4px;
+}
+main.category-prose .category-tool-card .btn {
+  text-decoration: none;
+}
