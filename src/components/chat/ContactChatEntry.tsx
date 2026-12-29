@@ -1,25 +1,29 @@
 'use client';
 
 import '@/app/[locale]/contact/contact-chat.css';
-import { createContext, useCallback, useContext, useEffect, useId, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { useCallback, useContext, useEffect, useId, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link, usePathname, useRouter } from '@/i18n/navigation';
 import { useQuote } from '@/components/quote/QuoteProvider';
 import { CHAT_PANEL_OPENED_EVENT, isPublishedProductSlug, resolveChatProductSlug, sanitizeChatSourcePath } from '@/lib/client/chat';
 import { IdSchema } from '@/lib/contracts/common';
 import { PUBLIC_ROUTES } from '@/lib/navigation/routes';
-import ChatContainer, { type PersistedChatThreadState } from './ChatContainer';
+import ChatContainer, { type ChatDraft, type PersistedChatThreadState } from './ChatContainer';
+import { ChatControlsContext, useChatControls } from './chat-context';
+import {
+  CHAT_THREAD_SYNC_EVENT,
+  IDLE_EXTERNAL_THREAD_SYNC,
+  dispatchChatThreadSync,
+  readStoredConversationId,
+  resolveFloatingThreadChange,
+  writeStoredConversationId,
+  type ChatThreadSyncDetail,
+  type PendingExternalThreadSync,
+} from './chat-storage';
 
-const THREAD_KEY = 'pj-chat-conversation';
+export { useChatControls };
 
 type Topic = { productSlug?: string; quoteProducts?: string; fromQuote?: boolean };
-type ChatControls = {
-  available: boolean | null;
-  expanded: boolean;
-  panelId: string;
-  show: (button: HTMLButtonElement, fromQuote: boolean) => void;
-};
-const Controls = createContext<ChatControls | null>(null);
 
 export function ChatButton({ children, className, fromQuote = false, onOpen, returnFocus, testId, fallback = '/contact' }: {
   children: ReactNode;
@@ -30,7 +34,7 @@ export function ChatButton({ children, className, fromQuote = false, onOpen, ret
   testId?: string;
   fallback?: string;
 }) {
-  const chat = useContext(Controls);
+  const chat = useContext(ChatControlsContext);
   const t = useTranslations('Nav');
   if (!chat || chat.available === false) {
     return <Link className={className} href={fallback} onClick={onOpen}>{t('emailQuote')}</Link>;
@@ -58,13 +62,19 @@ export function ChatProvider({ children }: { children: ReactNode }) {
   const launcher = useRef<HTMLButtonElement | null>(null);
   const returnFocusRef = useRef<HTMLButtonElement | null>(null);
   const storedIdRef = useRef<string | null>(null);
+  const floatingThreadIdRef = useRef<string | null>(null);
+  const externalSyncRef = useRef<PendingExternalThreadSync>(IDLE_EXTERNAL_THREAD_SYNC);
+  const draftRef = useRef<ChatDraft | null>(null);
+  const resumeHandledRef = useRef(false);
   const [available, setAvailable] = useState<boolean | null>(null);
   const [open, setOpen] = useState(false);
+  const [floatingActive, setFloatingActive] = useState(false);
+  const [productOpen, setProductOpen] = useState(false);
   const [focusRequest, setFocusRequest] = useState(0);
   const [resumeId, setResumeId] = useState<string | null>(null);
   const [unread, setUnread] = useState(false);
   const [topic, setTopic] = useState<Topic>({});
-  const expanded = open && !drawerOpen && available === true;
+  const expanded = open && !drawerOpen && !productOpen && available === true;
 
   useEffect(() => {
     const controller = new AbortController();
@@ -79,26 +89,74 @@ export function ChatProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!available) return;
-    try {
-      const id = IdSchema.safeParse(window.localStorage.getItem(THREAD_KEY));
-      if (id.success) {
-        storedIdRef.current = id.data;
-        setResumeId(id.data);
-      }
-    } catch { /* History is optional when browser storage is unavailable. */ }
+    const stored = readStoredConversationId();
+    if (stored) {
+      storedIdRef.current = stored;
+      setResumeId(stored);
+    }
+    if (resumeHandledRef.current || typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('chat') !== 'resume') return;
+    resumeHandledRef.current = true;
+    const parsedFromUrl = IdSchema.safeParse(params.get('conversation'));
+    const targetId = parsedFromUrl.success ? parsedFromUrl.data : stored;
+    if (targetId) {
+      storedIdRef.current = targetId;
+      setResumeId(targetId);
+      writeStoredConversationId(targetId);
+    }
+    params.delete('chat');
+    params.delete('conversation');
+    const cleanQuery = params.toString();
+    const cleanUrl = `${window.location.pathname}${cleanQuery ? `?${cleanQuery}` : ''}${window.location.hash}`;
+    try { window.history.replaceState(null, '', cleanUrl); } catch { /* ignore history restrictions */ }
+    window.dispatchEvent(new CustomEvent(CHAT_PANEL_OPENED_EVENT, { detail: 'floating' }));
+    setProductOpen(false);
+    setFloatingActive(true);
+    setOpen(true);
+    setFocusRequest((request) => request + 1);
   }, [available]);
+
+  // 监听来自 3D 产品卡片聊天（ProductChatEntry）的会话同步事件，切页或切回悬浮球时无缝续接同一对话。
+  useEffect(() => {
+    const onThreadSync = (event: Event) => {
+      const detail = (event as CustomEvent<ChatThreadSyncDetail>).detail;
+      if (!detail || detail.source === 'floating') return;
+      setUnread(detail.unread);
+      if (detail.conversationId !== storedIdRef.current) {
+        externalSyncRef.current = {
+          active: true,
+          expectedId: detail.conversationId,
+          staleId: floatingThreadIdRef.current,
+        };
+        storedIdRef.current = detail.conversationId;
+        setResumeId(detail.conversationId);
+        // 外部产品卡开启新会话时清除悬浮球上陈旧的 productSlug 绑定，避免被产品不匹配守卫拦截。
+        if (detail.conversationId) setTopic((prev) => (prev.productSlug ? {} : prev));
+      }
+    };
+    window.addEventListener(CHAT_THREAD_SYNC_EVENT, onThreadSync);
+    return () => window.removeEventListener(CHAT_THREAD_SYNC_EVENT, onThreadSync);
+  }, []);
 
   const onThreadChange = useCallback((thread: PersistedChatThreadState | null) => {
     const id = thread?.conversation.id ?? null;
-    setUnread(thread?.messages.some((message) => message.sender === 'OPERATOR' && message.seq > (thread.lastReadSeq ?? 0)) ?? false);
+    const syncDecision = resolveFloatingThreadChange({
+      incomingId: id,
+      pendingSync: externalSyncRef.current,
+    });
+    if (syncDecision.ignore) return;
+    externalSyncRef.current = syncDecision.nextPendingSync;
+    floatingThreadIdRef.current = id;
+
+    const hasUnread = thread?.messages.some((message) => message.sender === 'OPERATOR' && message.seq > (thread.lastReadSeq ?? 0)) ?? false;
+    setUnread(hasUnread);
     const previous = storedIdRef.current;
     if (id === previous) return;
     storedIdRef.current = id;
     if (!id) setResumeId(null);
-    try {
-      if (id) window.localStorage.setItem(THREAD_KEY, id);
-      else if (window.localStorage.getItem(THREAD_KEY) === previous) window.localStorage.removeItem(THREAD_KEY);
-    } catch { /* Reading history still requires the server-issued cookie. */ }
+    writeStoredConversationId(id, previous);
+    dispatchChatThreadSync({ source: 'floating', conversationId: id, unread: hasUnread });
   }, []);
 
   const close = useCallback(() => {
@@ -108,9 +166,22 @@ export function ChatProvider({ children }: { children: ReactNode }) {
       requestAnimationFrame(() => launcher.current?.focus({ preventScroll: true }));
     }
   }, []);
+  const setProductPanelOpen = useCallback((isOpen: boolean) => {
+    setProductOpen(isOpen);
+    if (isOpen) {
+      setOpen(false);
+      // 产品卡聊天打开时卸载后台悬浮容器，避免 DOM 中同时存在双份消息日志与双路轮询；未发草稿留在内存 draftRef。
+      setFloatingActive(false);
+    }
+  }, []);
+
   useEffect(() => {
     const onPanelOpened = (event: Event) => {
-      if ((event as CustomEvent).detail === 'product') setOpen(false);
+      if ((event as CustomEvent).detail === 'product') {
+        setProductOpen(true);
+        setOpen(false);
+        setFloatingActive(false);
+      }
     };
     window.addEventListener(CHAT_PANEL_OPENED_EVENT, onPanelOpened);
     return () => window.removeEventListener(CHAT_PANEL_OPENED_EVENT, onPanelOpened);
@@ -118,7 +189,21 @@ export function ChatProvider({ children }: { children: ReactNode }) {
 
   function openPanel(button: HTMLButtonElement) {
     window.dispatchEvent(new CustomEvent(CHAT_PANEL_OPENED_EVENT, { detail: 'floating' }));
+    const latestStored = readStoredConversationId();
+    if (latestStored !== storedIdRef.current) {
+      externalSyncRef.current = {
+        active: true,
+        expectedId: latestStored,
+        staleId: floatingThreadIdRef.current,
+      };
+      storedIdRef.current = latestStored;
+      setResumeId(latestStored);
+    } else if (latestStored !== resumeId) {
+      setResumeId(latestStored);
+    }
     returnFocusRef.current = button;
+    setProductOpen(false);
+    setFloatingActive(true);
     setOpen(true);
     setFocusRequest((request) => request + 1);
   }
@@ -129,8 +214,9 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     const slugs = items.map((item) => item.slug);
     const productSlug = resolveChatProductSlug(query, slugs);
     const useList = new URLSearchParams(query).get('from') === 'quote';
-    const quoteProducts = useList && slugs.length > 1
-      ? slugs.filter(isPublishedProductSlug).map((slug) => names.has(slug) ? names(slug) : slug).join(', ')
+    const publishedSlugs = slugs.filter(isPublishedProductSlug);
+    const quoteProducts = useList && publishedSlugs.length > 0
+      ? publishedSlugs.map((itemSlug) => names.has(itemSlug) ? names(itemSlug) : itemSlug).join(', ')
       : undefined;
     if (productSlug !== topic.productSlug) setResumeId(storedIdRef.current);
     setTopic({ productSlug, quoteProducts, fromQuote: useList });
@@ -139,7 +225,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
 
   const slug = topic.productSlug;
   return (
-    <Controls.Provider value={{ available, expanded, panelId, show }}>
+    <ChatControlsContext.Provider value={{ available, expanded, panelId, storedConversationId: resumeId, show, setProductPanelOpen }}>
       {children}
       {available && (
         <button type="button" id="floating-human-contact" className="pj-chat-launcher" ref={launcher}
@@ -156,17 +242,18 @@ export function ChatProvider({ children }: { children: ReactNode }) {
           {unread && <span className="pj-chat-unread-dot" data-testid="chat-launcher-unread" />}
         </button>
       )}
-      {available && (open || focusRequest > 0 || resumeId) && (
+      {available && !productOpen && (open || floatingActive) && (
         <ChatContainer key={slug ?? ''} panelId={panelId} locale={locale}
           productSlug={slug} productName={slug && names.has(slug) ? names(slug) : undefined}
-          quoteProducts={topic.quoteProducts} sourcePath={sanitizeChatSourcePath(locale, pathname)}
-          persistedThread={null} onThreadChange={onThreadChange} entryButtonRef={returnFocusRef}
+          quoteProducts={topic.quoteProducts}
+          sourcePath={sanitizeChatSourcePath(locale, pathname)}
+          persistedThread={null} draftRef={draftRef} onThreadChange={onThreadChange} entryButtonRef={returnFocusRef}
           onClose={close} visible={expanded} deferSession focusRequest={focusRequest} resumeConversationId={resumeId}
           onInquiryFallback={pathname === PUBLIC_ROUTES.contact.path ? undefined : () =>
             router.push(topic.fromQuote ? '/contact?from=quote#contact-email' : '/contact#contact-email')}
         />
       )}
-    </Controls.Provider>
+    </ChatControlsContext.Provider>
   );
 }
 

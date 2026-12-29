@@ -50,8 +50,20 @@ import type {
   ChatMessageDTO,
 } from '@/lib/contracts/chat';
 import { INQUIRY_EMAIL_EVENT } from '@/lib/inquiry/events';
+import { readPublicContactChannels } from '@/components/inquiry/contact-channels';
 import Composer from './Composer';
 import MessageList, { type ChatReceiptBanner } from './MessageList';
+import {
+  clearRetainedChatRetry,
+  doesRetryMatchConversation,
+  getRetryConversationId,
+  isChatOfflineNow,
+  persistChatDraftForConversation,
+  restoreChatDraftForConversation,
+  retainChatRetryInDraft,
+  shouldSyncResumeConversation,
+  type ChatDraftSnapshot,
+} from './chat-storage';
 
 export type PersistedChatThreadState = {
   conversation: ChatConversationDTO;
@@ -64,15 +76,7 @@ export type PersistedChatThreadState = {
   terminalReason: ChatTerminalReason | null;
 };
 
-export type ChatDraft = {
-  email: string;
-  bodyText: string;
-  clientConversationId: string;
-  clientMessageId: string;
-  pendingRetry: MessageSubmission | null;
-  retryNotice: ChatRetryNoticeKind | null;
-  submitError: string | null;
-};
+export type ChatDraft = ChatDraftSnapshot;
 
 type ThreadSnapshot = {
   conversation: ChatConversationDTO | null;
@@ -210,6 +214,7 @@ export default function ChatContainer({
   const visibleRef = useRef(visible);
   visibleRef.current = visible;
   const ignoredResumeId = useRef<string | null>(null);
+  const inFlightResumeIdRef = useRef<string | null>(null);
   const resumeIdRef = useRef(resumeConversationId);
   resumeIdRef.current = resumeConversationId;
   const localeRef = useRef<ClientLocale>(locale);
@@ -217,13 +222,36 @@ export default function ChatContainer({
 
   const [sessionError, setSessionError] = useState<string | null>(null);
   const [vvVars, setVvVars] = useState<{ height?: string; offsetBottom?: string }>({});
+  // 客户端计算非工作时段或离线状态（SSR 固定为 false，避免水合不一致）
+  const [offlineHours, setOfflineHours] = useState(false);
+  const directChannels = readPublicContactChannels();
 
-  const [email, setEmail] = useState(() => draftRef?.current?.email ?? '');
-  const [bodyText, setBodyText] = useState(() => draftRef?.current?.bodyText ?? '');
+  useEffect(() => {
+    const syncOffline = () => setOfflineHours(isChatOfflineNow());
+    syncOffline();
+    const interval = window.setInterval(syncOffline, 60_000);
+    window.addEventListener('online', syncOffline);
+    window.addEventListener('offline', syncOffline);
+    return () => {
+      window.clearInterval(interval);
+      window.removeEventListener('online', syncOffline);
+      window.removeEventListener('offline', syncOffline);
+    };
+  }, []);
+
+  const initialDraftTargetId = persistedThread?.conversation.id ?? resumeConversationId ?? null;
+  const initialDraftRef = useRef<ReturnType<typeof restoreChatDraftForConversation> | null>(null);
+  if (initialDraftRef.current === null) {
+    initialDraftRef.current = restoreChatDraftForConversation(draftRef?.current, initialDraftTargetId);
+  }
+  const initialDraft = initialDraftRef.current;
+
+  const [email, setEmail] = useState(() => initialDraft.email);
+  const [bodyText, setBodyText] = useState(() => initialDraft.bodyText);
   const [fieldErrors, setFieldErrors] = useState<{ bodyText?: string; email?: string }>({});
-  const [submitError, setSubmitError] = useState(() => draftRef?.current?.submitError ?? null);
-  const [pendingRetry, setPendingRetry] = useState(() => draftRef?.current?.pendingRetry ?? null);
-  const [retryNotice, setRetryNotice] = useState(() => draftRef?.current?.retryNotice ?? null);
+  const [submitError, setSubmitError] = useState(() => initialDraft.submitError);
+  const [pendingRetry, setPendingRetry] = useState(() => initialDraft.pendingRetry);
+  const [retryNotice, setRetryNotice] = useState(() => initialDraft.retryNotice);
   const [refreshError, setRefreshError] = useState<string | null>(null);
   const [syncNotice, setSyncNotice] = useState<string | null>(null);
   const [syncFailures, setSyncFailures] = useState(0);
@@ -232,23 +260,67 @@ export default function ChatContainer({
   const [refreshing, setRefreshing] = useState(false);
   const [startingNew, setStartingNew] = useState(false);
 
-  const [clientConversationId, setClientConversationId] = useState(() => draftRef?.current?.clientConversationId ?? randomChatUuid());
-  const [clientMessageId, setClientMessageId] = useState(() => draftRef?.current?.clientMessageId ?? randomChatUuid());
+  const [clientConversationId, setClientConversationId] = useState(
+    () => initialDraft.clientConversationId ?? randomChatUuid(),
+  );
+  const [clientMessageId, setClientMessageId] = useState(
+    () => initialDraft.clientMessageId ?? randomChatUuid(),
+  );
+
+  const draftFieldsRef = useRef({
+    email,
+    bodyText,
+    clientConversationId,
+    clientMessageId,
+    pendingRetry,
+    retryNotice,
+    submitError,
+  });
+  draftFieldsRef.current = {
+    email,
+    bodyText,
+    clientConversationId,
+    clientMessageId,
+    pendingRetry,
+    retryNotice,
+    submitError,
+  };
 
   useLayoutEffect(() => {
     if (!draftRef) return;
     const inFlight = inFlightSubmissionRef.current;
-    // Closing the panel aborts the transport, so a write in flight still needs its original payload.
-    draftRef.current = {
+    const activeRetry = inFlight ?? pendingRetry;
+    const activeConversationId =
+      activeRetry !== null
+        ? getRetryConversationId(activeRetry)
+        : (thread.conversation?.id ?? (resumeConversationId && resumeConversationId !== ignoredResumeId.current ? resumeConversationId : null));
+    // Closing the panel aborts the transport, so a write in flight still needs its original payload,
+    // bound to its original conversation while preserving retained retries for other conversations.
+    draftRef.current = persistChatDraftForConversation(draftRef.current, {
+      conversationId: activeConversationId,
       email,
       bodyText,
       clientConversationId,
       clientMessageId,
-      pendingRetry: inFlight ?? pendingRetry,
+      pendingRetry: activeRetry,
       retryNotice: inFlight ? 'unconfirmed' : retryNotice,
       submitError: inFlight ? t('sendUnconfirmed') : submitError,
-    };
-  }, [draftRef, email, bodyText, clientConversationId, clientMessageId, pendingRetry, retryNotice, submitError, submitting, t]);
+      fallbackRetryError: t('sendUnconfirmed'),
+    });
+  }, [
+    draftRef,
+    email,
+    bodyText,
+    clientConversationId,
+    clientMessageId,
+    pendingRetry,
+    retryNotice,
+    submitError,
+    submitting,
+    thread.conversation?.id,
+    resumeConversationId,
+    t,
+  ]);
 
   const commitThread = useCallback(
     (updater: (prev: ThreadSnapshot) => ThreadSnapshot): ThreadSnapshot => {
@@ -284,6 +356,15 @@ export default function ChatContainer({
   const handleTerminalStop = useCallback(
     (reason: ChatTerminalReason) => {
       pollerRef.current?.markTerminal(reason);
+      const stoppedSubmission = inFlightSubmissionRef.current ?? draftFieldsRef.current.pendingRetry;
+      if (draftRef) {
+        if (threadRef.current.conversation?.id) {
+          draftRef.current = clearRetainedChatRetry(draftRef.current, threadRef.current.conversation.id);
+        }
+        if (stoppedSubmission) {
+          draftRef.current = clearRetainedChatRetry(draftRef.current, getRetryConversationId(stoppedSubmission));
+        }
+      }
       sendAbortRef.current?.abort();
       inFlightSubmissionRef.current = null;
       readSyncAbortRef.current?.abort();
@@ -305,7 +386,7 @@ export default function ChatContainer({
         terminalReason: prev.terminalReason ?? reason,
       }));
     },
-    [commitThread],
+    [commitThread, draftRef],
   );
 
   const handleTerminalStopRef = useRef(handleTerminalStop);
@@ -436,27 +517,34 @@ export default function ChatContainer({
   scheduleVisibleReadRef.current = scheduleVisibleReadSync;
 
   const applyUpdatesSnapshot = useCallback(
-    (targetConversationId: string, snapshot: ChatUpdatesSnapshot) => {
-      const prevMaxSeq = threadRef.current.messages.reduce((max, item) => Math.max(max, item.seq), 0);
+    (targetConversationId: string, snapshot: ChatUpdatesSnapshot, options?: { replace?: boolean }) => {
+      const replace = options?.replace === true;
+      const prevMaxSeq = replace ? 0 : threadRef.current.messages.reduce((max, item) => Math.max(max, item.seq), 0);
       const container = bodyScrollRef.current;
-      const wasScrolledUp = container ? !isContainerNearBottom(container) : scrolledUpRef.current;
+      const wasScrolledUp = replace ? false : (container ? !isContainerNearBottom(container) : scrolledUpRef.current);
       scrolledUpRef.current = wasScrolledUp;
 
-      const nextConfirmedRead = Math.max(confirmedReadSeqRef.current, snapshot.read.lastReadSeq);
+      const nextConfirmedRead = replace
+        ? snapshot.read.lastReadSeq
+        : Math.max(confirmedReadSeqRef.current, snapshot.read.lastReadSeq);
       confirmedReadSeqRef.current = nextConfirmedRead;
       if (
-        pendingReadTargetRef.current?.conversationId === targetConversationId &&
-        nextConfirmedRead >= pendingReadTargetRef.current.seq
+        replace ||
+        (pendingReadTargetRef.current?.conversationId === targetConversationId &&
+          nextConfirmedRead >= pendingReadTargetRef.current.seq)
       ) {
         pendingReadTargetRef.current = null;
       }
 
       const nextSnapshot = commitThread((prev) => {
-        if (prev.conversation && prev.conversation.id !== targetConversationId) return prev;
-        const nextConversation = mergeConversationSnapshot(prev.conversation, snapshot.conversation);
-        const nextMessages = mergeChatMessages(prev.messages, snapshot.messages);
-        const nextAuthors = mergeChatAuthors(prev.authors, snapshot.authors);
-        const nextMap = new Map(prev.receivedAtByMessageId);
+        if (!replace && prev.conversation && prev.conversation.id !== targetConversationId) return prev;
+        const baseConversation = replace ? null : prev.conversation;
+        const baseMessages = replace ? [] : prev.messages;
+        const baseAuthors = replace ? [] : prev.authors;
+        const nextConversation = mergeConversationSnapshot(baseConversation, snapshot.conversation);
+        const nextMessages = mergeChatMessages(baseMessages, snapshot.messages);
+        const nextAuthors = mergeChatAuthors(baseAuthors, snapshot.authors);
+        const nextMap = replace ? new Map<string, string>() : new Map(prev.receivedAtByMessageId);
         for (const msg of snapshot.messages) {
           if (!nextMap.has(msg.id)) {
             nextMap.set(msg.id, msg.createdAt);
@@ -464,21 +552,21 @@ export default function ChatContainer({
         }
         const nextTerminal: ChatTerminalReason | null = isConversationTerminalStatus(nextConversation)
           ? (nextConversation.anonymizedAt !== null ? 'anonymized' : 'closed')
-          : prev.terminalReason;
+          : (replace ? null : prev.terminalReason);
         return {
           conversation: nextConversation,
           messages: nextMessages,
           authors: nextAuthors,
           lastSeq: contiguousMessageSeq(nextMessages),
-          lastReadSeq: Math.max(prev.lastReadSeq, nextConfirmedRead),
-          receipt: prev.receipt,
+          lastReadSeq: replace ? nextConfirmedRead : Math.max(prev.lastReadSeq, nextConfirmedRead),
+          receipt: replace ? null : prev.receipt,
           receivedAtByMessageId: nextMap,
           terminalReason: nextTerminal,
         };
       });
 
       const nextMaxSeq = nextSnapshot.messages.reduce((max, item) => Math.max(max, item.seq), 0);
-      if (nextMaxSeq > prevMaxSeq) {
+      if (replace || nextMaxSeq > prevMaxSeq) {
         if (wasScrolledUp) {
           setHasNewMessages(true);
         } else {
@@ -496,12 +584,82 @@ export default function ChatContainer({
   const translateRef = useRef(t);
   translateRef.current = t;
 
+  const syncRetryStateForConversation = useCallback(
+    (targetConversationId: string | null) => {
+      const fields = draftFieldsRef.current;
+      const activeRetry = inFlightSubmissionRef.current ?? fields.pendingRetry;
+      const retryBelongsElsewhere =
+        activeRetry !== null && !doesRetryMatchConversation(activeRetry, targetConversationId);
+
+      if (retryBelongsElsewhere) {
+        if (draftRef) {
+          draftRef.current = retainChatRetryInDraft(draftRef.current, {
+            conversationId: getRetryConversationId(activeRetry),
+            email: fields.email,
+            bodyText: fields.bodyText,
+            clientConversationId: fields.clientConversationId,
+            clientMessageId: fields.clientMessageId,
+            pendingRetry: activeRetry,
+            retryNotice: inFlightSubmissionRef.current ? 'unconfirmed' : (fields.retryNotice ?? 'unconfirmed'),
+            submitError: inFlightSubmissionRef.current
+              ? translateRef.current('sendUnconfirmed')
+              : (fields.submitError ?? translateRef.current('sendUnconfirmed')),
+          });
+        }
+        sendAbortRef.current?.abort();
+        inFlightSubmissionRef.current = null;
+        submittingRef.current = false;
+        setSubmitting(false);
+        setPendingRetry(null);
+        setRetryNotice(null);
+        setSubmitError(null);
+        setBodyText('');
+        setEmail('');
+        setClientMessageId(randomChatUuid());
+      }
+
+      if (!draftRef?.current) return;
+      const restored = restoreChatDraftForConversation(draftRef.current, targetConversationId);
+      if (restored.pendingRetry !== null && (retryBelongsElsewhere || fields.pendingRetry === null)) {
+        setEmail(restored.email);
+        setBodyText(restored.bodyText);
+        if (restored.clientConversationId) setClientConversationId(restored.clientConversationId);
+        if (restored.clientMessageId) setClientMessageId(restored.clientMessageId);
+        setPendingRetry(restored.pendingRetry);
+        setRetryNotice(restored.retryNotice);
+        setSubmitError(restored.submitError);
+      }
+    },
+    [draftRef],
+  );
+
   const runSessionCheck = useCallback(
     async (options?: { resetTerminal?: boolean }) => {
       sessionAbortRef.current?.abort();
       const controller = new AbortController();
       sessionAbortRef.current = controller;
+
+      const currentConversationId = threadRef.current.conversation?.id ?? null;
+      const candidateResumeId = resumeIdRef.current;
+      const resumeId =
+        options?.resetTerminal ||
+        !candidateResumeId ||
+        candidateResumeId === ignoredResumeId.current ||
+        candidateResumeId === currentConversationId
+          ? null
+          : candidateResumeId;
+      const isSwitchingConversation = Boolean(resumeId && currentConversationId && currentConversationId !== resumeId);
+
+      // 切换至外部同步的新会话 B 时，立刻递增 epoch 并中止旧会话 A 的轮询与已读同步，防止 A 的异步回调覆盖 B。
+      if (isSwitchingConversation) {
+        epochRef.current += 1;
+        readSyncAbortRef.current?.abort();
+        readSyncAbortRef.current = null;
+        readSyncInFlightRef.current = 0;
+        pollerRef.current?.reset();
+      }
       const attemptEpoch = epochRef.current;
+      inFlightResumeIdRef.current = resumeId;
 
       sessionPhaseRef.current = 'checking';
       setSessionPhase('checking');
@@ -510,20 +668,39 @@ export default function ChatContainer({
         commitThread((prev) => ({ ...prev, terminalReason: null }));
       }
 
-      const resumeId = options?.resetTerminal || threadRef.current.conversation || resumeIdRef.current === ignoredResumeId.current
-        ? null : resumeIdRef.current;
       const result = await (resumeId
         ? fetchChatConversationUpdates(resumeId, 0, locale, { signal: controller.signal })
         : openChatSession(locale, { signal: controller.signal }));
+      if (sessionAbortRef.current === controller) {
+        inFlightResumeIdRef.current = null;
+      }
       if (!mountedRef.current || controller.signal.aborted || attemptEpoch !== epochRef.current) return false;
 
       if (!result.ok) {
         const terminal = classifyChatFailureTerminal(result, { audience: 'visitor' });
         if (terminal) {
+          if (isSwitchingConversation) {
+            // 切换目标会话不可恢复时，静默清空本地旧会话状态（不调用 onThreadChange，绝不把旧会话 A 反向写回覆盖共享存储）。
+            ignoredResumeId.current = resumeId;
+            syncRetryStateForConversation(null);
+            const emptyThread = createInitialThread(null);
+            threadRef.current = emptyThread;
+            setThread(emptyThread);
+            confirmedReadSeqRef.current = 0;
+            pendingReadTargetRef.current = null;
+            sessionPhaseRef.current = 'unavailable';
+            setSessionPhase('unavailable');
+            setSessionError(result.text || t('sessionUnavailable'));
+            return false;
+          }
+          if (resumeId && draftRef) {
+            draftRef.current = clearRetainedChatRetry(draftRef.current, resumeId);
+          }
           handleTerminalStopRef.current(terminal);
           setSessionPhase('unavailable');
           return false;
         }
+        sessionPhaseRef.current = 'unavailable';
         setSessionPhase('unavailable');
         setSessionError(result.text || t('sessionUnavailable'));
         return false;
@@ -533,12 +710,31 @@ export default function ChatContainer({
         // A product link must never append to an unrelated conversation restored from this browser.
         if (productSlug && result.data.conversation.productSlug !== productSlug) {
           ignoredResumeId.current = resumeId;
+          if (isSwitchingConversation) {
+            sessionPhaseRef.current = 'ready';
+            setSessionPhase('ready');
+            return false;
+          }
+          syncRetryStateForConversation(null);
           sessionPhaseRef.current = 'idle';
           setSessionPhase('idle');
           return false;
         }
-        applyUpdatesRef.current(result.data.conversation.id, result.data);
+        const loadedConversationId = result.data.conversation.id;
+        syncRetryStateForConversation(loadedConversationId);
+        if (isSwitchingConversation) {
+          refreshingRef.current = false;
+          pendingReadTargetRef.current = null;
+          setRefreshing(false);
+          setRefreshError(null);
+          setSyncNotice(null);
+          setSyncFailures(0);
+          setHasNewMessages(false);
+          pollerRef.current?.reset();
+        }
+        applyUpdatesRef.current(loadedConversationId, result.data, { replace: isSwitchingConversation });
       } else if (!result.data.available) {
+        sessionPhaseRef.current = 'unavailable';
         setSessionPhase('unavailable');
         setSessionError(t('sessionUnavailable'));
         return false;
@@ -549,7 +745,7 @@ export default function ChatContainer({
       setSessionError(null);
       return true;
     },
-    [commitThread, locale, productSlug, t],
+    [commitThread, draftRef, locale, productSlug, syncRetryStateForConversation, t],
   );
 
   useEffect(() => {
@@ -608,6 +804,19 @@ export default function ChatContainer({
 
     return () => {
       mountedRef.current = false;
+      if (draftRef && inFlightSubmissionRef.current) {
+        const fields = draftFieldsRef.current;
+        draftRef.current = retainChatRetryInDraft(draftRef.current, {
+          conversationId: getRetryConversationId(inFlightSubmissionRef.current),
+          email: fields.email,
+          bodyText: fields.bodyText,
+          clientConversationId: fields.clientConversationId,
+          clientMessageId: fields.clientMessageId,
+          pendingRetry: inFlightSubmissionRef.current,
+          retryNotice: 'unconfirmed',
+          submitError: translateRef.current('sendUnconfirmed'),
+        });
+      }
       if (readSyncRafRef.current !== null && typeof window !== 'undefined') {
         window.cancelAnimationFrame(readSyncRafRef.current);
         readSyncRafRef.current = null;
@@ -620,13 +829,21 @@ export default function ChatContainer({
       }
       poller.dispose();
     };
-  }, []);
+  }, [draftRef]);
 
   useEffect(() => {
     const phase = sessionPhaseRef.current;
     const request = sessionAbortRef.current;
     const needsCheck = phase === 'idle' || (phase === 'checking' && (!request || request.signal.aborted));
-    if ((!deferSession || resumeConversationId || focusRequest > 0) && needsCheck) {
+    // 产品卡创建了新会话并同步回全局悬浮球时，即使悬浮容器已持有旧会话 A，也要安全切换加载至新会话 B。
+    const needsSyncResume = shouldSyncResumeConversation({
+      resumeConversationId,
+      ignoredResumeId: ignoredResumeId.current,
+      currentConversationId: threadRef.current.conversation?.id ?? null,
+      inFlightResumeId: inFlightResumeIdRef.current,
+      phase,
+    });
+    if (((!deferSession || resumeConversationId || focusRequest > 0) && needsCheck) || needsSyncResume) {
       void runSessionCheck();
     }
   }, [deferSession, focusRequest, resumeConversationId, runSessionCheck]);
@@ -780,6 +997,11 @@ export default function ChatContainer({
     setRefreshing(false);
     setStartingNew(true);
 
+    if (draftRef) {
+      draftRef.current = clearRetainedChatRetry(draftRef.current, threadRef.current.conversation?.id ?? null);
+      draftRef.current = clearRetainedChatRetry(draftRef.current, null);
+    }
+
     const emptyThread: ThreadSnapshot = {
       conversation: null,
       messages: [],
@@ -834,8 +1056,14 @@ export default function ChatContainer({
       return;
     }
 
+    const activeConversationId = activeThread.conversation?.id ?? null;
     let submission: MessageSubmission;
     if (pendingRetry !== null) {
+      if (!doesRetryMatchConversation(pendingRetry, activeConversationId)) {
+        // 绝不允许在显示其他会话时重放属于原会话的待确认重试载荷；原载荷保留在 retainedRetries 供切回原会话恢复。
+        syncRetryStateForConversation(activeConversationId);
+        return;
+      }
       submission = pendingRetry;
     } else {
       const includeEmail = activeThread.conversation === null;
@@ -866,7 +1094,7 @@ export default function ChatContainer({
 
       submission = selectChatSubmissionPayload({
         pendingRetry: null,
-        conversationId: activeThread.conversation?.id ?? null,
+        conversationId: activeConversationId,
         clientConversationId,
         clientMessageId,
         locale,
@@ -883,10 +1111,17 @@ export default function ChatContainer({
     submittingRef.current = true;
     setSubmitting(true);
 
-    if (sessionPhaseRef.current === 'idle' && !(await runSessionCheck())) {
-      submittingRef.current = false;
-      if (mountedRef.current) setSubmitting(false);
-      return;
+    if (sessionPhaseRef.current === 'idle') {
+      if (!(await runSessionCheck())) {
+        submittingRef.current = false;
+        if (mountedRef.current) setSubmitting(false);
+        return;
+      }
+      if (!doesRetryMatchConversation(submission, threadRef.current.conversation?.id ?? null)) {
+        submittingRef.current = false;
+        if (mountedRef.current) setSubmitting(false);
+        return;
+      }
     }
 
     sendAbortRef.current?.abort();
@@ -910,6 +1145,7 @@ export default function ChatContainer({
         return;
       }
       if (resolution.kind === 'field_errors') {
+        if (draftRef) draftRef.current = clearRetainedChatRetry(draftRef.current, getRetryConversationId(submission));
         setPendingRetry(null);
         setRetryNotice(null);
         setFieldErrors(resolution.fieldErrors);
@@ -917,6 +1153,9 @@ export default function ChatContainer({
         if (resolution.fieldErrors.email) emailInputRef.current?.focus();
         else if (resolution.fieldErrors.bodyText) bodyInputRef.current?.focus();
         return;
+      }
+      if (resolution.pendingSubmission === null && draftRef) {
+        draftRef.current = clearRetainedChatRetry(draftRef.current, getRetryConversationId(submission));
       }
       setPendingRetry(resolution.pendingSubmission);
       setRetryNotice(resolution.notice);
@@ -960,6 +1199,7 @@ export default function ChatContainer({
         return;
       }
 
+      if (draftRef) draftRef.current = clearRetainedChatRetry(draftRef.current, null);
       setPendingRetry(null);
       setRetryNotice(null);
       chatStartTracker.emitOnCreateSuccess({
@@ -1032,6 +1272,7 @@ export default function ChatContainer({
       return;
     }
 
+    if (draftRef) draftRef.current = clearRetainedChatRetry(draftRef.current, targetConversationId);
     setPendingRetry(null);
     setRetryNotice(null);
     const newReceipt: ChatReceiptBanner = {
@@ -1134,8 +1375,12 @@ export default function ChatContainer({
             {productName && <> · {productName}</>}
           </h2>
           {sessionPhase === 'ready' && terminalReason === null && (
-            <span className="pj-chat-badge" data-testid="chat-availability-status">
-              {t('liveStatus')}
+            <span
+              className="pj-chat-badge"
+              data-testid="chat-availability-status"
+              data-offline={offlineHours ? '1' : '0'}
+            >
+              {offlineHours ? t('offlineMessage') : t('liveStatus')}
             </span>
           )}
         </div>
@@ -1185,9 +1430,29 @@ export default function ChatContainer({
         )}
 
         {messages.length === 0 && (sessionPhase === 'ready' || sessionPhase === 'idle') && terminalReason === null && (
-          <p className="pj-chat-note" data-testid="chat-offline-note">
-            {t('liveNote')}
-          </p>
+          <div className="pj-chat-note-group">
+            <p className="pj-chat-note" data-testid="chat-offline-note" data-offline={offlineHours ? '1' : '0'}>
+              {offlineHours ? t('offlineNote') : t('liveNote')}
+            </p>
+            {offlineHours && directChannels.length > 0 && (
+              <p className="pj-chat-note" style={{ marginTop: 6 }} data-testid="chat-offline-channels">
+                {t('offlineChannelsLabel')}{' '}
+                {directChannels.map((ch, index) => (
+                  <span key={ch.kind}>
+                    {index > 0 ? ' · ' : ''}
+                    <a
+                      href={ch.href}
+                      target={ch.kind === 'email' ? undefined : '_blank'}
+                      rel={ch.kind === 'email' ? undefined : 'noopener noreferrer'}
+                      style={{ textDecoration: 'underline', fontWeight: 600 }}
+                    >
+                      {ch.display}
+                    </a>
+                  </span>
+                ))}
+              </p>
+            )}
+          </div>
         )}
 
         {sessionPhase === 'unavailable' && terminalReason === null && (
@@ -1326,7 +1591,7 @@ export default function ChatContainer({
         </div>
       )}
 
-      {quoteProducts && terminalReason === null && (
+      {quoteProducts && terminalReason === null && !bodyText.includes(quoteProducts) && (
         <button type="button" className="pj-chat-quote" disabled={composerDisabled || submitting || !!pendingRetry}
           onClick={() => {
             setBodyText((text) => text ? text + '\n' + quoteProducts : quoteProducts);

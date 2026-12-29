@@ -26,6 +26,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('Home');
+  const prodT = await getTranslations('Products');
   const names = await getTranslations('Products.names');
   const aboutVisible = await isAboutVisible(locale);
   const about = aboutVisible && isPublishedLocale(locale) ? await getAboutContent(locale) : null;
@@ -44,7 +45,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
       <CompanySummary aboutVisible={aboutVisible} />
 
-      {aboutVisible ? null : <AboutHomeBlock content={about} aboutVisible={aboutVisible} />}
+      {aboutVisible && about ? <AboutHomeBlock content={about} aboutVisible={aboutVisible} /> : null}
 
       <section className="block container" aria-labelledby="entry-h">
         <h2 id="entry-h">{t('entryTitle')}</h2>
@@ -52,7 +53,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           {products.map((p) => (
             <Link key={p.slug} href={`/products#${p.slug}`} className={PREMIUM.has(p.slug) ? 'theme-premium' : undefined}>
               {/* 品类封面：3D 组导出到 public/images/posters/ 后在 products.ts 更新 poster 即生效 */}
-              <img src={p.poster} alt="" width={160} height={120} loading="lazy" decoding="async" />
+              <img src={p.poster} alt={prodT('alt', { name: names(p.slug) })} width={160} height={120} loading="lazy" decoding="async" />
               <span>{names(p.slug)}</span>
             </Link>
           ))}

@@ -13,8 +13,11 @@ test('404: own localized title, not the homepage Meta.title', () => {
 
 test('404: generateMetadata keeps NotFound.meta.title and does not emit a second robots meta', () => {
   const s = readFileSync('src/app/[locale]/not-found.tsx', 'utf8');
-  assert.match(s, /export async function generateMetadata/);
-  assert.match(s, /getTranslations\('NotFound'\)/);
+  const fnStart = s.indexOf('export async function generateMetadata');
+  assert.ok(fnStart >= 0);
+  const setLocaleAt = s.indexOf('setRequestLocale(', fnStart);
+  const getTransAt = s.indexOf("getTranslations('NotFound')", fnStart);
+  assert.ok(setLocaleAt > fnStart && getTransAt > setLocaleAt, 'not-found generateMetadata must call setRequestLocale before getTranslations');
   assert.match(s, /title: t\('meta\.title'\)/);
   // notFound() 已由 Next 插入一条 robots meta。这里再声明 robots 字段会变成第二条。
   assert.doesNotMatch(s, /\brobots\s*:/);

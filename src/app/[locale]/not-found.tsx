@@ -2,16 +2,24 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { categoryMeta } from '@/lib/seo/categoryMeta';
 import { categoryHref } from '@/lib/seo/categoryPages';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
 import { NotFoundTitle } from '@/components/NotFoundTitle';
+import { isPublishedLocale } from '@/i18n/published-locales';
 
 // 本地化 404（design/error-pages.html，#125/#195）：不重定向、不放搜索框。状态码仍由调用方 notFound() 给出 404。
 // 品类入口走 categoryHref：CATEGORY_PAGES_LIVE 为 true 时链到品类页，为 false 时回退到 3D 目录锚点。
 // 标题用 NotFound.meta.title，不继承首页 Meta.title。description 留空，不继承首页描述。
 // 不要在这里写 robots。notFound() 会让 Next 插入唯一的 <meta name="robots" content="noindex">；
 // 本文件再写 robots 会多出一个 meta。未写 follow 时爬虫按默认 follow 处理，品类链接仍可跟。
-export async function generateMetadata(): Promise<Metadata> {
+// 静态/ISR 路由（如 /[locale]/products/[slug]、/[locale]/articles/[slug]）触发 notFound() 时，
+// Next.js 15 会提前并发调用本文件的 generateMetadata；必须先用路由 params.locale 写入 setRequestLocale，
+// 否则 getTranslations('NotFound') 会回退调用 headers() 并在静态渲染期抛出 500。
+export async function generateMetadata(props?: { params?: Promise<{ locale?: string }> }): Promise<Metadata> {
+  const rawLocale = (await props?.params)?.locale;
+  if (rawLocale && isPublishedLocale(rawLocale)) {
+    setRequestLocale(rawLocale);
+  }
   const t = await getTranslations('NotFound');
   return {
     title: t('meta.title'),

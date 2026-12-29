@@ -91,6 +91,7 @@ export function createMessageAppender(db: ChatWriteDb, clock: () => Date) {
           id: randomUUID(), conversationId, messageId: message.id,
           stableMessageId: stableNotificationMessageId(message.id), availableAt: now, now,
           suppressAfter: new Date(now.getTime() - CHAT_NOTIFICATION_COOLDOWN_MS),
+          suppressSender: 'VISITOR',
         });
       }
       return message;

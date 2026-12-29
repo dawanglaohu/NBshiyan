@@ -3,6 +3,7 @@ import { loadRunAuth } from './run-auth';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import type { TestInfo, Page } from '@playwright/test';
+import { categoryProducts } from '../src/data/categories';
 import { test, expect } from './fixtures';
 
 // trace / channel / launchOptions 会新开 worker，Playwright 1.64 不允许写在 describe 里。
@@ -130,7 +131,7 @@ test('8 个核心 token 在首页与产品页的 computed style 等于 11 节取
   const html = await ssr.text();
   expect(html).toContain('Our products in 3D');
   // 按 <article ... class="card 计数：产品卡有宽窄两种 class 组合，写死 class="card" 只能数到 10 张
-  expect((html.match(/<article[^>]*class="card/g) ?? []).length).toBeGreaterThanOrEqual(12);
+  expect((html.match(/<article[^>]*class="card/g) ?? []).length).toBeGreaterThanOrEqual(categoryProducts.length);
   const cards = page.locator('main.container article.card');
   await expect(cards.first()).toBeVisible();
   const cardCount = await cards.count();

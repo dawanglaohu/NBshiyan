@@ -1,4 +1,5 @@
 import sharp from 'sharp';
+import { categoryProducts } from '../src/data/categories';
 import { expect, test, type Page } from './fixtures';
 async function dismissConsent(page: Page) {
   const bar = page.getByRole('region', { name: 'Cookie consent' });
@@ -22,7 +23,7 @@ test('wordmark, products and contact are clicked through; catalog HTML comes fro
   expect(ssr.status()).toBe(200);
   const html = await ssr.text();
   expect(html).toContain('Our products in 3D');
-  expect((html.match(/<article[^>]*class="card/g) ?? []).length).toBeGreaterThanOrEqual(12);
+  expect((html.match(/<article[^>]*class="card/g) ?? []).length).toBeGreaterThanOrEqual(categoryProducts.length);
   await expect(page.locator('main article.card').first()).toBeVisible();
   expect(seen.filter((hit) => hit === 'GET /api/models')).toEqual([]);
 
@@ -41,13 +42,16 @@ test('wordmark, products and contact are clicked through; catalog HTML comes fro
 });
 
 const hero = (page: Page) => page.locator('.hero-carousel');
-const film = (page: Page) => hero(page).locator('video');
-const city = (page: Page) => hero(page).locator('img[src$=".gif"]');
+const film = (page: Page) => hero(page).locator('video.hero-film');
+const city = (page: Page) => hero(page).locator('video.hero-city-motion');
+const CITY_MP4_RE = /\/brand\/packjoyu-industrial-city-v3-loop-(?:1384|2000)\.mp4$/;
+const FILM_MP4_GLOB = '**/brand/video2-packjoyu-products*.mp4';
+const CITY_MP4_GLOB = '**/brand/packjoyu-industrial-city-v3-loop-*.mp4';
 
 async function openHome(page: Page) {
   await page.goto('/en');
   await dismissConsent(page);
-  await expect(hero(page).getByRole('heading', { level: 1 })).toHaveText('Packaging that sparks joy');
+  await expect(hero(page).getByRole('heading', { level: 1 })).toHaveText('Custom paper packaging from our own factory');
 }
 
 async function expectFilmPlaying(page: Page) {
@@ -55,13 +59,17 @@ async function expectFilmPlaying(page: Page) {
   await expect.poll(() => film(page).evaluate((v: HTMLVideoElement) => !v.paused && v.currentTime > 0)).toBe(true);
 }
 
-test('the city GIF is the first media and has its original landscape dimensions', async ({ page }) => {
+test('the city MP4 loop is the first media, never fetches the 13.5 MB GIF, and delays the product film', async ({ page }) => {
   const moving: string[] = [];
   page.on('request', r => { if (/\.(gif|mp4)$/.test(r.url())) moving.push(r.url()); });
+  await page.setViewportSize({ width: 1440, height: 900 });
   await openHome(page);
-  await expect.poll(() => city(page).evaluate((img: HTMLImageElement) => [img.naturalWidth, img.naturalHeight])).toEqual([1384, 720]);
-  await expect(film(page)).toHaveAttribute('preload', 'auto');
-  expect(moving[0]).toMatch(/\.gif$/);
+  await expect.poll(() => city(page).evaluate((v: HTMLVideoElement) => [v.videoWidth, v.videoHeight])).toEqual([1384, 720]);
+  await expect(film(page)).toHaveAttribute('preload', 'none');
+  expect(await film(page).getAttribute('src')).toBeNull();
+  expect(moving[0]).toMatch(CITY_MP4_RE);
+  expect(moving.some((u) => u.endsWith('.gif'))).toBe(false);
+  expect(moving.some((u) => /video2-packjoyu-products/.test(u))).toBe(false);
   expect(await film(page).evaluate((v: HTMLVideoElement) => v.paused && v.currentTime === 0)).toBe(true);
   await expect(page.getByRole('heading', {name: 'City scene'})).toHaveCount(0);
 });
@@ -122,7 +130,7 @@ test('both slides expose only the chat action and product link', async ({page}) 
 test('production footage plays muted inline at normal speed with native looping disabled', async ({page}) => {
   let release!: () => void;
   const held = new Promise<void>(resolve => { release = resolve; });
-  await page.route('**/*.mp4', async route => { await held; await route.continue(); });
+  await page.route(FILM_MP4_GLOB, async route => { await held; await route.continue(); });
   try {
     await openHome(page);
     await expect(film(page)).toHaveAttribute('autoplay', '', {timeout:12000});
@@ -137,14 +145,14 @@ test('production footage plays muted inline at normal speed with native looping 
   }))).toEqual({autoplay:true, muted:true, inline:true, loop:false, rate:1});
 });
 
-test('a pending city GIF cannot hold the video timer', async ({page}) => {
+test('a pending city MP4 cannot hold the video timer', async ({page}) => {
   let release!: () => void;
   const held = new Promise<void>(resolve => { release = resolve; });
-  await page.route('**/*.gif', async route => { await held; await route.continue(); });
+  await page.route(CITY_MP4_GLOB, async route => { await held; await route.continue(); });
   try {
     await page.goto('/en', {waitUntil:'domcontentloaded'});
     await expectFilmPlaying(page);
-    expect(await city(page).evaluate((img: HTMLImageElement) => img.complete)).toBe(false);
+    expect(await city(page).evaluate((v: HTMLVideoElement) => v.readyState)).toBe(0);
   } finally {
     release();
     await page.unrouteAll({behavior:'wait'});
@@ -156,7 +164,8 @@ test('reduced motion and data saving still paint different city frames and play 
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.addInitScript(() => Object.defineProperty(navigator, 'connection', {value: {saveData:true}}));
   await openHome(page);
-  await city(page).evaluate((img: HTMLImageElement) => img.decode());
+  await expect(city(page)).toHaveAttribute('src', /loop-1384\.mp4$/);
+  await expect.poll(() => city(page).evaluate((v: HTMLVideoElement) => !v.paused && v.readyState >= 2)).toBe(true);
   const bounds = (await city(page).boundingBox())!;
   // The airship is above the copy. Only its animated pixels change inside this crop.
   const clip = {x:Math.round(bounds.x + bounds.width * .13), y:Math.round(bounds.y + bounds.height * .07),
@@ -176,11 +185,11 @@ test('reduced motion and data saving still paint different city frames and play 
   await expect(hero(page).locator('.hero-production')).toHaveCSS('transition-duration','0s');
 });
 
-test('a missing GIF uses its still and retries on return from the film', async ({page}) => {
+test('a missing city MP4 uses its still and retries on return from the film', async ({page}) => {
   test.setTimeout(60000);
   let missing = true;
-  await page.route('**/*.gif', route => missing ? route.fulfill({status:404,body:''}) : route.continue());
-  const failed = page.waitForResponse(r => r.url().endsWith('.gif') && r.status()===404);
+  await page.route(CITY_MP4_GLOB, route => missing ? route.fulfill({status:404,body:''}) : route.continue());
+  const failed = page.waitForResponse(r => CITY_MP4_RE.test(r.url()) && r.status()===404);
   await openHome(page);
   await failed;
   await expect(city(page)).toHaveCount(0);
@@ -188,13 +197,13 @@ test('a missing GIF uses its still and retries on return from the film', async (
   await expectFilmPlaying(page);
   missing = false;
   await expect(city(page)).toHaveCount(1, {timeout:30000});
-  await expect.poll(() => city(page).evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth === 1384)).toBe(true);
+  await expect.poll(() => city(page).evaluate((v: HTMLVideoElement) => v.videoWidth === 1384 || v.videoWidth === 2000)).toBe(true);
 });
 
 test('a failed film shows its poster, returns to the city and plays on the next cycle', async ({page}) => {
   test.setTimeout(60000);
   let broken = true;
-  await page.route('**/*.mp4', route => broken ? route.fulfill({status:404,body:''}) : route.continue());
+  await page.route(FILM_MP4_GLOB, route => broken ? route.fulfill({status:404,body:''}) : route.continue());
   await openHome(page);
   const production = hero(page).locator('.hero-production');
   await expect(production).toHaveAttribute('data-visible', 'true', {timeout:15000});
@@ -226,7 +235,7 @@ test('hero opens chat in place and the product link navigates to the catalog', a
 });
 
 for (const viewport of [{width:1920,height:1080}, {width:1440,height:900}, {width:390,height:844}]) {
-  test(`the full GIF and video share a stable hero at ${viewport.width}x${viewport.height}`, async ({page}) => {
+  test(`the city MP4 loop and product film share a stable hero at ${viewport.width}x${viewport.height}`, async ({page}) => {
     await page.setViewportSize(viewport);
     await openHome(page);
     const region=hero(page);
@@ -236,6 +245,7 @@ for (const viewport of [{width:1920,height:1080}, {width:1440,height:900}, {widt
     expect(Math.abs(box!.height - viewport.width * 720 / 1384)).toBeLessThan(1);
     const header=await page.locator('header.site').boundingBox();
     expect(box!.y).toBeCloseTo(header!.y + header!.height, 0);
+    await expect(city(page)).toHaveAttribute('src', viewport.width >= 1489 ? /loop-2000\.mp4$/ : /loop-1384\.mp4$/);
     await expect(city(page)).toHaveCSS('object-fit','contain');
     expect(await city(page).boundingBox()).toEqual(box);
     await expectFilmPlaying(page);

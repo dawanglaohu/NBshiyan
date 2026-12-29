@@ -74,3 +74,21 @@ export function notificationErrorCode(value: unknown): NotificationErrorCode {
 export class NotificationBudgetExceeded extends Error {
   constructor() { super('chat_notification_budget_exhausted'); this.name = 'NotificationBudgetExceeded'; }
 }
+
+const DELETED_VISITOR_EMAIL = /@invalid\.invalid$/i;
+const VISITOR_EMAIL_ADDR_RE = /^[^\s@<>"',;:\\]+@([^\s@<>"',;:\\]+\.[^\s@<>"',;:\\]+)$/;
+const VISITOR_EMAIL_CTL_RE = /[\r\n\0]/;
+
+/**
+ * 仅放行单个干净的访客邮箱地址（零外部依赖，便于 notification-repo 变异测试孤立转译加载）：
+ * 拒绝换行/空字节、显示名、多地址及匿名占位邮箱。
+ */
+export function validVisitorNotificationEmail(email: string | null | undefined): string | null {
+  if (!email || VISITOR_EMAIL_CTL_RE.test(email)) return null;
+  const trimmed = email.trim();
+  if (!trimmed || trimmed === '[deleted]' || DELETED_VISITOR_EMAIL.test(trimmed)) return null;
+  const angle = /^<([^<>]+)>$/.exec(trimmed);
+  const address = (angle ? angle[1] : trimmed).trim();
+  if (!VISITOR_EMAIL_ADDR_RE.test(address) || DELETED_VISITOR_EMAIL.test(address)) return null;
+  return address;
+}

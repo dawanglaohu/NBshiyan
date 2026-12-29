@@ -4,6 +4,7 @@ import { PRIVACY_PAGE_COMPLETE, PRIVACY_PATH } from '../legal/privacy';
 import { listLanguages, withXDefault } from './hreflang';
 export { CATEGORY_PAGES_LIVE } from './categoryPages';
 import { isCategoryLocaleLive } from './categoryPages';
+import { getLocalArticleSitemapEntries } from '@/lib/content/localArticles';
 import type { PublishedLocale } from '@/i18n/published-locales';
 
 type Locale = PublishedLocale;
@@ -42,7 +43,8 @@ export function buildSitemap(opts: {
   lastModified?: Date;
 }): MetadataRoute.Sitemap {
   const base = opts.siteUrl.replace(/\/$/, '');
-  const lastModified = opts.lastModified ?? new Date();
+  // 不再用请求时刻的 new Date() 伪造 lastmod；仅在调用方传入真实、稳定的 lastModified 时输出。
+  const lastModified = opts.lastModified;
   const pages = [...STATIC_PAGES, ...(opts.includeCategories ? categoryPages() : [])];
   const url = (l: Locale, p: Page) => `${base}/${l}${p.paths[l]}`;
   return pages.flatMap((p) => {
@@ -57,7 +59,7 @@ export function buildSitemap(opts: {
     };
     return liveLocales.map((l) => ({
       url: url(l, p),
-      lastModified,
+      ...(lastModified ? { lastModified } : {}),
       changeFrequency: p.changeFrequency,
       priority: p.priority,
       alternates: { languages }
@@ -89,27 +91,121 @@ export function buildCmsEntries(opts: {
   if (!opts.docs) return [];
   const site = opts.siteUrl.replace(/\/$/, '');
   const out: MetadataRoute.Sitemap = [];
+  const indexableSet = new Set<Locale>();
   const listLatest = new Map<Locale, Date>();
   for (const d of opts.docs) {
     const lm = d.updatedAt && !Number.isNaN(Date.parse(d.updatedAt)) ? new Date(d.updatedAt) : undefined;
     const have = opts.locales.filter((l) => d.slug[l]);
     // 与 #207 一致：noindex 文档既不输出详情页，也不计入列表页是否有内容
     if (d.noindex || have.length === 0) continue;
-    for (const l of have) if (lm && (!listLatest.get(l) || listLatest.get(l)! < lm)) listLatest.set(l, lm);
-    for (const l of have) if (!listLatest.has(l)) listLatest.set(l, opts.now ?? new Date());
+    for (const l of have) {
+      indexableSet.add(l);
+      if (lm && (!listLatest.get(l) || listLatest.get(l)! < lm)) listLatest.set(l, lm);
+    }
     const url = (l: Locale) => `${site}/${l}${opts.base}/${d.slug[l]}`;
     const languages = withXDefault(Object.fromEntries(have.map((l) => [l, url(l)])), opts.defaultLocale);
     for (const l of have) out.push({ url: url(l), ...(lm ? { lastModified: lm } : {}), changeFrequency: 'monthly', priority: 0.6, alternates: { languages } });
   }
   // 列表页：只输出可索引的语言，alternates 也只互指这些语言（与 cmsPages 的 listMetadata 同一规则）
   const listUrl = (l: Locale) => `${site}/${l}${opts.base}`;
-  const indexable = opts.locales.filter((l) => listLatest.has(l));
-  const lists: MetadataRoute.Sitemap = indexable.map((l) => ({
-    url: listUrl(l),
-    lastModified: listLatest.get(l),
-    changeFrequency: 'weekly',
-    priority: 0.7,
-    alternates: { languages: listLanguages({ current: l, locales: opts.locales, indexable, defaultLocale: opts.defaultLocale, href: listUrl }) }
-  }));
+  const indexable = opts.locales.filter((l) => indexableSet.has(l));
+  const lists: MetadataRoute.Sitemap = indexable.map((l) => {
+    const lm = listLatest.get(l) ?? opts.now;
+    return {
+      url: listUrl(l),
+      ...(lm ? { lastModified: lm } : {}),
+      changeFrequency: 'weekly',
+      priority: 0.7,
+      alternates: { languages: listLanguages({ current: l, locales: opts.locales, indexable, defaultLocale: opts.defaultLocale, href: listUrl }) }
+    };
+  });
   return [...lists, ...out];
+}
+
+/**
+ * 文章区（/articles）sitemap 条目（按每个已发布 locale 独立判断，与 ArticlesPage 的 per-locale 回退严格一致）：
+ * - 某 locale 在外部 Sanity 存在可索引文章时，该 locale 使用 Sanity 列表与详情；
+ * - 某 locale 在外部 Sanity 未配置、为空或全部 noindex 时，该 locale 回退本地 Markdown 文章引擎；
+ * - 混合态下合并所有可索引列表页并重新计算列表页 hreflang / x-default，详情页各归其来源无死链。
+ */
+export function buildArticleSitemapEntries(opts: {
+  siteUrl: string;
+  locales: readonly Locale[];
+  defaultLocale: Locale;
+  base?: string;
+  docs: CmsDoc[] | null;
+  now?: Date;
+}): MetadataRoute.Sitemap {
+  const site = opts.siteUrl.replace(/\/$/, '');
+  const base = opts.base ?? '/articles';
+  const cmsEntries = buildCmsEntries({
+    siteUrl: opts.siteUrl,
+    locales: opts.locales,
+    defaultLocale: opts.defaultLocale,
+    base,
+    docs: opts.docs,
+    now: opts.now
+  });
+
+  const cmsLocales = new Set<Locale>();
+  if (opts.docs) {
+    for (const d of opts.docs) {
+      if (d.noindex) continue;
+      for (const l of opts.locales) {
+        if (d.slug[l]) cmsLocales.add(l);
+      }
+    }
+  }
+
+  const fallbackLocales = opts.locales.filter((l) => !cmsLocales.has(l));
+  if (cmsLocales.size === 0) {
+    return getLocalArticleSitemapEntries({
+      siteUrl: opts.siteUrl,
+      locales: opts.locales,
+      defaultLocale: opts.defaultLocale,
+      base,
+      ...(opts.now ? { lastModified: opts.now } : {})
+    });
+  }
+  if (fallbackLocales.length === 0) return cmsEntries;
+
+  const localEntries = getLocalArticleSitemapEntries({
+    siteUrl: opts.siteUrl,
+    locales: fallbackLocales,
+    defaultLocale: opts.defaultLocale,
+    base,
+    ...(opts.now ? { lastModified: opts.now } : {})
+  });
+  const listUrl = (l: Locale) => `${site}/${l}${base}`;
+  const listUrlToLocale = new Map<string, Locale>(opts.locales.map((l) => [listUrl(l), l]));
+  const listEntriesByLocale = new Map<Locale, MetadataRoute.Sitemap[number]>();
+  const detailEntries: MetadataRoute.Sitemap = [];
+
+  for (const entry of [...cmsEntries, ...localEntries]) {
+    const listLocale = listUrlToLocale.get(entry.url);
+    if (listLocale) {
+      if (!listEntriesByLocale.has(listLocale)) listEntriesByLocale.set(listLocale, entry);
+    } else {
+      detailEntries.push(entry);
+    }
+  }
+
+  const indexable = opts.locales.filter((l) => listEntriesByLocale.has(l));
+  const mergedLists: MetadataRoute.Sitemap = indexable.map((l) => {
+    const original = listEntriesByLocale.get(l)!;
+    return {
+      ...original,
+      alternates: {
+        languages: listLanguages({
+          current: l,
+          locales: opts.locales,
+          indexable,
+          defaultLocale: opts.defaultLocale,
+          href: listUrl
+        })
+      }
+    };
+  });
+
+  return [...mergedLists, ...detailEntries];
 }

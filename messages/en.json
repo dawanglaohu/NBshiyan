@@ -1,7 +1,7 @@
 {
   "Meta": {
     "title": "Custom Packaging Supplier: Boxes & Cups | PackJoyU",
-    "description": "PackJoyU supplies custom corrugated boxes, gift and wine boxes, molded pulp, paper cups and printed packaging for brands in North America, Europe and Australia.",
+    "description": "PackJoyU manufactures and supplies custom corrugated boxes, gift and wine boxes, molded pulp, paper cups and printed packaging for brands worldwide.",
     "home": "Home",
     "ogImageAlt": "PackJoyU custom packaging: boxes, paper cups and printing"
   },
@@ -19,16 +19,16 @@
     "switchLang": "Русская версия"
   },
   "Home": {
-    "headline": "Packaging that sparks joy",
-    "sub": "Custom paper packaging and printing, from sample to bulk order — explore every product in 3D.",
+    "headline": "Custom paper packaging from our own factory",
+    "sub": "Corrugated boxes, gift & wine boxes, molded pulp, paper cups and printing — from design and sampling to bulk production, previewed in 3D.",
     "cta": "Explore products in 3D",
     "ctaQuote": "Chat with us",
     "entryTitle": "Find your packaging",
     "entryAll": "All products",
     "premiumTitle": "Premium gift & wine boxes",
-    "premiumText": "Rigid boxes with foil stamping, magnetic closures and custom inserts — made to be unboxed on camera.",
+    "premiumText": "Rigid boxes with foil stamping, magnetic closures and custom inserts built to protect and present your brand.",
     "ctaBandTitle": "Have a project in mind?",
-    "ctaBandText": "Tell us what you need — a packaging specialist will reply by email.",
+    "ctaBandText": "Tell us your box type, size and estimated quantity — chat with our packaging team or request a quote by email.",
     "heroLabel": "Paper bags with PackJoyU branding on printing equipment",
     "heroBrand": "Pack<accent>Joy</accent>U",
     "heroTagline": "Custom printed packaging",
@@ -104,7 +104,7 @@
         "Material options on request"
       ],
       "paper-cups": [
-        "4–22 oz, single or double wall",
+        "4–22 oz (120–650 ml), single or double wall",
         "Hot & cold drink coatings",
         "Quantities confirmed per order"
       ],
@@ -318,6 +318,7 @@
     "added": "In quote ✓",
     "remove": "Remove",
     "empty": "Your quote list is empty. Add products from the 3D catalog.",
+    "requestByEmail": "Request quote by email",
     "continue": "Discuss in chat",
     "browse": "Browse 3D catalog",
     "close": "Close",
@@ -331,10 +332,20 @@
   },
   "Contact": {
     "metaTitle": "Request a packaging quote | PackJoyU",
-    "metaDescription": "Request a detailed packaging quote from PackJoyU by email.",
+    "metaDescription": "Request a custom packaging quote from PackJoyU for corrugated boxes, gift and wine boxes, paper cups and printed cartons from our own factory.",
     "title": "Request a quote",
-    "intro": "Share your packaging requirements and we’ll send a quote by email.",
-    "ogImageAlt": "PackJoyU: Request a quote for custom packaging"
+    "intro": "Share your packaging requirements and we’ll prepare a detailed quote by email.",
+    "ogImageAlt": "PackJoyU: Request a quote for custom packaging",
+    "sidebar": {
+      "label": "Direct channels and factory capabilities",
+      "directTitle": "Direct B2B channels",
+      "directHint": "Reach our packaging team directly or send specifications and artwork.",
+      "emailLabel": "Email",
+      "whatsappLabel": "WhatsApp",
+      "telegramLabel": "Telegram",
+      "capabilitiesTitle": "Why work with PackJoyU",
+      "processTitle": "How custom orders work"
+    }
   },
   "Inquiry": {
     "stepOf": "Step {n} of {total}",
@@ -346,6 +357,7 @@
     "products": "Which products are you interested in?",
     "quantity": "Quantity per order",
     "qty": {
+      "500": "~500",
       "1k": "~1,000",
       "5k": "~5,000",
       "10k": "~10,000",
@@ -373,7 +385,7 @@
     "name": "Name",
     "email": "Business email",
     "company": "Company",
-    "phone": "Phone / WhatsApp",
+    "phone": "Phone / WhatsApp / Telegram",
     "country": "Country",
     "countryPh": "Select a country",
     "countries": {
@@ -385,14 +397,28 @@
       "ES": "Spain",
       "NL": "Netherlands",
       "PL": "Poland",
+      "SE": "Sweden",
+      "CH": "Switzerland",
+      "BE": "Belgium",
+      "AT": "Austria",
       "RU": "Russia",
       "KZ": "Kazakhstan",
       "BY": "Belarus",
       "UZ": "Uzbekistan",
+      "AM": "Armenia",
+      "KG": "Kyrgyzstan",
       "AE": "United Arab Emirates",
       "SA": "Saudi Arabia",
+      "TR": "Turkey",
       "AU": "Australia",
+      "NZ": "New Zealand",
       "CA": "Canada",
+      "JP": "Japan",
+      "KR": "South Korea",
+      "SG": "Singapore",
+      "MY": "Malaysia",
+      "MX": "Mexico",
+      "BR": "Brazil",
       "ZZ": "Other"
     },
     "consent": "I agree that PackJoyU may process my data to answer this request, as described in the <link>privacy policy</link>.",
@@ -401,6 +427,12 @@
     "submit": "Send request",
     "sending": "Sending…",
     "checking": "Completing security check…",
+    "turnstileTimeout": {
+      "title": "Security check is taking longer than expected.",
+      "body": "If your network restricts Cloudflare verification, retry below or contact our packaging team directly via live chat.",
+      "retry": "Retry security check",
+      "chatCta": "Discuss in live chat"
+    },
     "success": {
       "title": "Thank you — request received!",
       "ref": "Your inquiry number:",
@@ -418,7 +450,7 @@
     },
     "retry": "Try again",
     "retryIn": "Try again in {s}s",
-    "logoNote": "Have a vector logo (PDF/AI)? Send it as an attachment when replying to our inquiry email.",
+    "logoNote": "Have a vector logo or dieline (PDF/AI)? Paste an HTTPS link above or send it as an attachment when replying to our confirmation email.",
     "logo": {
       "label": "Logo (optional)",
       "hint": "PNG, JPEG or WebP, up to 2 MB.",
@@ -479,7 +511,7 @@
     "about": "Custom paper packaging and printing — from sample to bulk order.",
     "categories": "Products",
     "contact": "Contact",
-    "contactText": "Ask our packaging team about your project. You can also request a detailed quote by email.",
+    "contactText": "Chat with our packaging team or request a detailed quote by email.",
     "privacy": "Privacy policy",
     "adminLogin": "Administrator sign-in",
     "otherLang": "Русский",
@@ -742,19 +774,20 @@
   },
   "Chat": {
     "addProducts": "Add products to message · {products}",
-    "entryButton": "Contact a person",
+    "entryButton": "Chat with us",
     "liveTitle": "Live chat",
     "liveStatus": "Chat available",
-    "liveNote": "The PackJoyU team replies here. You can return to this chat in the same browser.",
+    "liveNote": "Chat with the PackJoyU packaging team here. Leave your email below to receive an email reminder when we reply across time zones.",
     "launcherLabel": "Open live chat",
     "launcherUnread": "Open live chat, unread reply",
     "panelTitle": "Human support",
     "offlineMessage": "Offline message",
-    "offlineNote": "Team members are currently offline. Leave a message below for human follow-up during business hours.",
+    "offlineNote": "Team members are currently offline. Leave your email and message below for follow-up during business hours.",
+    "offlineChannelsLabel": "Or reach us directly:",
     "emptyThread": "No messages yet. Write your message below to start.",
     "messagesLabel": "Conversation log",
     "emailLabel": "Email (optional)",
-    "emailDescription": "Optional, for email follow-up.",
+    "emailDescription": "Recommended across time zones — we’ll send you an email reminder when our team replies.",
     "emailPlaceholder": "name@company.com",
     "messageLabel": "Message",
     "messagePlaceholder": "Describe your packaging question...",

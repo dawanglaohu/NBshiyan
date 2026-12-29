@@ -30,6 +30,9 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
+  if (hasLocale(routing.locales, locale) && isPublishedLocale(locale)) {
+    setRequestLocale(locale);
+  }
   const t = await getTranslations({ locale, namespace: 'Meta' });
   return {
     title: t('title'),

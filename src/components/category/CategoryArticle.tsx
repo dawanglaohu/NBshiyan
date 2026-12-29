@@ -1,6 +1,108 @@
 import type { ReactNode } from 'react';
 import { Link } from '@/i18n/navigation';
 import type { Block, CategoryArticle as Article, Inline } from '@/lib/seo/categoryMarkdown';
+import { safeCertUrl, type Dims } from '@/lib/seo/jsonld/product';
+
+export type CategorySpecDisplay = {
+  size?: { min?: Dims; max?: Dims; unit: 'mm' };
+  material?: string;
+  moq?: { value: number; unit: 'pcs' };
+  sampleFee?: { free: true } | { amount: number; currency: string };
+  leadTime?: { min?: number; max?: number; unit: 'day' };
+  certifications?: Array<{ name: string; certNo?: string; url?: string }>;
+  tradeTerms?: string[];
+  notes?: string;
+};
+
+const SPEC_LABELS = {
+  en: {
+    heading: 'Key specifications',
+    size: 'Dimensions',
+    material: 'Material',
+    moq: 'MOQ',
+    sampleFee: 'Sample fee',
+    leadTime: 'Lead time',
+    tradeTerms: 'Trade terms',
+    certifications: 'Certifications',
+    notes: 'Notes',
+    pcs: 'pcs',
+    days: 'days',
+    noCharge: 'Complimentary',
+  },
+  ru: {
+    heading: 'Основные характеристики',
+    size: 'Размеры',
+    material: 'Материал',
+    moq: 'Мин. тираж',
+    sampleFee: 'Образец',
+    leadTime: 'Срок производства',
+    tradeTerms: 'Условия поставки',
+    certifications: 'Сертификация',
+    notes: 'Примечания',
+    pcs: 'шт.',
+    days: 'дн.',
+    noCharge: 'Без оплаты',
+  },
+} as const;
+
+function formatDims(d: Dims): string {
+  return `${d.l} × ${d.w} × ${d.h}`;
+}
+
+function formatSize(size: NonNullable<CategorySpecDisplay['size']>): string | null {
+  if (size.min && size.max) return `${formatDims(size.min)} – ${formatDims(size.max)} ${size.unit}`;
+  if (size.min) return `≥ ${formatDims(size.min)} ${size.unit}`;
+  if (size.max) return `≤ ${formatDims(size.max)} ${size.unit}`;
+  return null;
+}
+
+function formatLeadTime(lt: NonNullable<CategorySpecDisplay['leadTime']>, unitLabel: string): string | null {
+  if (lt.min != null && lt.max != null) {
+    return lt.min === lt.max ? `${lt.min} ${unitLabel}` : `${lt.min}–${lt.max} ${unitLabel}`;
+  }
+  if (lt.min != null) return `≥ ${lt.min} ${unitLabel}`;
+  if (lt.max != null) return `≤ ${lt.max} ${unitLabel}`;
+  return null;
+}
+
+function renderSpecRows(spec: CategorySpecDisplay, locale: 'en' | 'ru'): Array<{ key: string; label: string; value: ReactNode }> {
+  const L = SPEC_LABELS[locale];
+  const rows: Array<{ key: string; label: string; value: ReactNode }> = [];
+  if (spec.size) {
+    const formatted = formatSize(spec.size);
+    if (formatted) rows.push({ key: 'size', label: L.size, value: formatted });
+  }
+  if (spec.material?.trim()) rows.push({ key: 'material', label: L.material, value: spec.material.trim() });
+  if (spec.moq && spec.moq.value > 0) rows.push({ key: 'moq', label: L.moq, value: `${spec.moq.value.toLocaleString(locale === 'ru' ? 'ru-RU' : 'en-US')} ${L.pcs}` });
+  if (spec.sampleFee) {
+    const fee = 'free' in spec.sampleFee ? L.noCharge : `${spec.sampleFee.amount} ${spec.sampleFee.currency}`;
+    rows.push({ key: 'sampleFee', label: L.sampleFee, value: fee });
+  }
+  if (spec.leadTime) {
+    const lt = formatLeadTime(spec.leadTime, L.days);
+    if (lt) rows.push({ key: 'leadTime', label: L.leadTime, value: lt });
+  }
+  if (spec.tradeTerms?.length) rows.push({ key: 'tradeTerms', label: L.tradeTerms, value: spec.tradeTerms.join(', ') });
+  const certs = (spec.certifications ?? []).filter((c) => c.name?.trim());
+  if (certs.length) {
+    rows.push({
+      key: 'certifications',
+      label: L.certifications,
+      value: certs.map((c, idx) => {
+        const href = safeCertUrl(c.url);
+        const text = c.certNo?.trim() ? `${c.name.trim()} (${c.certNo.trim()})` : c.name.trim();
+        return (
+          <span key={`${c.name}-${idx}`}>
+            {idx > 0 ? ', ' : ''}
+            {href ? <a href={href} rel="noopener noreferrer">{text}</a> : text}
+          </span>
+        );
+      }),
+    });
+  }
+  if (spec.notes?.trim()) rows.push({ key: 'notes', label: L.notes, value: spec.notes.trim() });
+  return rows;
+}
 
 function renderInline(nodes: Inline[], prefix: string): ReactNode[] {
   return nodes.map((node, index) => {
@@ -35,20 +137,73 @@ function renderBlock(block: Block, key: string): ReactNode {
 }
 
 /** 导语在 H1 和 3D 目录链接之间。正文标题从 H2 起。CTA 只显示按钮文字，不显示文案里的写作说明。 */
-export default function CategoryArticle({ article, catalogHref, catalogLabel }: { article: Article; catalogHref: string; catalogLabel: string }) {
+export default function CategoryArticle({
+  article,
+  catalogHref,
+  catalogLabel,
+  productKey,
+  poster,
+  locale = 'en',
+  spec,
+}: {
+  article: Article;
+  catalogHref: string;
+  catalogLabel: string;
+  productKey?: string;
+  poster?: { src: string; alt: string };
+  locale?: 'en' | 'ru';
+  spec?: CategorySpecDisplay | null;
+}) {
   // 删掉 FAQ 等小节后，md 里可能残留一个没有任何正文块的标题；
   // 渲染时跳过这类空 section，避免页面上出现只有标题的分节。
   const sections = article.sections.filter(
     (section) => section.type === 'cta' || section.blocks.length > 0,
   );
+  const contactHref = productKey ? `/contact?product=${encodeURIComponent(productKey)}` : '/contact';
+  const specRows = spec ? renderSpecRows(spec, locale) : [];
+  const ctaIndex = sections.findIndex((s) => s.type === 'cta');
+  const specSection = specRows.length > 0 ? (
+    <section key="category-specs" className="category-specs" data-testid="category-specs">
+      <h2>{SPEC_LABELS[locale].heading}</h2>
+      <table className="category-specs-table">
+        <tbody>
+          {specRows.map((row) => (
+            <tr key={row.key}>
+              <th scope="row">{row.label}</th>
+              <td>{row.value}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  ) : null;
+
   return (
     <>
       <h1>{article.h1}</h1>
       {article.lead.length > 0 && <div className="lead" data-testid="category-lead">{article.lead.map((block, index) => renderBlock(block, `lead-${index}`))}</div>}
-      <p className="catalog-return"><Link href={catalogHref} data-testid="catalog-return-link">{catalogLabel}</Link></p>
-      {sections.map((section, index) => section.type === 'cta'
-        ? <p key={`cta-${index}`} className="category-cta"><Link className="btn" href="/contact">{section.label}</Link></p>
-        : <section key={`s-${index}`}>{section.id ? <h2 id={section.id}>{section.heading}</h2> : <h2>{section.heading}</h2>}{section.blocks.map((block, blockIndex) => renderBlock(block, `s-${index}-${blockIndex}`))}</section>)}
+      {poster ? (
+        <figure className="category-preview" data-testid="category-preview">
+          {/* eslint-disable-next-line @next/next/no-img-element -- Product poster matches the 3D catalog card. */}
+          <img src={poster.src} alt={poster.alt} width={640} height={480} decoding="async" />
+          <figcaption className="category-preview-bar">
+            <Link className="btn sm" href={catalogHref} data-testid="catalog-return-link">{catalogLabel}</Link>
+          </figcaption>
+        </figure>
+      ) : (
+        <p className="catalog-return"><Link href={catalogHref} data-testid="catalog-return-link">{catalogLabel}</Link></p>
+      )}
+      {sections.map((section, index) => (
+        section.type === 'cta' ? (
+          <div key={`cta-wrap-${index}`}>
+            {index === ctaIndex ? specSection : null}
+            <p className="category-cta"><Link className="btn" href={contactHref}>{section.label}</Link></p>
+          </div>
+        ) : (
+          <section key={`s-${index}`}>{section.id ? <h2 id={section.id}>{section.heading}</h2> : <h2>{section.heading}</h2>}{section.blocks.map((block, blockIndex) => renderBlock(block, `s-${index}-${blockIndex}`))}</section>
+        )
+      ))}
+      {ctaIndex === -1 ? specSection : null}
     </>
   );
 }

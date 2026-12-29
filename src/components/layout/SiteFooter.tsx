@@ -32,7 +32,10 @@ export default async function SiteFooter({ aboutVisible = false }: { aboutVisibl
         <div>
           <h2>{t('contact')}</h2>
           <p>{t('contactText')}</p>
-          <ChatButton className="btn sm">{nav('quote')}</ChatButton>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 12 }}>
+            <ChatButton className="btn sm">{nav('quote')}</ChatButton>
+            <Link className="btn sm ghost" href={PUBLIC_ROUTES.contact.path} data-testid="footer-email-quote">{nav('emailQuote')}</Link>
+          </div>
         </div>
       </div>
       <div className="container bottom">
