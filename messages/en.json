@@ -9,6 +9,7 @@
     "emailQuote": "Email quote",
     "home": "Home",
     "products": "3D Products",
+    "guides": "Guides",
     "about": "About",
     "contact": "Contact",
     "quote": "Chat with us",
@@ -479,6 +480,14 @@
       "emailInvalid": "Enter a valid email address, e.g. name@company.com.",
       "region": "Select your country.",
       "consent": "Tick the box to agree to data processing."
+    },
+    "prefill": {
+      "badge": "Loaded from Box Calculator",
+      "hint": "Your box type, inner dimensions, and target quantity have been prefilled below. Feel free to adjust any field.",
+      "prefix": "Box calculator specs",
+      "size": "Inner size",
+      "qty": "Target qty",
+      "unitMm": "mm"
     }
   },
   "Views": {
@@ -509,6 +518,8 @@
   },
   "Footer": {
     "about": "Custom paper packaging and printing — from sample to bulk order.",
+    "resources": "Resources",
+    "boxCalculator": "Box & CBM Calculator",
     "categories": "Products",
     "contact": "Contact",
     "contactText": "Chat with our packaging team or request a detailed quote by email.",
@@ -830,5 +841,130 @@
     "errorBodyInvalid": "Message contains unsupported control characters.",
     "errorEmailTooLong": "Email must be at most 254 characters.",
     "errorEmailInvalid": "Enter a single valid email address without a display name."
+  },
+  "BoxCalculator": {
+    "metaTitle": "Box Size, CBM, Volumetric Weight & Pallet Calculator | PackJoyU",
+    "metaDescription": "Free B2B box calculator: estimate outer box size, unit and total CBM, courier/air volumetric weight, and Euro or US pallet loading for custom packaging.",
+    "ogImageAlt": "PackJoyU: Free box dimensions, CBM, volumetric weight and pallet calculator",
+    "schemaName": "PackJoyU Box Size, CBM & Pallet Calculator",
+    "breadcrumbTitle": "Box Calculator",
+    "crumbLabel": "Breadcrumb",
+    "eyebrow": "Free B2B Packaging Tool",
+    "title": "Box Size, CBM & Pallet Calculator",
+    "intro": "Enter your product inner dimensions and planned quantity to estimate outer box size, total cubic meters (CBM), courier volumetric weight, and Euro or US pallet fit.",
+    "inputsTitle": "1. Packaging parameters",
+    "presetLabel": "Box structure & board allowance",
+    "presets": {
+      "corrugated-e": {
+        "name": "Corrugated E-flute",
+        "spec": "3 mm wall · Mailer & lightweight retail",
+        "short": "Corrugated E-flute (3 mm)"
+      },
+      "corrugated-b": {
+        "name": "Corrugated B-flute",
+        "spec": "4 mm wall · E-commerce & outer cartons",
+        "short": "Corrugated B-flute (4 mm)"
+      },
+      "corrugated-c": {
+        "name": "Corrugated C-flute",
+        "spec": "5 mm wall · General shipping cartons",
+        "short": "Corrugated C-flute (5 mm)"
+      },
+      "corrugated-bc": {
+        "name": "Double-wall BC-flute",
+        "spec": "8 mm wall · Heavy-duty shipping cartons",
+        "short": "Double-wall BC-flute (8 mm)"
+      },
+      "folding-carton": {
+        "name": "Folding carton",
+        "spec": "1.5 mm allowance · Printed retail paperboard",
+        "short": "Folding carton (1.5 mm)"
+      },
+      "rigid-gift": {
+        "name": "Rigid gift box",
+        "spec": "5 mm greyboard · Luxury & magnetic gift boxes",
+        "short": "Rigid gift box (5 mm)"
+      },
+      "wine-box": {
+        "name": "Wine & bottle box",
+        "spec": "6 mm board · Protective bottle presentation",
+        "short": "Wine box (6 mm)"
+      }
+    },
+    "quickSizesLabel": "Quick example sizes (inner mm)",
+    "quickSizes": {
+      "mailerSmall": "Small mailer · 200×150×80",
+      "mailerMedium": "Medium shipper · 320×240×120",
+      "giftBox": "Gift box · 260×200×90",
+      "wineSingle": "Single bottle · 90×90×330"
+    },
+    "dimsLegend": "Product inner dimensions (mm)",
+    "lengthLabel": "Length (L)",
+    "widthLabel": "Width (W)",
+    "heightLabel": "Height (H)",
+    "dimsHint": "Allowed range: 20–2,000 mm per side.",
+    "quantityLabel": "Planned quantity (pcs)",
+    "quantityHint": "Planning input for total volume and pallets (100–500,000). Actual order quantities are confirmed per project.",
+    "palletLegend": "Pallet standard (1,500 mm stack limit)",
+    "palletEuro": "Euro pallet · 1200 × 800 mm",
+    "palletUs": "US pallet · 1200 × 1000 mm",
+    "errors": {
+      "dimInvalid": "Enter a valid number.",
+      "dimRange": "Must be between 20 and 2,000 mm.",
+      "qtyInvalid": "Enter a whole number.",
+      "qtyRange": "Enter a planning quantity between 100 and 500,000.",
+      "fixInputs": "Adjust highlighted values to update the calculation."
+    },
+    "resultsTitle": "2. Estimated volume & pallet plan",
+    "outerSizeLabel": "Estimated outer box size",
+    "outerSizeNote": "Inner size + 2 × {allowance} mm board allowance",
+    "unitCbmLabel": "Single box volume",
+    "totalCbmLabel": "Total batch volume",
+    "cbmUnit": "CBM (m³)",
+    "volWeightTitle": "Volumetric weight estimate (per box / batch)",
+    "volExpressLabel": "Courier formula (L×W×H / 5000)",
+    "volAirLabel": "Air freight formula (L×W×H / 6000)",
+    "kgUnit": "kg",
+    "batchSuffix": "batch total",
+    "volDisclaimer": "Estimated using standard courier (/5000) and air freight (/6000) volumetric formulas. Final size and weight are confirmed with physical prototyping.",
+    "palletTitle": "Pallet loading (0° vs 90° auto-optimized)",
+    "perLayerLabel": "Boxes per layer",
+    "layersLabel": "Max layers (≤{height} mm)",
+    "perPalletLabel": "Full pallet capacity",
+    "palletsNeededLabel": "Estimated pallets",
+    "orientationStandard": "0° alignment ({cols} × {rows} grid, {pct}% footprint)",
+    "orientationRotated": "90° rotated ({cols} × {rows} grid, {pct}% footprint)",
+    "palletOversized": "This outer box size exceeds a single {pallet} pallet footprint or {height} mm stack height. Contact us to evaluate custom outer packing or flat-pack bundling.",
+    "flatPackTitle": "Shipping & flat-pack note",
+    "flatPackYes": "Flat-pack friendly: {preset} boxes are normally shipped folded flat in bundles or master cartons, significantly reducing inbound shipping volume compared with assembled CBM above.",
+    "flatPackNo": "Assembled structure: {preset} boxes typically ship pre-assembled, so the CBM and pallet estimate above reflects actual shipping volume. Need lower freight volume? Ask our team about collapsible rigid box structures.",
+    "ctaQuote": "Request a quote with these specs",
+    "cta3d": "Preview {category} in 3D",
+    "copySummary": "Copy summary",
+    "copied": "Copied",
+    "summaryNote": "Clicking “Request a quote” prefills your box style, inner dimensions, and quantity in the inquiry form.",
+    "guideTitle": "How these packaging estimates work",
+    "guideItems": {
+      "outer": {
+        "title": "Inner vs. outer dimensions",
+        "body": "Product measurements give you the internal cavity. Adding twice the board thickness estimates the external box footprint used for freight and pallet planning, while exact tolerances are finalized on your dieline and physical sample."
+      },
+      "volumetric": {
+        "title": "CBM and volumetric weight",
+        "body": "Ocean LCL shipments are billed by cubic meters (CBM). Express couriers typically compare actual gross weight against L × W × H (cm) / 5000, while air cargo often uses / 6000."
+      },
+      "pallet": {
+        "title": "Pallet rotation and flat-pack savings",
+        "body": "Rotating cartons 90° on a Euro (1200 × 800 mm) or US (1200 × 1000 mm) pallet often unlocks extra boxes per layer. Corrugated and folding cartons usually ship flat-packed to save space before fulfillment."
+      }
+    },
+    "showcaseTitle": "Explore box styles in our 3D showroom",
+    "showcaseLead": "Inspect box structures interactively in 3D, or jump straight to our B2B packaging guides.",
+    "showcaseView3d": "View in 3D",
+    "showcaseGuidesLink": "Read packaging buying guides",
+    "bottomCtaTitle": "Need a tailored dieline or bulk quote?",
+    "bottomCtaBody": "Send your dimensions and target structure to our factory team — we confirm exact board specs and dielines during sampling.",
+    "bottomCtaPrimary": "Request a quote",
+    "bottomCtaSecondary": "Open 3D catalog"
   }
 }

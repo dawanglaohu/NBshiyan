@@ -24,6 +24,21 @@ export default async function SiteFooter({ aboutVisible = false }: { aboutVisibl
         <div>
           <span className="logo">Pack<i>Joy</i>U</span>
           <p>{t('about')}</p>
+          <nav aria-label={t('resources')} style={{ marginTop: 16 }}>
+            <h2>{t('resources')}</h2>
+            <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+              <li style={{ padding: 0 }}>
+                <Link href={PUBLIC_ROUTES.articles.path} data-testid="footer-guides-link" style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44 }}>
+                  {nav('guides')}
+                </Link>
+              </li>
+              <li style={{ padding: 0 }}>
+                <Link href={PUBLIC_ROUTES.boxCalculator.path} data-testid="footer-calculator-link" style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44 }}>
+                  {t('boxCalculator')}
+                </Link>
+              </li>
+            </ul>
+          </nav>
         </div>
         <nav aria-label={t('categories')}>
           <h2>{t('categories')}</h2>

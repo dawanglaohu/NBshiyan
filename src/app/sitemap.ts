@@ -3,7 +3,7 @@ import { unstable_cache } from 'next/cache';
 import { PUBLISHED_LOCALES, DEFAULT_PUBLISHED_LOCALE, type PublishedLocale } from '@/i18n/published-locales';
 import { SITE_URL } from '@/lib/site';
 import { sanityFetch } from '@/lib/server/sanity';
-import { buildSitemap, buildCmsEntries, buildArticleSitemapEntries, CMS_SECTIONS, type CmsDoc } from '@/lib/seo/sitemapEntries';
+import { buildSitemap, buildCmsEntries, buildArticleSitemapEntries, buildToolSitemapEntries, CMS_SECTIONS, type CmsDoc } from '@/lib/seo/sitemapEntries';
 import { loadAboutPage } from '@/lib/about/visibility';
 import { aboutSitemapFromLoader } from '@/lib/seo/about';
 import { categoryPagesLive, seoMockEnabled } from '@/lib/seo/mock';
@@ -32,7 +32,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       return type === 'article' ? buildArticleSitemapEntries({ ...common, base, docs }) : buildCmsEntries({ ...common, base, docs });
     })
   );
-  const pages = [...buildSitemap({ ...common, includeCategories: categoryPagesLive() }), ...cms.flat()];
+  const pages = [...buildSitemap({ ...common, includeCategories: categoryPagesLive() }), ...buildToolSitemapEntries(common), ...cms.flat()];
   const about = await aboutSitemapFromLoader({ locales: PUBLISHED_LOCALES, origin: SITE_URL, load: aboutContentForSitemap });
   return [...pages, ...about];
 }

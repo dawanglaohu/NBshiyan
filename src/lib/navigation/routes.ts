@@ -4,6 +4,8 @@ import type { AccountRole } from '@/lib/contracts/account';
 export const PUBLIC_ROUTES = {
   home: { id: 'home', path: '/', entryId: 'home-link' },
   products: { id: 'products', path: '/products', entryId: 'products-link' },
+  articles: { id: 'articles', path: '/articles', entryId: 'articles-link' },
+  boxCalculator: { id: 'box-calculator', path: '/tools/box-calculator', entryId: 'box-calculator-link' },
   contact: { id: 'contact', path: '/contact', entryId: 'contact-link' },
   about: { id: 'about', path: '/about', entryId: 'about-link' },
   privacy: { id: 'privacy', path: '/privacy', entryId: 'privacy-link' },

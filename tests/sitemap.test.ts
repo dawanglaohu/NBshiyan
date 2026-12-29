@@ -39,7 +39,7 @@ test('noindex / placeholder paths never appear', () => {
   for (const e of s) assert.doesNotMatch(new URL(e.url).pathname, /\/(privacy|s|solutions|industries|factory|cases|case-studies|admin|api)(\/|$)/);
 });
 
-import { buildCmsEntries, buildArticleSitemapEntries } from '../src/lib/seo/sitemapEntries';
+import { buildCmsEntries, buildArticleSitemapEntries, buildToolSitemapEntries } from '../src/lib/seo/sitemapEntries';
 const cms = { ...opts, base: '/articles' };
 
 test('cms: Sanity not configured (null) → no entries', () => {
@@ -223,4 +223,29 @@ test('articles sitemap falls back per-locale when Sanity only has RU docs (EN fa
     en: 'https://example.com/en/articles/custom-mailer-boxes-ecommerce-buyers-guide',
     'x-default': 'https://example.com/en/articles/custom-mailer-boxes-ecommerce-buyers-guide',
   });
+});
+
+test('tool sitemap entries emit en/ru box-calculator with bidirectional hreflang and x-default without changing buildSitemap default length', () => {
+  assert.equal(buildSitemap(opts).length, 6);
+  const tools = buildToolSitemapEntries(opts);
+  assert.equal(tools.length, 2);
+  const urls = tools.map((e) => e.url);
+  assert.deepEqual(urls, [
+    'https://example.com/en/tools/box-calculator',
+    'https://example.com/ru/tools/box-calculator',
+  ]);
+  const expectedLangs = {
+    en: 'https://example.com/en/tools/box-calculator',
+    ru: 'https://example.com/ru/tools/box-calculator',
+    'x-default': 'https://example.com/en/tools/box-calculator',
+  };
+  for (const e of tools) {
+    assert.deepEqual(e.alternates!.languages, expectedLangs);
+    assert.equal('lastModified' in e, false, `${e.url} should omit synthetic lastModified`);
+  }
+  const fixed = new Date('2026-06-01T00:00:00Z');
+  const dated = buildToolSitemapEntries({ ...opts, lastModified: fixed });
+  for (const e of dated) {
+    assert.equal(e.lastModified, fixed);
+  }
 });
