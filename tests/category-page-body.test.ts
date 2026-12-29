@@ -18,11 +18,11 @@ import {
 import CategoryArticleView from '../src/components/category/CategoryArticle';
 import { CATEGORY_MARKDOWN_BODIES } from '../src/lib/seo/categoryMarkdownBodies';
 
-const htmlOf = (article: CategoryArticle) => renderToStaticMarkup(createElement(NextIntlClientProvider, {
-  locale: 'en',
-  messages: {},
-  children: createElement(CategoryArticleView, { article, catalogHref: '/products#gift-boxes', catalogLabel: '3D Products' }),
-}));
+const htmlOf = (article: CategoryArticle) => renderToStaticMarkup(createElement(
+  NextIntlClientProvider,
+  { locale: 'en', messages: {} } as Parameters<typeof NextIntlClientProvider>[0],
+  createElement(CategoryArticleView, { article, catalogHref: '/products#gift-boxes', catalogLabel: '3D Products' }),
+));
 
 const headings = (html: string) => [...html.matchAll(/<h([1-6])\b[^>]*>/g)].map((m) => Number(m[1]));
 
@@ -30,7 +30,7 @@ test('switch on publishes category URLs; switch off does not leak them', () => {
   assert.equal(CATEGORY_PAGES_LIVE, true);
   assert.equal(INDEXNOW_LIVE_TYPES.product.live, true);
   assert.equal(INDEXNOW_LIVE_TYPES.solution.live, false);
-  assert.equal(INDEXNOW_LIVE_TYPES.article.live, false);
+  assert.equal(INDEXNOW_LIVE_TYPES.article.live, true);
   const gift = categoryLanguageAlternates('gift-boxes', true);
   // fix1 口径：只有 en 上线，hreflang 不得输出 ru，x-default 指向 en。
   assert.deepEqual(gift, {

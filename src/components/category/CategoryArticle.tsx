@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from '@/i18n/navigation';
+import type { LocalArticleSummary } from '@/lib/content/localArticles';
 import type { Block, CategoryArticle as Article, Inline } from '@/lib/seo/categoryMarkdown';
 import { safeCertUrl, type Dims } from '@/lib/seo/jsonld/product';
 
@@ -42,6 +43,29 @@ const SPEC_LABELS = {
     pcs: 'шт.',
     days: 'дн.',
     noCharge: 'Без оплаты',
+  },
+} as const;
+
+const RELATED_LABELS = {
+  en: {
+    heading: 'Related Packaging Guides',
+    readGuide: 'Read guide',
+    minRead: (m: number) => `${m} min read`,
+    calcBadge: 'Free tool',
+    calcTitle: 'Box Size & CBM Volume Calculator',
+    calcDesc:
+      'Estimate outer box dimensions, carton CBM volume, dimensional weight and pallet loading before requesting a quote.',
+    calcAction: 'Open box calculator',
+  },
+  ru: {
+    heading: 'Полезные руководства',
+    readGuide: 'Читать статью',
+    minRead: (m: number) => `${m} мин чтения`,
+    calcBadge: 'Бесплатный инструмент',
+    calcTitle: 'Калькулятор объёма и размеров коробок',
+    calcDesc:
+      'Рассчитайте внешние габариты, объём партии в CBM, объёмный вес и укладку на паллетах перед запросом расчёта.',
+    calcAction: 'Открыть калькулятор',
   },
 } as const;
 
@@ -145,6 +169,8 @@ export default function CategoryArticle({
   poster,
   locale = 'en',
   spec,
+  relatedArticles,
+  calculatorHref,
 }: {
   article: Article;
   catalogHref: string;
@@ -153,6 +179,8 @@ export default function CategoryArticle({
   poster?: { src: string; alt: string };
   locale?: 'en' | 'ru';
   spec?: CategorySpecDisplay | null;
+  relatedArticles?: LocalArticleSummary[];
+  calculatorHref?: string;
 }) {
   // 删掉 FAQ 等小节后，md 里可能残留一个没有任何正文块的标题；
   // 渲染时跳过这类空 section，避免页面上出现只有标题的分节。
@@ -162,6 +190,9 @@ export default function CategoryArticle({
   const contactHref = productKey ? `/contact?product=${encodeURIComponent(productKey)}` : '/contact';
   const specRows = spec ? renderSpecRows(spec, locale) : [];
   const ctaIndex = sections.findIndex((s) => s.type === 'cta');
+  const related = RELATED_LABELS[locale];
+  const hasRelatedArticles = Boolean(relatedArticles && relatedArticles.length > 0);
+  const showRelated = hasRelatedArticles || Boolean(calculatorHref);
   const specSection = specRows.length > 0 ? (
     <section key="category-specs" className="category-specs" data-testid="category-specs">
       <h2>{SPEC_LABELS[locale].heading}</h2>
@@ -204,6 +235,36 @@ export default function CategoryArticle({
         )
       ))}
       {ctaIndex === -1 ? specSection : null}
+      {showRelated ? (
+        <section className="category-related" data-testid="category-related-guides">
+          <h2>{related.heading}</h2>
+          {hasRelatedArticles ? (
+            <ul className="category-related-list">
+              {relatedArticles!.map((item) => (
+                <li key={item.slug}>
+                  <Link href={`/articles/${item.slug}`} className="category-related-card">
+                    <h3>{item.title}</h3>
+                    <p>{item.excerpt}</p>
+                    <span className="category-related-meta">
+                      {related.minRead(item.readingMinutes)} · {related.readGuide} →
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {calculatorHref ? (
+            <div className="category-tool-card" data-testid="category-calculator-card">
+              <span className="category-tool-badge">{related.calcBadge}</span>
+              <h3>{related.calcTitle}</h3>
+              <p>{related.calcDesc}</p>
+              <Link href={calculatorHref} className="btn ghost sm" data-testid="category-calculator-link">
+                {related.calcAction} →
+              </Link>
+            </div>
+          ) : null}
+        </section>
+      ) : null}
     </>
   );
 }

@@ -194,6 +194,30 @@
       }
     },
     {
+      "url": "http://localhost:3000/en/tools/box-calculator",
+      "changeFrequency": "monthly",
+      "priority": 0.8,
+      "alternates": {
+        "languages": {
+          "en": "http://localhost:3000/en/tools/box-calculator",
+          "ru": "http://localhost:3000/ru/tools/box-calculator",
+          "x-default": "http://localhost:3000/en/tools/box-calculator"
+        }
+      }
+    },
+    {
+      "url": "http://localhost:3000/ru/tools/box-calculator",
+      "changeFrequency": "monthly",
+      "priority": 0.8,
+      "alternates": {
+        "languages": {
+          "en": "http://localhost:3000/en/tools/box-calculator",
+          "ru": "http://localhost:3000/ru/tools/box-calculator",
+          "x-default": "http://localhost:3000/en/tools/box-calculator"
+        }
+      }
+    },
+    {
       "url": "http://localhost:3000/en/articles",
       "changeFrequency": "weekly",
       "priority": 0.7,
@@ -314,6 +338,30 @@
       }
     },
     {
+      "url": "http://localhost:3000/en/articles/wet-press-vs-dry-press-molded-pulp",
+      "changeFrequency": "monthly",
+      "priority": 0.6,
+      "alternates": {
+        "languages": {
+          "en": "http://localhost:3000/en/articles/wet-press-vs-dry-press-molded-pulp",
+          "ru": "http://localhost:3000/ru/articles/formovannaya-tsellyuloza-mokroe-i-suhoe-pressovanie",
+          "x-default": "http://localhost:3000/en/articles/wet-press-vs-dry-press-molded-pulp"
+        }
+      }
+    },
+    {
+      "url": "http://localhost:3000/ru/articles/formovannaya-tsellyuloza-mokroe-i-suhoe-pressovanie",
+      "changeFrequency": "monthly",
+      "priority": 0.6,
+      "alternates": {
+        "languages": {
+          "en": "http://localhost:3000/en/articles/wet-press-vs-dry-press-molded-pulp",
+          "ru": "http://localhost:3000/ru/articles/formovannaya-tsellyuloza-mokroe-i-suhoe-pressovanie",
+          "x-default": "http://localhost:3000/en/articles/wet-press-vs-dry-press-molded-pulp"
+        }
+      }
+    },
+    {
       "url": "http://localhost:3000/en/articles/holiday-packaging-timeline",
       "changeFrequency": "monthly",
       "priority": 0.6,
@@ -338,6 +386,30 @@
       }
     },
     {
+      "url": "http://localhost:3000/en/articles/print-file-and-dieline-checklist",
+      "changeFrequency": "monthly",
+      "priority": 0.6,
+      "alternates": {
+        "languages": {
+          "en": "http://localhost:3000/en/articles/print-file-and-dieline-checklist",
+          "ru": "http://localhost:3000/ru/articles/kak-podgotovit-maket-korobki-k-pechati",
+          "x-default": "http://localhost:3000/en/articles/print-file-and-dieline-checklist"
+        }
+      }
+    },
+    {
+      "url": "http://localhost:3000/ru/articles/kak-podgotovit-maket-korobki-k-pechati",
+      "changeFrequency": "monthly",
+      "priority": 0.6,
+      "alternates": {
+        "languages": {
+          "en": "http://localhost:3000/en/articles/print-file-and-dieline-checklist",
+          "ru": "http://localhost:3000/ru/articles/kak-podgotovit-maket-korobki-k-pechati",
+          "x-default": "http://localhost:3000/en/articles/print-file-and-dieline-checklist"
+        }
+      }
+    },
+    {
       "url": "http://localhost:3000/en/articles/paper-cup-sizes-wall-types",
       "changeFrequency": "monthly",
       "priority": 0.6,
@@ -358,6 +430,78 @@
           "en": "http://localhost:3000/en/articles/paper-cup-sizes-wall-types",
           "ru": "http://localhost:3000/ru/articles/obyomy-bumazhnykh-stakanov",
           "x-default": "http://localhost:3000/en/articles/paper-cup-sizes-wall-types"
+        }
+      }
+    },
+    {
+      "url": "http://localhost:3000/en/articles/offset-vs-digital-printing-packaging",
+      "changeFrequency": "monthly",
+      "priority": 0.6,
+      "alternates": {
+        "languages": {
+          "en": "http://localhost:3000/en/articles/offset-vs-digital-printing-packaging",
+          "ru": "http://localhost:3000/ru/articles/ofsetnaya-ili-tsifrovaya-pechat-upakovki",
+          "x-default": "http://localhost:3000/en/articles/offset-vs-digital-printing-packaging"
+        }
+      }
+    },
+    {
+      "url": "http://localhost:3000/ru/articles/ofsetnaya-ili-tsifrovaya-pechat-upakovki",
+      "changeFrequency": "monthly",
+      "priority": 0.6,
+      "alternates": {
+        "languages": {
+          "en": "http://localhost:3000/en/articles/offset-vs-digital-printing-packaging",
+          "ru": "http://localhost:3000/ru/articles/ofsetnaya-ili-tsifrovaya-pechat-upakovki",
+          "x-default": "http://localhost:3000/en/articles/offset-vs-digital-printing-packaging"
+        }
+      }
+    },
+    {
+      "url": "http://localhost:3000/en/articles/wine-box-sizes-and-inserts-guide",
+      "changeFrequency": "monthly",
+      "priority": 0.6,
+      "alternates": {
+        "languages": {
+          "en": "http://localhost:3000/en/articles/wine-box-sizes-and-inserts-guide",
+          "ru": "http://localhost:3000/ru/articles/razmery-korobok-dlya-vina",
+          "x-default": "http://localhost:3000/en/articles/wine-box-sizes-and-inserts-guide"
+        }
+      }
+    },
+    {
+      "url": "http://localhost:3000/ru/articles/razmery-korobok-dlya-vina",
+      "changeFrequency": "monthly",
+      "priority": 0.6,
+      "alternates": {
+        "languages": {
+          "en": "http://localhost:3000/en/articles/wine-box-sizes-and-inserts-guide",
+          "ru": "http://localhost:3000/ru/articles/razmery-korobok-dlya-vina",
+          "x-default": "http://localhost:3000/en/articles/wine-box-sizes-and-inserts-guide"
+        }
+      }
+    },
+    {
+      "url": "http://localhost:3000/en/articles/rigid-gift-box-styles-guide",
+      "changeFrequency": "monthly",
+      "priority": 0.6,
+      "alternates": {
+        "languages": {
+          "en": "http://localhost:3000/en/articles/rigid-gift-box-styles-guide",
+          "ru": "http://localhost:3000/ru/articles/vidy-podarochnykh-korobok",
+          "x-default": "http://localhost:3000/en/articles/rigid-gift-box-styles-guide"
+        }
+      }
+    },
+    {
+      "url": "http://localhost:3000/ru/articles/vidy-podarochnykh-korobok",
+      "changeFrequency": "monthly",
+      "priority": 0.6,
+      "alternates": {
+        "languages": {
+          "en": "http://localhost:3000/en/articles/rigid-gift-box-styles-guide",
+          "ru": "http://localhost:3000/ru/articles/vidy-podarochnykh-korobok",
+          "x-default": "http://localhost:3000/en/articles/rigid-gift-box-styles-guide"
         }
       }
     }

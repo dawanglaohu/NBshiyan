@@ -226,5 +226,5 @@ for group, langs in sorted(arts.items()):
         d['seo']['description'][loc] = fm['meta_description']
     docs.append(d)
 
-OUT.write_text(''.join(kept_products) + ''.join(json.dumps(d, ensure_ascii=False) + '\n' for d in docs))
+OUT.write_text(''.join(kept_products) + ''.join(json.dumps(d, ensure_ascii=False) + '\n' for d in docs), encoding='utf-8', newline='\n')
 print(f'wrote {len(kept_products) + len(docs)} docs ({len(kept_products)} kept) -> {OUT}')

@@ -54,11 +54,13 @@ import { readPublicContactChannels } from '@/components/inquiry/contact-channels
 import Composer from './Composer';
 import MessageList, { type ChatReceiptBanner } from './MessageList';
 import {
+  clearRetainedChatDraft,
   clearRetainedChatRetry,
   doesRetryMatchConversation,
   getRetryConversationId,
   isChatOfflineNow,
   persistChatDraftForConversation,
+  resolveComposerDraftOnConversationSwitch,
   restoreChatDraftForConversation,
   retainChatRetryInDraft,
   shouldSyncResumeConversation,
@@ -240,6 +242,7 @@ export default function ChatContainer({
   }, []);
 
   const initialDraftTargetId = persistedThread?.conversation.id ?? resumeConversationId ?? null;
+  const draftConversationIdRef = useRef<string | null>(initialDraftTargetId);
   const initialDraftRef = useRef<ReturnType<typeof restoreChatDraftForConversation> | null>(null);
   if (initialDraftRef.current === null) {
     initialDraftRef.current = restoreChatDraftForConversation(draftRef?.current, initialDraftTargetId);
@@ -291,11 +294,9 @@ export default function ChatContainer({
     const inFlight = inFlightSubmissionRef.current;
     const activeRetry = inFlight ?? pendingRetry;
     const activeConversationId =
-      activeRetry !== null
-        ? getRetryConversationId(activeRetry)
-        : (thread.conversation?.id ?? (resumeConversationId && resumeConversationId !== ignoredResumeId.current ? resumeConversationId : null));
+      activeRetry !== null ? getRetryConversationId(activeRetry) : draftConversationIdRef.current;
     // Closing the panel aborts the transport, so a write in flight still needs its original payload,
-    // bound to its original conversation while preserving retained retries for other conversations.
+    // bound to its original conversation while preserving retained retries and ordinary drafts for other conversations.
     draftRef.current = persistChatDraftForConversation(draftRef.current, {
       conversationId: activeConversationId,
       email,
@@ -318,7 +319,6 @@ export default function ChatContainer({
     submitError,
     submitting,
     thread.conversation?.id,
-    resumeConversationId,
     t,
   ]);
 
@@ -360,6 +360,7 @@ export default function ChatContainer({
       if (draftRef) {
         if (threadRef.current.conversation?.id) {
           draftRef.current = clearRetainedChatRetry(draftRef.current, threadRef.current.conversation.id);
+          draftRef.current = clearRetainedChatDraft(draftRef.current, threadRef.current.conversation.id);
         }
         if (stoppedSubmission) {
           draftRef.current = clearRetainedChatRetry(draftRef.current, getRetryConversationId(stoppedSubmission));
@@ -587,47 +588,42 @@ export default function ChatContainer({
   const syncRetryStateForConversation = useCallback(
     (targetConversationId: string | null) => {
       const fields = draftFieldsRef.current;
-      const activeRetry = inFlightSubmissionRef.current ?? fields.pendingRetry;
-      const retryBelongsElsewhere =
-        activeRetry !== null && !doesRetryMatchConversation(activeRetry, targetConversationId);
+      const transition = resolveComposerDraftOnConversationSwitch({
+        draft: draftRef?.current,
+        current: {
+          conversationId: draftConversationIdRef.current,
+          ...fields,
+        },
+        inFlightSubmission: inFlightSubmissionRef.current,
+        targetConversationId,
+        fallbackRetryError: translateRef.current('sendUnconfirmed'),
+      });
 
-      if (retryBelongsElsewhere) {
-        if (draftRef) {
-          draftRef.current = retainChatRetryInDraft(draftRef.current, {
-            conversationId: getRetryConversationId(activeRetry),
-            email: fields.email,
-            bodyText: fields.bodyText,
-            clientConversationId: fields.clientConversationId,
-            clientMessageId: fields.clientMessageId,
-            pendingRetry: activeRetry,
-            retryNotice: inFlightSubmissionRef.current ? 'unconfirmed' : (fields.retryNotice ?? 'unconfirmed'),
-            submitError: inFlightSubmissionRef.current
-              ? translateRef.current('sendUnconfirmed')
-              : (fields.submitError ?? translateRef.current('sendUnconfirmed')),
-          });
-        }
+      if (draftRef) {
+        draftRef.current = transition.nextDraft;
+      }
+      draftConversationIdRef.current = targetConversationId;
+
+      if (transition.abortInFlight) {
         sendAbortRef.current?.abort();
         inFlightSubmissionRef.current = null;
         submittingRef.current = false;
         setSubmitting(false);
-        setPendingRetry(null);
-        setRetryNotice(null);
-        setSubmitError(null);
-        setBodyText('');
-        setEmail('');
-        setClientMessageId(randomChatUuid());
       }
 
-      if (!draftRef?.current) return;
-      const restored = restoreChatDraftForConversation(draftRef.current, targetConversationId);
-      if (restored.pendingRetry !== null && (retryBelongsElsewhere || fields.pendingRetry === null)) {
-        setEmail(restored.email);
-        setBodyText(restored.bodyText);
-        if (restored.clientConversationId) setClientConversationId(restored.clientConversationId);
-        if (restored.clientMessageId) setClientMessageId(restored.clientMessageId);
-        setPendingRetry(restored.pendingRetry);
-        setRetryNotice(restored.retryNotice);
-        setSubmitError(restored.submitError);
+      if (transition.updateComposer) {
+        setEmail(transition.composer.email);
+        setBodyText(transition.composer.bodyText);
+        if (transition.composer.clientConversationId) {
+          setClientConversationId(transition.composer.clientConversationId);
+        }
+        setClientMessageId(transition.composer.clientMessageId ?? randomChatUuid());
+        setPendingRetry(transition.composer.pendingRetry);
+        setRetryNotice(transition.composer.retryNotice);
+        setSubmitError(transition.composer.submitError);
+        if (transition.composer.resetFieldErrors) {
+          setFieldErrors({});
+        }
       }
     },
     [draftRef],
@@ -999,8 +995,11 @@ export default function ChatContainer({
 
     if (draftRef) {
       draftRef.current = clearRetainedChatRetry(draftRef.current, threadRef.current.conversation?.id ?? null);
+      draftRef.current = clearRetainedChatDraft(draftRef.current, threadRef.current.conversation?.id ?? null);
       draftRef.current = clearRetainedChatRetry(draftRef.current, null);
+      draftRef.current = clearRetainedChatDraft(draftRef.current, null);
     }
+    draftConversationIdRef.current = null;
 
     const emptyThread: ThreadSnapshot = {
       conversation: null,
@@ -1199,7 +1198,11 @@ export default function ChatContainer({
         return;
       }
 
-      if (draftRef) draftRef.current = clearRetainedChatRetry(draftRef.current, null);
+      if (draftRef) {
+        draftRef.current = clearRetainedChatRetry(draftRef.current, null);
+        draftRef.current = clearRetainedChatDraft(draftRef.current, null);
+      }
+      draftConversationIdRef.current = res.data.conversationId;
       setPendingRetry(null);
       setRetryNotice(null);
       chatStartTracker.emitOnCreateSuccess({
@@ -1272,7 +1275,10 @@ export default function ChatContainer({
       return;
     }
 
-    if (draftRef) draftRef.current = clearRetainedChatRetry(draftRef.current, targetConversationId);
+    if (draftRef) {
+      draftRef.current = clearRetainedChatRetry(draftRef.current, targetConversationId);
+      draftRef.current = clearRetainedChatDraft(draftRef.current, targetConversationId);
+    }
     setPendingRetry(null);
     setRetryNotice(null);
     const newReceipt: ChatReceiptBanner = {

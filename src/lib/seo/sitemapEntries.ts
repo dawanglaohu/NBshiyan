@@ -209,3 +209,31 @@ export function buildArticleSitemapEntries(opts: {
 
   return [...mergedLists, ...detailEntries];
 }
+
+/** 独立工具页（不改 STATIC_PAGES / buildSitemap 默认长度，由 sitemap.ts 单独并入） */
+export const TOOL_PAGES: Page[] = [
+  { paths: { en: '/tools/box-calculator', ru: '/tools/box-calculator' }, priority: 0.8, changeFrequency: 'monthly' }
+];
+
+export function buildToolSitemapEntries(opts: {
+  siteUrl: string;
+  locales: readonly Locale[];
+  defaultLocale: Locale;
+  lastModified?: Date;
+}): MetadataRoute.Sitemap {
+  const base = opts.siteUrl.replace(/\/$/, '');
+  const lastModified = opts.lastModified;
+  const url = (l: Locale, p: Page) => `${base}/${l}${p.paths[l]}`;
+  return TOOL_PAGES.flatMap((p) => {
+    const liveLocales = opts.locales.filter((l) => p.paths[l] !== null);
+    if (liveLocales.length === 0) return [];
+    const languages = withXDefault(Object.fromEntries(liveLocales.map((l) => [l, url(l, p)])), opts.defaultLocale);
+    return liveLocales.map((l) => ({
+      url: url(l, p),
+      ...(lastModified ? { lastModified } : {}),
+      changeFrequency: p.changeFrequency,
+      priority: p.priority,
+      alternates: { languages }
+    }));
+  });
+}

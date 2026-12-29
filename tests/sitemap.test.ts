@@ -39,7 +39,7 @@ test('noindex / placeholder paths never appear', () => {
   for (const e of s) assert.doesNotMatch(new URL(e.url).pathname, /\/(privacy|s|solutions|industries|factory|cases|case-studies|admin|api)(\/|$)/);
 });
 
-import { buildCmsEntries, buildArticleSitemapEntries } from '../src/lib/seo/sitemapEntries';
+import { buildCmsEntries, buildArticleSitemapEntries, buildToolSitemapEntries } from '../src/lib/seo/sitemapEntries';
 const cms = { ...opts, base: '/articles' };
 
 test('cms: Sanity not configured (null) → no entries', () => {
@@ -130,20 +130,24 @@ test('sitemap omits synthetic new Date() lastModified when no real timestamp is 
   }
 });
 
-test('articles sitemap falls back to local Markdown articles (2 list + 12 detail) when Sanity docs are empty', () => {
+test('articles sitemap falls back to local Markdown articles (2 list + 22 detail) when Sanity docs are empty', () => {
   const fromNull = buildArticleSitemapEntries({ ...cms, docs: null });
   const fromEmpty = buildArticleSitemapEntries({ ...cms, docs: [] });
-  assert.equal(fromNull.length, 14);
+  assert.equal(fromNull.length, 24);
   assert.deepEqual(fromEmpty, fromNull);
 
-  const combined = [...buildSitemap({ ...opts, includeCategories: true }), ...fromNull];
-  assert.equal(combined.length, 31);
+  const combined = [...buildSitemap({ ...opts, includeCategories: true }), ...buildToolSitemapEntries(opts), ...fromNull];
+  // 6 静态 + 11 EN 品类 + 2 计算器工具 + 2 文章列表 + 22 本地文章 = 43
+  assert.equal(combined.length, 43);
+  assert.equal(new Set(combined.map((e) => e.url)).size, 43);
 
   const urls = fromNull.map((e) => e.url);
   assert.ok(urls.includes('https://example.com/en/articles'));
   assert.ok(urls.includes('https://example.com/ru/articles'));
   assert.ok(urls.includes('https://example.com/en/articles/custom-mailer-boxes-ecommerce-buyers-guide'));
   assert.ok(urls.includes('https://example.com/ru/articles/pochtovye-korobki-s-logotipom-dlya-internet-magazina'));
+  assert.ok(urls.includes('https://example.com/en/articles/wine-box-sizes-and-inserts-guide'));
+  assert.ok(urls.includes('https://example.com/ru/articles/razmery-korobok-dlya-vina'));
 
   for (const e of fromNull) {
     assert.equal('lastModified' in e, false, `${e.url} should omit synthetic lastModified`);
@@ -176,9 +180,9 @@ test('articles sitemap falls back per-locale when Sanity only has EN docs (RU fa
     ]
   });
   const urls = s.map((e) => e.url);
-  // 2 list pages + 1 Sanity EN detail + 6 local RU details = 9
-  assert.equal(s.length, 9);
-  assert.equal(new Set(urls).size, 9);
+  // 2 list pages + 1 Sanity EN detail + 11 local RU details = 14
+  assert.equal(s.length, 14);
+  assert.equal(new Set(urls).size, 14);
   assert.ok(urls.includes('https://example.com/en/articles'));
   assert.ok(urls.includes('https://example.com/ru/articles'));
   assert.ok(urls.includes('https://example.com/en/articles/sanity-en-only'));
@@ -211,7 +215,7 @@ test('articles sitemap falls back per-locale when Sanity only has RU docs (EN fa
     docs: [{ updatedAt: '2026-10-03T00:00:00Z', slug: { ru: 'sanity-ru-only' } }]
   });
   const urls = s.map((e) => e.url);
-  assert.equal(s.length, 9);
+  assert.equal(s.length, 14);
   assert.ok(urls.includes('https://example.com/en/articles'));
   assert.ok(urls.includes('https://example.com/ru/articles'));
   assert.ok(urls.includes('https://example.com/ru/articles/sanity-ru-only'));
@@ -223,4 +227,29 @@ test('articles sitemap falls back per-locale when Sanity only has RU docs (EN fa
     en: 'https://example.com/en/articles/custom-mailer-boxes-ecommerce-buyers-guide',
     'x-default': 'https://example.com/en/articles/custom-mailer-boxes-ecommerce-buyers-guide',
   });
+});
+
+test('tool sitemap entries emit en/ru box-calculator with bidirectional hreflang and x-default without changing buildSitemap default length', () => {
+  assert.equal(buildSitemap(opts).length, 6);
+  const tools = buildToolSitemapEntries(opts);
+  assert.equal(tools.length, 2);
+  const urls = tools.map((e) => e.url);
+  assert.deepEqual(urls, [
+    'https://example.com/en/tools/box-calculator',
+    'https://example.com/ru/tools/box-calculator',
+  ]);
+  const expectedLangs = {
+    en: 'https://example.com/en/tools/box-calculator',
+    ru: 'https://example.com/ru/tools/box-calculator',
+    'x-default': 'https://example.com/en/tools/box-calculator',
+  };
+  for (const e of tools) {
+    assert.deepEqual(e.alternates!.languages, expectedLangs);
+    assert.equal('lastModified' in e, false, `${e.url} should omit synthetic lastModified`);
+  }
+  const fixed = new Date('2026-06-01T00:00:00Z');
+  const dated = buildToolSitemapEntries({ ...opts, lastModified: fixed });
+  for (const e of dated) {
+    assert.equal(e.lastModified, fixed);
+  }
 });

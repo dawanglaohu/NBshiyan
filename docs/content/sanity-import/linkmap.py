@@ -88,7 +88,7 @@ for l in ('en', 'ru'):
             links.append({'locale': l, 'kind': 'category→article', 'from': cat_url(k, l), 'to': art_url(a, l), 'anchor': anchor(v['anchor'][l], a, l)})
 for x in links: assert re.match(r'^/(en|ru)/', x['to']) and x['to'].startswith(f"/{x['locale']}/")
 out = OUT_DIR or HERE.parent
-(out / 'internal-links.json').write_text(json.dumps({'version': 1, 'note': 'Refs #99. Relative paths only (/en/ or /ru/). Same-locale links only.', 'links': links}, ensure_ascii=False, indent=2) + '\n')
+(out / 'internal-links.json').write_text(json.dumps({'version': 1, 'note': 'Refs #99. Relative paths only (/en/ or /ru/). Same-locale links only.', 'links': links}, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
 md = ['# 内链地图（Refs #99）\n', '由 `docs/content/sanity-import/linkmap.py` 生成，机器可读版本见 `internal-links.json`。只在同一种语言内部互链，路径都是相对路径。',
       '锚文本每个目标页准备 3 种说法轮流用，避免同一个精确匹配词重复出现。俄语锚文本：⚠️ 需要 Ryan 校对。\n',
       '只给会被导入的文章生成链接：`articles/` 里没有对应语言的文件、或 front matter 写了 `import: false` 的文章，两个方向的链接都不生成；文章可以导入后重新运行本脚本，链接会自动回来。\n',
@@ -96,5 +96,5 @@ md = ['# 内链地图（Refs #99）\n', '由 `docs/content/sanity-import/linkmap
 for l, title in (('en', 'English'), ('ru', 'Русский ⚠️ 需要 Ryan 校对')):
     md += [f'\n## {title}\n', '| 类型 | 来源 | 目标 | 锚文本 |', '|---|---|---|---|']
     md += [f"| {x['kind']} | `{x['from']}` | `{x['to']}` | {x['anchor']} |" for x in links if x['locale'] == l]
-(out / 'internal-links.md').write_text('\n'.join(md) + '\n')
+(out / 'internal-links.md').write_text('\n'.join(md) + '\n', encoding='utf-8', newline='\n')
 print(len(links), 'links')

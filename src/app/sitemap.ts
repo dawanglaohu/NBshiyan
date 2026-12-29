@@ -3,7 +3,7 @@ import { unstable_cache } from 'next/cache';
 import { PUBLISHED_LOCALES, DEFAULT_PUBLISHED_LOCALE, type PublishedLocale } from '@/i18n/published-locales';
 import { SITE_URL } from '@/lib/site';
 import { sanityFetch } from '@/lib/server/sanity';
-import { buildSitemap, buildCmsEntries, buildArticleSitemapEntries, CMS_SECTIONS, type CmsDoc } from '@/lib/seo/sitemapEntries';
+import { buildSitemap, buildCmsEntries, buildArticleSitemapEntries, buildToolSitemapEntries, CMS_SECTIONS, type CmsDoc } from '@/lib/seo/sitemapEntries';
 import { loadAboutPage } from '@/lib/about/visibility';
 import { aboutSitemapFromLoader } from '@/lib/seo/about';
 import { categoryPagesLive, seoMockEnabled } from '@/lib/seo/mock';
@@ -25,14 +25,14 @@ const cmsQuery = (type: string) =>
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const common = { siteUrl: SITE_URL, locales: PUBLISHED_LOCALES, defaultLocale: DEFAULT_PUBLISHED_LOCALE };
-  // 未配置 Sanity 或文章列表为空时，文章区自动回退合并本地 Markdown 文章引擎（2 列表页 + 12 详情页）
+  // 未配置 Sanity 或文章列表为空时，文章区自动回退合并本地 Markdown 文章引擎（2 列表页 + 22 详情页）
   const cms = await Promise.all(
     CMS_SECTIONS.map(async ({ type, base }) => {
       const docs = process.env.SEO_AUDIT_MOCK_BUILD === '1' && seoMockEnabled() ? ((await import('@/lib/server/sanityMock')).mockCmsDocs(type) as CmsDoc[]) : await sanityFetch<CmsDoc[]>(cmsQuery(type), {}, { tags: [`sanity:${type}`] });
       return type === 'article' ? buildArticleSitemapEntries({ ...common, base, docs }) : buildCmsEntries({ ...common, base, docs });
     })
   );
-  const pages = [...buildSitemap({ ...common, includeCategories: categoryPagesLive() }), ...cms.flat()];
+  const pages = [...buildSitemap({ ...common, includeCategories: categoryPagesLive() }), ...buildToolSitemapEntries(common), ...cms.flat()];
   const about = await aboutSitemapFromLoader({ locales: PUBLISHED_LOCALES, origin: SITE_URL, load: aboutContentForSitemap });
   return [...pages, ...about];
 }
