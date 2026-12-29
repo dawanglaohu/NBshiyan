@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { unstable_doesMiddlewareMatch } from 'next/experimental/testing/server';
-import { GET, LLMS_TXT_CACHE_CONTROL } from '../src/app/llms.txt/route';
-import { buildLlmsTxt } from '../src/lib/seo/llmsTxt';
+import { GET } from '../src/app/llms.txt/route';
+import { buildLlmsTxt, LLMS_TXT_CACHE_CONTROL } from '../src/lib/seo/llmsTxt';
 import { categoryMeta } from '../src/lib/seo/categoryMeta';
 import { listLocalArticles } from '../src/lib/content/localArticles';
 import { config as middlewareConfig } from '../src/middleware';

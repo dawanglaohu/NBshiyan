@@ -7,6 +7,8 @@ import {
 } from '@/lib/content/localArticles';
 import { SITE_URL } from '@/lib/site';
 
+export const LLMS_TXT_CACHE_CONTROL = 'public, s-maxage=3600, stale-while-revalidate=86400';
+
 export type LlmsTxtOptions = {
   siteUrl?: string;
   categories?: readonly CategoryMeta[];
