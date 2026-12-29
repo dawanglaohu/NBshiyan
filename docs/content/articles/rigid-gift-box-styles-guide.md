@@ -6,6 +6,7 @@ locale: en
 target_keyword: rigid gift box styles
 secondary_keywords: [magnetic closure box, lid and base box, collapsible rigid box]
 landing_page: /en/products/custom-gift-boxes
+import: false
 meta_description: "Compare rigid gift box styles—magnetic closure, lid-and-base, drawer, book-style and collapsible—with board core, insert and finishing guidance."
 ---
 

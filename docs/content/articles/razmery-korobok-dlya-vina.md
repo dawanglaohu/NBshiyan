@@ -7,6 +7,7 @@ en_version: wine-box-sizes-and-inserts-guide
 target_keyword: размеры коробок для вина
 secondary_keywords: [подарочные коробки для вина, ложемент для винной бутылки, упаковка на две бутылки]
 landing_page: /ru/products/upakovka-dlya-vina
+import: false
 meta_description: "Как измерить бутылки Бордо, Бургундия и шампанское для коробок под вино, выбрать конструкцию на 1–2 бутылки и подобрать защитный ложемент."
 ---
 

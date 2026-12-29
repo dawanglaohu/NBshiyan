@@ -6,6 +6,7 @@ locale: en
 target_keyword: packaging print file checklist
 secondary_keywords: [dieline setup for boxes, bleed and safe zone packaging, print ready pdf packaging]
 landing_page: /en/products/custom-color-printing
+import: false
 meta_description: "Step-by-step print file and dieline checklist for custom boxes: vector AI/PDF setup, bleed, safe zones, outlined fonts, CMYK/Pantone and finish layers."
 ---
 

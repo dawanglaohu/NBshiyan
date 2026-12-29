@@ -6,6 +6,7 @@ locale: en
 target_keyword: wine box sizes and inserts
 secondary_keywords: [custom wine bottle box dimensions, two bottle wine gift box, wine box inserts]
 landing_page: /en/products/custom-wine-boxes
+import: false
 meta_description: "How to measure Bordeaux, Burgundy and Champagne bottles for custom wine boxes, choose single or multi-bottle structures and pick protective inserts."
 ---
 

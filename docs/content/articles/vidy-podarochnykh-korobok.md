@@ -7,6 +7,7 @@ en_version: rigid-gift-box-styles-guide
 target_keyword: виды подарочных коробок
 secondary_keywords: [жёсткие коробки на магните, коробка крышка дно, складные подарочные коробки]
 landing_page: /ru/products/podarochnye-korobki
+import: false
 meta_description: "Разбираем виды жёстких подарочных коробок: на магните, крышка-дно, выдвижной пенал, книжка и складные конструкции, переплётный картон и ложементы."
 ---
 

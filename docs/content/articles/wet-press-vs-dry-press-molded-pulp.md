@@ -6,6 +6,7 @@ locale: en
 target_keyword: wet press vs dry press molded pulp
 secondary_keywords: [molded pulp insert, thermoformed fiber tray, molded pulp tooling]
 landing_page: /en/products/molded-pulp-packaging
+import: false
 meta_description: "Compare wet-press and dry-press molded pulp packaging: surface finish, dimensional tolerance, draft angles, tooling design and protection use cases."
 ---
 

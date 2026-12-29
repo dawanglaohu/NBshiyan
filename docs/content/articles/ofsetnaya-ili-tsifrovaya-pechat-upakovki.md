@@ -7,6 +7,7 @@ en_version: offset-vs-digital-printing-packaging
 target_keyword: офсетная или цифровая печать упаковки
 secondary_keywords: [офсетная печать коробок, цифровая печать упаковки, кашировка гофрокартона]
 landing_page: /ru/products/ofsetnaya-pechat
+import: false
 meta_description: "Сравниваем офсетную и цифровую печать упаковки: чёткость графики, стабильность цвета, пантоны, работа с несколькими SKU и постпечатная отделка."
 ---
 

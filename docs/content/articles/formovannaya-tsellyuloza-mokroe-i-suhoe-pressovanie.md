@@ -7,6 +7,7 @@ en_version: wet-press-vs-dry-press-molded-pulp
 target_keyword: формованная целлюлоза мокрое и сухое прессование
 secondary_keywords: [ложемент из формованной целлюлозы, термоформованное волокно, пресс форма для пульперкартона]
 landing_page: /ru/products/izdeliya-iz-tsellyulozy
+import: false
 meta_description: "Сравнение мокрого и сухого прессования формованной целлюлозы: гладкость поверхности, допуски, технологический уклон, оснастка и сценарии защиты."
 ---
 

@@ -25,7 +25,7 @@ const cmsQuery = (type: string) =>
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const common = { siteUrl: SITE_URL, locales: PUBLISHED_LOCALES, defaultLocale: DEFAULT_PUBLISHED_LOCALE };
-  // 未配置 Sanity 或文章列表为空时，文章区自动回退合并本地 Markdown 文章引擎（2 列表页 + 12 详情页）
+  // 未配置 Sanity 或文章列表为空时，文章区自动回退合并本地 Markdown 文章引擎（2 列表页 + 22 详情页）
   const cms = await Promise.all(
     CMS_SECTIONS.map(async ({ type, base }) => {
       const docs = process.env.SEO_AUDIT_MOCK_BUILD === '1' && seoMockEnabled() ? ((await import('@/lib/server/sanityMock')).mockCmsDocs(type) as CmsDoc[]) : await sanityFetch<CmsDoc[]>(cmsQuery(type), {}, { tags: [`sanity:${type}`] });

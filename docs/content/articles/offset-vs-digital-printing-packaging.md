@@ -6,6 +6,7 @@ locale: en
 target_keyword: offset vs digital printing packaging
 secondary_keywords: [offset printing boxes, digital packaging printing, litho lamination]
 landing_page: /en/products/offset-printing-services
+import: false
 meta_description: "Compare offset vs digital printing for custom boxes and labels: print sharpness, colour consistency, Pantone spot inks, multi-SKU runs and finishing."
 ---
 

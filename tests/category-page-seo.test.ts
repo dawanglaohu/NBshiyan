@@ -24,10 +24,10 @@ function renderArticle(props: {
 }) {
   const locale = props.locale ?? 'en';
   const article = loadCategoryArticle(props.key, locale)!;
-  return renderToStaticMarkup(createElement(NextIntlClientProvider, {
-    locale,
-    messages: {},
-    children: createElement(CategoryArticleView, {
+  return renderToStaticMarkup(createElement(
+    NextIntlClientProvider,
+    { locale, messages: {} } as Parameters<typeof NextIntlClientProvider>[0],
+    createElement(CategoryArticleView, {
       article,
       catalogHref: `/products#${props.key}`,
       catalogLabel: locale === 'ru' ? 'Смотреть в 3D-каталоге' : 'Preview in 3D catalog',
@@ -38,7 +38,7 @@ function renderArticle(props: {
       relatedArticles: props.relatedArticles,
       calculatorHref: props.calculatorHref,
     }),
-  }));
+  ));
 }
 
 test('category landing page exports revalidate=3600, generateStaticParams, full OpenGraph and Product JSON-LD', () => {

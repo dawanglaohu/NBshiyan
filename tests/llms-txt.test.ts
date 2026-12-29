@@ -87,11 +87,11 @@ test('buildLlmsTxt: includes required sections, core routes, 11 EN categories, c
     );
   }
 
-  // 动态包含全部本地 EN 与 RU 文章
+  // 动态包含全部本地 EN 与 RU 文章（共 22 篇：11 EN + 11 RU）
   const enArticles = listLocalArticles('en');
   const ruArticles = listLocalArticles('ru');
-  assert.ok(enArticles.length > 0, 'expected local EN articles');
-  assert.ok(ruArticles.length > 0, 'expected local RU articles');
+  assert.equal(enArticles.length, 11, 'expected 11 local EN articles');
+  assert.equal(ruArticles.length, 11, 'expected 11 local RU articles');
   for (const a of enArticles) {
     assert.ok(text.includes(`${site}/en/articles/${a.slug}`), `missing EN article: ${a.slug}`);
   }
@@ -115,6 +115,7 @@ test('buildLlmsTxt: dynamically reflects newly added articles and strips placeho
         title: 'Future Packaging Guide',
         metaDescription: 'Practical planning checklist. Lead time: {{待Ryan确认}}.',
         excerpt: 'Practical planning checklist.',
+        relatedCategoryKeys: [],
         alt: { en: 'future-packaging-guide' },
         wordCount: 500,
         readingMinutes: 3,
@@ -127,6 +128,7 @@ test('buildLlmsTxt: dynamically reflects newly added articles and strips placeho
         title: 'Руководство по выбору коробки',
         metaDescription: 'Краткий обзор конструкций и расчёта объёма.',
         excerpt: 'Краткий обзор конструкций.',
+        relatedCategoryKeys: [],
         alt: { ru: 'budushchee-rukovodstvo' },
         wordCount: 400,
         readingMinutes: 2,

@@ -7,6 +7,7 @@ en_version: print-file-and-dieline-checklist
 target_keyword: как подготовить макет коробки к печати
 secondary_keywords: [требования к макету упаковки, развёртка коробки для печати, вылеты под обрез]
 landing_page: /ru/products/tsvetnaya-pechat
+import: false
 meta_description: "Подробный чек-лист подготовки макета коробки к печати: вектор AI и PDF, развёртка, вылеты под обрез, безопасная зона, кривые, CMYK, Pantone и отделка."
 ---
 
