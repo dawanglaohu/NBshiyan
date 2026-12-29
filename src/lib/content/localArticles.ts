@@ -61,6 +61,7 @@ export type LocalArticleSummary = Pick<
   | 'metaDescription'
   | 'excerpt'
   | 'categoryKey'
+  | 'relatedCategoryKeys'
   | 'alt'
   | 'wordCount'
   | 'readingMinutes'
@@ -523,6 +524,7 @@ export function listLocalArticles(locale: LocalArticleLocale, sources?: string[]
         metaDescription,
         excerpt,
         categoryKey,
+        relatedCategoryKeys,
         alt,
         wordCount,
         readingMinutes,
@@ -534,11 +536,61 @@ export function listLocalArticles(locale: LocalArticleLocale, sources?: string[]
         metaDescription,
         excerpt,
         categoryKey,
+        relatedCategoryKeys,
         alt,
         wordCount,
         readingMinutes,
       }),
     );
+}
+
+const FALLBACK_CATEGORY_GUIDE_SLUGS: Record<LocalArticleLocale, readonly string[]> = {
+  en: ['print-file-and-dieline-checklist', 'cmyk-vs-pantone-packaging'],
+  ru: ['kak-podgotovit-maket-korobki-k-pechati', 'cmyk-ili-pantone'],
+};
+
+/**
+ * 为品类落地页筛选最相关的本地选型指南：
+ * 1) 优先匹配主品类 categoryKey；
+ * 2) 其次匹配正文内链关联的 relatedCategoryKeys；
+ * 3) 若某品类暂无直连或关联文章，则回退到通用印前/色彩精选指南。
+ */
+export function getRelatedArticlesForCategory(
+  categoryKey: string,
+  locale: LocalArticleLocale,
+  limit = 3,
+  sources?: string[],
+): LocalArticleSummary[] {
+  if (limit <= 0) return [];
+  const all = listLocalArticles(locale, sources);
+  const fallbackRank = new Map<string, number>(
+    FALLBACK_CATEGORY_GUIDE_SLUGS[locale].map((slug, idx) => [slug, idx]),
+  );
+  const primary = all.filter((article) => article.categoryKey === categoryKey);
+  const secondary = all
+    .filter(
+      (article) => article.categoryKey !== categoryKey && article.relatedCategoryKeys.includes(categoryKey),
+    )
+    .sort((a, b) => {
+      const aRank = fallbackRank.get(a.slug) ?? Number.MAX_SAFE_INTEGER;
+      const bRank = fallbackRank.get(b.slug) ?? Number.MAX_SAFE_INTEGER;
+      if (aRank !== bRank) return aRank - bRank;
+      const aIdx = a.relatedCategoryKeys.indexOf(categoryKey);
+      const bIdx = b.relatedCategoryKeys.indexOf(categoryKey);
+      if (aIdx !== bIdx) return aIdx - bIdx;
+      return a.slug.localeCompare(b.slug);
+    });
+  const matched = [...primary, ...secondary];
+  if (matched.length > 0) return matched.slice(0, limit);
+
+  const bySlug = new Map(all.map((article) => [article.slug, article]));
+  const fallbacks: LocalArticleSummary[] = [];
+  for (const slug of FALLBACK_CATEGORY_GUIDE_SLUGS[locale]) {
+    const doc = bySlug.get(slug);
+    if (doc) fallbacks.push(doc);
+    if (fallbacks.length >= limit) break;
+  }
+  return fallbacks.length > 0 ? fallbacks : all.slice(0, limit);
 }
 
 export function getLocalArticle(
