@@ -123,9 +123,10 @@ export function buildCmsEntries(opts: {
 }
 
 /**
- * 文章区（/articles）sitemap 条目：
- * - 当外部 Sanity 存在可索引文章时，优先使用 Sanity 文章与列表页；
- * - 当外部 Sanity 未配置或文章列表为空（或全部 noindex）时，合并本地 Markdown 文章引擎（2 列表页 + 12 详情页）。
+ * 文章区（/articles）sitemap 条目（按每个已发布 locale 独立判断，与 ArticlesPage 的 per-locale 回退严格一致）：
+ * - 某 locale 在外部 Sanity 存在可索引文章时，该 locale 使用 Sanity 列表与详情；
+ * - 某 locale 在外部 Sanity 未配置、为空或全部 noindex 时，该 locale 回退本地 Markdown 文章引擎；
+ * - 混合态下合并所有可索引列表页并重新计算列表页 hreflang / x-default，详情页各归其来源无死链。
  */
 export function buildArticleSitemapEntries(opts: {
   siteUrl: string;
@@ -135,19 +136,76 @@ export function buildArticleSitemapEntries(opts: {
   docs: CmsDoc[] | null;
   now?: Date;
 }): MetadataRoute.Sitemap {
+  const site = opts.siteUrl.replace(/\/$/, '');
+  const base = opts.base ?? '/articles';
   const cmsEntries = buildCmsEntries({
     siteUrl: opts.siteUrl,
     locales: opts.locales,
     defaultLocale: opts.defaultLocale,
-    base: opts.base ?? '/articles',
+    base,
     docs: opts.docs,
     now: opts.now
   });
-  if (cmsEntries.length > 0) return cmsEntries;
-  return getLocalArticleSitemapEntries({
+
+  const cmsLocales = new Set<Locale>();
+  if (opts.docs) {
+    for (const d of opts.docs) {
+      if (d.noindex) continue;
+      for (const l of opts.locales) {
+        if (d.slug[l]) cmsLocales.add(l);
+      }
+    }
+  }
+
+  const fallbackLocales = opts.locales.filter((l) => !cmsLocales.has(l));
+  if (cmsLocales.size === 0) {
+    return getLocalArticleSitemapEntries({
+      siteUrl: opts.siteUrl,
+      locales: opts.locales,
+      defaultLocale: opts.defaultLocale,
+      base,
+      ...(opts.now ? { lastModified: opts.now } : {})
+    });
+  }
+  if (fallbackLocales.length === 0) return cmsEntries;
+
+  const localEntries = getLocalArticleSitemapEntries({
     siteUrl: opts.siteUrl,
-    locales: opts.locales,
+    locales: fallbackLocales,
     defaultLocale: opts.defaultLocale,
+    base,
     ...(opts.now ? { lastModified: opts.now } : {})
   });
+  const listUrl = (l: Locale) => `${site}/${l}${base}`;
+  const listUrlToLocale = new Map<string, Locale>(opts.locales.map((l) => [listUrl(l), l]));
+  const listEntriesByLocale = new Map<Locale, MetadataRoute.Sitemap[number]>();
+  const detailEntries: MetadataRoute.Sitemap = [];
+
+  for (const entry of [...cmsEntries, ...localEntries]) {
+    const listLocale = listUrlToLocale.get(entry.url);
+    if (listLocale) {
+      if (!listEntriesByLocale.has(listLocale)) listEntriesByLocale.set(listLocale, entry);
+    } else {
+      detailEntries.push(entry);
+    }
+  }
+
+  const indexable = opts.locales.filter((l) => listEntriesByLocale.has(l));
+  const mergedLists: MetadataRoute.Sitemap = indexable.map((l) => {
+    const original = listEntriesByLocale.get(l)!;
+    return {
+      ...original,
+      alternates: {
+        languages: listLanguages({
+          current: l,
+          locales: opts.locales,
+          indexable,
+          defaultLocale: opts.defaultLocale,
+          href: listUrl
+        })
+      }
+    };
+  });
+
+  return [...mergedLists, ...detailEntries];
 }

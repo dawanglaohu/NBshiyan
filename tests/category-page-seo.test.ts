@@ -45,6 +45,11 @@ test('category landing page exports revalidate=3600, generateStaticParams, full 
   assert.match(pageSrc, /loadSpecs\(/);
   assert.match(pageSrc, /try\s*\{[\s\S]*loadSpecs\(\)[\s\S]*\}\s*catch/);
   assert.doesNotMatch(pageSrc, /dangerouslySetInnerHTML/);
+  // setRequestLocale 必须在任何 notFound() 之前调用，否则静态/ISR 渲染未知或未发布 slug 时 not-found 会触发 headers() 报 500
+  const bodyIdx = pageSrc.indexOf('export default async function CategoryPage');
+  const setLocaleIdx = pageSrc.indexOf('setRequestLocale(locale);', bodyIdx);
+  const firstNotFoundIdx = pageSrc.indexOf('notFound()', bodyIdx);
+  assert.ok(bodyIdx >= 0 && setLocaleIdx > bodyIdx && firstNotFoundIdx > setLocaleIdx, 'setRequestLocale must precede notFound()');
 
   const expectedCount = PUBLISHED_LOCALES.filter(isCategoryLocaleLive).length * categoryMeta.length;
   assert.equal(expectedCount, 11);

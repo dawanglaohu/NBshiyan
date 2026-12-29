@@ -430,6 +430,24 @@ test('contact-channels：未配置返回空数组，非法/注入值过滤，合
     { kind: 'whatsapp', href: 'https://wa.me/8613800001234', display: '+86 138 0000 1234' },
     { kind: 'telegram', href: 'https://t.me/packjoyu_b2b', display: '@packjoyu_b2b' },
   ]);
+
+  // Codex P2 回归：api.whatsapp.com/send?phone=... 必须优先读取 phone 查询参数，不被非空 pathname("send") 覆盖
+  assert.deepEqual(
+    readPublicContactChannels({ NEXT_PUBLIC_CONTACT_WHATSAPP: 'https://api.whatsapp.com/send?phone=8613800001234' }),
+    [{ kind: 'whatsapp', href: 'https://wa.me/8613800001234', display: '+8613800001234' }],
+  );
+  assert.deepEqual(
+    readPublicContactChannels({ NEXT_PUBLIC_CONTACT_WHATSAPP: 'https://api.whatsapp.com/send/?phone=%2B86%20138-0000-1234&text=hello' }),
+    [{ kind: 'whatsapp', href: 'https://wa.me/8613800001234', display: '+8613800001234' }],
+  );
+  assert.deepEqual(
+    readPublicContactChannels({ NEXT_PUBLIC_CONTACT_WHATSAPP: 'https://wa.me/8613800001234' }),
+    [{ kind: 'whatsapp', href: 'https://wa.me/8613800001234', display: '+8613800001234' }],
+  );
+  assert.deepEqual(
+    readPublicContactChannels({ NEXT_PUBLIC_CONTACT_WHATSAPP: 'https://api.whatsapp.com/send' }),
+    [],
+  );
 });
 
 // ---------------------------------------------------------------------------
@@ -618,4 +636,15 @@ test('chat-storage：悬浮容器已持有对话 A 时可安全切换至外部�
 
   const contactChat = readFileSync('src/components/chat/ContactChatEntry.tsx', 'utf8');
   assert.match(contactChat, /resolveFloatingThreadChange/);
+  // 未打开全局悬浮窗或产品卡聊天打开时，绝不因 resumeId 在后台挂载第二份 ChatContainer DOM
+  assert.doesNotMatch(contactChat, /\(open \|\| focusRequest > 0 \|\| resumeId\)/);
+  assert.match(contactChat, /available && !productOpen && \(open \|\| floatingActive\)/);
+  assert.match(contactChat, /draftRef=\{draftRef\}/);
+
+  // 既有无障碍标签与确认回执契约保持兼容，跨时区提示放进 emailDescription
+  assert.equal(en.Chat.emailLabel, 'Email (optional)');
+  assert.ok(en.Chat.emailDescription.toLowerCase().includes('email reminder'));
+  assert.equal(en.Chat.receivedAwaitingHandling, 'Received, awaiting human handling');
+  assert.equal(ru.Chat.emailLabel, 'Эл. почта (необязательно)');
+  assert.equal(ru.Chat.receivedAwaitingHandling, 'Получено, ожидает обработки специалистом');
 });

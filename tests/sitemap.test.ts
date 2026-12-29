@@ -166,3 +166,61 @@ test('articles sitemap prefers external Sanity docs over local fallback when San
     'https://example.com/ru/articles/sanity-statya'
   ]);
 });
+
+test('articles sitemap falls back per-locale when Sanity only has EN docs (RU falls back to local RU list + articles)', () => {
+  const s = buildArticleSitemapEntries({
+    ...cms,
+    docs: [
+      { updatedAt: '2026-10-01T00:00:00Z', slug: { en: 'sanity-en-only' } },
+      { updatedAt: '2026-10-02T00:00:00Z', noindex: true, slug: { ru: 'hidden-ru' } },
+    ]
+  });
+  const urls = s.map((e) => e.url);
+  // 2 list pages + 1 Sanity EN detail + 6 local RU details = 9
+  assert.equal(s.length, 9);
+  assert.equal(new Set(urls).size, 9);
+  assert.ok(urls.includes('https://example.com/en/articles'));
+  assert.ok(urls.includes('https://example.com/ru/articles'));
+  assert.ok(urls.includes('https://example.com/en/articles/sanity-en-only'));
+  assert.ok(urls.includes('https://example.com/ru/articles/pochtovye-korobki-s-logotipom-dlya-internet-magazina'));
+  // EN 已有 Sanity 文章，不再输出本地 EN 文章；RU 的 noindex Sanity 文章也不输出
+  assert.ok(!urls.includes('https://example.com/en/articles/custom-mailer-boxes-ecommerce-buyers-guide'));
+  assert.ok(!urls.some((u) => u.includes('hidden-ru')));
+
+  const enList = s.find((e) => e.url === 'https://example.com/en/articles')!;
+  const ruList = s.find((e) => e.url === 'https://example.com/ru/articles')!;
+  assert.equal((enList.lastModified as Date).toISOString(), '2026-10-01T00:00:00.000Z');
+  assert.equal('lastModified' in ruList, false);
+  const expectedListLangs = {
+    en: 'https://example.com/en/articles',
+    ru: 'https://example.com/ru/articles',
+    'x-default': 'https://example.com/en/articles',
+  };
+  assert.deepEqual(enList.alternates!.languages, expectedListLangs);
+  assert.deepEqual(ruList.alternates!.languages, expectedListLangs);
+
+  const localRuDetail = s.find((e) => e.url === 'https://example.com/ru/articles/pochtovye-korobki-s-logotipom-dlya-internet-magazina')!;
+  assert.deepEqual(localRuDetail.alternates!.languages, {
+    ru: 'https://example.com/ru/articles/pochtovye-korobki-s-logotipom-dlya-internet-magazina',
+  });
+});
+
+test('articles sitemap falls back per-locale when Sanity only has RU docs (EN falls back to local EN list + articles)', () => {
+  const s = buildArticleSitemapEntries({
+    ...cms,
+    docs: [{ updatedAt: '2026-10-03T00:00:00Z', slug: { ru: 'sanity-ru-only' } }]
+  });
+  const urls = s.map((e) => e.url);
+  assert.equal(s.length, 9);
+  assert.ok(urls.includes('https://example.com/en/articles'));
+  assert.ok(urls.includes('https://example.com/ru/articles'));
+  assert.ok(urls.includes('https://example.com/ru/articles/sanity-ru-only'));
+  assert.ok(urls.includes('https://example.com/en/articles/custom-mailer-boxes-ecommerce-buyers-guide'));
+  assert.ok(!urls.includes('https://example.com/ru/articles/pochtovye-korobki-s-logotipom-dlya-internet-magazina'));
+
+  const localEnDetail = s.find((e) => e.url === 'https://example.com/en/articles/custom-mailer-boxes-ecommerce-buyers-guide')!;
+  assert.deepEqual(localEnDetail.alternates!.languages, {
+    en: 'https://example.com/en/articles/custom-mailer-boxes-ecommerce-buyers-guide',
+    'x-default': 'https://example.com/en/articles/custom-mailer-boxes-ecommerce-buyers-guide',
+  });
+});

@@ -40,8 +40,10 @@ export default function ProductChatEntry({ available, slug, name, open, onOpenCh
   const [thread, setThread] = useState<PersistedChatThreadState | null>(null);
   const [resumeId, setResumeId] = useState<string | null>(null);
 
+  const setProductPanelOpen = chatControls?.setProductPanelOpen;
   useEffect(() => {
     if (!open) return;
+    setProductPanelOpen?.(true);
     const sharedId = chatControls?.storedConversationId ?? readStoredConversationId();
     storedIdRef.current = sharedId;
     setResumeId(sharedId);
@@ -49,8 +51,11 @@ export default function ProductChatEntry({ available, slug, name, open, onOpenCh
       if ((event as CustomEvent).detail === 'floating') onOpenChange(null);
     };
     window.addEventListener(CHAT_PANEL_OPENED_EVENT, onPanelOpened);
-    return () => window.removeEventListener(CHAT_PANEL_OPENED_EVENT, onPanelOpened);
-  }, [chatControls?.storedConversationId, onOpenChange, open]);
+    return () => {
+      setProductPanelOpen?.(false);
+      window.removeEventListener(CHAT_PANEL_OPENED_EVENT, onPanelOpened);
+    };
+  }, [chatControls?.storedConversationId, onOpenChange, open, setProductPanelOpen]);
 
   const handleThreadChange = useCallback((next: PersistedChatThreadState | null) => {
     setThread(next);

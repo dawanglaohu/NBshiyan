@@ -29,7 +29,9 @@ function sanitizeWhatsapp(raw: string | undefined): PublicContactChannel | null 
     try {
       const url = new URL(value);
       if (url.protocol !== 'https:' || (url.hostname !== 'wa.me' && url.hostname !== 'api.whatsapp.com')) return null;
-      source = url.pathname.replace(/^\/+/, '') || url.searchParams.get('phone') || '';
+      source = url.hostname === 'api.whatsapp.com'
+        ? (url.searchParams.get('phone') ?? '')
+        : (url.pathname.replace(/^\/+/, '') || url.searchParams.get('phone') || '');
     } catch {
       return null;
     }

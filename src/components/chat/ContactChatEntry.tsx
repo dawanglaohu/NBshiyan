@@ -8,7 +8,7 @@ import { useQuote } from '@/components/quote/QuoteProvider';
 import { CHAT_PANEL_OPENED_EVENT, isPublishedProductSlug, resolveChatProductSlug, sanitizeChatSourcePath } from '@/lib/client/chat';
 import { IdSchema } from '@/lib/contracts/common';
 import { PUBLIC_ROUTES } from '@/lib/navigation/routes';
-import ChatContainer, { type PersistedChatThreadState } from './ChatContainer';
+import ChatContainer, { type ChatDraft, type PersistedChatThreadState } from './ChatContainer';
 import { ChatControlsContext, useChatControls } from './chat-context';
 import {
   CHAT_THREAD_SYNC_EVENT,
@@ -64,15 +64,17 @@ export function ChatProvider({ children }: { children: ReactNode }) {
   const storedIdRef = useRef<string | null>(null);
   const floatingThreadIdRef = useRef<string | null>(null);
   const externalSyncRef = useRef<PendingExternalThreadSync>(IDLE_EXTERNAL_THREAD_SYNC);
+  const draftRef = useRef<ChatDraft | null>(null);
   const resumeHandledRef = useRef(false);
   const [available, setAvailable] = useState<boolean | null>(null);
   const [open, setOpen] = useState(false);
+  const [floatingActive, setFloatingActive] = useState(false);
+  const [productOpen, setProductOpen] = useState(false);
   const [focusRequest, setFocusRequest] = useState(0);
-  const [prefillQuoteRequest, setPrefillQuoteRequest] = useState(0);
   const [resumeId, setResumeId] = useState<string | null>(null);
   const [unread, setUnread] = useState(false);
   const [topic, setTopic] = useState<Topic>({});
-  const expanded = open && !drawerOpen && available === true;
+  const expanded = open && !drawerOpen && !productOpen && available === true;
 
   useEffect(() => {
     const controller = new AbortController();
@@ -109,6 +111,8 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     const cleanUrl = `${window.location.pathname}${cleanQuery ? `?${cleanQuery}` : ''}${window.location.hash}`;
     try { window.history.replaceState(null, '', cleanUrl); } catch { /* ignore history restrictions */ }
     window.dispatchEvent(new CustomEvent(CHAT_PANEL_OPENED_EVENT, { detail: 'floating' }));
+    setProductOpen(false);
+    setFloatingActive(true);
     setOpen(true);
     setFocusRequest((request) => request + 1);
   }, [available]);
@@ -162,9 +166,22 @@ export function ChatProvider({ children }: { children: ReactNode }) {
       requestAnimationFrame(() => launcher.current?.focus({ preventScroll: true }));
     }
   }, []);
+  const setProductPanelOpen = useCallback((isOpen: boolean) => {
+    setProductOpen(isOpen);
+    if (isOpen) {
+      setOpen(false);
+      // 产品卡聊天打开时卸载后台悬浮容器，避免 DOM 中同时存在双份消息日志与双路轮询；未发草稿留在内存 draftRef。
+      setFloatingActive(false);
+    }
+  }, []);
+
   useEffect(() => {
     const onPanelOpened = (event: Event) => {
-      if ((event as CustomEvent).detail === 'product') setOpen(false);
+      if ((event as CustomEvent).detail === 'product') {
+        setProductOpen(true);
+        setOpen(false);
+        setFloatingActive(false);
+      }
     };
     window.addEventListener(CHAT_PANEL_OPENED_EVENT, onPanelOpened);
     return () => window.removeEventListener(CHAT_PANEL_OPENED_EVENT, onPanelOpened);
@@ -172,7 +189,14 @@ export function ChatProvider({ children }: { children: ReactNode }) {
 
   function openPanel(button: HTMLButtonElement) {
     window.dispatchEvent(new CustomEvent(CHAT_PANEL_OPENED_EVENT, { detail: 'floating' }));
+    const latestStored = readStoredConversationId();
+    if (latestStored !== storedIdRef.current) {
+      storedIdRef.current = latestStored;
+      setResumeId(latestStored);
+    }
     returnFocusRef.current = button;
+    setProductOpen(false);
+    setFloatingActive(true);
     setOpen(true);
     setFocusRequest((request) => request + 1);
   }
@@ -189,13 +213,12 @@ export function ChatProvider({ children }: { children: ReactNode }) {
       : undefined;
     if (productSlug !== topic.productSlug) setResumeId(storedIdRef.current);
     setTopic({ productSlug, quoteProducts, fromQuote: useList });
-    if (useList && quoteProducts) setPrefillQuoteRequest((n) => n + 1);
     openPanel(button);
   }
 
   const slug = topic.productSlug;
   return (
-    <ChatControlsContext.Provider value={{ available, expanded, panelId, storedConversationId: resumeId, show }}>
+    <ChatControlsContext.Provider value={{ available, expanded, panelId, storedConversationId: resumeId, show, setProductPanelOpen }}>
       {children}
       {available && (
         <button type="button" id="floating-human-contact" className="pj-chat-launcher" ref={launcher}
@@ -212,12 +235,12 @@ export function ChatProvider({ children }: { children: ReactNode }) {
           {unread && <span className="pj-chat-unread-dot" data-testid="chat-launcher-unread" />}
         </button>
       )}
-      {available && (open || focusRequest > 0 || resumeId) && (
+      {available && !productOpen && (open || floatingActive) && (
         <ChatContainer key={slug ?? ''} panelId={panelId} locale={locale}
           productSlug={slug} productName={slug && names.has(slug) ? names(slug) : undefined}
-          quoteProducts={topic.quoteProducts} prefillQuoteRequest={prefillQuoteRequest}
+          quoteProducts={topic.quoteProducts}
           sourcePath={sanitizeChatSourcePath(locale, pathname)}
-          persistedThread={null} onThreadChange={onThreadChange} entryButtonRef={returnFocusRef}
+          persistedThread={null} draftRef={draftRef} onThreadChange={onThreadChange} entryButtonRef={returnFocusRef}
           onClose={close} visible={expanded} deferSession focusRequest={focusRequest} resumeConversationId={resumeId}
           onInquiryFallback={pathname === PUBLIC_ROUTES.contact.path ? undefined : () =>
             router.push(topic.fromQuote ? '/contact?from=quote#contact-email' : '/contact#contact-email')}

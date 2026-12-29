@@ -99,7 +99,6 @@ type ChatContainerProps = {
   draftRef?: RefObject<ChatDraft | null>;
   productName?: string;
   quoteProducts?: string;
-  prefillQuoteRequest?: number;
   onInquiryFallback?: () => void;
   visible?: boolean;
   deferSession?: boolean;
@@ -174,7 +173,6 @@ export default function ChatContainer({
   draftRef,
   productName,
   quoteProducts,
-  prefillQuoteRequest = 0,
   onInquiryFallback,
   visible = true,
   deferSession = false,
@@ -725,16 +723,6 @@ export default function ChatContainer({
       void runSessionCheck();
     }
   }, [deferSession, focusRequest, resumeConversationId, runSessionCheck]);
-
-  const lastPrefillQuoteRef = useRef(0);
-  useEffect(() => {
-    if (!quoteProducts || prefillQuoteRequest <= lastPrefillQuoteRef.current || threadRef.current.terminalReason !== null) return;
-    lastPrefillQuoteRef.current = prefillQuoteRequest;
-    setBodyText((current) => {
-      if (current.trim().length > 0) return current;
-      return `${t('quotePrefillPrefix')}: ${quoteProducts}\n`;
-    });
-  }, [prefillQuoteRequest, quoteProducts, t]);
 
   useEffect(() => {
     if (visible && (!deferSession || focusRequest > 0)) panelRef.current?.focus({ preventScroll: true });

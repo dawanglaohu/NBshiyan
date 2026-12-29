@@ -177,13 +177,24 @@ for (const { locale, width, height, touch, size } of cases) {
       expect((await page.goto('/' + locale))?.status()).toBe(200);
       await rejectOptional(page, locale);
       const hero = page.locator('.hero-carousel');
-      const gif = hero.locator('img[src$=".gif"]');
-      const heroVideo = hero.locator('video');
+      const cityVideo = hero.locator('video.hero-city-motion');
+      const heroVideo = hero.locator('video.hero-film');
       const cityStillSrc = await imageSource(hero.locator('img').first());
       expect(cityStillSrc).toBe('/brand/packjoyu-industrial-city-v3-loop-poster-' + size + '.webp');
       const cityStill = await verifyMedia(cityStillSrc, /^image\/webp/);
-      const citySrc = await imageSource(gif);
-      const cityResponse = await verifyMedia(citySrc, /^image\/gif/);
+      const expectedCityMp4 = width >= 1489
+        ? '/brand/packjoyu-industrial-city-v3-loop-2000.mp4'
+        : '/brand/packjoyu-industrial-city-v3-loop-1384.mp4';
+      await expect(cityVideo).toHaveAttribute('src', expectedCityMp4);
+      await expect.poll(async () => {
+        const state = await videoState(cityVideo);
+        return !state.paused && state.decodedWidth > 0;
+      }).toBe(true);
+      const cityPlaying = await videoState(cityVideo);
+      expect(cityPlaying).toMatchObject({ muted: true, inline: true, loop: true, sameOrigin: true, paused: false });
+      const citySrc = cityPlaying.src;
+      expect(citySrc).toBe(expectedCityMp4);
+      const cityResponse = await verifyMedia(citySrc, /^video\/mp4/);
       await screenshot(page, info, '01-city-playing');
       await expect(heroVideo).toHaveAttribute('data-visible', 'true', { timeout: 15000 });
       const heroPoster = await verifyMedia(await heroVideo.getAttribute('poster') as string, /^image\/jpeg/);
@@ -191,6 +202,7 @@ for (const { locale, width, height, touch, size } of cases) {
       expect(heroPlaying).toMatchObject({ muted: true, inline: true, loop: false, sameOrigin: true, paused: false });
       expect(heroPlaying.src).toBe(touch ? '/brand/video2-packjoyu-products-web-720p60-v3.mp4' : '/brand/video2-packjoyu-products-v3.mp4');
       const heroResponse = await verifyMedia(heroPlaying.src, /^video\/mp4/);
+      expect(network.requests.some((src) => src.endsWith('.gif'))).toBe(false);
       expect(network.requests.indexOf(citySrc)).toBeLessThan(network.requests.indexOf(heroPlaying.src));
       await expect(hero.locator('.hero-production')).toHaveCSS('transition-duration', '0s');
 
@@ -200,7 +212,7 @@ for (const { locale, width, height, touch, size } of cases) {
       await expect(artwork).toHaveAttribute('alt', words[locale].alt);
       const company = await verifyMedia(artworkSrc, /^image\/webp/);
       await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-      await expect(gif).toHaveCount(1);
+      await expect(cityVideo).toHaveCount(1);
       const homepage = await geometry(page, ['header.site', '.hero-carousel', '.hero-copy', '[data-testid="company-artwork"]']);
       expect(homepage.overflowX).toBe(0);
       expect(homepage.elements['.hero-carousel'].width).toBe(width);
@@ -298,16 +310,19 @@ test('M7-T1 city pauses outside the viewport and respects reduced motion after r
   expect((await page.goto('/en'))?.status()).toBe(200);
   await rejectOptional(page, 'en');
   const hero = page.locator('.hero-carousel');
-  const gif = hero.locator('img[src$=".gif"]');
-  await expect(gif).toBeVisible();
+  const city = hero.locator('video.hero-city-motion');
+  await expect(city).toBeVisible();
+  await expect.poll(() => city.evaluate((v: HTMLVideoElement) => !v.paused && v.readyState >= 2)).toBe(true);
   await page.locator('footer').scrollIntoViewIfNeeded();
-  await expect(gif).toHaveCount(0);
+  await expect(city).toHaveCount(0);
   await hero.scrollIntoViewIfNeeded();
-  await expect(gif).toBeVisible();
+  await expect(city).toBeVisible();
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.locator('footer').scrollIntoViewIfNeeded();
+  await expect(city).toHaveCount(0);
   await hero.scrollIntoViewIfNeeded();
-  await expect(gif).toBeVisible();
+  await expect(city).toBeVisible();
+  await expect.poll(() => city.evaluate((v: HTMLVideoElement) => !v.paused && v.readyState >= 2)).toBe(true);
   await expect(hero.locator('.hero-production')).toHaveCSS('transition-duration', '0s');
   await expect(hero.getByRole('button')).toHaveCount(1);
   await expect(hero.getByRole('button', { name: 'Chat with us', exact: true })).toBeVisible();

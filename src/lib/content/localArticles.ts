@@ -573,12 +573,14 @@ export function getLocalArticleSitemapEntries(opts?: {
   siteUrl?: string;
   locales?: readonly PublishedLocale[];
   defaultLocale?: PublishedLocale;
+  base?: string;
   lastModified?: Date;
   sources?: string[];
 }): MetadataRoute.Sitemap {
   const siteUrl = opts?.siteUrl ?? SITE_URL;
   const locales = opts?.locales ?? PUBLISHED_LOCALES;
   const defaultLocale = opts?.defaultLocale ?? DEFAULT_PUBLISHED_LOCALE;
+  const base = opts?.base ?? '/articles';
   const now = opts?.lastModified;
   const articles = loadAllLocalArticles(opts?.sources);
 
@@ -605,7 +607,7 @@ export function getLocalArticleSitemapEntries(opts?: {
     siteUrl,
     locales,
     defaultLocale,
-    base: '/articles',
+    base,
     docs,
     now,
   });

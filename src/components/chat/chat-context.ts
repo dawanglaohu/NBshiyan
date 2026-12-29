@@ -8,6 +8,7 @@ export type ChatControls = {
   panelId: string;
   storedConversationId: string | null;
   show: (button: HTMLButtonElement, fromQuote: boolean) => void;
+  setProductPanelOpen: (open: boolean) => void;
 };
 
 export const ChatControlsContext = createContext<ChatControls | null>(null);

@@ -37,6 +37,7 @@ export function generateStaticParams() {
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { locale, slug } = await props.params;
   const l = toLocale(locale);
+  setRequestLocale(l);
   const sanityDoc = await getDocBySlug('article', l, slug);
   if (sanityDoc) {
     return sanityDetailMetadata(props);
@@ -74,6 +75,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 export default async function ArticleDetailPage(props: Props) {
   const { locale, slug } = await props.params;
   const l = toLocale(locale);
+  setRequestLocale(l);
   const sanityDoc = await getDocBySlug('article', l, slug);
   if (sanityDoc) {
     return SanityDetailPage(props);
@@ -82,7 +84,6 @@ export default async function ArticleDetailPage(props: Props) {
   const local = getLocalArticle(l, slug);
   if (!local) notFound();
 
-  setRequestLocale(l);
   return (
     <>
       <JsonLd data={articleBreadcrumb(SITE_URL, l, local.slug, local.title)} />

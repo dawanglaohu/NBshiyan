@@ -58,6 +58,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   await connectWhenSeoMock();
   const { locale: raw, slug } = await params;
   const locale = loc(raw);
+  setRequestLocale(locale);
   const c = categoryForRequest(locale, slug, categoryPagesLive());
   if (!c) return {};
   const names = await getTranslations({ locale, namespace: 'Products.names' });
@@ -98,12 +99,12 @@ export default async function CategoryPage({ params }: P) {
   await connectWhenSeoMock();
   const { locale: raw, slug } = await params;
   const locale = loc(raw);
+  setRequestLocale(locale);
   const live = categoryPagesLive();
   const c = categoryForRequest(locale, slug, live);
   if (!c) notFound();
   const article = loadCategoryArticle(c.key, locale);
   if (!article) notFound();
-  setRequestLocale(locale);
   const prodT = await getTranslations('Products');
   const categoryName = prodT.has(`names.${c.key}`) ? prodT(`names.${c.key}`) : article.h1;
   const product = products.find((p) => p.slug === c.key);

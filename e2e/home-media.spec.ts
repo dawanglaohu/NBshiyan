@@ -1,4 +1,5 @@
 import sharp from 'sharp';
+import { categoryProducts } from '../src/data/categories';
 import { expect, test, type Page } from './fixtures';
 async function dismissConsent(page: Page) {
   const bar = page.getByRole('region', { name: 'Cookie consent' });
@@ -22,7 +23,7 @@ test('wordmark, products and contact are clicked through; catalog HTML comes fro
   expect(ssr.status()).toBe(200);
   const html = await ssr.text();
   expect(html).toContain('Our products in 3D');
-  expect((html.match(/<article[^>]*class="card/g) ?? []).length).toBeGreaterThanOrEqual(12);
+  expect((html.match(/<article[^>]*class="card/g) ?? []).length).toBeGreaterThanOrEqual(categoryProducts.length);
   await expect(page.locator('main article.card').first()).toBeVisible();
   expect(seen.filter((hit) => hit === 'GET /api/models')).toEqual([]);
 
@@ -50,7 +51,7 @@ const CITY_MP4_GLOB = '**/brand/packjoyu-industrial-city-v3-loop-*.mp4';
 async function openHome(page: Page) {
   await page.goto('/en');
   await dismissConsent(page);
-  await expect(hero(page).getByRole('heading', { level: 1 })).toHaveText('Packaging that sparks joy');
+  await expect(hero(page).getByRole('heading', { level: 1 })).toHaveText('Custom paper packaging from our own factory');
 }
 
 async function expectFilmPlaying(page: Page) {

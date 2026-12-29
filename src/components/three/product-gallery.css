@@ -51,7 +51,6 @@
 }
 
 .product-grid .card .body .actions [data-testid="inquire-product"] {
-  order: -1;
   background: var(--pj-fg, #000);
   border-color: var(--pj-border, #000);
   color: var(--pj-bg, #fff);
