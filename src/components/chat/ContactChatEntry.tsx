@@ -191,7 +191,14 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     window.dispatchEvent(new CustomEvent(CHAT_PANEL_OPENED_EVENT, { detail: 'floating' }));
     const latestStored = readStoredConversationId();
     if (latestStored !== storedIdRef.current) {
+      externalSyncRef.current = {
+        active: true,
+        expectedId: latestStored,
+        staleId: floatingThreadIdRef.current,
+      };
       storedIdRef.current = latestStored;
+      setResumeId(latestStored);
+    } else if (latestStored !== resumeId) {
       setResumeId(latestStored);
     }
     returnFocusRef.current = button;

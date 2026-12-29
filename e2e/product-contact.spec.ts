@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { PrismaClient } from '@prisma/client';
-import { expect, test, type Browser, type Locator, type Page, type Request } from '@playwright/test';
+import { expect, test, type Browser, type Locator, type Page, type Request, type Route } from '@playwright/test';
 import { authenticator } from 'otplib';
 import {
   AdminChatSyncDTOSchema,
@@ -44,6 +44,56 @@ const isRequest = (request: Request, method: string, pathname: string) =>
 
 function responseFor(page: Page, method: string, pathname: string) {
   return page.waitForResponse((response) => isRequest(response.request(), method, pathname));
+}
+
+/**
+ * 在 Playwright Node 侧对 POST 接口建立一次性纯透传观察器（route.fetch + 原样 fulfill），
+ * 在交还页面前于 Node 侧读取真实响应字节并解析 JSON。
+ * 规避 Chromium 在 Cache-Control: private, no-store + Transfer-Encoding: chunked +
+ * response.body.getReader() 叠加主线程/WebGL 负载时将 200 响应误标为 net::ERR_ABORTED，
+ * 导致 CDP Network.getResponseBody 报 No data found for resource with given identifier。
+ */
+async function observePostJson(page: Page, pathname: string, trigger: () => Promise<void>) {
+  let resolveCaptured!: (entry: { status: number; postData: unknown; json: unknown }) => void;
+  let rejectCaptured!: (error: unknown) => void;
+  const captured = new Promise<{ status: number; postData: unknown; json: unknown }>((resolve, reject) => {
+    resolveCaptured = resolve;
+    rejectCaptured = reject;
+  });
+  let handled = false;
+  const matcher = (url: URL) => url.origin === BASE && url.pathname === pathname;
+  const handler = async (route: Route) => {
+    const request = route.request();
+    if (handled || request.method() !== 'POST') {
+      await route.fallback();
+      return;
+    }
+    handled = true;
+    try {
+      const upstream = await route.fetch();
+      const rawBody = await upstream.body();
+      let json: unknown;
+      try {
+        json = JSON.parse(rawBody.toString('utf8'));
+      } catch (error) {
+        await route.fulfill({ response: upstream, body: rawBody });
+        rejectCaptured(error);
+        return;
+      }
+      await route.fulfill({ response: upstream, body: rawBody });
+      resolveCaptured({ status: upstream.status(), postData: request.postDataJSON(), json });
+    } catch (error) {
+      rejectCaptured(error);
+      try { await route.abort('failed'); } catch { /* ignore when page is already closing */ }
+    }
+  };
+  await page.route(matcher, handler);
+  try {
+    const [result] = await Promise.all([captured, trigger()]);
+    return result;
+  } finally {
+    await page.unroute(matcher, handler);
+  }
 }
 
 async function pageFor(browser: Browser, { width, height, locale }: Viewport, edgeAddress: number) {
@@ -200,11 +250,11 @@ for (const [index, viewport] of VIEWPORTS.entries()) {
       await expect(visitor.getByTestId('chat-receipt')).toHaveCount(0);
       await visitor.getByTestId('chat-message').fill(visitorText);
       await capture(visitor, '01-product-draft');
-      const [response] = await Promise.all([responseFor(visitor, 'POST', VISITOR_API), click(visitor.getByTestId('chat-send'), visitor)]);
-      expect(response.status()).toBe(200);
-      const submitted = ConversationCreateRequestSchema.parse(response.request().postDataJSON());
+      const created = await observePostJson(visitor, VISITOR_API, () => click(visitor.getByTestId('chat-send'), visitor));
+      expect(created.status).toBe(200);
+      const submitted = ConversationCreateRequestSchema.parse(created.postData);
       expect(submitted).toMatchObject({ locale: viewport.locale, bodyText: visitorText, productSlug: SLUG, sourcePath: '/' + viewport.locale + '/products' });
-      const received = ConversationReceivedDTOSchema.parse(await response.json());
+      const received = ConversationReceivedDTOSchema.parse(created.json);
       expect(received.duplicate).toBe(false);
       const id = received.conversationId;
       const receipt = visitor.getByTestId('chat-receipt');
@@ -364,9 +414,9 @@ test('M2-T8 real database rejection has no receipt and retains the draft until m
     } finally {
       await db.$executeRaw`ALTER TABLE "ChatMessage" DROP CONSTRAINT m2t8_test_insert`;
     }
-    const [saved] = await Promise.all([responseFor(visitor, 'POST', VISITOR_API), visitor.getByTestId('chat-retry').click()]);
-    expect(saved.status()).toBe(200);
-    expect(ConversationReceivedDTOSchema.parse(await saved.json()).duplicate).toBe(false);
+    const saved = await observePostJson(visitor, VISITOR_API, () => visitor.getByTestId('chat-retry').click());
+    expect(saved.status).toBe(200);
+    expect(ConversationReceivedDTOSchema.parse(saved.json).duplicate).toBe(false);
     await expect(visitor.getByTestId('chat-receipt')).toHaveAttribute('data-seq', '1');
     expect(await db.chatMessage.count({ where: { bodyText } })).toBe(1);
   } finally {

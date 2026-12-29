@@ -1,7 +1,241 @@
 import { IdSchema } from '@/lib/contracts/common';
+import type { ChatRetryNoticeKind, MessageSubmission } from '@/lib/client/chat-retry';
 
 export const CHAT_THREAD_STORAGE_KEY = 'pj-chat-conversation';
 export const CHAT_THREAD_SYNC_EVENT = 'pj:chat-thread-sync';
+export const NEW_CHAT_THREAD_DRAFT_KEY = '__new__';
+
+export type RetainedChatRetry = {
+  conversationId: string | null;
+  email: string;
+  bodyText: string;
+  clientConversationId: string;
+  clientMessageId: string;
+  pendingRetry: MessageSubmission;
+  retryNotice: ChatRetryNoticeKind;
+  submitError: string;
+};
+
+export type ChatDraftSnapshot = {
+  conversationId?: string | null;
+  email: string;
+  bodyText: string;
+  clientConversationId: string;
+  clientMessageId: string;
+  pendingRetry: MessageSubmission | null;
+  retryNotice: ChatRetryNoticeKind | null;
+  submitError: string | null;
+  retainedRetries?: Record<string, RetainedChatRetry>;
+};
+
+export type RestoredChatDraft = {
+  email: string;
+  bodyText: string;
+  clientConversationId: string | null;
+  clientMessageId: string | null;
+  pendingRetry: MessageSubmission | null;
+  retryNotice: ChatRetryNoticeKind | null;
+  submitError: string | null;
+};
+
+const EMPTY_RESTORED_DRAFT: RestoredChatDraft = {
+  email: '',
+  bodyText: '',
+  clientConversationId: null,
+  clientMessageId: null,
+  pendingRetry: null,
+  retryNotice: null,
+  submitError: null,
+};
+
+export function chatThreadDraftKey(conversationId: string | null): string {
+  return conversationId ?? NEW_CHAT_THREAD_DRAFT_KEY;
+}
+
+export function getRetryConversationId(submission: MessageSubmission): string | null {
+  return 'conversationId' in submission ? submission.conversationId : null;
+}
+
+export function doesRetryMatchConversation(
+  submission: MessageSubmission,
+  conversationId: string | null,
+): boolean {
+  return getRetryConversationId(submission) === conversationId;
+}
+
+/**
+ * 按原会话线程键保存待确认重试载荷，避免切换到其他会话时丢失原载荷或被错误重放到新会话。
+ */
+export function retainChatRetryInDraft(
+  previous: ChatDraftSnapshot | null | undefined,
+  entry: RetainedChatRetry,
+): ChatDraftSnapshot {
+  const retryConversationId = getRetryConversationId(entry.pendingRetry);
+  const key = chatThreadDraftKey(retryConversationId);
+  const nextRetained: Record<string, RetainedChatRetry> = {
+    ...(previous?.retainedRetries ?? {}),
+    [key]: { ...entry, conversationId: retryConversationId },
+  };
+  if (previous) {
+    return {
+      ...previous,
+      retainedRetries: nextRetained,
+    };
+  }
+  return {
+    conversationId: retryConversationId,
+    email: entry.email,
+    bodyText: entry.bodyText,
+    clientConversationId: entry.clientConversationId,
+    clientMessageId: entry.clientMessageId,
+    pendingRetry: entry.pendingRetry,
+    retryNotice: entry.retryNotice,
+    submitError: entry.submitError,
+    retainedRetries: nextRetained,
+  };
+}
+
+/**
+ * 清除指定会话线程的待确认重试保留记录（重试成功、终态停止、409 冲突或开启新会话时调用）。
+ */
+export function clearRetainedChatRetry(
+  previous: ChatDraftSnapshot | null | undefined,
+  conversationId: string | null,
+): ChatDraftSnapshot | null {
+  if (!previous) return null;
+  const key = chatThreadDraftKey(conversationId);
+  const nextRetained = { ...(previous.retainedRetries ?? {}) };
+  delete nextRetained[key];
+  const dropTopLevel =
+    previous.pendingRetry !== null && doesRetryMatchConversation(previous.pendingRetry, conversationId);
+  return {
+    ...previous,
+    pendingRetry: dropTopLevel ? null : previous.pendingRetry,
+    retryNotice: dropTopLevel ? null : previous.retryNotice,
+    submitError: dropTopLevel ? null : previous.submitError,
+    retainedRetries: Object.keys(nextRetained).length > 0 ? nextRetained : undefined,
+  };
+}
+
+/**
+ * 按目标会话 ID 安全恢复草稿与未确认重试载荷：
+ * - 优先从 retainedRetries 中按原会话精确恢复，支持切回原会话时继续安全幂等重试；
+ * - 若顶层存在待确认重试，仅在其绑定会话与 targetConversationId 严格一致时允许恢复；
+ * - 若顶层普通草稿显式绑定到其他会话，同样不串台到当前目标会话。
+ */
+export function restoreChatDraftForConversation(
+  draft: ChatDraftSnapshot | null | undefined,
+  targetConversationId: string | null,
+): RestoredChatDraft {
+  if (!draft) return EMPTY_RESTORED_DRAFT;
+
+  const retained = draft.retainedRetries?.[chatThreadDraftKey(targetConversationId)];
+  if (retained && doesRetryMatchConversation(retained.pendingRetry, targetConversationId)) {
+    return {
+      email: retained.email,
+      bodyText: retained.bodyText,
+      clientConversationId: retained.clientConversationId,
+      clientMessageId: retained.clientMessageId,
+      pendingRetry: retained.pendingRetry,
+      retryNotice: retained.retryNotice,
+      submitError: retained.submitError,
+    };
+  }
+
+  if (draft.pendingRetry !== null) {
+    if (!doesRetryMatchConversation(draft.pendingRetry, targetConversationId)) {
+      return EMPTY_RESTORED_DRAFT;
+    }
+    return {
+      email: draft.email,
+      bodyText: draft.bodyText,
+      clientConversationId: draft.clientConversationId,
+      clientMessageId: draft.clientMessageId,
+      pendingRetry: draft.pendingRetry,
+      retryNotice: draft.retryNotice,
+      submitError: draft.submitError,
+    };
+  }
+
+  if (draft.conversationId !== undefined && draft.conversationId !== targetConversationId) {
+    return EMPTY_RESTORED_DRAFT;
+  }
+
+  return {
+    email: draft.email,
+    bodyText: draft.bodyText,
+    clientConversationId: draft.clientConversationId,
+    clientMessageId: draft.clientMessageId,
+    pendingRetry: null,
+    retryNotice: draft.retryNotice,
+    submitError: draft.submitError,
+  };
+}
+
+/**
+ * 将当前视图草稿同步写回 draftRef，同时无损保留其他会话线程已有的待确认重试载荷。
+ */
+export function persistChatDraftForConversation(
+  previous: ChatDraftSnapshot | null | undefined,
+  current: {
+    conversationId: string | null;
+    email: string;
+    bodyText: string;
+    clientConversationId: string;
+    clientMessageId: string;
+    pendingRetry: MessageSubmission | null;
+    retryNotice: ChatRetryNoticeKind | null;
+    submitError: string | null;
+    fallbackRetryError: string;
+  },
+): ChatDraftSnapshot {
+  const nextRetained: Record<string, RetainedChatRetry> = {
+    ...(previous?.retainedRetries ?? {}),
+  };
+
+  if (previous?.pendingRetry) {
+    const prevRetryConvId = getRetryConversationId(previous.pendingRetry);
+    const prevKey = chatThreadDraftKey(prevRetryConvId);
+    if (!nextRetained[prevKey]) {
+      nextRetained[prevKey] = {
+        conversationId: prevRetryConvId,
+        email: previous.email,
+        bodyText: previous.bodyText,
+        clientConversationId: previous.clientConversationId,
+        clientMessageId: previous.clientMessageId,
+        pendingRetry: previous.pendingRetry,
+        retryNotice: previous.retryNotice ?? 'unconfirmed',
+        submitError: previous.submitError ?? current.fallbackRetryError,
+      };
+    }
+  }
+
+  if (current.pendingRetry !== null) {
+    const retryConvId = getRetryConversationId(current.pendingRetry);
+    nextRetained[chatThreadDraftKey(retryConvId)] = {
+      conversationId: retryConvId,
+      email: current.email,
+      bodyText: current.bodyText,
+      clientConversationId: current.clientConversationId,
+      clientMessageId: current.clientMessageId,
+      pendingRetry: current.pendingRetry,
+      retryNotice: current.retryNotice ?? 'unconfirmed',
+      submitError: current.submitError ?? current.fallbackRetryError,
+    };
+  }
+
+  return {
+    conversationId: current.conversationId,
+    email: current.email,
+    bodyText: current.bodyText,
+    clientConversationId: current.clientConversationId,
+    clientMessageId: current.clientMessageId,
+    pendingRetry: current.pendingRetry,
+    retryNotice: current.retryNotice,
+    submitError: current.submitError,
+    retainedRetries: Object.keys(nextRetained).length > 0 ? nextRetained : undefined,
+  };
+}
 
 export type ChatThreadSyncDetail = {
   source: 'product' | 'floating';

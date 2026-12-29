@@ -17,12 +17,20 @@ import {
 import {
   CHAT_THREAD_STORAGE_KEY,
   IDLE_EXTERNAL_THREAD_SYNC,
+  NEW_CHAT_THREAD_DRAFT_KEY,
+  clearRetainedChatRetry,
+  doesRetryMatchConversation,
+  getRetryConversationId,
   isChatOfflineNow,
   parseChatBusinessHours,
+  persistChatDraftForConversation,
   readStoredConversationId,
   resolveFloatingThreadChange,
+  restoreChatDraftForConversation,
+  retainChatRetryInDraft,
   shouldSyncResumeConversation,
   writeStoredConversationId,
+  type ChatDraftSnapshot,
 } from '../src/components/chat/chat-storage';
 import { readPublicContactChannels } from '../src/components/inquiry/contact-channels';
 import { lintText } from '../scripts/lint-ru-yo.mjs';
@@ -647,4 +655,142 @@ test('chat-storage：悬浮容器已持有对话 A 时可安全切换至外部�
   assert.equal(en.Chat.receivedAwaitingHandling, 'Received, awaiting human handling');
   assert.equal(ru.Chat.emailLabel, 'Эл. почта (необязательно)');
   assert.equal(ru.Chat.receivedAwaitingHandling, 'Получено, ожидает обработки специалистом');
+});
+
+test('chat-storage：悬浮会话 A 失败保留 retry → 切产品卡新建 B → 重开悬浮面板显示 B 时绝不把 A 的 retry 挂在 B 上错发，且保留 A 原载荷供切回安全恢复', () => {
+  const convA = randomUUID();
+  const convB = randomUUID();
+  const clientConvA = randomUUID();
+  const clientMsgA = randomUUID();
+  const clientConvB = randomUUID();
+  const clientMsgB = randomUUID();
+  const retryPayloadA = {
+    conversationId: convA,
+    clientMessageId: clientMsgA,
+    locale: 'en' as const,
+    bodyText: 'Follow-up intended strictly for conversation A',
+  };
+
+  assert.equal(getRetryConversationId(retryPayloadA), convA);
+  assert.equal(doesRetryMatchConversation(retryPayloadA, convA), true);
+  assert.equal(doesRetryMatchConversation(retryPayloadA, convB), false);
+  assert.equal(doesRetryMatchConversation(retryPayloadA, null), false);
+
+  // 1) 悬浮会话 A 发送失败留下未确认 retry，随后打开产品卡卸载悬浮容器（draftRef 保留在 ContactChatEntry）
+  const draftAfterAFailure = persistChatDraftForConversation(null, {
+    conversationId: convA,
+    email: '',
+    bodyText: retryPayloadA.bodyText,
+    clientConversationId: clientConvA,
+    clientMessageId: clientMsgA,
+    pendingRetry: retryPayloadA,
+    retryNotice: 'unconfirmed',
+    submitError: 'Awaiting confirmation',
+    fallbackRetryError: 'Awaiting confirmation',
+  });
+  assert.equal(draftAfterAFailure.pendingRetry, retryPayloadA);
+  assert.equal(draftAfterAFailure.retainedRetries?.[convA]?.pendingRetry, retryPayloadA);
+
+  // 2) 产品卡创建会话 B 后，重开悬浮面板（persistedThread=null, resumeConversationId=convB）
+  //    B 视图绝对不得恢复 A 的 pendingRetry、报错条或锁定草稿
+  const restoredForB = restoreChatDraftForConversation(draftAfterAFailure, convB);
+  assert.equal(restoredForB.pendingRetry, null);
+  assert.equal(restoredForB.retryNotice, null);
+  assert.equal(restoredForB.submitError, null);
+  assert.equal(restoredForB.bodyText, '');
+
+  // 3) 悬浮面板在 B 视图中渲染与输入普通草稿时，不得破坏保留在 retainedRetries 中的 A 原载荷
+  const draftWhileViewingB = persistChatDraftForConversation(draftAfterAFailure, {
+    conversationId: convB,
+    email: '',
+    bodyText: 'New message for conversation B',
+    clientConversationId: clientConvB,
+    clientMessageId: clientMsgB,
+    pendingRetry: null,
+    retryNotice: null,
+    submitError: null,
+    fallbackRetryError: 'Awaiting confirmation',
+  });
+  assert.equal(draftWhileViewingB.conversationId, convB);
+  assert.equal(draftWhileViewingB.pendingRetry, null);
+  assert.deepEqual(draftWhileViewingB.retainedRetries?.[convA]?.pendingRetry, retryPayloadA);
+
+  // 4) 若 B 视图发送成功并清理 B 自身，依然不影响 A 的保留载荷；随后切回 A 时可完整无损恢复 A 原载荷安全幂等重试
+  const draftAfterBSent = clearRetainedChatRetry(draftWhileViewingB, convB);
+  const restoredForA = restoreChatDraftForConversation(draftAfterBSent, convA);
+  assert.deepEqual(restoredForA.pendingRetry, retryPayloadA);
+  assert.equal(restoredForA.bodyText, retryPayloadA.bodyText);
+  assert.equal(restoredForA.clientMessageId, clientMsgA);
+  assert.equal(restoredForA.retryNotice, 'unconfirmed');
+  assert.equal(restoredForA.submitError, 'Awaiting confirmation');
+
+  // 5) 切回 A 后重试成功，清除 A 的保留记录
+  const draftAfterARetried = clearRetainedChatRetry(draftAfterBSent, convA);
+  assert.equal(restoreChatDraftForConversation(draftAfterARetried, convA).pendingRetry, null);
+  assert.equal(draftAfterARetried?.retainedRetries, undefined);
+
+  // 6) 兼容旧形态未归档顶层 pendingRetry（无 retainedRetries）：对 B 仍严格拦截，且落盘时自动保护性归档到 A
+  const legacyTopLevelOnly: ChatDraftSnapshot = {
+    conversationId: convA,
+    email: '',
+    bodyText: retryPayloadA.bodyText,
+    clientConversationId: clientConvA,
+    clientMessageId: clientMsgA,
+    pendingRetry: retryPayloadA,
+    retryNotice: 'unconfirmed',
+    submitError: 'Awaiting confirmation',
+  };
+  assert.equal(restoreChatDraftForConversation(legacyTopLevelOnly, convB).pendingRetry, null);
+  assert.deepEqual(restoreChatDraftForConversation(legacyTopLevelOnly, convA).pendingRetry, retryPayloadA);
+  const migratedWhenViewingB = persistChatDraftForConversation(legacyTopLevelOnly, {
+    conversationId: convB,
+    email: '',
+    bodyText: '',
+    clientConversationId: clientConvB,
+    clientMessageId: clientMsgB,
+    pendingRetry: null,
+    retryNotice: null,
+    submitError: null,
+    fallbackRetryError: 'Awaiting confirmation',
+  });
+  assert.deepEqual(migratedWhenViewingB.retainedRetries?.[convA]?.pendingRetry, retryPayloadA);
+
+  // 7) 空线程新建首消息（CreateChatConversationInput）绑定 null：重开空线程可恢复，但切到会话 B 时不得把建新会话载荷挂到 B
+  const firstMsgClientConv = randomUUID();
+  const firstMsgClientId = randomUUID();
+  const newThreadRetry = {
+    clientConversationId: firstMsgClientConv,
+    clientMessageId: firstMsgClientId,
+    locale: 'ru' as const,
+    bodyText: 'First message before conversation exists',
+    productSlug: 'corrugated-boxes',
+    sourcePath: '/ru/products',
+  };
+  assert.equal(getRetryConversationId(newThreadRetry), null);
+  assert.equal(doesRetryMatchConversation(newThreadRetry, null), true);
+  assert.equal(doesRetryMatchConversation(newThreadRetry, convB), false);
+
+  const draftWithNewThreadRetry = retainChatRetryInDraft(null, {
+    conversationId: null,
+    email: 'buyer@example.com',
+    bodyText: newThreadRetry.bodyText,
+    clientConversationId: firstMsgClientConv,
+    clientMessageId: firstMsgClientId,
+    pendingRetry: newThreadRetry,
+    retryNotice: 'unconfirmed',
+    submitError: 'Awaiting confirmation',
+  });
+  assert.ok(draftWithNewThreadRetry.retainedRetries?.[NEW_CHAT_THREAD_DRAFT_KEY]);
+  assert.equal(restoreChatDraftForConversation(draftWithNewThreadRetry, convB).pendingRetry, null);
+  const restoredNewThread = restoreChatDraftForConversation(draftWithNewThreadRetry, null);
+  assert.deepEqual(restoredNewThread.pendingRetry, newThreadRetry);
+  assert.equal(restoredNewThread.email, 'buyer@example.com');
+
+  // 8) ChatContainer 必须接入挂载恢复、会话加载同步与发送前硬校验
+  const chatContainer = readFileSync('src/components/chat/ChatContainer.tsx', 'utf8');
+  assert.match(chatContainer, /restoreChatDraftForConversation\(/);
+  assert.match(chatContainer, /persistChatDraftForConversation\(/);
+  assert.match(chatContainer, /syncRetryStateForConversation\(/);
+  assert.match(chatContainer, /doesRetryMatchConversation\(pendingRetry,\s*activeConversationId\)/);
+  assert.match(chatContainer, /clearRetainedChatRetry\(/);
 });
