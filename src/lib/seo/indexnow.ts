@@ -39,13 +39,14 @@ export function activeIndexNowKey(env: Env = process.env): string | null {
 
 /**
  * 哪些 Sanity 类型的页面已经上线、可以推送。和 sitemap 保持一致：
- * - product：与 CATEGORY_PAGES_LIVE 一起打开，推送 /{locale}/products/{slug}。
- * - solution / article：等 #199 的路由合并、页面进 sitemap 后改成 true。
+ * - product：与 CATEGORY_PAGES_LIVE 一起打开，推送 /{locale}/products/{slug}（仅已上线语言）。
+ * - article：双语文章路由已上线并纳入 sitemap，推送 /en/articles/{slug} 与 /ru/articles/{slug}。
+ * - solution：仍由静态列表驱动、未接入 Sanity 详情，保持关闭。
  */
 export const INDEXNOW_LIVE_TYPES: Record<string, { live: boolean; prefix: string }> = {
   product: { live: true, prefix: 'products' },
   solution: { live: false, prefix: 'solutions' },
-  article: { live: false, prefix: 'articles' },
+  article: { live: true, prefix: 'articles' },
 };
 
 type SlugObj = { current?: unknown } | undefined;
@@ -73,6 +74,66 @@ export function pathsForSanityDoc(doc: SanityWebhookDoc, live = INDEXNOW_LIVE_TY
 /** 3D 模型上架后，3D 展示页 /products 的内容变了。 */
 export function pathsForModelPublish(): string[] {
   return LOCALES.map((l) => `/${l}/products`);
+}
+
+function decodeBasicXmlEntities(input: string): string {
+  return input
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'");
+}
+
+/**
+ * 从 sitemap.xml 提取合法站内相对路径（已去重、保持出现顺序、最多 MAX_URLS 条）：
+ * - siteUrl 必须是合法 https URL；
+ * - 仅接受 <loc> 中与 siteUrl 同 origin、无 userinfo / query / hash / 反斜杠 / 路径遍历且匹配 PATH_RE 的站内路径；
+ * - 自动忽略 XML 注释、非本站域名、未发布语言及管理/接口路径。
+ */
+export function extractSitemapPaths(xml: string, siteUrl: string): string[] {
+  if (!xml || !siteUrl) return [];
+  let site: URL;
+  try {
+    site = new URL(siteUrl.trim());
+    if (site.protocol !== 'https:' || site.username || site.password) return [];
+  } catch {
+    return [];
+  }
+
+  const stripped = xml.replace(/<!--[\s\S]*?-->/g, '');
+  const locRe = /<loc>\s*(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?\s*<\/loc>/gi;
+  const seen = new Set<string>();
+  const paths: string[] = [];
+
+  for (const match of stripped.matchAll(locRe)) {
+    const raw = decodeBasicXmlEntities(match[1].trim());
+    if (!raw || raw.includes('\\') || raw.includes('..')) continue;
+    let parsed: URL;
+    try {
+      parsed = new URL(raw);
+    } catch {
+      continue;
+    }
+    if (
+      parsed.protocol !== 'https:' ||
+      parsed.origin !== site.origin ||
+      parsed.username ||
+      parsed.password ||
+      parsed.search ||
+      parsed.hash
+    ) {
+      continue;
+    }
+    const normalizedPath = parsed.pathname.length > 1 ? parsed.pathname.replace(/\/+$/, '') : parsed.pathname;
+    if (!PATH_RE.test(normalizedPath)) continue;
+    if (seen.has(normalizedPath)) continue;
+    seen.add(normalizedPath);
+    paths.push(normalizedPath);
+    if (paths.length >= MAX_URLS) break;
+  }
+
+  return paths;
 }
 
 export type IndexNowDeps = {
