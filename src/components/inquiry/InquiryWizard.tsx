@@ -13,6 +13,7 @@ import { prefersReducedMotion, scrollBehaviorFor } from '@/lib/a11y/focus';
 import { Link } from '@/i18n/navigation';
 import { CONTACT_FIELDS, errorId, FIELD_ID, firstError, revalidate, validateContact, type ContactErrors, type ContactField } from '@/lib/inquiry/validate';
 import { buildInquiryItems, parseInquiryEntryParams } from '@/lib/inquiry/design';
+import { formatCalculatorPrefillSummary, parseInquiryCalculatorPrefill } from '@/lib/inquiry/prefill';
 import { INQUIRY_EMAIL_EVENT } from '@/lib/inquiry/events';
 
 const QTY = [{ k: '500', v: 500 }, { k: '1k', v: 1000 }, { k: '5k', v: 5000 }, { k: '10k', v: 10000 }, { k: '50k', v: 50000 }, { k: 'unsure', v: undefined }] as const;
@@ -55,6 +56,7 @@ type Result = { ok: true; ref: string } | { ok: false; code: string };
 
 export default function InquiryWizard() {
   const t = useTranslations('Inquiry');
+  const calcCopy = useTranslations('BoxCalculator');
   const names = useTranslations('Products.names');
   const productCopy = useTranslations('Products');
   const locale = useLocale();
@@ -65,6 +67,7 @@ export default function InquiryWizard() {
   const [entryProduct, setEntryProduct] = useState<string | null>(null);
   const [entryDesignId, setEntryDesignId] = useState<string | null>(null);
   const [fallbackDesignProduct, setFallbackDesignProduct] = useState<string | null>(null);
+  const [calculatorSummary, setCalculatorSummary] = useState<string | null>(null);
   const overLimit = isOverQuoteLimit(selected.length);
   const [qty, setQty] = useState<string>('unsure');
   const [size, setSize] = useState('');
@@ -147,26 +150,52 @@ export default function InquiryWizard() {
   const productEntryChecked = useRef(false);
   const prevQuote = useRef<string[]>([]);
 
-  // 产品卡与 /s/[id] 设计分享入口带 product=<slug> / design=<id>。from=quote 仍走原清单流程；
-  // 否则有效 product 或 design 优先于陈旧本地清单；非法 product/design 静默忽略不报错。
+  // 产品卡、/s/[id] 设计分享入口及 /tools/box-calculator 预填参数解析。
+  // from=quote 仍走原清单流程；否则有效 product / design / 计算器规格优先于陈旧本地清单；非法参数静默忽略不报错。
   useEffect(() => {
     if (productEntryChecked.current) return;
     productEntryChecked.current = true;
-    const entry = parseInquiryEntryParams(
-      window.location.search,
-      (slug) => categoryProducts.some((p) => p.slug === slug) && names.has(slug),
-    );
+    const isKnown = (slug: string) => categoryProducts.some((p) => p.slug === slug) && names.has(slug);
+    const entry = parseInquiryEntryParams(window.location.search, isKnown);
     if (entry.fromQuote) return;
-    if (!entry.hasProductParam && !entry.designId) return;
-    entryPrefilled.current = true;
+
+    const calcPrefill = parseInquiryCalculatorPrefill(window.location.search);
+    const resolvedProduct = entry.entryProduct ?? (calcPrefill?.suggestedProduct && isKnown(calcPrefill.suggestedProduct) ? calcPrefill.suggestedProduct : null);
+
+    if (entry.hasProductParam || entry.designId || calcPrefill) {
+      entryPrefilled.current = true;
+    }
     if (entry.designId) {
       setEntryDesignId(entry.designId);
       setFallbackDesignProduct(entry.fallbackProductSlug);
     }
-    if (!entry.entryProduct) return;
-    setEntryProduct(entry.entryProduct);
-    setSelected([entry.entryProduct]);
-  }, [names]);
+    if (resolvedProduct) {
+      setEntryProduct(resolvedProduct);
+      setSelected([resolvedProduct]);
+    }
+    if (calcPrefill) {
+      if (calcPrefill.qtyTier) setQty(calcPrefill.qtyTier);
+      if (calcPrefill.dimsText) setSize(calcPrefill.dimsText);
+      if (calcPrefill.suggestedMaterial) setMaterial(calcPrefill.suggestedMaterial);
+      const styleLabel = calcPrefill.style && calcCopy.has(`presets.${calcPrefill.style}.short`)
+        ? calcCopy(`presets.${calcPrefill.style}.short`)
+        : undefined;
+      const summary = formatCalculatorPrefillSummary(calcPrefill, {
+        locale: locale === 'ru' ? 'ru' : 'en',
+        styleLabel,
+        labels: {
+          prefix: t('prefill.prefix'),
+          size: t('prefill.size'),
+          qty: t('prefill.qty'),
+          unitMm: t('prefill.unitMm'),
+        },
+      });
+      if (summary) {
+        setMessage(summary);
+        setCalculatorSummary(summary);
+      }
+    }
+  }, [names, calcCopy, locale, t]);
 
   // 从询价清单进来时预填产品
   useEffect(() => {
@@ -389,6 +418,13 @@ export default function InquiryWizard() {
                   {entrySpecs.map((s) => <li key={s}>{s}</li>)}
                 </ul>
               )}
+            </div>
+          )}
+          {calculatorSummary && (
+            <div className="alert info" role="status" data-testid="inquiry-calculator-prefill">
+              <p style={{ margin: '0 0 4px', fontWeight: 700 }}>{t('prefill.badge')}</p>
+              <p style={{ margin: '0 0 4px', fontSize: 14 }}>{calculatorSummary}</p>
+              <p style={{ margin: 0, fontSize: 13 }}>{t('prefill.hint')}</p>
             </div>
           )}
           <fieldset className="field"><legend>{t('quantity')}</legend>{chips('qty', QTY.map((q) => q.k), qty, setQty, (k) => t(`qty.${k}`))}</fieldset>
