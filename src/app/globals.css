@@ -496,6 +496,8 @@ header.site{
   }
   header.site[data-header-tone="hero"]{
     background:linear-gradient(180deg,rgb(0 0 0 / 54%) 0%,rgb(0 0 0 / 26%) 68%,transparent 100%);
+    background-origin:border-box;
+    background-repeat:no-repeat;
     -webkit-backdrop-filter:none;
     backdrop-filter:none;
     border-bottom-color:transparent;
