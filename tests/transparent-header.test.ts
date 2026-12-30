@@ -15,7 +15,7 @@ test('SiteHeader sets semantic data-header-tone for home hero, scrolled, and inn
 
 test('globals.css keeps home hero header transparent with high-contrast white text and frosted fallback on scroll/inner pages', () => {
   assert.match(css, /header\.site\[data-header-tone="hero"\],\s*header\.site\[data-header-tone="scrolled"\]\{\s*margin-bottom:calc\(-1 \* var\(--header-h\)\);/);
-  assert.match(css, /header\.site\[data-header-tone="hero"\]\{[^}]*border-bottom-color:transparent;[^}]*color:#ffffff;/);
+  assert.match(css, /header\.site\[data-header-tone="hero"\]\{[^}]*background-origin:border-box;[^}]*background-repeat:no-repeat;[^}]*border-bottom-color:transparent;[^}]*color:#ffffff;/);
   assert.match(css, /header\.site\[data-header-tone="hero"\] > \.nav-desktop \.lang-btn\{[^}]*color:#ffffff;/);
   assert.match(css, /header\.site\[data-header-tone="hero"\] > \.nav-desktop \.btn\.sm\{[^}]*background:#ffffff;[^}]*color:#000000;/);
   assert.match(css, /header\.site\{[^}]*backdrop-filter:blur\(12px\)/);

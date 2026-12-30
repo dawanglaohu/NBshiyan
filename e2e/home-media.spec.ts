@@ -25,6 +25,8 @@ test('wordmark, products and contact are clicked through; catalog HTML comes fro
   await expect(cta).toHaveCSS('background-color', 'rgb(255, 255, 255)');
   await expect(cta).toHaveCSS('color', 'rgb(0, 0, 0)');
   await expect(header).toHaveCSS('border-bottom-color', 'rgba(0, 0, 0, 0)');
+  await expect(header).toHaveCSS('background-origin', 'border-box');
+  await expect(header).toHaveCSS('background-repeat', 'no-repeat');
   await page.evaluate(() => window.scrollTo({ top: 320, behavior: 'instant' }));
   await expect(header).toHaveAttribute('data-header-tone', 'scrolled');
   await expect(logo).toHaveCSS('color', 'rgb(0, 0, 0)');
