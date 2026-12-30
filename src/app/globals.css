@@ -476,3 +476,77 @@ header.site .lang-btn:hover{background:var(--pj-fg);color:var(--pj-bg);border-co
   .product-grid .card .category-link,
   .product-grid .card .body .actions .btn{min-height:var(--pj-touch-target)}
 }
+
+/* 顶部导航栏透明与可读性适配：
+   - 桌面/平板端首页未滚动（data-header-tone="hero"）：完全透明并叠加在 Hero 顶部，配柔和顶缘羽化渐暗与纯白文字/高对比按钮，兼顾蓝天与暗色实拍视频；
+   - 首页滚动后（scrolled）与全部内页（surface）：切换高透浅白磨砂底 + 深黑文字，防止滚过深色块或正文时重影/撞色；
+   - 手机端（≤767px）：去米黄改为透明黑字，保持 static 不遮挡较矮的手机 Hero 标题。 */
+header.site{
+  background:rgb(255 255 255 / 82%);
+  -webkit-backdrop-filter:blur(12px) saturate(140%);
+  backdrop-filter:blur(12px) saturate(140%);
+  border-bottom-color:rgb(0 0 0 / 10%);
+  color:var(--pj-fg);
+  transition:background-color 200ms ease,border-color 200ms ease,color 200ms ease,backdrop-filter 200ms ease;
+}
+@media (min-width:768px){
+  header.site[data-header-tone="hero"],
+  header.site[data-header-tone="scrolled"]{
+    margin-bottom:calc(-1 * var(--header-h));
+  }
+  header.site[data-header-tone="hero"]{
+    background:linear-gradient(180deg,rgb(0 0 0 / 54%) 0%,rgb(0 0 0 / 26%) 68%,transparent 100%);
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+    border-bottom-color:transparent;
+    color:#ffffff;
+  }
+  header.site[data-header-tone="hero"] > .logo,
+  header.site[data-header-tone="hero"] > .nav-desktop > a{
+    color:#ffffff;
+    text-shadow:0 1px 3px rgb(0 0 0 / 65%);
+  }
+  header.site[data-header-tone="hero"] > .nav-desktop > a{font-weight:600}
+  header.site[data-header-tone="hero"] > .nav-desktop > a:hover{
+    text-decoration:underline;
+    text-underline-offset:6px;
+    text-decoration-thickness:2px;
+  }
+  header.site[data-header-tone="hero"] > .logo i{color:#ff8f66}
+  header.site[data-header-tone="hero"] > .logo:focus-visible,
+  header.site[data-header-tone="hero"] > .nav-desktop > a:focus-visible,
+  header.site[data-header-tone="hero"] > .nav-desktop .lang-btn:focus-visible{
+    outline-color:#ffffff;
+  }
+  header.site[data-header-tone="hero"] > .nav-desktop .lang-btn{
+    background:rgb(0 0 0 / 24%);
+    color:#ffffff;
+    border-color:rgb(255 255 255 / 85%);
+  }
+  header.site[data-header-tone="hero"] > .nav-desktop .lang-btn:hover{
+    background:#ffffff;
+    color:#000000;
+    border-color:#ffffff;
+  }
+  header.site[data-header-tone="hero"] > .nav-desktop .btn.sm{
+    background:#ffffff;
+    color:#000000;
+    border-color:#ffffff;
+  }
+  header.site[data-header-tone="hero"] > .nav-desktop .btn.sm:hover{
+    background:#e9ede9;
+    color:#000000;
+    border-color:#e9ede9;
+  }
+}
+@media (max-width:767px){
+  header.site{
+    background:transparent;
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+    border-bottom-color:rgb(0 0 0 / 10%);
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  header.site{transition:none}
+}

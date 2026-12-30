@@ -11,12 +11,23 @@ import LangMenu from './LangMenu';
 export default function SiteHeader({ aboutVisible = false }: { aboutVisible?: boolean }) {
   const t = useTranslations('Nav');
   const pathname = usePathname();
+  const isHome = pathname === '/';
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const btnRef = useRef<HTMLButtonElement>(null);
 
   // 路由变化时关闭抽屉
   useEffect(() => { setOpen(false); }, [pathname]);
+
+  // 首页桌面端顶栏默认透明叠在 Hero 上方，向下滚动后切换浅色磨砂底以确保文字可读
+  useEffect(() => {
+    if (!isHome) { setScrolled(false); return; }
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [isHome]);
 
   useEffect(() => {
     if (!open) return;
@@ -49,8 +60,10 @@ export default function SiteHeader({ aboutVisible = false }: { aboutVisible?: bo
     </>
   );
 
+  const headerTone = isHome ? (scrolled ? 'scrolled' : 'hero') : 'surface';
+
   return (
-    <header className="site">
+    <header className="site" data-header-tone={headerTone}>
       <Link href={PUBLIC_ROUTES.home.path} className="logo" data-testid={PUBLIC_ROUTES.home.entryId}>Pack<i>Joy</i>U</Link>
       <nav className="nav-desktop" aria-label={t('main')}>
         {links}
