@@ -244,7 +244,7 @@ for (const viewport of [{width:1920,height:1080}, {width:1440,height:900}, {widt
     expect(box!.width).toBe(viewport.width);
     expect(Math.abs(box!.height - viewport.width * 720 / 1384)).toBeLessThan(1);
     const header=await page.locator('header.site').boundingBox();
-    expect(box!.y).toBeCloseTo(header!.y + header!.height, 0);
+    expect(box!.y).toBeCloseTo(viewport.width >= 768 ? 0 : header!.y + header!.height, 0);
     await expect(city(page)).toHaveAttribute('src', viewport.width >= 1489 ? /loop-2000\.mp4$/ : /loop-1384\.mp4$/);
     await expect(city(page)).toHaveCSS('object-fit','contain');
     expect(await city(page).boundingBox()).toEqual(box);
@@ -256,3 +256,33 @@ for (const viewport of [{width:1920,height:1080}, {width:1440,height:900}, {widt
     for (const link of await region.getByRole('link').all()) await link.click({trial:true});
   });
 }
+
+test('transparent header adapts contrast across hero, scroll, and inner pages', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await openHome(page);
+  const header = page.locator('header.site');
+  const logo = header.locator('> a.logo');
+  const navLink = header.locator('> nav.nav-desktop > a').first();
+  const cta = header.locator('> nav.nav-desktop .btn.sm');
+
+  // Top of home: transparent overlay over hero with crisp white text & white CTA
+  await expect(header).toHaveAttribute('data-header-tone', 'hero');
+  await expect(logo).toHaveCSS('color', 'rgb(255, 255, 255)');
+  await expect(navLink).toHaveCSS('color', 'rgb(255, 255, 255)');
+  await expect(cta).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await expect(cta).toHaveCSS('color', 'rgb(0, 0, 0)');
+  await expect(header).toHaveCSS('border-bottom-color', 'rgba(0, 0, 0, 0)');
+
+  // Scroll past threshold: frosted light backdrop with dark text
+  await page.evaluate(() => window.scrollTo({ top: 320, behavior: 'instant' }));
+  await expect(header).toHaveAttribute('data-header-tone', 'scrolled');
+  await expect(logo).toHaveCSS('color', 'rgb(0, 0, 0)');
+  await expect(cta).toHaveCSS('background-color', 'rgb(0, 0, 0)');
+  await expect(cta).toHaveCSS('color', 'rgb(255, 255, 255)');
+
+  // Navigate to inner page: frosted light surface with dark text
+  await page.goto('/en/products');
+  await expect(header).toHaveAttribute('data-header-tone', 'surface');
+  await expect(logo).toHaveCSS('color', 'rgb(0, 0, 0)');
+  await expect(navLink).toHaveCSS('color', 'rgb(0, 0, 0)');
+});
