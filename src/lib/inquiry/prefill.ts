@@ -7,8 +7,8 @@ import {
   type BoxPresetId,
 } from '@/lib/tools/boxCalculator';
 
-/** 严格匹配 LxWxH（每维 2–4 位整数），防范畸形输入、超长字符串与注入 */
-export const INQUIRY_DIMS_RE = /^\d{2,4}x\d{2,4}x\d{2,4}$/;
+/** 严格匹配 LxWxH（每维 2–4 位数字，可选 1 位小数），防范畸形输入、超长字符串与注入 */
+export const INQUIRY_DIMS_RE = /^\d{2,4}(?:\.\d)?x\d{2,4}(?:\.\d)?x\d{2,4}(?:\.\d)?$/;
 export const INQUIRY_QTY_RE = /^\d{1,7}$/;
 export const INQUIRY_QTY_MIN = 1;
 export const INQUIRY_QTY_MAX = 10_000_000;
@@ -37,9 +37,9 @@ export function mapQuantityToTier(qty: number): InquiryQtyTier {
 
 function parseSafeDims(raw: string | null): { length: number; width: number; height: number } | null {
   const trimmed = raw?.trim();
-  if (!trimmed || trimmed.length > 20 || !INQUIRY_DIMS_RE.test(trimmed)) return null;
-  const parts = trimmed.split('x').map((n) => Number.parseInt(n, 10));
-  if (parts.length !== 3) return null;
+  if (!trimmed || trimmed.length > 24 || !INQUIRY_DIMS_RE.test(trimmed)) return null;
+  const parts = trimmed.split('x').map((n) => Number(n));
+  if (parts.length !== 3 || parts.some((n) => !Number.isFinite(n))) return null;
   const [length, width, height] = parts;
   if (
     length < BOX_DIM_MIN_MM || length > BOX_DIM_MAX_MM ||

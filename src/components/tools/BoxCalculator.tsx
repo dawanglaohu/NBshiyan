@@ -220,10 +220,10 @@ export default function BoxCalculator() {
               <input
                 id="calc-length"
                 type="number"
-                inputMode="numeric"
+                inputMode="decimal"
                 min={BOX_DIM_MIN_MM}
                 max={BOX_DIM_MAX_MM}
-                step={1}
+                step={0.1}
                 value={lengthText}
                 aria-invalid={errs.innerLengthMm ? true : undefined}
                 aria-describedby={errs.innerLengthMm ? 'calc-length-err' : 'calc-dims-hint'}
@@ -241,10 +241,10 @@ export default function BoxCalculator() {
               <input
                 id="calc-width"
                 type="number"
-                inputMode="numeric"
+                inputMode="decimal"
                 min={BOX_DIM_MIN_MM}
                 max={BOX_DIM_MAX_MM}
-                step={1}
+                step={0.1}
                 value={widthText}
                 aria-invalid={errs.innerWidthMm ? true : undefined}
                 aria-describedby={errs.innerWidthMm ? 'calc-width-err' : 'calc-dims-hint'}
@@ -262,10 +262,10 @@ export default function BoxCalculator() {
               <input
                 id="calc-height"
                 type="number"
-                inputMode="numeric"
+                inputMode="decimal"
                 min={BOX_DIM_MIN_MM}
                 max={BOX_DIM_MAX_MM}
-                step={1}
+                step={0.1}
                 value={heightText}
                 aria-invalid={errs.innerHeightMm ? true : undefined}
                 aria-describedby={errs.innerHeightMm ? 'calc-height-err' : 'calc-dims-hint'}

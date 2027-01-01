@@ -237,6 +237,95 @@ test('presetForProductSlug and buildCalculatorQuoteHref produce safe normalized 
     quantity: -50,
   });
   assert.equal(clamped, '/contact?product=corrugated-boxes&dims=20x2000x100&qty=100&style=corrugated-e');
+
+  // 1-decimal dimensions are preserved across URL serialization instead of rounding to integers
+  const decimalHref = buildCalculatorQuoteHref({
+    presetId: 'corrugated-e',
+    innerLengthMm: 249.6,
+    innerWidthMm: 180.4,
+    innerHeightMm: 90.5,
+    quantity: 1000,
+  });
+  assert.equal(decimalHref, '/contact?product=corrugated-boxes&dims=249.6x180.4x90.5&qty=1000&style=corrugated-e');
+
+  // More than 1 decimal place rounds cleanly to 1 decimal place before serialization
+  const roundedDecimalHref = buildCalculatorQuoteHref({
+    presetId: 'folding-carton',
+    innerLengthMm: 249.66,
+    innerWidthMm: 180.44,
+    innerHeightMm: 90.55,
+    quantity: 1000,
+  });
+  assert.equal(roundedDecimalHref, '/contact?product=color-boxes&dims=249.7x180.4x90.6&qty=1000&style=folding-carton');
+});
+
+test('decimal inner dimensions round-trip end-to-end across calculator, URL, EN/RU size field and notes with 1-decimal precision', () => {
+  const calcOut = calculateBoxSpecs({
+    presetId: 'corrugated-e',
+    innerLengthMm: 249.6,
+    innerWidthMm: 180.4,
+    innerHeightMm: 90.5,
+    quantity: 1000,
+    palletType: 'euro',
+  });
+  assert.equal(calcOut.ok, true);
+  if (!calcOut.ok) return;
+  assert.deepEqual(calcOut.data.innerMm, { length: 249.6, width: 180.4, height: 90.5 });
+  assert.deepEqual(calcOut.data.outerMm, { length: 255.6, width: 186.4, height: 96.5 });
+
+  const href = buildCalculatorQuoteHref({
+    presetId: calcOut.data.preset.id,
+    innerLengthMm: calcOut.data.innerMm.length,
+    innerWidthMm: calcOut.data.innerMm.width,
+    innerHeightMm: calcOut.data.innerMm.height,
+    quantity: calcOut.data.quantity,
+  });
+  assert.equal(href, '/contact?product=corrugated-boxes&dims=249.6x180.4x90.5&qty=1000&style=corrugated-e');
+
+  const prefill = parseInquiryCalculatorPrefill(href.slice(href.indexOf('?')));
+  assert.deepEqual(prefill, {
+    dims: { length: 249.6, width: 180.4, height: 90.5 },
+    dimsText: '249.6 × 180.4 × 90.5 mm',
+    quantity: 1000,
+    qtyTier: '1k',
+    style: 'corrugated-e',
+    suggestedProduct: 'corrugated-boxes',
+    suggestedMaterial: 'corrugated',
+  });
+
+  const summaryEn = formatCalculatorPrefillSummary(prefill!, {
+    locale: 'en',
+    styleLabel: 'Corrugated E-flute (3 mm)',
+    labels: { prefix: 'Box calculator specs', size: 'Inner size', qty: 'Target qty', unitMm: 'mm' },
+  });
+  assert.equal(
+    summaryEn,
+    'Box calculator specs: Corrugated E-flute (3 mm) | Inner size: 249.6 × 180.4 × 90.5 mm | Target qty: 1,000',
+  );
+
+  const summaryRu = formatCalculatorPrefillSummary(prefill!, {
+    locale: 'ru',
+    styleLabel: 'Гофрокартон E-профиль (3 мм)',
+    labels: { prefix: 'Параметры из калькулятора', size: 'Внутренний размер', qty: 'Планируемое количество', unitMm: 'мм' },
+  });
+  assert.match(summaryRu, /Внутренний размер: 249\.6 × 180\.4 × 90\.5 мм/);
+  assert.equal(summaryRu.includes('250 × 180 × 91'), false);
+
+  // Boundary decimal validation on query params
+  const boundaryOk = parseInquiryCalculatorPrefill('?dims=20.0x2000.0x90.5');
+  assert.deepEqual(boundaryOk?.dims, { length: 20, width: 2000, height: 90.5 });
+  assert.equal(boundaryOk?.dimsText, '20 × 2000 × 90.5 mm');
+
+  assert.equal(parseInquiryCalculatorPrefill('?dims=19.9x180.4x90.5'), null); // below 20mm
+  assert.equal(parseInquiryCalculatorPrefill('?dims=2000.1x180.4x90.5'), null); // above 2000mm
+  assert.equal(parseInquiryCalculatorPrefill('?dims=249.65x180.4x90.5'), null); // more than 1 decimal place
+  assert.equal(parseInquiryCalculatorPrefill('?dims=249.x180.4x90.5'), null); // dangling decimal point
+  assert.equal(parseInquiryCalculatorPrefill('?dims=249,6x180.4x90.5'), null); // comma decimal in query
+
+  // Calculator inputs allow 0.1 mm decimal stepping and decimal mobile keypad
+  const calcComponentSrc = read('../src/components/tools/BoxCalculator.tsx');
+  assert.equal((calcComponentSrc.match(/inputMode="decimal"/g) ?? []).length, 3);
+  assert.equal((calcComponentSrc.match(/step=\{0\.1\}/g) ?? []).length, 3);
 });
 
 test('parseInquiryCalculatorPrefill validates params, preserves from=quote and design compatibility, and blocks XSS/oversized input', () => {
