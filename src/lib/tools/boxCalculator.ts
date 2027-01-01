@@ -349,17 +349,23 @@ function clampInt(value: number, min: number, max: number, fallback: number): nu
   return Math.min(max, Math.max(min, Math.round(value)));
 }
 
+function clampDim(value: number, min: number, max: number, fallback: number): number {
+  if (!Number.isFinite(value)) return roundTo(fallback, 1);
+  return Math.min(max, Math.max(min, roundTo(value, 1)));
+}
+
 /**
  * 生成安全的询盘页预填相对链接（不含 locale 前缀，交由 next-intl Link 自动补全 /{locale}）：
  * `/contact?product=<categoryKey>&dims=LxWxH&qty=<qty>&style=<preset>`
+ * 尺寸维全程按 0.1 mm（最多一位小数）保留精度，不四舍五入取整。
  */
 export function buildCalculatorQuoteHref(
   input: Pick<BoxCalculatorInput, 'presetId' | 'innerLengthMm' | 'innerWidthMm' | 'innerHeightMm' | 'quantity'>,
 ): string {
   const preset = isBoxPresetId(input.presetId) ? getBoxPreset(input.presetId) : BOX_PRESETS[0];
-  const l = clampInt(input.innerLengthMm, BOX_DIM_MIN_MM, BOX_DIM_MAX_MM, preset.defaultInnerMm.length);
-  const w = clampInt(input.innerWidthMm, BOX_DIM_MIN_MM, BOX_DIM_MAX_MM, preset.defaultInnerMm.width);
-  const h = clampInt(input.innerHeightMm, BOX_DIM_MIN_MM, BOX_DIM_MAX_MM, preset.defaultInnerMm.height);
+  const l = clampDim(input.innerLengthMm, BOX_DIM_MIN_MM, BOX_DIM_MAX_MM, preset.defaultInnerMm.length);
+  const w = clampDim(input.innerWidthMm, BOX_DIM_MIN_MM, BOX_DIM_MAX_MM, preset.defaultInnerMm.width);
+  const h = clampDim(input.innerHeightMm, BOX_DIM_MIN_MM, BOX_DIM_MAX_MM, preset.defaultInnerMm.height);
   const qty = clampInt(input.quantity, BOX_QTY_MIN, BOX_QTY_MAX, 1000);
 
   const params = new URLSearchParams({
